@@ -1,14 +1,6 @@
--- 2.9.8: close prices share the riders. When a rider picks a place, every free driver whose price in the order
--- (W.OrderPrice) is close to the cheapest counts as the same price. Close: the cheapest is rounded up to the next step (10
--- silver below 1 gold, 25 silver from 1 gold on; an exact step stays), and the band ends 1 gold above that or at 150 % of it,
--- whichever is less. Those in it stand by the rider's own steady number (W.TieRank), the dearer ones after them, cheapest
--- first. The lists a rider reads stay cheapest first.
--- What a rider gets is looked at from outside: W.DriverList.OpenFor and the booking (W.Booking).
---   the band    who shares and who does not, the edges to the copper, who sets the lowest price
---   steady      the order heard in changes nothing; one rider always gets the same driver
---   even        over many riders everybody in the band gets the same share (fixed names: the same numbers at every run)
---   as before   a VIG, WUBER HOUR, own word first, let down last, riders waiting, counts, the lists
--- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "close prices"
+-- Prices are compared to the copper. Only exact ties at the lowest eligible
+-- fare share bookings. Keep the old rounding boundaries as regression cases.
+-- lua tests/run.lua "close prices:"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local V = dofile(T.dir .. "/lib/vig.lua")
@@ -49,7 +41,7 @@ local function names(list)
 end
 local function offered(r, cap) return names(r.W.DriverList.OpenFor(SPOT, cap)) end
 
--- the booking asks the first three of the same order
+-- The plan has the first three of the same order: dearer ones are asked only after everybody cheaper.
 local function planned(r)
 	local out = {}
 	for i, e in ipairs(r.W.Booking.Plan(SPOT).drivers) do out[i] = e.name end
@@ -64,14 +56,14 @@ local function byRank(r, list)
 	return out
 end
 
--- for 40 riders: exactly `band` in the rider's own order, then `after` as given; and the booking has its first three
-local function shares(r, band, after, what)
+-- Check the complete offer order and the quoted subset independently.
+local function shares(r, tied, after, what)
 	for i = 1, 40 do
 		as(r, i)
-		local want = byRank(r, band)
+		local want = byRank(r, tied)
 		for _, n in ipairs(after or {}) do want[#want + 1] = n end
-		eq(offered(r), table.concat(want, ","), what .. ", rider " .. i)
 		eq(planned(r), table.concat(want, ",", 1, math.min(3, #want)), what .. ", booking of rider " .. i)
+		eq(offered(r), table.concat(want, ","), what .. ", rider " .. i)
 	end
 end
 
@@ -85,48 +77,47 @@ local function named(prefix, prices)
 end
 
 ---------------------------------------------------------------------------
--- The band
+-- Former band boundaries, in ascending order
 ---------------------------------------------------------------------------
 
-local function band(what, prices, inBand)
+local function boundary(what, prices)
 	test("close prices: " .. what, function()
 		local list, all = named("Driver", prices)
 		local w, r = rider(list)
-		local near, after = {}, {}
+		local after = {}
 		for i, n in ipairs(all) do eq(r.W.OrderPrice(r.W.drivers[r.W.Key(n)]), prices[i], "setup: the price of " .. n) end
-		for i, n in ipairs(all) do if i <= inBand then near[#near + 1] = n else after[#after + 1] = n end end
-		shares(r, near, after, what)
+		for i = 2, #all do after[#after + 1] = all[i] end
+		shares(r, { all[1] }, after, what)
 		T.clean(w)
 	end)
 end
-band("2g, 2g50 and 3g share, 5g after them", { 2 * G, 2.5 * G, 3 * G, 5 * G }, 3)
-band("1g and 1g50 share, 2g after", { G, 1.5 * G, 2 * G }, 2)
-band("5g and 6g share, 7g after", { 5 * G, 6 * G, 7 * G }, 2)
-band("10g and 11g share, 15g after", { 10 * G, 11 * G, 15 * G }, 2)
--- (Soulcab 1.0.0: a low fare is a fare like any other. The switch that puts very low ones last is off: tests/net/quiet_price_test.lua)
-band("50s with 2g and 3g: 50s first, then the cheaper", { 0.5 * G, 2 * G, 3 * G }, 1)
-band("a free ride with 50s and 1g: the free one first, then the cheaper", { 0, 0.5 * G, G }, 1)
-band("1g10s with 2g and 3g: 1g10s always first, then the cheaper", { 1.1 * G, 2 * G, 3 * G }, 1)
-band("edge of 150 %: 1g50 shares with 1g, a copper more does not", { G, 1.5 * G, 1.5 * G + 1 }, 2)
-band("edge of 1 gold: 5g shares with 4g, a copper more does not", { 4 * G, 5 * G, 5 * G + 1 }, 2)
-band("edge where both meet: 3g shares with 2g, a copper more does not", { 2 * G, 3 * G, 3 * G + 1 }, 2)
-band("1g98s counts as 2g: 3g shares, a copper more does not", { 19800, 30000, 30001 }, 2)
-band("1g99s99c counts as 2g: 3g shares, a copper more does not", { 19999, 30000, 30001 }, 2)
-band("1g75s is a step: 2g62s50c shares, a copper more does not", { 17500, 26250, 26251 }, 2)
-band("2g and a copper counts as 2g25s: 3g25s shares, a copper more does not", { 20001, 32500, 32501 }, 2)
-band("51s counts as 60s: 90s shares, a copper more does not", { 5100, 9000, 9001 }, 2)
-band("50s is a step: 75s shares, a copper more does not", { 5000, 7500, 7501 }, 2)
-band("91s counts as 1g: 1g50s shares with it, a copper more does not", { 9100, 15000, 15001 }, 2)
-band("1g and a copper counts as 1g25s: 1g87s50c shares, a copper more does not", { 10001, 18750, 18751 }, 2)
-band("measured from the cheapest, no chain: 2g and 3g share, 4g and 5g after", { 2 * G, 3 * G, 4 * G, 5 * G }, 2)
-band("one driver only", { 3 * G }, 1)
+boundary("2g beats 2g50, 3g and 5g", { 2 * G, 2.5 * G, 3 * G, 5 * G })
+boundary("1g beats 1g50 and 2g", { G, 1.5 * G, 2 * G })
+boundary("5g beats 6g and 7g", { 5 * G, 6 * G, 7 * G })
+boundary("10g beats 11g and 15g", { 10 * G, 11 * G, 15 * G })
+boundary("50s beats 2g and 3g", { 0.5 * G, 2 * G, 3 * G })
+boundary("former 150 percent threshold", { G, 1.5 * G, 1.5 * G + 1 })
+boundary("former one gold threshold", { 4 * G, 5 * G, 5 * G + 1 })
+boundary("both former thresholds coincide", { 2 * G, 3 * G, 3 * G + 1 })
+boundary("1g98s stays exact", { 19800, 30000, 30001 })
+boundary("one copper below 2g", { 19999, 30000, 30001 })
+boundary("1g75s stays exact", { 17500, 26250, 26251 })
+boundary("one copper above 2g", { 20001, 32500, 32501 })
+boundary("51s stays exact", { 5100, 9000, 9001 })
+boundary("50s stays exact", { 5000, 7500, 7501 })
+boundary("91s stays exact", { 9100, 15000, 15001 })
+boundary("one gold increments", { 2 * G, 3 * G, 4 * G, 5 * G })
+boundary("one copper separates the two lowest", { 5000, 5001, 5002 })
+boundary("a free ride beats 50s and 1g", { 0, 0.5 * G, G })
+boundary("one copper above 1g", { 10001, 18750, 18751 })
+boundary("one driver only", { 3 * G })
 
 test("close prices: who cannot be offered does not set the lowest price (paused, elsewhere, hidden, only told of)", function()
 	local w, r = rider({ { "Near Ax", 2 * G }, { "Near Bx", 3 * G }, { "Paused Cx", { price = G, state = "paused" } },
 		{ "Away Dx", { price = G, dest = "Orgrimmar" } }, { "Hidden Ex", G }, { "Told Fx", G } })
 	r.W.HideDriver(r.W.Key("Hidden Ex"))
 	r.W.drivers[r.W.Key("Told Fx")].told = true
-	shares(r, { "Near Ax", "Near Bx" }, nil, "2g and 3g share")
+	shares(r, { "Near Ax" }, { "Near Bx" }, "the cheapest eligible driver")
 	T.clean(w)
 end)
 
@@ -134,18 +125,19 @@ test("close prices: a price limit still leaves out who asks more", function()
 	local w, r = rider({ { "Near Ax", 2 * G }, { "Near Bx", 2.5 * G }, { "Near Cx", 3 * G } })
 	for i = 1, 40 do
 		as(r, i)
-		eq(offered(r, 2.5 * G), table.concat(byRank(r, { "Near Ax", "Near Bx" }), ","), "rider " .. i)
+		eq(offered(r, 2.5 * G), "Near Ax,Near Bx", "rider " .. i)
+		eq(names(r.W.Booking.Plan(SPOT, 2.5 * G).drivers), "Near Ax,Near Bx", "nobody over the cap")
 	end
 	T.clean(w)
 end)
 
-test("close prices: a lowered price counts for the band once it has settled (W.OrderPrice)", function()
+test("close prices: a lowered price counts before the historical price settles", function()
 	local w, r = rider({ { "Near Ax", 2 * G }, { "Near Bx", 3 * G }, { "Lowered Cx", 6 * G } })
 	w:advance(120)
 	hear(w, r, "Lowered Cx", 2 * G)
 	w:advance(1)
 	eq(r.W.OrderPrice(r.W.drivers[r.W.Key("Lowered Cx")]), 6 * G, "setup: the order still has the price before")
-	shares(r, { "Near Ax", "Near Bx" }, { "Lowered Cx" }, "after the two")
+	shares(r, { "Near Ax", "Lowered Cx" }, { "Near Bx" }, "the current fare joins the tie immediately")
 	T.clean(w)
 end)
 
@@ -161,11 +153,12 @@ test("close prices: ten and forty drivers: the same order whatever order they we
 		local near, after, price = {}, {}, {}
 		for i, name in ipairs(all) do
 			price[name] = prices[i]
-			local to = prices[i] <= 3 * G and near or after
+			local to = prices[i] == 2 * G and near or after
 			to[#to + 1] = name
 		end
 		table.sort(after, function(a, b) return price[a] < price[b] end)
-		ok(#near > 2 and #after > 2, "setup: some in the band, some after it")
+		eq(#near, 1, "one cheapest driver")
+		eq(#after, n - 1, "all other drivers cost more")
 		for _, step in ipairs({ 1, 3, n - 1, 7 }) do -- (each has no factor in common with 10 or 40: every driver once)
 			local turned = {}
 			for i = 1, n do turned[i] = list[(i * step) % n + 1] end
@@ -184,19 +177,24 @@ end)
 -- Even
 ---------------------------------------------------------------------------
 
-test("close prices: over 3,000 riders each of 2g, 2g, 2g50, 2g50 and six times 3g is first for a tenth of them", function()
+test("close prices: only the two drivers tied at 2g split the 3,000 riders", function()
 	local list, all = named("Share", { 2 * G, 2 * G, 2.5 * G, 2.5 * G, 3 * G, 3 * G, 3 * G, 3 * G, 3 * G, 3 * G })
 	local w, r = rider(list)
 	local first = {}
 	for i = 1, 3000 do
 		as(r, i)
 		local n = r.W.DriverList.OpenFor(SPOT)[1].name
+		eq(n, byRank(r, { all[1], all[2] })[1], "rider " .. i .. " gets the tie winner")
 		first[n] = (first[n] or 0) + 1
 	end
-	-- 300 each; chance alone moves that by about 16, so 90 is more than five times that (and the names are fixed)
+	-- Two tied drivers expect 1,500 riders each, with a standard deviation of about 27.
 	for i, n in ipairs(all) do
 		local c = first[n] or 0
-		ok(c >= 210 and c <= 390, n .. " at " .. list[i][2] .. ": first for " .. c .. " of 3,000, about 300 expected")
+		if i <= 2 then
+			ok(math.abs(c - 1500) <= 150, n .. ": first for " .. c .. " of 3,000, about 1,500 expected")
+		else
+			eq(c, 0, n .. " costs more and cannot win")
+		end
 	end
 	T.clean(w)
 end)
@@ -205,10 +203,10 @@ end)
 -- The booking
 ---------------------------------------------------------------------------
 
-test("close prices: after a refusal the booking asks the next of the band, the dearer one last, and who refused stands last", function()
+test("close prices: after each refusal the booking asks the remaining tied drivers, and the dearer one last", function()
 	local w = T.newWorld()
 	local r = T.rider(w, ME)
-	local price = { [T.ANA] = 3 * G, [T.BEA] = 2.5 * G, [T.CAL] = 2 * G, [T.BOB] = 5 * G }
+	local price = { [T.ANA] = 2 * G, [T.BEA] = 2 * G, [T.CAL] = 2 * G, [T.BOB] = 5 * G }
 	local client = {}
 	for _, n in ipairs({ T.ANA, T.BEA, T.CAL, T.BOB }) do
 		client[r.W.Key(n)] = T.driver(w, n, { spot = SPOT, netOnly = true })
@@ -216,13 +214,11 @@ test("close prices: after a refusal the booking asks the next of the band, the d
 	end
 	T.settle(w)
 	local want = byRank(r, { T.ANA, T.BEA, T.CAL })
-	want[4] = T.BOB
 	ok(r.W.Booking.Start(SPOT), "setup: the booking starts")
 	for i, n in ipairs(want) do
 		local key = r.W.Key(n)
 		eq(r.W.Booking.State().asking.key, key, "asked as number " .. i)
 		w:advance(1)
-		if i == 4 then break end
 		local req = client[key].W.incoming[1]
 		ok(req, "number " .. i .. " has the request")
 		client[key].W.DeclineRequest(req.id, "busy")
@@ -230,9 +226,51 @@ test("close prices: after a refusal the booking asks the next of the band, the d
 		if i == 1 then
 			local now = r.W.DriverList.OpenFor(SPOT)
 			eq(now[1].key, r.W.Key(want[2]), "a new pick starts with the next one")
-			eq(now[4].key, key, "who refused is last, behind the dearer one too")
+			eq(now[3].key, key, "who refused comes last among equal fares")
+			eq(now[4].key, r.W.Key(T.BOB), "the dearer driver remains last")
 		end
 	end
+	w:advance(1)
+	eq(r.W.Booking.State().asking.key, r.W.Key(T.BOB), "nobody cheaper is left: the dearer one, within the limit")
+	eq(planned(r), table.concat(want, ","), "a new booking starts with the lowest price again")
+	T.clean(w)
+end)
+
+test("close prices: a refusal goes on to the next cheapest within the limit, and a new booking starts with the lowest again", function()
+	local w, r = rider({ { T.ANA, 3 * G }, { T.BEA, 2.5 * G }, { T.CAL, 2 * G }, { T.BOB, 5 * G } })
+	local W = r.W
+	local function no(ride) w:inject(ride.driver, W.Encode("N", ride.id, "busy"), "WHISPER", r) w:advance(1) end
+	eq(W.Booking.Start(SPOT, 3 * G).driver, T.CAL, "the cheapest first")
+	w:advance(1)
+	no(W.ride)
+	eq(W.LetDown(W.Key(T.CAL)), true, "the refusal was recorded")
+	eq(W.ride.driver, T.BEA, "then the next cheapest")
+	no(W.ride)
+	eq(W.ride.driver, T.ANA, "then the last one within the limit")
+	no(W.ride)
+	eq(W.Booking.State().active, false, "nobody over the limit")
+	eq(offered(r), table.concat({ T.CAL, T.BEA, T.ANA, T.BOB }, ","), "still in price order")
+	eq(W.Booking.Start(SPOT, 3 * G).driver, T.CAL, "a new booking asks the cheapest driver")
+	T.clean(w)
+end)
+
+test("close prices: a fare cut while a booking is under way counts for who is asked next", function()
+	local w, r = rider({ { "Near Ax", 2 * G }, { "Near Bx", 3 * G }, { "Near Cx", 4 * G } })
+	local W = r.W
+	W.Booking.Start(SPOT, 5 * G)
+	w:advance(1)
+	eq(W.ride.driver, "Near Ax", "the cheapest first")
+	hear(w, r, "Near Cx", 2.5 * G)
+	hear(w, r, "New Dx", 2.2 * G)
+	w:advance(1)
+	for _, n in ipairs({ "New Dx", "Near Cx", "Near Bx" }) do
+		w:inject(W.ride.driver, W.Encode("N", W.ride.id, "busy"), "WHISPER", r)
+		w:advance(1)
+		eq(W.ride and W.ride.driver, n, "the cheapest of those not asked yet")
+	end
+	w:inject("Near Bx", W.Encode("N", W.ride.id, "busy"), "WHISPER", r)
+	w:advance(1)
+	eq(W.Booking.State().active, false, "each asked once")
 	T.clean(w)
 end)
 
@@ -240,24 +278,14 @@ end)
 -- As before
 ---------------------------------------------------------------------------
 
-test("close prices: a VIG with a proof is no exception: last when dearer than the band, one of the others within it", function()
+test("close prices: a verified mark cannot promote a higher price", function()
 	local w, r = rider({ { "Near Ax", 2 * G }, { "Near Bx", 2 * G }, { "Marked Cx", 5 * G } })
 	V.mark(r.W, "Marked Cx")
-	for i = 1, 40 do
-		as(r, i)
-		eq(offered(r), table.concat(byRank(r, { "Near Ax", "Near Bx" }), ",") .. ",Marked Cx", "rider " .. i)
-	end
-	T.clean(w)
-	w, r = rider({ { "Near Ax", 2 * G }, { "Near Bx", 2 * G }, { "Marked Cx", 2 * G } })
-	V.mark(r.W, "Marked Cx")
-	for i = 1, 40 do
-		as(r, i)
-		eq(offered(r), table.concat(byRank(r, { "Near Ax", "Near Bx", "Marked Cx" }), ","), "at one price, rider " .. i)
-	end
+	shares(r, { "Near Ax", "Near Bx" }, { "Marked Cx" }, "verified status")
 	T.clean(w)
 end)
 
-test("close prices: a SOULCAB HOUR driver is before a normal one at a close or lower price", function()
+test("close prices: Wuber Hour cannot promote a higher price", function()
 	local w = T.newWorld()
 	local r = T.rider(w, ME)
 	T.settle(w)
@@ -267,10 +295,7 @@ test("close prices: a SOULCAB HOUR driver is before a normal one at a close or l
 	hear(w, r, "Near Cx", 6000)
 	w:advance(1)
 	eq(r.W.drivers[r.W.Key("Hour Ax")].wuberHour, true, "setup: the mark counts")
-	for i = 1, 40 do
-		as(r, i)
-		eq(r.W.DriverList.OpenFor(SPOT)[1].name, "Hour Ax", "rider " .. i)
-	end
+	shares(r, { "Near Bx", "Near Cx" }, { "Hour Ax" }, "Wuber Hour")
 	T.clean(w)
 end)
 
@@ -284,7 +309,7 @@ test("close prices: a driver only told of is never before one heard first-hand",
 	T.clean(w)
 end)
 
-test("close prices: a driver with riders waiting or ahead stands behind every free one of the band", function()
+test("close prices: a shorter queue wins only between drivers at the same fare", function()
 	local w, r = rider({ { "Free Ax", 2 * G }, { "Free Bx", 3 * G }, { "Waiting Cx", { price = 2 * G, f = { [13] = 1 } } },
 		{ "Ahead Dx", { price = 2 * G, f = { [28] = 1 } } } })
 	eq(r.W.drivers[r.W.Key("Waiting Cx")].queue, 1, "setup: one waiting")
@@ -292,7 +317,9 @@ test("close prices: a driver with riders waiting or ahead stands behind every fr
 	for i = 1, 40 do
 		as(r, i)
 		local list = r.W.DriverList.OpenFor(SPOT)
-		eq(list[1].name .. "," .. list[2].name, table.concat(byRank(r, { "Free Ax", "Free Bx" }), ","), "the free ones first, rider " .. i)
+		local want = "Free Ax," .. table.concat(byRank(r, { "Waiting Cx", "Ahead Dx" }), ",")
+		eq(names(list), want .. ",Free Bx", "the dearer free driver stays last, rider " .. i)
+		eq(planned(r), want, "the three cheapest are asked")
 		eq(#list, 4, "nobody is left out")
 	end
 	T.clean(w)
