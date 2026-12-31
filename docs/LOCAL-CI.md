@@ -33,7 +33,7 @@ It checks **committed** work only, in a clean worktree in the temp folder, so yo
 
 The worktree and the tests' temporary files go to a folder of their own in the system's temp folder, which is deleted at the end. When that drive is nearly full, set `WUBER_CI_TEMP` to a folder on another one, in the environment or as a line in `~/.wuber-ci.env`. No folder in that path may start with a, b, f, n, r, t, v in lower case or with a digit, because `tar` in Git Bash misreads those; the script says so. `doctor` says which folder is used and how much room it has. The logs stay in your clone, so a clone on the other drive moves those too.
 
-The logs are in `tests/out/local-ci/<commit>/`, with all failing tests in `failed-tests.txt`. The whole suite is 8 to 12 hours of processor time, so it takes roughly that divided by `--jobs` (about 70 minutes with 10), and the layout and language jobs come on top.
+The logs are in `tests/out/local-ci/<commit>/`, with all failing tests in `failed-tests.txt`. The whole check took 3 hours and 50 minutes on a Windows PC with 10 jobs at once. The tests run on UTC, whatever the time zone of your PC.
 
 The website is built and its links are checked when the change touches what it is made of.
 

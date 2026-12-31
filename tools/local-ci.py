@@ -369,7 +369,8 @@ def default_jobs():
 
 def test_env(plan, lua):
     env = {k: v for k, v in os.environ.items() if k not in TOKENS and not k.startswith(("GITHUB_", "GIT_"))}
-    env.update(WUBER_LUA=slashes(lua), PYTHON=slashes(PY), PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    env.update(WUBER_LUA=slashes(lua), PYTHON=slashes(PY), PYTHONUTF8="1", PYTHONIOENCODING="utf-8",
+               TZ="UTC0")  # (some tests count in hours of the day, and were only ever run on UTC)
     env.pop("WUBER_LAB_DIR", None)
     if plan.merge:
         # what tools/affected/pick.sh, agree.sh and branch-base.sh read about the pull request

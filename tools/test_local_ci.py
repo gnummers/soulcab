@@ -108,6 +108,7 @@ class Jobs(unittest.TestCase):
     def test_the_checks_are_not_handed_a_token(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"CF_API_KEY": "x", "GH_TOKEN": "x", "GITHUB_REF": "x"}):
             env = C.test_env(C.Plan("pull_request", d, "main", "claude/x"), "lua5.1")
+            self.assertEqual(env["TZ"], "UTC0")
             for k in C.TOKENS + ("GITHUB_REF",):
                 self.assertNotIn(k, env)
             with open(env["GITHUB_EVENT_PATH"]) as fh:
