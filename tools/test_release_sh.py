@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import zipfile
 
@@ -213,6 +214,23 @@ class Release(unittest.TestCase):
         self.assertIn("hosted checks failed", self.stop_lines(out)[0])
         self.assertIn("shard 7 failed", read(os.path.join(self.out, "local-ci.txt")))
         self.assertFalse(os.path.exists(os.path.join(self.out, "TESTED.txt")))
+
+    def test_a_red_wide_gate_also_ends_the_local_ci(self):
+        ended = os.path.join(self.tmp, "ended").replace("\\", "/")
+        stop = os.path.join(self.out, "local-ci.stop").replace("\\", "/")
+        code, out = self.run_release("--local-wide", RELEASE_GATE="sleep 1; echo red; exit 1",
+                                     RELEASE_CI='for i in $(seq 60); do [ -f "%s" ] && { echo > "%s"; exit 130; }; sleep 0.5; done' % (stop, ended))
+        self.assertEqual(code, 1, out)
+        self.assertIn("local wide gate failed", self.stop_lines(out)[0])
+        for _ in range(40):
+            if os.path.exists(ended):
+                break
+            time.sleep(0.25)
+        self.assertTrue(os.path.exists(ended), "it went on in the background")
+
+    def test_the_local_ci_is_asked_about_the_same_remote(self):
+        line = next(l for l in read(os.path.join(self.wt, "tools", "release.sh")).splitlines() if "tools/local-ci.py check --event" in l)
+        self.assertIn('--remote \\"$remote\\" --base main', line)
 
     def test_the_test_key_never_goes_out(self):
         proof = os.path.join(self.wt, "Wuber/Core/Proof.lua")

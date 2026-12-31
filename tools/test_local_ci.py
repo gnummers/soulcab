@@ -5,11 +5,13 @@ import importlib.util
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
-from contextlib import redirect_stdout
+from contextlib import nullcontext, redirect_stdout
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -70,7 +72,19 @@ class Jobs(unittest.TestCase):
         with self.assertRaises(C.Stop):
             C.choose(jobs, "suit")
 
-    def test_the_checks_never_see_a_token(self):
+    def test_a_commit_whose_branch_is_not_known_gets_every_check(self):
+        p = self.plan("pull_request", "")
+        self.assertEqual(len(C.layout_jobs(p, "lua")), 10)
+        self.assertNotIn("WUBER_PR_DIET", C.suite_jobs(p, "bash")[0].steps[0].env)
+
+    def test_the_website_is_checked_when_it_changes(self):
+        for changed, there in (("site/index.md", True), ("Wuber/Wuber.toc", True), ("Wuber/Core/A.lua\ntools/x.py", False)):
+            with mock.patch.object(C, "git", lambda *a, **k: changed):
+                self.assertEqual(bool(C.site_job(self.plan("pull_request", "claude/x"))), there, changed)
+                self.assertTrue(C.site_job(self.plan("pull_request", "release/3.0.0")))
+        self.assertTrue(C.site_job(self.plan()))
+
+    def test_the_checks_are_not_handed_a_token(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"CF_API_KEY": "x", "GH_TOKEN": "x", "GITHUB_REF": "x"}):
             env = C.test_env(C.Plan("pull_request", d, "main", "claude/x"), "lua5.1")
             for k in C.TOKENS + ("GITHUB_REF",):
@@ -106,6 +120,34 @@ class Running(unittest.TestCase):
         job.minutes = 1 / 60
         self.assertFalse(self.run_all([job])[0])
         self.assertEqual(job.code, 124)
+
+
+    def test_the_stop_file_ends_what_is_running(self):
+        with tempfile.TemporaryDirectory() as d:
+            stop = os.path.join(d, "stop")
+            open(stop, "w").close()
+            began = time.time()
+            try:
+                with self.assertRaises(KeyboardInterrupt):
+                    quiet(C.run_all, [self.job("slow", "import time; time.sleep(60)")], d, dict(os.environ), d, 1, stop)
+            finally:
+                C.STOPPING.clear()
+            self.assertLess(time.time() - began, 30)
+
+    @unittest.skipIf(os.name == "nt", "Windows ends the tree with taskkill")
+    def test_ending_a_job_ends_what_it_started_too(self):
+        # like `timeout`: a child in a process group of its own, whose parent is gone already
+        code = ("import subprocess, sys; p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], "
+                "preexec_fn=lambda: __import__('os').setpgid(0, 0), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); print(p.pid)")
+        parent = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, text=True, start_new_session=True)
+        child = int(parent.communicate()[0])
+        self.assertIn(child, C.session_of(parent.pid))
+        C.end_tree(parent)
+        self.assertFalse([p for p in C.session_of(parent.pid) if not self.zombie(p)])
+
+    @staticmethod
+    def zombie(pid):
+        return "Z" in subprocess.run(["ps", "-o", "stat=", "-p", str(pid)], capture_output=True, text=True).stdout
 
 
 class Tree(unittest.TestCase):
@@ -169,44 +211,159 @@ class Tree(unittest.TestCase):
         self.g("tag", "v1.2.3")
         self.assertEqual(C.addon_name("v1.2.3"), "NewName")
 
-    def test_the_website_is_one_more_commit_on_its_branch(self):
+    def origin(self):
         origin = self.d + "-origin.git"
-        self.g("init", "-q", "--bare", origin)
+        self.g("init", "-q", "--bare", "-b", "main", origin)
         self.g("remote", "add", "origin", origin)
-        os.makedirs(os.path.join(self.d, "_site"))
-        page = os.path.join(self.d, "_site", "index.html")
+        self.g("push", "-q", "origin", "main", "work")
         env = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t"}
-        with mock.patch.dict(os.environ, env), mock.patch.object(C, "repo_name", lambda: "o/r"):
-            for text in (b"one\r\n", b"two\r\n", b"two\r\n"):
-                with open(page, "wb") as fh:
-                    fh.write(text)
-                self.assertEqual(quiet(C.publish_site)[0], 0)
+        for p in (mock.patch.dict(os.environ, env), mock.patch.object(C, "repo_name", lambda: "o/r")):
+            p.start()
+            self.addCleanup(p.stop)
+        return origin
+
+    def test_the_website_is_one_more_commit_on_its_branch(self):
+        origin = self.origin()
+        site = os.path.join(self.d, "_site")
+        os.makedirs(site)
+        for text in (b"one\r\n", b"two\r\n", b"two\r\n"):
+            with open(os.path.join(site, "index.html"), "wb") as fh:
+                fh.write(text)
+            self.assertEqual(quiet(C.publish_site, site, self.base)[0], 0)
         self.assertEqual(self.g("--git-dir", origin, "rev-list", "--count", "gh-pages"), "2")
         self.assertEqual(self.g("--git-dir", origin, "ls-tree", "--name-only", "gh-pages").split(), [".nojekyll", "index.html"])
         self.assertEqual(self.g("status", "--porcelain", "--untracked-files=no"), "", "the checkout's own index is untouched")
+
+    def test_the_websites_own_domain_is_kept(self):
+        origin = self.origin()
+        self.g("checkout", "-q", "-b", "gh-pages")
+        self.put("CNAME", "example.invalid\n")
+        self.g("push", "-q", "origin", "gh-pages")
+        self.g("checkout", "-q", "main")
+        site = os.path.join(self.d, "_site")
+        os.makedirs(site)
+        quiet(C.publish_site, site, self.base)
+        self.assertEqual(self.g("--git-dir", origin, "show", "gh-pages:CNAME"), "example.invalid")
+
+    def test_only_main_is_published_never_the_checkout(self):
+        origin = self.origin()
+        self.g("checkout", "-q", "work")
+        with open(os.path.join(self.d, "a.txt"), "w") as fh:
+            fh.write("not committed\n")
+
+        def build(env, tree=None):
+            os.makedirs(os.path.join(tree, "_site"))
+            for f in os.listdir(tree):
+                if f.endswith(".txt"):
+                    shutil.copy(os.path.join(tree, f), os.path.join(tree, "_site", f))
+            return 0
+        with mock.patch.object(C, "build_site", build), mock.patch.object(C, "secrets", dict):
+            self.assertEqual(quiet(C.site, True)[0], 0)
+        self.assertEqual(self.g("--git-dir", origin, "ls-tree", "--name-only", "gh-pages").split(), [".nojekyll", "a.txt", "c.txt"])
+        self.assertEqual(self.g("--git-dir", origin, "show", "gh-pages:a.txt"), "one")
+
+    def test_the_branch_and_base_are_those_of_the_commit_not_of_the_checkout(self):
+        self.origin()
+        self.g("branch", "release/1.0.0", self.work)
+        self.g("checkout", "-q", "-b", "long")
+        self.put("l.txt", "l\n")
+        self.g("push", "-q", "origin", "long")
+        self.put("m.txt", "m\n")
+        grown = self.g("rev-parse", "HEAD")
+        self.g("checkout", "-q", "main")
+        self.assertEqual(C.branch_of(self.work, self.work), "release/1.0.0")
+        self.assertEqual(C.branch_of(self.g("rev-parse", "work^"), self.g("rev-parse", "work^")), "")
+        with mock.patch.object(C, "long_branches", lambda: ["long"]):
+            self.assertEqual(C.base_of("x", grown), "long")
+            self.assertEqual(C.base_of("x", self.work), "main")
+
+    def checked(self, facts, *args, **kw):
+        """check() up to where the worktree would be made."""
+        self.origin()
+        with mock.patch.object(C, "need_tools", lambda: ("lua", "bash")), mock.patch.object(C, "pull_request_facts", lambda *a: facts), \
+                mock.patch.object(C, "released_versions", lambda: None), mock.patch.object(C, "long_branches", list), \
+                mock.patch.object(C, "set_status") as said, \
+                mock.patch.object(C, "tested_tree", side_effect=C.Stop("reached the tree")):
+            with self.assertRaises(C.Stop) as stop:
+                quiet(C.check, *args, **kw)
+        return str(stop.exception), said.call_count
+
+    FACTS = {"title": "", "body": "", "labels": [], "actor": "a", "base": "main", "head": "work", "number": 5, "repo": "o/r", "fork": False}
+
+    def test_somebody_elses_pull_request_needs_trust(self):
+        theirs = dict(self.FACTS, repo="stranger/r", fork=True)
+        said, posted = self.checked(theirs, self.work, status=True)
+        self.assertIn("--trust", said)
+        self.assertEqual(posted, 0)
+
+    def test_with_trust_it_runs(self):
+        self.assertIn("reached", self.checked(dict(self.FACTS, repo="stranger/r", fork=True), self.work, trust=True)[0])
+
+    def test_no_status_without_the_pull_request(self):
+        said, posted = self.checked(None, self.work, status=True)
+        self.assertIn("needs the open pull request", said)
+        self.assertEqual(posted, 0)
+
+    def test_no_status_from_a_push_run_of_a_branch(self):
+        self.assertIn("--event push", self.checked(self.FACTS, self.work, status=True, event="push")[0])
+
+
+class Facts(unittest.TestCase):
+    def pr(self, sha="abc", state="open", repo="me/wuber"):
+        return {"title": "t", "body": None, "labels": [], "user": {"login": "u"}, "number": 5, "state": state, "base": {"ref": "main"},
+                "head": {"ref": "release/3.0.0", "sha": sha, "repo": repo and {"full_name": repo}}}
+
+    def facts(self, by_commit, by_branch=()):
+        def gh(*a, **k):
+            return json.dumps(list(by_commit if a[1].endswith("/pulls") and "/commits/" in a[1] else by_branch))
+        with mock.patch.object(C, "gh", gh), mock.patch.object(C, "repo_name", lambda: "me/wuber"):
+            return C.pull_request_facts("x", "abc")
+
+    def test_found_by_its_commit_also_from_a_fork(self):
+        self.assertEqual((self.facts([self.pr()])["head"], self.facts([self.pr()])["fork"]), ("release/3.0.0", False))
+        self.assertTrue(self.facts([self.pr(repo="stranger/wuber")])["fork"])
+        self.assertTrue(self.facts([self.pr(repo=None)])["fork"], "its repository was deleted")
+
+    def test_not_a_closed_one_or_one_that_only_contains_it(self):
+        self.assertIsNone(self.facts([self.pr(state="closed"), self.pr(sha="def")]))
+        self.assertEqual(self.facts([], [self.pr(sha="def")])["number"], 5, "the branch's, before the last push")
 
 
 class Release(unittest.TestCase):
     REL = {"name": "x 1.2.3", "tagName": "v1.2.3", "body": "b", "url": "u", "isDraft": False, "isPrerelease": False}
 
-    def release(self, yes, toc, env=None, parts="hosts,discord,info"):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.kept = tmp.name
+
+    def release(self, yes, toc, env=None, parts="hosts,discord,info", fail=None, again=False):
         """What would have been started, and what was said."""
         ran, posted = [], []
 
-        def run(*argv, env=None):
+        def run(*argv, env=None, cwd=None):
+            self.assertEqual(cwd, "main-tree", "only the scripts of main")
             ran.append([str(a) for a in argv[1:]])
             if "discord-release-message" in str(argv[1]):
                 with open(argv[3], "w") as fh:
                     json.dump({"content": "out now"}, fh)
+            if "--release-json" in argv:
+                open(argv[-1], "w").close()
             return 0
+
+        def gh(*a, **k):
+            if fail and a[:2] == ("release", "upload"):
+                raise C.Stop(fail)
+            return json.dumps(self.REL)
 
         def git(*a, **k):
             return toc if a[0] == "show" and a[1].endswith(".toc") else "notes"
         with mock.patch.object(C, "run", run), mock.patch.object(C, "git", git), mock.patch.object(C, "secrets", lambda: dict(env or {})), \
-                mock.patch.object(C, "gh", lambda *a, **k: json.dumps(self.REL)), mock.patch.object(C, "repo_name", lambda *a: "o/r"), \
-                mock.patch.object(C, "addon_name", lambda tag: "New"), \
+                mock.patch.object(C, "gh", gh), mock.patch.object(C, "repo_name", lambda *a: "o/r"), \
+                mock.patch.object(C, "addon_name", lambda tag: "New"), mock.patch.object(C, "results_dir", lambda: self.kept), \
+                mock.patch.object(C, "main_tree", lambda: nullcontext(("main-tree", "abc"))), \
                 mock.patch.object(C, "post_to_discord", lambda data, hook: posted.append(hook) or 0):
-            code, said = quiet(C.release, "v1.2.3", parts, "curseforge,wago,wowi", yes)
+            code, said = quiet(C.release, "v1.2.3", parts, "curseforge,wago,wowi", yes, again)
         return code, ran, posted, said
 
     TOKENS = {"DISCORD_RELEASES_WEBHOOK": "hook", "DISCORD_BOT_TOKEN": "bot"}
@@ -228,7 +385,28 @@ class Release(unittest.TestCase):
             code, ran, _, said = self.release(True, toc, env, "hosts")
             self.assertEqual(code, 1)
             self.assertIn("REFUSED", said)
-            self.assertEqual([a[a.index("--hosts") + 1] for a in ran], ["wago,wowi"])
+            self.assertEqual([a[a.index("--hosts") + 1] for a in ran], ["wago", "wowi"])
+
+    def test_one_part_that_breaks_stops_no_other_and_nothing_goes_out_twice(self):
+        env = dict(self.TOKENS, CF_API_KEY="k", RELEASE_JSON="on")
+        toc = "## X-Curse-Project-ID: 7\n"
+
+        def uploads(ran):
+            return [a for a in ran if "--hosts" in a and "curseforge" in a]
+        code, ran, posted, said = self.release(True, toc, env, fail="gh broke")
+        self.assertEqual((code, len(uploads(ran)), posted), (1, 1, ["hook"]))
+        self.assertIn("gh broke", said)
+        code, ran, posted, said = self.release(True, toc, env)
+        self.assertEqual((code, uploads(ran), posted), (0, [], []))
+        self.assertIn("already sent", said)
+        code, ran, posted, _ = self.release(True, toc, env, again=True)
+        self.assertEqual((code, len(uploads(ran)), posted), (0, 1, ["hook"]))
+
+    def test_a_site_without_its_token_is_not_called_sent(self):
+        toc = "## X-Curse-Project-ID: 7\n"
+        self.release(True, toc, {}, "hosts")
+        ran = self.release(True, toc, {"CF_API_KEY": "k"}, "hosts")[1]
+        self.assertTrue([a for a in ran if "curseforge" in a])
 
     def test_a_draft_or_an_odd_tag_is_refused(self):
         with self.assertRaises(C.Stop):
@@ -244,8 +422,29 @@ class Release(unittest.TestCase):
             self.assertNotIn("secret", said)
 
     def test_origin_not_the_fork_parent(self):
-        for url in ("https://github.com/me/wuber.git", "git" + chr(64) + "github.com:me/wuber.git", "https://github.com/me/wuber"):
+        for url in ("https://github.com/me/wuber.git", "git" + chr(64) + "github.com:me/wuber.git", "https://github.com/me/wuber",
+                    "ssh://git" + chr(64) + "github.com:22/me/wuber.git"):
             self.assertEqual(C.repo_name(url), "me/wuber")
+        with mock.patch.object(C, "ssh_host", lambda name: {"github-work": "github.com"}.get(name, name)):
+            self.assertEqual(C.repo_name("git" + chr(64) + "github-work:me/wuber.git"), "me/wuber")
+            for url in ("https://notgithub.com/me/wuber", "git" + chr(64) + "gitlab.com:me/wuber.git"):
+                with self.assertRaises(C.Stop):
+                    C.repo_name(url)
+
+
+class GitBash(unittest.TestCase):
+    def test_found_beside_a_git_in_a_folder_of_its_own(self):
+        with tempfile.TemporaryDirectory() as d:
+            for f in ("bin", "usr/bin", "cmd", "mingw64/libexec/git-core"):
+                os.makedirs(os.path.join(d, "Tools", "Git", f))
+            for f in ("bin", "usr/bin"):
+                open(os.path.join(d, "Tools", "Git", f, "bash.exe"), "w").close()
+            home = os.path.join(d, "Tools", "Git")
+            said = mock.Mock(stdout=os.path.join(home, "mingw64", "libexec", "git-core") + "\n")
+            with mock.patch.object(C, "WINDOWS", True), mock.patch.dict(os.environ, {"WUBER_BASH": ""}), \
+                    mock.patch.object(C.shutil, "which", lambda n: os.path.join(d, "shims", "git.exe")), \
+                    mock.patch.object(C.subprocess, "run", lambda *a, **k: said):
+                self.assertEqual(C.bash_path(), os.path.join(home, "bin", "bash.exe"))
 
 
 if __name__ == "__main__":

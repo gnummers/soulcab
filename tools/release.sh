@@ -196,13 +196,16 @@ if [ "$ship" = 0 ]; then
   # 4. the hosted checks on $sha (the proof), and with --local-wide the local wide gate at the same time
   rm -f "$out/gate.code" "$out/hosted.code" "$out/TESTED.txt"
   gpid=""
+  # however this script ends, the checks it started end too: they watch for this file
+  rm -f "$out/local-ci.stop"
+  trap ': > "$out/local-ci.stop"' EXIT
   if [ "$localwide" = 1 ]; then
     ( if [ -n "$RELEASE_GATE" ]; then bash -c "$RELEASE_GATE"; else WUBER_SUITE_LOCK="$lock" bash tools/pr-checks.sh . --wide ${private:+--private "$private"}; fi > "$out/gate.txt" 2>&1
       echo $? > "$out/gate.code" ) &
     gpid=$!
     say "local wide gate started (pid $gpid, log $out/gate.txt)"
   fi
-  ( bash -c "${RELEASE_CI:-\"$PY\" tools/local-ci.py check --event pull_request --base \"$remote/main\" --status}" > "$out/local-ci.txt" 2>&1
+  ( bash -c "${RELEASE_CI:-\"$PY\" tools/local-ci.py check --event pull_request --remote \"$remote\" --base main --status --stop-file \"$out/local-ci.stop\"}" > "$out/local-ci.txt" 2>&1
     lcode=$?
     if [ "$lcode" != 0 ]; then echo "tools/local-ci.py: exit $lcode (log: $out/local-ci.txt)" > "$out/hosted.txt"; echo 1 > "$out/hosted.code"; exit 0; fi
     waited=0
