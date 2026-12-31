@@ -270,13 +270,13 @@ if [ "$ship" = 0 ]; then
     fi
   } > "$bodyf.done"
   "$GH" pr edit "$n" --body-file "$bodyf.done" >/dev/null || say "note: could not update the text of #$n (the checks passed anyway)"
-  zip="$out/Wuber-$ver.zip"
+  zip="$out/Soulcab-$ver.zip"
   build_zip "$sha" "$zip" > "$out/zip.txt" 2>&1 || die "the zip build from $sha failed: $(tail -n 1 "$out/zip.txt" | tr -d '\r') (log: $out/zip.txt)"
   sha256 "$zip" > "$zip.sha256"
   git show "$sha:release/CHANGELOG-$ver.md" > "$out/CHANGELOG-$ver.md"
   git show "$sha:docs/release-notes-$ver.md" > "$out/curseforge-changelog-$ver.md"
   "$PY" tools/release-body.py --file "$out/curseforge-changelog-$ver.md" --out "$out/github-release-$ver.md" || die "tools/release-body.py could not make the GitHub release body from docs/release-notes-$ver.md"
-  grep -q 'https://www.curseforge.com/wow/addons/wuber' "$out/github-release-$ver.md" || die "the GitHub release body for $ver does not end with the CurseForge link"
+  grep -q 'https://www.curseforge.com/wow/addons/soulcab' "$out/github-release-$ver.md" || die "the GitHub release body for $ver does not end with the CurseForge link"
   texts=("$out/CHANGELOG-$ver.md" "$out/curseforge-changelog-$ver.md" "$out/github-release-$ver.md")
   for f in docs/curseforge-page.md release/curseforge-page.html; do
     if git cat-file -e "$sha:$f" 2>/dev/null; then git show "$sha:$f" > "$out/$(basename "$f")"; texts+=("$out/$(basename "$f")"); fi
@@ -316,15 +316,15 @@ done
 git fetch -q "$remote" main || die "git fetch $remote main failed after the merge"
 git merge-base --is-ancestor "$merged" "$remote/main" || die "the merge commit $merged is not on $remote/main: tag nothing"
 [ "$(git rev-parse "$merged^{tree}")" = "$(git rev-parse "$sha^{tree}")" ] || die "the merged main commit $merged is NOT the tested tree of $sha: nothing tagged, nothing built"
-git tag -a "v$ver" "$merged" -m "Wuber $ver" || die "git tag v$ver failed"
+git tag -a "v$ver" "$merged" -m "Soulcab $ver" || die "git tag v$ver failed"
 git push -q "$remote" "refs/tags/v$ver" || die "git push of the tag v$ver failed"
 say "merged #$n into main as $merged (tree identical to $sha) and tagged v$ver"
 mkdir -p "$out/ship"
-zip="$out/ship/Wuber-$ver.zip"
+zip="$out/ship/Soulcab-$ver.zip"
 build_zip "v$ver" "$zip" > "$out/ship/zip.txt" 2>&1 || die "the zip build from v$ver failed (log: $out/ship/zip.txt)"
 sha256 "$zip" > "$zip.sha256"
-if [ -f "$out/Wuber-$ver.zip" ]; then
-  "$PY" - "$out/Wuber-$ver.zip" "$zip" <<'EOF' || die "the zip from main differs from the tested zip"
+if [ -f "$out/Soulcab-$ver.zip" ]; then
+  "$PY" - "$out/Soulcab-$ver.zip" "$zip" <<'EOF' || die "the zip from main differs from the tested zip"
 import sys, zipfile
 a, b = (zipfile.ZipFile(p) for p in sys.argv[1:3])
 fa = {i.filename: a.read(i) for i in a.infolist()}

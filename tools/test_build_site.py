@@ -476,7 +476,7 @@ class SiteTemplateAndAssets(unittest.TestCase):
         cfg = json.loads(bs.read(os.path.join(bs.SITE, "site.json")))
         cfg["version"] = "2.9.9"
         cfg["wowup"] = 'https://wowup.io/addons/search?q=a&b="c"'
-        cfg["curseforge"] = 'https://www.curseforge.com/wow/addons/wuber?a=1&b="2"'
+        cfg["curseforge"] = 'https://www.curseforge.com/wow/addons/soulcab?a=1&b="2"'
         tpl = bs.read(os.path.join(bs.SITE, "templates", "base.html"))
         meta = {
             "path": "test/",
@@ -491,7 +491,7 @@ class SiteTemplateAndAssets(unittest.TestCase):
         }
         out = bs.render(meta, cfg, tpl)
         self.assertIn('href="https://wowup.io/addons/search?q=a&amp;b=&quot;c&quot;"', out)
-        self.assertIn('href="https://www.curseforge.com/wow/addons/wuber?a=1&amp;b=&quot;2&quot;"', out)
+        self.assertIn('href="https://www.curseforge.com/wow/addons/soulcab?a=1&amp;b=&quot;2&quot;"', out)
         self.assertNotIn('b="c"', out)
         self.assertNotIn('b="2"', out)
 

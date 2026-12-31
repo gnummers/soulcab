@@ -1,6 +1,6 @@
 """tools/upload-hosts.py: upload a release's own Wuber zip to the addon sites (CurseForge, Wago Addons, WoWInterface).
 
-    python tools/upload-hosts.py --zip Wuber-<x.y.z>.zip --version <x.y.z> --changelog <file.md>
+    python tools/upload-hosts.py --zip Soulcab-<x.y.z>.zip --version <x.y.z> --changelog <file.md>
                                  [--beta] [--hosts curseforge,wago,wowi] [--dry-run] [--release-json <out.json>]
 
 The changelog: a docs/release-notes-<x.y.z>.md file is sent from below its first "---" line (the part that file says to paste into

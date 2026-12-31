@@ -96,9 +96,9 @@ class Cli(unittest.TestCase):
         self.assertIn("CHANGELOG.md:1:", r.stderr)
 
 
-TOC = ("## Interface: 16001\n## Title: Wuber\n## Version: 1.2.3-dev\n## X-License: GPL-3.0-only\n## X-Curse-Project-ID: 1813140\n"
+TOC = ("## Interface: 16001\n## Title: Soulcab\n## Version: 1.2.3-dev\n## X-License: GPL-3.0-only\n## X-Curse-Project-ID: 1923603\n"
        "Core\\Base.lua\na.lua\n")
-BASE = '-- the author\nlocal _, W = ...\nW.VERSION = "1.2.3-dev"\nW.PREFIX = "WUBER"\n'
+BASE = '-- the author\nlocal _, W = ...\nW.SOULCAB_VERSION = "1.2.3-dev"\nW.VERSION = "4.2.0"\nW.PREFIX = "WUBER"\n'
 
 
 def repo(files):
@@ -141,7 +141,7 @@ ADDON = {"Soulcab.toc": TOC, "Core/Base.lua": BASE, "a.lua": "-- the author\nloc
 class Stamp(unittest.TestCase):
     def test_stamp_text(self):
         self.assertIn("## Version: 2.3.2\n", M.stamp_text("Soulcab/Soulcab.toc", TOC, "2.3.2"))
-        self.assertIn('W.VERSION = "2.3.2"\n', M.stamp_text("Soulcab/Core/Base.lua", BASE, "2.3.2"))
+        self.assertIn('W.SOULCAB_VERSION = "2.3.2"\n', M.stamp_text("Soulcab/Core/Base.lua", BASE, "2.3.2"))
         with self.assertRaises(SystemExit):
             M.stamp_text("Soulcab/Core/Base.lua", "local x = 1\n", "2.3.2")
 
@@ -152,7 +152,7 @@ class Stamp(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         z = zipfile.ZipFile(out)
         self.assertRegex(z.read("Soulcab/Soulcab.toc"), rb"## Version: 1\.2\.3\r?\n")
-        self.assertRegex(z.read("Soulcab/Core/Base.lua"), rb'W\.VERSION = "1\.2\.3"\r?\n')
+        self.assertRegex(z.read("Soulcab/Core/Base.lua"), rb'W\.SOULCAB_VERSION = "1\.2\.3"\r?\n')
         # the checkout is untouched: still -dev, nothing to commit
         with open(os.path.join(d, "Soulcab", "Soulcab.toc")) as f:
             self.assertIn("1.2.3-dev", f.read())
@@ -215,7 +215,7 @@ class Stamp(unittest.TestCase):
         r = cli(os.path.join(d, "Soulcab", "Core"), "--version", "1.2.3", out, "--curseforge", tempfile.mkdtemp(),
                 "--changelog", clean_changelog())
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertRegex(zipfile.ZipFile(out).read("Soulcab/Core/Base.lua"), rb'W\.VERSION = "1\.2\.3"')
+        self.assertRegex(zipfile.ZipFile(out).read("Soulcab/Core/Base.lua"), rb'W\.SOULCAB_VERSION = "1\.2\.3"')
 
     def test_one_argument_must_be_a_zip(self):
         d, _ = repo(ADDON)

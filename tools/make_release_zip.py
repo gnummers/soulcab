@@ -1,4 +1,4 @@
-"""The CurseForge zip: only the committed addon folder Wuber\\ (as Interface\\AddOns expects), from a git ref.
+"""The CurseForge zip: only the committed addon folder Soulcab\\ (as Interface\\AddOns expects), from a git ref.
 
     python tools/make_release_zip.py --version 2.3.2 [git ref, default HEAD] <out.zip>
         THE release build (BRIEF21 S1): from master, which says "2.3.2-dev", stamps 2.3.2 into the ZIP's copy
@@ -44,7 +44,7 @@ import zipfile
 
 # What goes into the zip: the addon without its features' own tests (Soulcab/Features/<Name>/tests, docs/FEATURES.md). Left out
 # here and not with export-ignore in .gitattributes: that would hide them from the scrub checks too, which read a git archive.
-SHIPPED = ("Wuber", ":(exclude,glob)Soulcab/Features/*/tests/**")
+SHIPPED = ("Soulcab", ":(exclude,glob)Soulcab/Features/*/tests/**")
 
 # Personal words are NOT kept in this file: they come from the optional file named by the environment variable
 # WUBER_PERSONAL_WORDS (one word per line; blank lines and # lines are ignored). Without that file only the

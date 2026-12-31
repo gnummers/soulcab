@@ -81,8 +81,8 @@ local function check(dir, version, opts)
 	if not base then
 		bad("Soulcab/Core/Base.lua is not in the unpacked zip")
 	else
-		local v = base:match('\nW%.VERSION = "([^"\r\n]*)"') or base:match('^W%.VERSION = "([^"\r\n]*)"')
-		if v ~= version then bad("Soulcab/Core/Base.lua says W.VERSION " .. tostring(v) .. ", the release is " .. version) end
+		local v = base:match('\nW%.SOULCAB_VERSION = "([^"\r\n]*)"') or base:match('^W%.SOULCAB_VERSION = "([^"\r\n]*)"')
+		if v ~= version then bad("Soulcab/Core/Base.lua says W.SOULCAB_VERSION " .. tostring(v) .. ", the release is " .. version) end
 	end
 
 	-- the files the TOC lists: present, and the Lua ones compile

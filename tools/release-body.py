@@ -15,8 +15,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RULE = re.compile(r"^\s{0,3}---+\s*$")
-DOWNLOAD_URL = "https://www.curseforge.com/wow/addons/wuber"
-DOWNLOAD_LINE = "[Get Wuber on CurseForge](%s)" % DOWNLOAD_URL
+DOWNLOAD_URL = "https://www.curseforge.com/wow/addons/soulcab"
+DOWNLOAD_LINE = "[Get Soulcab on CurseForge](%s)" % DOWNLOAD_URL
 
 
 def player_part(text):

@@ -14,7 +14,7 @@ spec = importlib.util.spec_from_file_location("upload_hosts", os.path.join(HERE,
 UH = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(UH)
 
-TOC = "## Interface: 16001\n## Title: Wuber\n## Version: 2.5.3\n## X-Curse-Project-ID: 1813140\n\nCore\\Base.lua\n"
+TOC = "## Interface: 16001\n## Title: Soulcab\n## Version: 2.5.3\n## X-Curse-Project-ID: 1923603\n\nCore\\Base.lua\n"
 CF_VERSIONS = [{"id": 15000, "gameVersionTypeID": 88568, "name": "1.60.1"},
                {"id": 14000, "gameVersionTypeID": 517, "name": "12.1.7"}]
 WAGO_GAME = {"patches": {"retail": ["12.1.7"], "forever": ["1.60.1"], "classic": ["1.15.9"]}}
@@ -115,7 +115,7 @@ class UploadHosts(unittest.TestCase):
         code, out = self.run_main("--hosts", "curseforge", env={"CF_API_KEY": "secret-cf"})
         self.assertEqual(code, 0, out)
         (method, url, headers, body), = self.sites.posts()
-        self.assertEqual(url, "https://wow.curseforge.com/api/projects/1813140/upload-file")
+        self.assertEqual(url, "https://wow.curseforge.com/api/projects/1923603/upload-file")
         self.assertEqual(headers["X-Api-Token"], "secret-cf")
         self.assertIn(b'"gameVersions": [15000]', body)
         self.assertIn(b'"releaseType": "release"', body)
