@@ -982,7 +982,7 @@ E.settings = {
 
 	-- Driving (Advanced)
 	{ key = "drive.autoPublic", label = "Invite public chat riders", sec = "driving", adv = true, probe = "b2" },
-	{ key = "starter", label = "List me in Soulcab's starter list", sec = "driving", adv = true, probe = "b2" },
+	{ key = "starter", label = "Let others pass on my name", sec = "driving", adv = true, probe = "b2" },
 	{ key = "driverNote", label = "Note for riders", sec = "driving", adv = true, probe = "b2" },
 	{ key = "_info:seen", label = "What riders see about you", sec = "driving", adv = true, infoOnly = true },
 	{ key = "groupFinder", label = "Group Finder (preview)", sec = "driving", adv = true, probe = "b2" },

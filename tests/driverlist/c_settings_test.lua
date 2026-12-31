@@ -88,7 +88,7 @@ for _, wide in ipairs({ false, true }) do
 		eq(r.desc:GetText(), LW.seenShort, "(3.0.0) the row says it in short")
 		eq(r.wuberTip and r.wuberTip.text, LW.seenText, "and the whole text is its tooltip")
 		ok(LW.seenText:find("which Soulcab version you use", 1, true) and LW.seenText:find("Seen in the last 48 hours", 1, true), "every fact is in it")
-		local st2 = rowFor(st, "List me in Soulcab's starter list")
+		local st2 = rowFor(st, "Let others pass on my name")
 		ok(st2 and r:GetTop() >= st2:GetTop(), "above the starter row")
 		ok(st2.wuberTip.text:find("Seen in the last 48 hours", 1, true), "the starter row's hint says it too")
 		ok(r.desc:GetText() ~= r.wuberTip.text, "which does not repeat the row")

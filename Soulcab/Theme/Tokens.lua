@@ -296,7 +296,7 @@ local function drainLater()
 end
 -- RefreshPending(): the next few strings a refresh left for later (runs by itself each frame until none is left).
 function T.RefreshPending() layoutsHeld(drainLater) end
--- how many strings still wait for their refresh (tests, /wuber perf)
+-- how many strings still wait for their refresh (tests, /soulcab perf)
 function T.RefreshWaiting()
 	local n = 0
 	for _ in pairs(later.set) do n = n + 1 end

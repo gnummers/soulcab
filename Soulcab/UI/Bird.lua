@@ -3,7 +3,7 @@
 --   small card beside the map (never over it), once per open, with Open Wuber.
 -- API: Mod.Data, Mod.Acts, Mod.Kept, Mod.Message, Mod.Pick, Mod.Card, Mod.Layout, Mod.Place, Mod.Show, Mod.Open, Mod.Hide, Mod.Why;
 --   set by UI.InFlight, which holds that row's code (the names stay here): Mod.RealmAskWhy, Mod.RealmAskCard, Mod.RealmAskPick (2.8.2)
---   Why(): nil, or the line /wuber why prints for a hidden card ("Skip the bird: ..."); read-only.
+--   Why(): nil, or the line /soulcab why prints for a hidden card ("Skip the bird: ..."); read-only.
 --   (3.0.0) The cards "Skip the boat" at a dock and "Next stop" are gone: nothing but the flight map brings a card of this file.
 -- Internals: mapFrame, divide, versus, buildHead, build, paint, stay, drawCard, watch
 -- Uses: UI.Kit
@@ -405,7 +405,7 @@ function Mod.Show()
 	return true
 end
 
--- /wuber why: nil while the card shows (or no rule hides it), else one line naming the first of
+-- /soulcab why: nil while the card shows (or no rule hides it), else one line naming the first of
 -- Mod.Show's rules that hides it; Mod.Pick's per-driver rules name the driver nearest to passing.
 -- Read-only (it never builds, places or shows the card).
 function Mod.Why()
@@ -414,7 +414,7 @@ function Mod.Why()
 	if not W.db then return nil end
 	if W.db.birdTip == false then return W.L["Skip the bird: off. Turn Flight offers on in Settings, Riding."] end
 	local _, gate = UI.MayOpen("bird")
-	if gate == "quiet" then return W.L["Skip the bird: off. No pop-ups is on in Settings, Riding."] end -- a Chat line (/wuber why)
+	if gate == "quiet" then return W.L["Skip the bird: off. No pop-ups is on in Settings, Riding."] end -- a Chat line (/soulcab why)
 	if gate == "combat" then return W.L["Skip the bird: not in combat."] end
 	if gate == "cinematic" then return W.L["Skip the bird: not during a cinematic."] end
 	if gate == "login" then return W.L["Skip the bird: shows a few seconds after login."] end

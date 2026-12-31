@@ -927,7 +927,7 @@ function DR.WatchEcho(list)
 	end)
 end
 
--- "Send whispers by the button again" (Settings, /wuber drive mode).
+-- "Send whispers by the button again" (Settings, /soulcab drive mode).
 function DR.ResetChat()
 	DR.chat.failed = false
 	DR.chat.confirms, DR.chat.misses = 0, 0

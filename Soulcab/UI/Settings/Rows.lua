@@ -90,7 +90,7 @@ local KEYWORDS = W.LWords(function() return {
 	[W.L["Blocked drivers"]] = W.L["hide hidden block blocked ignore unhide unblock show"],
 	[W.L["Your badge"]] = W.L["icon crown emblem badge look"],
 	[W.L["Post an advert when I go online"]] = W.L["advert advertise chat trade services online"],
-	[W.L["List me in Soulcab's starter list"]] = W.L["new riders starter list find"],
+	[W.L["Let others pass on my name"]] = W.L["new riders starter list find"],
 	[W.L["Note for riders"]] = W.L["note message line text say public riders list row"],
 	[W.L["What riders see about you"]] = W.L["privacy private public see visible shown reveals who sees data information"],
 	[W.L["Show drivers' notes"]] = W.L["note notes privacy hide drivers list rider"],
@@ -202,7 +202,7 @@ local LISTWORDS = W.LWords(function() return {
 	},
 	seenName = W.L["What riders see about you"],
 	seenShort = W.L["While open: your name, place, price and how busy you are. Closed: Soulcab sends nothing about you."],
-	seenText = W.L["While you are open as a driver, every Soulcab user on your realm and faction can see: your character's name and service name, that you are online, the place you stand in and where on its map, your price, whether you are free, busy or paused, how many are waiting and whether your group is full, who summons for you when that is another character, your PvP danger warning while there is one, your badge, your average summon time and summon count, your note, which Soulcab version you use, and, with List me on, your name in the next release's starter list. While you are closed, your Soulcab sends nothing about you. Riders who heard you in the last 14 days remember your name and the place you were at, so they can ask you again. Their Soulcab also passes your name to other Soulcab users so those can ask whether you are open (they see you only if you answer): for 30 minutes after it last heard you and, unless you turn off \"List me in Soulcab's starter list\", for 24 hours (a Soulcab founder's for 30 days). That switch also keeps the place (never your name) out of \"Seen in the last 48 hours\" on their screen."]
+	seenText = W.L["While you are open as a driver, every Soulcab user on your realm and faction can see: your character's name and service name, that you are online, the place you stand in and where on its map, your price, whether you are free, busy or paused, how many are waiting and whether your group is full, who summons for you when that is another character, your PvP danger warning while there is one, your badge, your average summon time and summon count, your note, and which Soulcab version you use. While you are closed, your Soulcab sends nothing about you. Riders who heard you in the last 14 days remember your name and the place you were at, so they can ask you again. Their Soulcab also passes your name to other Soulcab users so those can ask whether you are open (they see you only if you answer): for 30 minutes after it last heard you and, unless you turn off \"Let others pass on my name\", for 24 hours. That switch also keeps the place (never your name) out of \"Seen in the last 48 hours\" on their screen."]
 		-- (2.8.2) the beacon's guild flag (D field 31): its own line, so the long text above keeps its translations
 		.. " " .. W.L["While you are open with \"Guild rides on the house\" on, every Soulcab user on your realm and faction can also see that guildies who book you with Soulcab ride free."],
 	showName = W.L["Show drivers' notes"],

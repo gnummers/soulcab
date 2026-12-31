@@ -13,7 +13,7 @@
 --   joinReady, gameNumbersFree, holdGameNumbers (2.7.3: /1 and /2 are General's and Trade's for KEEP_FREE_WAIT s; giveBackGameNumbers),
 --   nameLetters, hideChannel, isOurChannel, localInt, myKey, netInt, now, pruneSeen,
 --   rememberSeen, rideId, seenList, away, backOnline, longGone, whisperedRecently, junkReply, lateHandler, netHandler; hook slot
---   W.NetCount, W.NetSample, NETK.COUNT_MINUTES, W.NetHeard, W.NetHeardCounts, NETK.HEARD_KEEP, NETK.DRIVERS_MAX (this session's figures for /wuber netreport: W.net.{minutes,seen,since,joins,firstDriverAt,drivers,most});
+--   W.NetCount, W.NetSample, NETK.COUNT_MINUTES, W.NetHeard, W.NetHeardCounts, NETK.HEARD_KEEP, NETK.DRIVERS_MAX (this session's figures for /soulcab netreport: W.net.{minutes,seen,since,joins,firstDriverAt,drivers,most});
 --   onJoined (set by Net.Beacons); accessor resetJoinTry; channelSent (Net.Transport tells every channel send's outcome),
 --   joinAsked, joinAnswered, answered, waitingJoin, turnedAway, joinedAt, slowUntil (2.9.17: a join counts once the game has answered it),
 --   joinRefused, barred, repairing: a refused channel is given up, NETK.{LOST_AFTER,BAR_WAITS}; counters
@@ -316,7 +316,7 @@ function W.SaidName(text)
 	return name
 end
 
--- /wuber netreport (UI.Bug): this session's addon messages by whole minute since login. Session only, never saved, counts only:
+-- /soulcab netreport (UI.Bug): this session's addon messages by whole minute since login. Session only, never saved, counts only:
 -- W.net.minutes[m] = { s = sent by kind, r = received by kind, b = "No player named" bounces of our whispers }.
 NETK.COUNT_MINUTES = 360
 W.net.minutes, W.net.seen = {}, {} -- seen: the drivers listed this session, key -> their version ("?": none said)
@@ -852,7 +852,7 @@ local fb = {
 	bounceAt = {},     -- key -> when a whisper of mine to them last came back "No player named"
 	unreached = {},    -- key -> { at, n, ... }: a driver whose name bounced and none of my whispers got to since (Net.Beacons Reach)
 }
-W.fallback = fb -- read by the tests and /wuber status
+W.fallback = fb -- read by the tests and /soulcab status
 
 -- Whether a player's name bounced ("No player named") and she is still left alone at time t: the 5 minutes (a founder: 30)
 -- of fb.offlineUntil, or the longer wait of a name that bounced again (fb.bounced[key].till, set by Net.Rides).

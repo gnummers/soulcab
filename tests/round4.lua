@@ -3359,7 +3359,7 @@ test("realm names: a rider whose name arrives as Name-Realm is invited and whisp
 		r.W.RequestRide("anita lift")
 		w:advance(3)
 		last = w.invites[#w.invites].to
-		ok(last == TESTCHAR or (format == "hyphen" and last == "Soulcab-TestCharacter"), format .. ": a Soulcab rider's invite has no realm: " .. last)
+		ok(last == TESTCHAR or (format == "hyphen" and last == "Wuber-TestCharacter"), format .. ": a Soulcab rider's invite has no realm: " .. last)
 		ok(w:player(TESTCHAR).group == w:player(ANITA).group, format .. ": the rider joined")
 		clean(w)
 	end
@@ -3447,7 +3447,7 @@ test("files: the Ritual Rides 1.5.0 tombstone: retired, saved data only, no even
 	eq(table.concat(files, ","), "Core.lua")
 	local toc = T.readFile(H.RR_TOMBSTONE .. "/RitualRides.toc")
 	ok(toc:find("## SavedVariables: RitualRidesDB", 1, true))
-	ok(toc:find("## Title: Ritual Rides (retired - now in Soulcab)", 1, true))
+	ok(toc:find("## Title: Ritual Rides (retired - now in Wuber)", 1, true))
 	ok(toc:find("## Version: 1.5.0", 1, true))
 	local w = newWorld()
 	local c = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", loadRR = "tombstone", saved = { RitualRides = { price = 70000 } } })

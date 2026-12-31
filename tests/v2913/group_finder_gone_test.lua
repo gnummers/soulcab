@@ -201,7 +201,7 @@ test("2.9.13 Group Finder gone: Settings keeps every other row, and the rows und
 			at[tostring(rec.label)] = rec.frame
 			if rec.label ~= "Group Finder (preview)" then labels[#labels + 1] = tostring(rec.label) end
 		end
-		local a, b = H.rect(at["List me in Soulcab's starter list"]), H.rect(at["Show ride passphrase"]) -- (3.0.0: the row that stood under it)
+		local a, b = H.rect(at["Let others pass on my name"]), H.rect(at["Show ride passphrase"]) -- (3.0.0: the row that stood under it)
 		T.clean(w)
 		return table.concat(labels, "|"), a.b - (b.b + b.h)
 	end

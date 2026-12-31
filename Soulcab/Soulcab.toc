@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Wuber
+## Title: Soulcab
 ## Notes: Call a summon like a ride: see which Warlocks are online, where they are and their price, and request one with a click. Warlocks can drive too.
 ## Author: Moose, based on Wuber by Anita Lift
 ## X-License: GPL-3.0-only

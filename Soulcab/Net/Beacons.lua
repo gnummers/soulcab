@@ -19,7 +19,7 @@
 --   Mod.answeredClosed, Mod.sayClosed (3.0.3: "closed" as the answer to a request, heard and said), Mod.turnSigns (3.0.3), NETK.PAUSE_GAP,
 --   W.InMyGuild, W.GuildRideWith (2.8.2: "Guild rides on the house", D field 31), NETK.{PRICE_SETTLE,PRICE_SLIP,PRICE_KEEP,RIDER_KEEP,PUSH_MAX,REPLY_QUIET,REPLY_CAP,STAGGER_MAX,BOOKED_FOR,DRIVER_TTL_WHISPER,PRICE_GRACE_WHISPER}
 -- Internals: glowRow, otherType, askerBooked, beaconFor, chanFlag, dangerLevel, heardBeacon, heardPing, heardWhisperPing, impl, tickBeacon,
---   tickPass (the passphrase flag to whisper riders riding with us), whisperBeacon; hook slots noteOnline (set by Net.Favourites), noteDirectory (Net.Discovery),
+--   tickPass (the passphrase flag to whisper riders riding with us), whisperBeacon; hook slots noteOnline (set by Net.Favourites),
 --   noteWire (our D field 23, the driver's note) and noteHeard (field 23 of a heard D), both set by Net.DriverList; noteFull (set here: the note was left out, D too long),
 --   Mod.Riding, Mod.OwnEcho, Mod.LastSaid, Mod.SpeakOn, Mod.RidesHere, Mod.RidesElsewhere, Mod.HereFor,
 --   Mod.MayBeHere, Mod.HeardHere (2.9.9: for Drive.AutoReply and Net.Inbox);
@@ -1275,7 +1275,7 @@ function heardBeacon(addr, name, key, f, proto, via, viaComm)
 	Mod.list(key, d)
 	if Mod.scaleRead and f[35] then W.Safe("both names", Mod.scaleRead, d, f) end -- (2.9.11 Net.ChannelScale: field 35)
 	if W.RINGS_ON and not viaComm then W.Safe("facts", W.Mod("Net.RingRider").keepFacts, d, f[32]) end -- rings
-	-- (/wuber netreport: an open driver heard herself, by whisper or on a channel)
+	-- (/soulcab netreport: an open driver heard herself, by whisper or on a channel)
 	if d.state ~= "paused" then W.NetHeard(d.via == "WHISPER" and "whisper" or d.via == "CHANNEL" and "channel" or "", key) end
 	if W.FindLog then W.FindLog.Heard(key, d.via == "WHISPER" and "whisper" or "channel") end
 	W.DriversChanged()
@@ -1852,7 +1852,7 @@ end
 
 -- Our internal realm as the game names it ("CAMWOW EU4 Realm 7"; Forever runs several per
 -- ruleset, and the channel reaches only our own), cleaned to letters, digits and spaces,
--- 32 bytes at most; "" when unknown. Sent as D's field 15, for /wuber status (no logic).
+-- 32 bytes at most; "" when unknown. Sent as D's field 15, for /soulcab status (no logic).
 function W.RealmHere()
 	local r = type(GetRealmName) == "function" and str(call(GetRealmName)) or nil
 	return W.CleanRealm(r)

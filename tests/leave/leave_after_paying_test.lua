@@ -189,7 +189,7 @@ test("leave: Done screen Leave group fallback button when leave is blocked", fun
 	T.clean(w)
 end)
 
-test("leave: Settings row and starter list consent words", function()
+test("leave: Settings row and the words about passing names on", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
 	T.settle(w)
@@ -199,18 +199,18 @@ test("leave: Settings row and starter list consent words", function()
 	ok(hasVisibleText(d, "A few seconds after your payment has gone through."), "Settings shows new leave option hint")
 
 	d.W.UI.OpenSettings("driving")
-	ok(hasVisibleText(d, "Your name ships in the next Soulcab release so new riders can find you."), "Starter list hint says name ships in next release")
+	ok(hasVisibleText(d, "Riders who have not met you yet can hear of you from other Soulcab users."), "the hint says what the switch does")
 
 	local st = d.W.UI.settings
 	local starterTip, seenBody
 	for _, entry in ipairs(st and st.index or {}) do
-		if entry.label == "List me in Soulcab's starter list" then starterTip = entry.tip end
+		if entry.label == "Let others pass on my name" then starterTip = entry.tip end
 		if entry.label == "What riders see about you" then seenBody = entry.tip end
 	end
-	ok(starterTip and starterTip:find("On: your character's name may be written into the next Soulcab release, as a driver new riders can ask. Off: it is left out of the next release; a release already out keeps it until the one after.", 1, true), "Starter list tooltip starts with release consent words")
+	ok(starterTip and starterTip:find("On: Soulcab users who heard you in the last 24 hours may pass your name on, so riders who have not met you can ask whether you are open (they see you only when you answer yourself).", 1, true), "the tip says what is passed on")
 	local RowsMod = d.W.Mod("UI.Settings.Rows")
 	local seenText = seenBody or (RowsMod and RowsMod.LISTWORDS and RowsMod.LISTWORDS.seenText)
-	ok(seenText and seenText:find("and, with List me on, your name in the next release's starter list", 1, true), "What riders see about you mentions starter list")
+	ok(seenText and seenText:find("passes your name to other Soulcab users", 1, true), "What riders see about you says the name is passed on")
 
 	T.clean(w)
 end)

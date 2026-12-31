@@ -1,13 +1,13 @@
 -- Module: Eats.Switch
 -- Purpose: The two off switches of Wuber Eats. The code switch: Eats.ENABLED, the first code line below; false and Eats
 --   registers nothing (no event, no net kind, no card, no secure overlay, no saved key): one changed line and a small
---   release turn Eats off. The saved switch: SoulcabDB.eatsOff (Settings "Wuber Eats: on/off", /wuber eats off | on), at
+--   release turn Eats off. The saved switch: SoulcabDB.eatsOff (Settings "Wuber Eats: on/off", /soulcab eats off | on), at
 --   once with no reload; EATS "off" / "on" tells the other Eats modules (cancel orders politely, stop beacons and
 --   positions, hide the advert overlay).
 -- API: Eats.ENABLED, Eats.RANKS, W.Eats, Eats.SetOn, Eats.Command
 -- Internals: (none)
 -- Uses: Eats.Core
--- Later: UI.Commands (/wuber eats, guarded), UI.Settings.Rows (the Settings row, guarded)
+-- Later: UI.Commands (/soulcab eats, guarded), UI.Settings.Rows (the Settings row, guarded)
 -- Events: listens (none); fires EATS ("off" / "on"), SETTINGS ("eatsOff")
 -- Standalone: no
 -- Test: tests/eats/switch_test.lua
@@ -34,7 +34,7 @@ function Eats.SetOn(on)
 	W.Fire("SETTINGS", "eatsOff")
 end
 
--- /wuber eats [on|off]: switches; then says the state (the same words as the card when off or unavailable)
+-- /soulcab eats [on|off]: switches; then says the state (the same words as the card when off or unavailable)
 function Eats.Command(rest)
 	local word = (W.Str(rest) or ""):lower():match("^(%S*)") or ""
 	if word == "off" then Eats.SetOn(false) elseif word == "on" then Eats.SetOn(true) end

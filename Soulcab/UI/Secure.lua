@@ -1899,7 +1899,7 @@ function UI.SlotButtons()
 end
 
 ---------------------------------------------------------------------------
--- (2.9.1) Is the Request overlay where it should be? (/wuber status, and a click that reached the pill itself)
+-- (2.9.1) Is the Request overlay where it should be? (/soulcab status, and a click that reached the pill itself)
 ---------------------------------------------------------------------------
 
 -- the Request pill on the screen now (a driver's card, a place card, an armed Request elsewhere), if any
@@ -1909,7 +1909,7 @@ local function requestPillShown()
 	return nil
 end
 
--- why the overlay is off the pill on purpose now (a word for /wuber status), or nil
+-- why the overlay is off the pill on purpose now (a word for /soulcab status), or nil
 local function holdReason()
 	if modalSheetUp() then return "sheet" end
 	if ui.moving then return "moving" end
@@ -1933,7 +1933,7 @@ local function mouseFoci()
 	return nil
 end
 
--- a frame's name for /wuber status: its own, else its nearest named parent's and its kind ("WuberFrame > Button")
+-- a frame's name for /soulcab status: its own, else its nearest named parent's and its kind ("WuberFrame > Button")
 local function frameLabel(f)
 	if type(f) ~= "table" then return "?" end
 	local okn, name = pcall(function() return f:GetName() end)
@@ -2030,7 +2030,7 @@ function UI.RequestButtonState()
 	return "ready"
 end
 
--- the /wuber status line
+-- the /soulcab status line
 function UI.RequestButtonLine()
 	local state, why = UI.RequestButtonState()
 	local line
@@ -2054,11 +2054,11 @@ end
 
 -- A click reached the Request pill itself, out of combat, for a request that may go: the overlay was not over it. What may be
 -- left over is let go (a drag the game never ended, the splash, an animation), the overlay is laid again (level and place) and
--- why it was missing is kept for /wuber status. The caller asks for the second click.
+-- why it was missing is kept for /soulcab status. The caller asks for the second click.
 function UI.RequestMissed()
 	local state, why = UI.RequestButtonState()
 	local said = state == "ready" and "late" or (why and (state .. " " .. tostring(why)) or state)
-	-- (2.9.1) the frame the game had on top where the click fell (GetMouseFoci), when it was not the overlay: /wuber status
+	-- (2.9.1) the frame the game had on top where the click fell (GetMouseFoci), when it was not the overlay: /soulcab status
 	-- names the exact frame that took the click ("covered" names it already)
 	local b, pill = secure.request, requestPillShown()
 	local top = b and pill and state ~= "covered" and clickBlocker(b, pill, true) or nil

@@ -4806,6 +4806,10 @@ end
 -- combat or in an instance (2.9.15: a raid group outside one is a party with more seats), and at most once per player per H.REPLY_EVERY seconds.
 -- Returns nil when the line may go, else why not (the caller records a violation). src: the calling file
 -- (a test may pass it; else the nearest addon file on the stack).
+-- src ends in this file of the addon, or in the same file of the original Wuber (the tests that run both)
+function H.atSite(src, site)
+	return src:sub(-#site) == site or src:sub(-#site + 2) == (site:gsub("^Soulcab/", "Wuber/"))
+end
 H.REPLY_SITE = "Soulcab/Drive/AutoReply.lua"
 H.REPLY_EVERY = 3600
 H.REPLY_AGAIN = 10
@@ -4824,7 +4828,7 @@ function H.replyRule(w, client, kind, target, src)
 		end
 	end
 	src = type(src) == "string" and src:gsub("\\", "/") or ""
-	if src:sub(-#H.REPLY_SITE) ~= H.REPLY_SITE then return "not sent from the auto-reply call site (" .. H.REPLY_SITE .. ")" end
+	if not H.atSite(src, H.REPLY_SITE) then return "not sent from the auto-reply call site (" .. H.REPLY_SITE .. ")" end
 	if type(target) ~= "string" or not target:match("^[^%s%-]+[%s%-][^%s%-]+$") then return "not a full two-part name" end
 	local t = w:player(target)
 	if t and t == p then return "a whisper to yourself" end
@@ -4892,7 +4896,7 @@ function H.thankRule(w, client, kind, target, src, text)
 	local p = client.player
 	if type(kind) ~= "string" or kind:upper() ~= "WHISPER" then return "only a whisper may be sent by addon code" end
 	src = type(src) == "string" and src:gsub("\\", "/") or ""
-	if src:sub(-#H.THANK_SITE) ~= H.THANK_SITE then return "not sent from the thank-you call site (" .. H.THANK_SITE .. ")" end
+	if not H.atSite(src, H.THANK_SITE) then return "not sent from the thank-you call site (" .. H.THANK_SITE .. ")" end
 	if p.combat then return "in combat" end
 	if p.group ~= nil and p.group.raid then return "in a raid" end
 	if p.instance then return "in an instance" end
@@ -4910,7 +4914,7 @@ function H.linesRule(w, client, kind, target, src, text)
 	local p = client.player
 	if type(kind) ~= "string" or kind:upper() ~= "WHISPER" then return "only a whisper may be sent by addon code" end
 	src = type(src) == "string" and src:gsub("\\", "/") or ""
-	if src:sub(-#H.LINES_SITE) ~= H.LINES_SITE then return "not sent from the self-sent lines call site (" .. H.LINES_SITE .. ")" end
+	if not H.atSite(src, H.LINES_SITE) then return "not sent from the self-sent lines call site (" .. H.LINES_SITE .. ")" end
 	if p.combat then return "in combat" end
 	if p.group ~= nil and p.group.raid then return "in a raid" end
 	if p.instance then return "in an instance" end
@@ -8225,7 +8229,7 @@ function World:addClient(name, opts)
 			-- the second exception: a line Wuber sends by itself to the driver's own rider, inside its limits
 			-- (H.linesRule); how = "auto". Outside them: a violation, and the call raises.
 			local site = H.chatSite(1)
-			if site:sub(-#H.THANK_SITE) == H.THANK_SITE then
+			if H.atSite(site, H.THANK_SITE) then
 				local whyNot = H.thankRule(w, client, kind, target, site, tostring(text))
 				if not whyNot then
 					w:whisper(client, target, tostring(text), "thank")
@@ -8235,7 +8239,7 @@ function World:addClient(name, opts)
 				w.violations[#w.violations + 1] = p.name .. ": a thank-you whisper broke its rule (" .. whyNot .. "): to " .. tostring(target) .. ": " .. tostring(text)
 				error("SendChatMessage: a thank-you whisper broke its rule (" .. whyNot .. ")", 2)
 			end
-			if site:sub(-#H.LINES_SITE) == H.LINES_SITE then
+			if H.atSite(site, H.LINES_SITE) then
 				local whyNot = H.linesRule(w, client, kind, target, site, tostring(text))
 				if not whyNot then
 					w.autoLines = w.autoLines or {}
@@ -9055,8 +9059,36 @@ function World:addClient(name, opts)
 			end
 		end
 	end
-	client.W = client.ns.Soulcab or client.ns.Soulcab
+	client.W = client.ns.Soulcab
 	client.RR = client.ns.RitualRides
+	-- (only an old release of the original Wuber still has starter names.) Tests start with an empty starter list (W.SEEDS) unless opts.seeds is set;
+	-- founders on W.FOUNDER_RULESET remain so founder-discovery tests still have them.
+	if client.W and type(client.W.SEEDS) == "table" and (not opts.seeds or type(opts.seeds) == "table") then
+		for _, list in pairs(client.W.SEEDS) do
+			if type(list) == "table" then
+				for i = #list, 1, -1 do list[i] = nil end
+			end
+		end
+		local fr = client.W.FOUNDER_RULESET
+		if fr and type(client.W.SEED_FOUNDERS) == "table" then
+			client.W.SEEDS[fr] = { unpack(client.W.SEED_FOUNDERS) }
+		end
+		if type(opts.seeds) == "table" then
+			for rs, list in pairs(opts.seeds) do
+				if type(list) == "table" then
+					local copy = {}
+					for i, n in ipairs(list) do copy[i] = n end
+					if rs == fr and type(client.W.SEED_FOUNDERS) == "table" then
+						for i = #client.W.SEED_FOUNDERS, 1, -1 do
+							table.insert(copy, 1, client.W.SEED_FOUNDERS[i])
+						end
+					end
+					client.W.SEEDS[rs] = copy
+				end
+			end
+		end
+	end
+	-- (2.9.10) Wuber's own cards no longer come up by themselves (W.NO_POPUPS). The older tests prove the cards themselves (they can
 	if H.LOG_WORDS then H.noteLogWords(client.W) end
 	-- (2.9.10) Wuber's own cards no longer come up by themselves (W.NO_POPUPS). The older tests prove the cards themselves (they can
 	-- still be switched on or asked for), so they keep the behaviour from before; opts.noPopups: as in the game.

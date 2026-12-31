@@ -371,7 +371,7 @@ test("lab run: login checks run by themselves on every window and land in the lo
 		eq(a[id].r, "pass", "Anita " .. id .. ": " .. tostring(a[id].why))
 	end
 	ok(a.login_versions and a.login_versions.r == "pass", "versions: " .. tostring(a.login_versions and a.login_versions.why))
-	ok(a.login_versions.why:find("same versions as Soulcab", 1, true), a.login_versions.why)
+	ok(a.login_versions.why:find("same versions as Wuber", 1, true), a.login_versions.why)
 	ok(b.login_sound, "the rider's own check")
 	ok(not a.login_sound, "not on Anita")
 	ok(a.login_selftest, "self-test judged")
@@ -689,7 +689,7 @@ test("lab run: a whole test run on four windows in test mode marks itself: the r
 	play(w, runCs, "ride_invited")
 	play(w, runCs, "ride_button")
 	play(w, runCs, "ride_cast", function()
-		ok(prompt(an).big:GetText():find("^Anita: click the big button %(it says Summon Soulcab"), prompt(an).big:GetText())
+		ok(prompt(an).big:GetText():find("^Anita: click the big button %(it says Summon Wuber"), prompt(an).big:GetText())
 		bigClick(an)
 	end)
 	play(w, runCs, "ride_arrive", function()

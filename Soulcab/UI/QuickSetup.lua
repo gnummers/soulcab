@@ -386,6 +386,6 @@ W.On("PLAYER_REGEN_DISABLED", function()
 	if qsFrame and qsFrame:IsShown() then qsFrame:Hide() end
 end)
 
--- Skins are opt-in: nothing opens this card by itself. It opens from "/wuber theme setup" (QS.Open).
+-- Skins are opt-in: nothing opens this card by itself. It opens from "/soulcab theme setup" (QS.Open).
 
 Mod.MOTION_PRESETS = MOTION_PRESETS

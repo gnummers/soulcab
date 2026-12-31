@@ -105,6 +105,7 @@ test("stand aside: a copied Wuber save loads in Soulcab, and Soulcab notes that 
 	T.settle(w)
 	eq(r.W.db.favs["bob stone"], true, "the favourite is there")
 	eq(r.W.db.ranAlone, true, "noted")
-	eq(r.env.SLASH_WUBER3, "/wuber", "/wuber still works")
+	eq(r.env.SLASH_WUBER1, "/soulcab", "the command")
+	eq(r.env.SLASH_WUBER3, nil, "/wuber stays the original's")
 	T.clean(w)
 end)

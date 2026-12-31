@@ -267,11 +267,11 @@ test("TOC order: SPEC3's list (Core ... Map, Drive_*, Driver, UI_Drive, Nameplat
 	local tocVer = toc:match("## Version: (%S+)")
 	ok(tocVer and tocVer:match("^%d+%.%d+%.%d+$") or (tocVer and tocVer:match("^%d+%.%d+%.%d+%-%a+%d*$")), "TOC version format: " .. tostring(tocVer))
 	-- what the addon reports (W.VERSION in Core/Base.lua), read from the file: no world, so this test's transcript is unchanged
-	local addonVer = (readFile(WDIR .. "/Core/Base.lua") or ""):match('\nW%.VERSION = "([^"]+)"')
-	eq(addonVer, tocVer, "the addon's W.VERSION (Core/Base.lua) equals the TOC version")
+	local addonVer = (readFile(WDIR .. "/Core/Base.lua") or ""):match('\nW%.SOULCAB_VERSION = "([^"]+)"')
+	eq(addonVer, tocVer, "the addon's W.SOULCAB_VERSION (Core/Base.lua) equals the TOC version")
 	-- no load-order tie to the old summoning addon (its data is read at login)
 	-- SPEC7 4.1 / H11: Enhanced Flight Map support is removed; OpenMap stays optional
-	ok(toc:find("## OptionalDeps: OpenMap\n", 1, true), "OptionalDeps: OpenMap only")
+	ok(toc:find("## OptionalDeps: Wuber, OpenMap\n", 1, true), "OptionalDeps: the original (its saved data is copied once) and OpenMap only")
 	ok(not toc:find("EnhancedFlightMap", 1, true), "no EnhancedFlightMap in the TOC")
 end)
 
@@ -1051,7 +1051,7 @@ test("/soulcab and /ride only open and close; /soulcab help opens Settings; old 
 	for _, line in ipairs({ "/soulcab ping", "/soulcab map", "/soulcab map", "/soulcab minimap", "/soulcab minimap", "/soulcab status", "/soulcab price 1g",
 		"/soulcab drive", "/soulcab drive off", "/soulcab nonsense" }) do
 		local a, b = #d.chatLines, #old.chatLines
-		d:slash(line) old:slash(line)
+		d:slash(line) old:slash((line:gsub("^/soulcab", "/wuber")))
 		w:advance(1)
 		ok(#d.chatLines - a <= #old.chatLines - b, line .. " prints more than 1.0 did: " .. list({ unpack(d.chatLines, a + 1) }, " / "))
 		for i = a + 1, #d.chatLines do ok(not d.chatLines[i]:find("/soulcab %a"), "no command list: " .. d.chatLines[i]) end
@@ -1377,7 +1377,7 @@ test("nameplates: drivers' badges while their beacon is fresh; at most 10 frames
 end)
 
 for _, style in ipairs({ "processor", "legacy" }) do
-	test("tooltip lines: \"Soulcab founder\" and \"Soulcab driver · 1g to ...\" (" .. style .. ")", function()
+	test("tooltip lines: no founder line; \"Soulcab driver · 1g to ...\" (" .. style .. ")", function()
 		local w = newWorld({ tooltipStyle = style, realm = T.H.FOUNDER_REALM })
 		w:addBot(ANITA, { spot = "Orgrimmar" })
 		local d = driver(w, BOB, { spot = "Ratchet" })
@@ -1387,7 +1387,7 @@ for _, style in ipairs({ "processor", "legacy" }) do
 		needPlates(r)
 		goOnline(d)
 		local function has(lines, pat) for _, l in ipairs(lines) do if l:find(pat) then return l end end end
-		ok(has(r:hover(ANITA), "Soulcab founder"), "founder line: " .. list(r:hover(ANITA)))
+		ok(not has(r:hover(ANITA), "founder"), "no founder line for anybody: " .. list(r:hover(ANITA)))
 		local l = has(r:hover(BOB), "Soulcab driver")
 		ok(l and l:find("1g") and l:find("Ratchet"), "driver line: " .. tostring(l))
 		eq(has(r:hover("Zed Ox"), "Soulcab"), nil, "nothing for others")
@@ -1512,7 +1512,7 @@ test("Settings: gear opens it; sections; Driving only for Warlocks; About in the
 	eq(#findCI(m, "^Driving$"), 0, "no Driving section for a Mage")
 	openSettings(d)
 	ok(#findCI(d, "^Driving$") > 0, "Driving section for a Warlock (" .. texts(d) .. ")")
-	ok(#d:findText(d.W.VERSION, false, true) > 0, "the version in the About footer")
+	ok(#d:findText(d.W.SOULCAB_VERSION, false, true) > 0, "the version in the About footer")
 	clean(w)
 end)
 

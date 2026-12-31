@@ -577,7 +577,7 @@ end)
 
 test("lab: the community is logged as found and used for whisper seeds only (SPEC5: no community transport)", function()
 	local w = newWorld({ clubs = true })
-	w:addClub({ id = 77, name = "Soulcab", members = { [ANITA] = 1, [ROCKS] = 4 } })
+	w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1, [ROCKS] = 4 } })
 	local d = w:addClient(ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Soulcab", "WuberLab" }, allowMissing = not HAVE_UI })
 	local r = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", addons = { "Soulcab", "WuberLab" }, allowMissing = not HAVE_UI,
 		channelCopy = "realm5" })
@@ -1103,7 +1103,7 @@ local function testcharRaidClick(simOn)
 	local B, b = DR.Button, an.env.WuberDriveButton
 	ok(B.Docked(), "docked over the console's slot")
 	local p = b.plan
-	eq(p.title, "Summon Soulcab", "the button says it")
+	eq(p.title, "Summon Wuber", "the button says it")
 	ok(p.macrotext and p.macrotext:find("/target " .. ROCKS .. "\n", 1, true), "targets the full name: " .. tostring(p.macrotext))
 	-- a click in the window, then the big button at once: the window is raised, the button stays on top
 	local win = busyWindow(an, 1)
@@ -1131,9 +1131,9 @@ test("lab sim (the author 18 Nov): raid summons, runner = only summoner, party->
 	eq(posts, 1, "the /ra line (everyone runs the test mode)")
 	eq(DR.raidRows[lkey(ROCKS)].state, "summoning", "claimed")
 	-- the lab logged the click: plan, macro, marks
-	ok(#find(an, "click", "big button: 'Summon Soulcab'") == 1, list(find(an, "click"), "\n"))
+	ok(#find(an, "click", "big button: 'Summon Wuber'") == 1, list(find(an, "click"), "\n"))
 	ok(#find(an, "click", "docked FULLSCREEN_DIALOG/") == 1, "where the button was")
-	ok(#find(an, "click", "macro: /w Soulcab-Rocks") == 1 and #find(an, "click", "; /target Wuber Rocks ; /stopmacro") == 1, list(find(an, "click"), "\n"))
+	ok(#find(an, "click", "macro: /w Wuber-Rocks") == 1 and #find(an, "click", "; /target Wuber Rocks ; /stopmacro") == 1, list(find(an, "click"), "\n"))
 	ok(#find(an, "click", "noted: raidsum Wuber Rocks, cast Wuber Rocks") == 1, list(find(an, "click"), "\n"))
 	eq(#find(an, "click", "MISSED"), 0, "no missed click")
 	w:advance(10)
@@ -1146,7 +1146,7 @@ test("lab (the author 18 Nov): the same raid with the test mode off: the docked 
 	eq(w.casts, 1, "Ritual of Summoning cast")
 	ok(DR.cast and DR.cast.name == ROCKS, "on Wuber Rocks")
 	eq(#find(an, "sim", "pretend cast"), 0)
-	ok(#find(an, "click", "macro: /w Soulcab-Rocks") == 1 and #find(an, "click", "; /target Wuber Rocks ; /cast Ritual of Summoning") == 1, list(find(an, "click"), "\n"))
+	ok(#find(an, "click", "macro: /w Wuber-Rocks") == 1 and #find(an, "click", "; /target Wuber Rocks ; /cast Ritual of Summoning") == 1, list(find(an, "click"), "\n"))
 	ok(#find(an, "click", "noted: raidsum Wuber Rocks, cast Wuber Rocks") == 1, list(find(an, "click"), "\n"))
 	w:advance(10)
 	clean(w)

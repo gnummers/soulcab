@@ -65,7 +65,7 @@ local comm = {
 	lastQ = -1000, lastQHeard = -1000, lastQReply = -1000, replyPending = false,
 	startAt = nil, sig = nil,
 }
-W.community = comm -- read by the tests, /wuber status and the test addon
+W.community = comm -- read by the tests, /soulcab status and the test addon
 
 do -- the community: discovery (its local helpers stay in here)
 

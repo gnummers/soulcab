@@ -985,7 +985,7 @@ local function tellNotFound(target)
 	local okF, line = pcall(string.format, fmt, target)
 	local onEvent = W.frame and W.frame.GetScript and select(2, pcall(W.frame.GetScript, W.frame, "OnEvent"))
 	if okF and type(onEvent) == "function" then
-		W.net.telling = true -- (no bounce of the game's: /wuber netreport does not count it)
+		W.net.telling = true -- (no bounce of the game's: /soulcab netreport does not count it)
 		pcall(onEvent, W.frame, "CHAT_MSG_SYSTEM", line)
 		W.net.telling = nil
 	end

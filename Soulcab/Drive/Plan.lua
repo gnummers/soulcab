@@ -834,7 +834,7 @@ local function title(plan, was)
 			plan.title = W.L["CLICK THE PORTAL"]
 			local who = crewName(busyCaster) or W.L["your crew"]
 			plan.sub = W.Lf("right-click the portal (%s is casting)", tostring(who))
-			-- (a line that also names another job has no room left: /wuber debug has the reason)
+			-- (a line that also names another job has no room left: /soulcab debug has the reason)
 			local id = call("PortalWhy", busyCaster)
 			local why = not also and id and DR.PortalWhyLine(id)
 			if why then plan.sub, plan.subMin = plan.sub .. " · " .. why, "caption" end

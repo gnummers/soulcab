@@ -1,5 +1,5 @@
 -- Module: Drive.Commands
--- Purpose: /wuber drive commands (was Drive_Commands.lua).
+-- Purpose: /soulcab drive commands (was Drive_Commands.lua).
 -- API: W.Drive, DR.COMMAND_TOGGLES, DR.COMMANDS, DR.Command
 -- Internals: (none)
 -- Uses: (none)
@@ -10,8 +10,8 @@
 -- From: Drive_Commands.lua 1-638 (Wuber 2.2.1)
 --
 -- Wuber Drive: typed commands (agent B). Ritual Rides' /rr commands, as
--- "/wuber drive <command>". Not advertised anywhere except one line at the bottom of
--- Settings > Driving: everything here is also a tap in the app. "/wuber drive" alone opens
+-- "/soulcab drive <command>". Not advertised anywhere except one line at the bottom of
+-- Settings > Driving: everything here is also a tap in the app. "/soulcab drive" alone opens
 -- the Drive tab.
 
 local ADDON, W = ... if W.OFF then return end
@@ -515,7 +515,7 @@ end
 
 C.spell = C.ritual -- (round 13, I8: the help says "spell"; the old word still works)
 
--- the earnings in a few lines, and the bug report (/wuber bug): whoever types "log" is asked for that one
+-- the earnings in a few lines, and the bug report (/soulcab bug): whoever types "log" is asked for that one
 function C.log()
 	call("LogReport")
 	if type(W.SlashCommand) == "function" then W.SlashCommand("bug") end
@@ -766,7 +766,7 @@ local function run(line)
 	say(W.Lf("Unknown: %s. %s lists the commands.", cmd, Y .. "/soulcab drive help" .. R))
 end
 
--- Runs one typed driving command ("price 1g", "pause"...), as after "/wuber drive".
+-- Runs one typed driving command ("price 1g", "pause"...), as after "/soulcab drive".
 function DR.Command(line)
 	W.Safe("/soulcab drive", run, line)
 end

@@ -911,7 +911,7 @@ local function placeFloating(b)
 	-- the window is HIGH: a floating button that has to overlap it goes above it,
 	-- as the docked one does, never under it
 	-- (prep-242 r3 H) and above the window's own FULLSCREEN_DIALOG layers too: the report sheet (UI.Bug, WuberBug at
-	-- level 400) lay over the button's foot (/wuber bug on the square screen,
+	-- level 400) lay over the button's foot (/soulcab bug on the square screen,
 	-- window at the bottom right), and the header buttons lifted over a sheet's dim (UI.Window, 700) would too
 	if over then
 		local win = WuberFrame

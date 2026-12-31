@@ -445,14 +445,14 @@ local function heardChatLine(text, sender, chanName, chanBase)
 	if not text then return nil end
 	local low = text:lower()
 	-- a line about Wuber (an advert, an Eats line, a mention): its sender is on, whatever "No player named" said before
-	if low:find("wuber", 1, true) then
+	if low:find("wuber", 1, true) or low:find("soulcab", 1, true) then
 		local who = goodName(W.CleanName(address(sender)))
 		if who then BaseMod.backOnline(W.Key(who)) end
 	end
 	-- (Wuber Eats, 2.6.0) a Mage's food line ("[Wuber Eats] ..."): never a driver advert and no hidden mention Q
 	if low:find("[wuber eats]", 1, true) then return nil end
 	if not low:find("[wuber]", 1, true) then
-		if low:find("wuber", 1, true) then mentionHeard(sender, chanName, chanBase) end
+		if low:find("wuber", 1, true) or low:find("soulcab", 1, true) then mentionHeard(sender, chanName, chanBase) end
 		return nil
 	end
 	if isOurChannel(chanName) or isOurChannel(chanBase) then return nil end
@@ -579,7 +579,7 @@ wireBookFromChat()
 W.OnLogin(wireBookFromChat)
 end -- adverts
 
--- The network as /wuber status tells it: "Network: channel joined, 3 drivers by whisper."
+-- The network as /soulcab status tells it: "Network: channel joined, 3 drivers by whisper."
 function W.NetStatus()
 	local idx = W.ChannelIndex()
 	local n = W.net.byWhisper or 0
@@ -591,7 +591,7 @@ function W.NetStatus()
 	return W.L["Network: not joined. Requests still work by whisper."]
 end
 
--- For /wuber status, as many lines as before (old subcommands print nothing new): the
+-- For /soulcab status, as many lines as before (old subcommands print nothing new): the
 -- network line, then "Drivers online: 2 (Anita Lift: CAMWOW EU4 Realm 7, by whisper; ...)."
 -- with each driver's internal realm and how we hear them (at most 6 named).
 function W.NetStatusLines()

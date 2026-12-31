@@ -163,7 +163,7 @@ local function codeOf(f, name)
 end
 
 -- Is it switched on? The player's own saved choice, else what the declaration says; an unfinished one is off until this player
--- switches it on. Only W.SetFeature writes the choice, and only the player reaches that (Settings, /wuber feature): nothing another
+-- switches it on. Only W.SetFeature writes the choice, and only the player reaches that (Settings, /soulcab feature): nothing another
 -- player sends can switch a feature (tools/features.lua checks who calls it).
 function W.FeatureOn(id)
 	local f = W.features[id]
@@ -267,7 +267,7 @@ function W.FeatureCards(place, parent, width, pad, top)
 	return total, last
 end
 
--- "/wuber feature <id> on|off": the way to a feature that is not finished, on this player's own PC. -> false when it names none.
+-- "/soulcab feature <id> on|off": the way to a feature that is not finished, on this player's own PC. -> false when it names none.
 -- It says "(/reload)" when that is needed: a feature that can't stop at once, or a Settings page built without (or with) its rows.
 function W.FeatureCommand(rest)
 	local id, want = tostring(rest or ""):lower():match("^%s*(%S+)%s*(%S*)%s*$")

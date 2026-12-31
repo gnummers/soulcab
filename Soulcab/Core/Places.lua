@@ -903,7 +903,7 @@ function W.SearchPlaces(text, max, side)
 end
 
 ---------------------------------------------------------------------------
--- A place from a typed line: "/wuber <place>" and the "Where to?" box
+-- A place from a typed line: "/soulcab <place>" and the "Where to?" box
 ---------------------------------------------------------------------------
 
 -- The edit distance between a and b (added, dropped, changed, two swapped), or limit + 1.

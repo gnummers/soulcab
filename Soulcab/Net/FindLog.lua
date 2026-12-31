@@ -1,13 +1,13 @@
 -- Module: Net.FindLog
 -- Purpose: Local ring of the last 500 driver-discovery events (saved in W.db.findLog, never sent
---   anywhere, never printed unless asked) and /wuber findlog summary. (3.0.0) And the record of each channel name of the
---   walk for /wuber netreport: whether our own messages came back since we were last in it, how many people were heard there, and
+--   anywhere, never printed unless asked) and /soulcab findlog summary. (3.0.0) And the record of each channel name of the
+--   walk for /soulcab netreport: whether our own messages came back since we were last in it, how many people were heard there, and
 --   the last silences with what came just before them. Counts and seconds only, no player's name in a line or saved.
 -- API: W.FindLog (Channel, Heard, Hint, Dropped, Window, Print, Clear; the record: NameIn, NameOut, NameSent, NameBack, NameHeard,
 --   NameNotice, NameSilent, NameLines, NameFacts)
 -- Internals: REC, recs, nameOf, rec, tally, rate, people, silent, ended, nameLines, nameFacts
 -- Uses: Net.Base
--- Later: Net.Discovery (W.NameFromKey), UI.Commands (/wuber findlog)
+-- Later: Net.Discovery (W.NameFromKey), UI.Commands (/soulcab findlog)
 -- Events: listens On PLAYER_ENTERING_WORLD, ZONE_CHANGED_NEW_AREA, CHAT_SERVER_RECONNECTED, login; fires (none)
 -- Standalone: no
 -- Test: tests/net/find_log_test.lua

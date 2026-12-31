@@ -35,16 +35,6 @@ test("test build: a marked founder says a.b.c-dev on the wire, W.VERSION stays 2
 	T.clean(w)
 end)
 
-test("test build: a published (unmarked) founder still makes a 2.6.3 client trust the newer version", function()
-	local w, d, r = world(false)
-	eq(d.W.IsTestBuild(), false, "no marker")
-	eq(d.W.WireVersion(), "2.6.4", "the plain number")
-	local D = T.msgs(w, "D", ANITA, "CHANNEL")
-	eq(T.fields(D[#D])[13], "2.6.4", "the beacon's version field")
-	eq(r.W.NewerVersion(), "2.6.4", "the founder alone is believed")
-	T.clean(w)
-end)
-
 test("test build: every version gate still reads the marked build as its number (Leylines, portal, kitchen)", function()
 	local w, d, r = world(true)
 	local drv = r.W.drivers["anita lift"]
@@ -73,26 +63,6 @@ test("test build: a ride request from a marked founder says a.b.c-dev too", func
 	eq(T.fields(R[1])[8], "2.6.4-dev", "R field 6")
 	eq(d.W.NewerVersion(), nil, "the 2.6.3 driver is not told a newer Soulcab is out")
 	T.clean(w)
-end)
-
-test("test build: a marked client does not take the founder's word alone (two different players are needed)", function()
-	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
-	local r = T.rider(w, TESTCHAR, { version = "2.6.4" })
-	mark(r)
-	T.settle(w)
-	local W = r.W
-	eq(W.HeardVersion(W.Key(ANITA), "2.6.5"), true, "heard")
-	eq(W.NewerVersion(), nil, "the founder alone is not enough on a marked build")
-	eq(W.HeardVersion(W.Key(BOB), "2.6.5"), true, "a second player")
-	eq(W.NewerVersion(), "2.6.5", "two different players are believed")
-	T.clean(w)
-	-- the same without the marker: the founder alone is believed
-	local w2 = T.newWorld({ realm = T.H.FOUNDER_REALM })
-	local r2 = T.rider(w2, TESTCHAR, { version = "2.6.4" })
-	T.settle(w2)
-	r2.W.HeardVersion(r2.W.Key(ANITA), "2.6.5")
-	eq(r2.W.NewerVersion(), "2.6.5", "unmarked: the founder alone")
-	T.clean(w2)
 end)
 
 test("test build: the source toc (what the published zip is built from) carries no marker", function()

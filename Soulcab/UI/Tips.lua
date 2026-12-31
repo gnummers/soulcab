@@ -1,11 +1,11 @@
 -- Module: UI.Tips
--- Purpose: Tips: one short tip on a card beside the window, only when the player asks for it (/wuber tips): the next
+-- Purpose: Tips: one short tip on a card beside the window, only when the player asks for it (/soulcab tips): the next
 --   unseen tip in order, with Show me (the main button) and Next tip. Texts and "Show me" targets live in UI.TipTexts.
 -- API: Mod.ShowNow, Mod.ShowAgain, Mod.NoTip, Mod.Hide, Mod.Card, Mod.Next, Mod.Eligible, Mod.Longest, Mod.Layout, Mod.Spot,
 --   Mod.Data, Mod.Acts, Mod.Kept (version 3: what the card shows, what its buttons do, what it shows it by), Mod.Texts, Mod.Gone
 --   Card(): the frame WuberTipCard (a UI.Float card; made when it is first asked for). It holds .step ("Tip 4 of 14"), .text (the first
 --   sentence), .line (the rest), .show, .next and .x.
---   ShowAgain(): this session's last tip again (else the next one), on Home; the Help row and /wuber tips call it.
+--   ShowAgain(): this session's last tip again (else the next one), on Home; the Help row and /soulcab tips call it.
 --   NoTip(why): the words for a tip that could not show (ShowNow's second answer).
 --   Spot(frame, secs): a gold ring round a frame for about 3 s (Show me rings the tip's target).
 -- Internals: tipList, usedDrive, pickNext, paint, present, showTip, showLine, gameHid, shownLater, goHome, hookWindow
@@ -379,7 +379,7 @@ local function goHome()
 	if ui.screen ~= "home" then call(UI.Show, "home") end
 end
 
--- /wuber tips (and the layout sweep): the next unseen tip now, opening the phone on Home.
+-- /soulcab tips (and the layout sweep): the next unseen tip now, opening the phone on Home.
 -- id: a given tip instead (the sweep shows Mod.Longest()). Returns true when the card shows,
 -- else false and why ("ride", "combat", "coach", "none", "room").
 function Mod.ShowNow(id)
@@ -410,7 +410,7 @@ function Mod.ShowNow(id)
 	return true
 end
 
--- the Help row and /wuber tips: this session's last tip again (Show me hid it), else the next one;
+-- the Help row and /soulcab tips: this session's last tip again (Show me hid it), else the next one;
 -- same guards and returns as ShowNow
 function Mod.ShowAgain()
 	local last = st.last

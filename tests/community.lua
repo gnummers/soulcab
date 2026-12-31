@@ -29,7 +29,7 @@ local COMM = "Community:77:1"
 local function wuberClub(w, members)
 	local m = { [ANITA] = 1 }
 	for n, role in pairs(members or {}) do m[n] = role end
-	return w:addClub({ id = CLUB, name = "Soulcab", members = m, streams = {
+	return w:addClub({ id = CLUB, name = "Wuber", members = m, streams = {
 		{ streamId = 2, name = "Soulcab", streamType = 3, leadersAndModeratorsOnly = true },
 		{ streamId = 1, name = "General", streamType = 0 },
 	} })

@@ -27,9 +27,9 @@
 --
 -- The language gate: a client shows its own language when that language is switched on for players in Locale.ON
 -- (2.5.0: all nine), from the moment the files load. A player who wants English anyway saves that
--- (SoulcabDB.showEnglish: the Settings row "Show Wuber in English", or /wuber language off); it is read at
+-- (SoulcabDB.showEnglish: the Settings row "Show Wuber in English", or /soulcab language off); it is read at
 -- ADDON_LOADED and takes effect after a /reload. A language taken off Locale.ON shows English again; for testing
--- such a language, one saved switch (SoulcabDB.languageTest, set by /wuber language on) shows it after a /reload.
+-- such a language, one saved switch (SoulcabDB.languageTest, set by /soulcab language on) shows it after a /reload.
 
 local _, W = ...
 local Mod = W.Module("Core.Locale", {})
@@ -454,7 +454,7 @@ function Locale.Saved(db)
 	keepOnly(shown)
 end
 
--- /wuber language [on|off]. For a language switched on for players it is the Settings row "Show Wuber in English"
+-- /soulcab language [on|off]. For a language switched on for players it is the Settings row "Show Wuber in English"
 -- typed: off saves the choice of English, on takes it away; like the row it takes effect after a /reload (screens
 -- already built keep their words, so nothing changes half-way). For a language that is not switched on it is the
 -- test switch: the fake game and checks on a real client use it to see the client's language.

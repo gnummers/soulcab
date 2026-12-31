@@ -388,7 +388,7 @@ end
 -- Turns "Invite public chat buyers" on or off; done(on) is told the result. Off happens at once.
 -- On asks first (DR.PUBLIC_WARNING, Yes / Cancel; Cancel leaves it off). Returns true or false
 -- when it is settled now, "asked" while the question is on screen, nil when it can't be asked
--- (then it stays off). Settings and /wuber drive market both come here.
+-- (then it stays off). Settings and /soulcab drive market both come here.
 function DR.SetAutoPublic(on, done)
 	local function tell(v) if type(done) == "function" then W.Safe("public invites", done, v) end end
 	if not on then

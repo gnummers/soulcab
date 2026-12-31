@@ -5,13 +5,13 @@
 --   least) said it or higher (2.9.6: that may lower a saved one too; never one more than U.AHEAD above ours in its first
 --   number), keeps it in SoulcabDB.newer = { ver, at, sure, told }, and says so in one
 --   line in the player's own chat window once the player is idle (2.9.19: no toast): once per session, and at most once a day
---   per account (told = { ver, at }, the last line; a still newer version may be told the same day). /wuber updates off
+--   per account (told = { ver, at }, the last line; a still newer version may be told the same day). /soulcab updates off
 --   (SoulcabDB.updateNotes, nil = on) turns the line off. A saved version not heard again for 14 days is forgotten.
 --   And the one line in the player's own chat window at Christmas (SoulcabDB.xmasSaid: when it was last said).
 --   (Soulcab) Switched off (U.ON): the version players say is the Wuber they speak as, which Soulcab does not follow. A newer Soulcab is
 --   told by the addon site alone.
 -- API: W.ParseVersion, W.CompareVersions, W.HeardVersion, W.NewerVersion, W.UPDATE_URL, Mod.Why, Mod.Christmas
---   Why(): nil, or the line /wuber why prints while a known newer version's notice is held back; read-only.
+--   Why(): nil, or the line /soulcab why prints while a known newer version's notice is held back; read-only.
 -- Internals: U, parse, parseCompare, splitChunks, comparePre, mine, news, saved, trust, agreed, prune, busy, noticeOn, toldToday, tryNotice, schedule; for
 --   tests: Mod.count, Mod.shown, Mod.tryNotice, Mod.U
 -- Uses: (none)
@@ -169,7 +169,10 @@ local function saved()
 end
 
 -- The newer version to tell the player about, or nil.
-function W.NewerVersion() return (saved()) end
+function W.NewerVersion()
+	if not U.ON then return nil end
+	return (saved())
+end
 
 local function noticeOn()
 	local d = W.db
@@ -202,7 +205,7 @@ end
 -- The line in the player's own chat window: no toast, no sound, nothing sent. Once per session, once a day, only when idle
 -- and the setting is on.
 local function tryNotice()
-	if shown or not noticeOn() then return false end
+	if shown or not U.ON or not noticeOn() then return false end
 	local v, n = saved()
 	if not v or toldToday(n) then return false end
 	if busy() then
@@ -325,7 +328,7 @@ W.Listen("SETTINGS", function(key)
 	if key == "updateNotes" and noticeOn() and saved() then schedule(U.SOON) end
 end)
 
--- /wuber why: nil when no newer version is known (or the notice is due to show), else one line naming
+-- /soulcab why: nil when no newer version is known (or the notice is due to show), else one line naming
 -- the first of tryNotice's rules that holds it back. Read-only (saved() would clear a stale field).
 function Mod.Why()
 	local d = W.db

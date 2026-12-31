@@ -273,7 +273,7 @@ test('Wuber 2.0: reads SoulcabDB.drive.log and RitualRidesDB.log of every accoun
 	// Anita's account: imported (the same lines in both), then a ride after the import (6 fields) and one
 	// the old addon took before it was switched off (only in its log)
 	account(wtf, 'TESTACCT2K', {
-		'Wuber.lua': wuberSaved({
+		'Soulcab.lua': wuberSaved({
 			rides: [old1, `${t3},60000,Eve Long,Undercity,t,50000`],
 			team: [`${t3},50000,Fay Reed,Undercity,farra way`],
 			asks: [ask1],
@@ -289,13 +289,13 @@ test('Wuber 2.0: reads SoulcabDB.drive.log and RitualRidesDB.log of every accoun
 	});
 	// Farra's account: Wuber only (took Fay's 5g)
 	account(wtf, 'ACCOUNT#1', {
-		'Wuber.lua': wuberSaved({
+		'Soulcab.lua': wuberSaved({
 			rides: [`${t3},50000,Fay Reed,Undercity,t,50000`],
 			open: { '2026111921': 45 }, seen: { '2026111921': 60 }, wreq: { '2026111921': 1 },
 		}),
 	});
 	// a rider's account: Wuber without a driver's log - not listed
-	account(wtf, 'ACCOUNT#2', { 'Wuber.lua': wuberSaved(null) });
+	account(wtf, 'ACCOUNT#2', { 'Soulcab.lua': wuberSaved(null) });
 	const acc = H.readLicences(wtf);
 	assert.deepStrictEqual(acc.map((a) => a.licence).sort(), ['ACCOUNT#1', 'TESTACCT2K']);
 	const anita = acc.find((a) => a.licence === 'TESTACCT2K');
@@ -333,7 +333,7 @@ test('Wuber 2.0: reads SoulcabDB.drive.log and RitualRidesDB.log of every accoun
 
 test('Wuber 2.0: no driver log anywhere says what to do', () => {
 	const wtf = fs.mkdtempSync(path.join(os.tmpdir(), 'wtf-'));
-	account(wtf, 'RIDER', { 'Wuber.lua': wuberSaved(null) });
+	account(wtf, 'RIDER', { 'Soulcab.lua': wuberSaved(null) });
 	const out = fs.mkdtempSync(path.join(os.tmpdir(), 'out-'));
 	let err = '';
 	try {

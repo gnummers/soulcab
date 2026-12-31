@@ -166,7 +166,7 @@ local function resolvePending(item)
 	return item
 end
 
--- (2.9.0) Every skin at once: only for the lists (the theme picker, /wuber theme). A login on any look builds no
+-- (2.9.0) Every skin at once: only for the lists (the theme picker, /soulcab theme). A login on any look builds no
 -- skin it does not show: the nine palettes cost about 80 KB, so each is built on its first use (ensure, below).
 function S.Flush()
 	local pending = S.PENDING

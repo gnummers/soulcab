@@ -903,7 +903,7 @@ test("no stray globals: only Soulcab, SoulcabDB, WuberAPI, SLASH_WUBER*, frames 
 			ok(k == "Wuber" or k == "SoulcabDB" or k == "WuberAPI" or k == "_G" or tostring(k):match("^SLASH_WUBER%d+$") or k == "BINDING_HEADER_WUBER" or k == "BINDING_NAME_WUBER_TOGGLE" or k == "BINDING_NAME_CLICK WuberDriveButton:LeftButton" or at == "harness",
 				"global write " .. tostring(k) .. " at " .. tostring(at))
 		end
-		-- slash commands: /wuber and /ride only (never /w)
+		-- slash commands: /soulcab and /ride only (never /w)
 		local i = 1
 		while rawget(c.env, "SLASH_WUBER" .. i) do
 			local cmd = rawget(c.env, "SLASH_WUBER" .. i):lower()
@@ -1674,8 +1674,8 @@ test("map pins: OpenMap stitched (Azeroth), its callbacks and menu toggle", func
 	local x, y = pinAt(r, p[1])
 	ok(math.abs(x - u) < 0.01 and math.abs(y - v) < 0.01, ("stitched pin at %.3f, %.3f, expected %.3f, %.3f"):format(x, y, u, v))
 	ok(S[p[1]].level == nil or p[1]:GetFrameLevel() > 500, "above OpenMap's art (level " .. p[1]:GetFrameLevel() .. ")")
-	ok(r.openMap.toggles["Wuber.drivers"], "menu toggle registered")
-	local tog = r.openMap.toggles["Wuber.drivers"]
+	ok(r.openMap.toggles["Soulcab.drivers"], "menu toggle registered")
+	local tog = r.openMap.toggles["Soulcab.drivers"]
 	tog.set(false)
 	w:advance(0.5)
 	eq(#pins(r), 0, "toggled off from OpenMap's menu")

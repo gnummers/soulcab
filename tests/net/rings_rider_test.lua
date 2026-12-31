@@ -95,14 +95,7 @@ local function firstAsked(seed, rewrite)
 	return list, seen, W
 end
 
-test("rings rider: first contact order: seen names first, in a fresh random order; founders and starter names last", function()
-	-- the switch off: the founders are everybody's first whisper (today)
-	local off, _, Woff = firstAsked(7, R.off)
-	local founderAt
-	for i, name in ipairs(off) do
-		if Woff.CREATOR[Woff.Key(name)] then founderAt = founderAt or i end
-	end
-	ok(founderAt and founderAt <= 8, "off: a founder is in the first round (today's order), at " .. tostring(founderAt))
+test("rings rider: first contact order: seen names, in a fresh random order", function()
 	-- on
 	local a, seen, W = firstAsked(7, R.on)
 	local lastSeen, firstOther, nSeen = 0, nil, 0
@@ -111,7 +104,7 @@ test("rings rider: first contact order: seen names first, in a fresh random orde
 		elseif not firstOther then firstOther = i end
 	end
 	eq(nSeen, 30, "all 30 seen names were asked")
-	ok(firstOther and firstOther > lastSeen, "every seen name is asked before any founder or starter name (last seen " .. lastSeen .. ", first other " .. tostring(firstOther) .. ")")
+	eq(firstOther, nil, "nobody else: no name is built in (last seen " .. lastSeen .. ")")
 	-- the same seed: the same order; another seed: another order
 	local a2 = firstAsked(7, R.on)
 	eq(table.concat(a2, ","), table.concat(a, ","), "the same seed gives the same order")
@@ -121,13 +114,13 @@ test("rings rider: first contact order: seen names first, in a fresh random orde
 	ok(table.concat(c, ",", 1, 8) ~= table.concat(b, ",", 1, 8) and table.concat(c, ",", 1, 8) ~= table.concat(a, ",", 1, 8), "a third seed differs from both")
 end)
 
-test("rings rider: the tier of each kind of name: favourites, answered, seen (random), confirm, contacts, Helper, starter, founders", function()
+test("rings rider: the tier of each kind of name: favourites, answered, seen (random), confirm, contacts, Helper", function()
 	local w, r = makeRider(3, 0, { rewrite = R.on })
 	local Mod = r.W.Mod("Net.RingRider")
 	local fb = r.W.Mod("Net.Base").fb
 	ok(Mod and Mod.tier, "Net.RingRider has tier")
 	local function today(e)
-		if e.founder or e.fav then return 1 end
+		if e.fav then return 1 end
 		return 3
 	end
 	local t = 1000
@@ -137,11 +130,9 @@ test("rings rider: the tier of each kind of name: favourites, answered, seen (ra
 		if e.unconfirmed then return 4 end
 		if e.contact then return 5 end
 		if e.helper and not e.fav and not e.seen then return 6 end
-		if e.seed then return 7 end
 		return today(e)
 	end, t)
 	local fav = tier({ key = "fav one", fav = true })
-	local founderFav = tier({ key = "founder fav", founder = true, fav = true })
 	local answered = tier({ key = "lately answered", seen = 1 })
 	local club = tier({ key = "club one", club = true })
 	local seenA, seenB = tier({ key = "seen a", seen = 1 }), tier({ key = "seen b", seen = 1 })
@@ -149,17 +140,14 @@ test("rings rider: the tier of each kind of name: favourites, answered, seen (ra
 	local unconf = tier({ key = "unconfirmed one", unconfirmed = true })
 	local contact = tier({ key = "contact one", contact = true })
 	local helper = tier({ key = "helper one", helper = true })
-	local seed = tier({ key = "seed one", seed = true })
-	local founder = tier({ key = "founder one", founder = true })
 	eq(fav, 1, "a favourite is first")
-	eq(founderFav, 1, "a favourite who is a founder stays a favourite")
 	ok(answered > fav and answered < seenA, "a driver who answered lately comes after favourites, before seen names")
 	eq(club, answered, "the community's online members share that tier (as today)")
 	ok(seenA > answered and seenA < unconf, "a seen name: after the answered, before names to confirm")
 	ok(oldAnswer > answered and oldAnswer < unconf, "an answer from long ago is a seen name")
 	ok(seenA ~= seenB, "seen names get different random keys")
 	eq(tier({ key = "seen a", seen = 1 }), seenA, "the same name keeps its key within the round")
-	ok(unconf < contact and contact < helper and helper < seed and seed < founder, "confirm, contacts, Helper, starter names, founders")
+	ok(unconf < contact and contact < helper, "confirm, contacts, Helper")
 	local again = Mod.tier(function() return 3 end, t)
 	ok(again({ key = "seen a", seen = 1 }) ~= seenA, "a fresh shuffle each round")
 	T.clean(w)
@@ -408,15 +396,8 @@ end
 -- listed and the hidden ones, where W.IsHidden says. Net/Beacons.lua W.HeardDriver, one line for what five files asked by
 -- themselves, "is this another Wuber driver": as before a told row counts, which only means no automatic answer, no lead, no
 -- place in my queue, no "busy" mark and no thank-you card: never a toast, save, send, count, auto-pick or booking.)
--- (W.VigOther, the third line: whether a row belongs to the same sender as the proof. It compares and answers yes or no, a told
--- row included: nothing is sent, saved, counted, picked or booked by it.)
 -- (Net/Beacons.lua hourLook: takes the WUBER HOUR mark off every row when the hour is over; a told row never has one: nothing is
 -- sent, saved, counted, picked or booked.)
-READERS["Net/Vig.lua"] = 3
--- (2.9.15, Net/Vig.lua TransportMod.proofWanted, one line: whether a question that goes to this driver anyway also asks for their VIG
--- proof. A told row is left out: only somebody with the driver's own word is told so in field 11. The question goes either
--- way; nothing is saved, picked or booked.)
-READERS["Net/Vig.lua"] = READERS["Net/Vig.lua"] + 1
 -- (Net/Beacons.lua, SETTINGS "ruleset": the player picked the realm type, and the rows whose driver said another one with their own
 -- word go; a told row has no such word and stays until its driver is heard: nothing is saved, sent or counted from it)
 -- (the same place, a wrong pick put right: a row with no word of its own gets the new type, a told row too, whose type is always

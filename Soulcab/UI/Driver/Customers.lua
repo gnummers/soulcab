@@ -5,7 +5,7 @@
 --   newest ride first; the footer's Customers link). Where "Get Wuber" isn't offered, the
 --   menu, the Note sheet and the Customers pane say why; the list says it scrolls; Save says only
 --   what it did, and an empty Save over a note asks once before it removes it.
--- API: D.CustomerTip, D.PaintMarks, D.CustomerFacts, D.screens.note, D.screens.customers, D.FOLD.customers; Mod.WhyInvite (/wuber why: why "Invite to Wuber" is not on the card
+-- API: D.CustomerTip, D.PaintMarks, D.CustomerFacts, D.screens.note, D.screens.customers, D.FOLD.customers; Mod.WhyInvite (/soulcab why: why "Invite to Wuber" is not on the card
 --   beside the list), Mod.Data, Mod.Kept, Mod.Acts (the screens as plain data and named actions), Mod.side (the card beside the list)
 --   (design 4, H) a rider who left owing gets one more button on the Note sheet and the card beside the list (Advanced only):
 --   "Don't serve again until <date>" (Drive.Book's DR.ServeHold: the driver's own, never sent), a click sets or lifts it
@@ -275,7 +275,7 @@ local function isWide() return side ~= nil and D.Wide("customers") end
 Mod.dayText = dayText
 Mod.factsText = factsText
 
--- (REC-01) /wuber why: why "Invite to Wuber" is not on the card beside the list, read only.
+-- (REC-01) /soulcab why: why "Invite to Wuber" is not on the card beside the list, read only.
 -- nil when it shows, or when nobody is picked there.
 local INVITE_WHY = W.LWords(function() return {
 	live = W.L["Invite to Soulcab: only for a rider in your queue now."],
@@ -1338,7 +1338,7 @@ D.screens.customers = function(parent)
 	end
 	v.update = function()
 		local m = kept("customers")
-		-- what others set: /wuber and the tests write in the search box and pick a customer without a click
+		-- what others set: /soulcab and the tests write in the search box and pick a customer without a click
 		if v.search and S(v.search:Text()) ~= m.query then m.query = S(v.search:Text()) end
 		if v.picked ~= v.wasPicked and S(v.picked) then Mod.Acts.keep(v.picked) end
 		m.wide = isWide()

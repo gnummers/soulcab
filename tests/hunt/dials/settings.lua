@@ -109,7 +109,7 @@ return function(Hunt)
 	dial("button", "locked", "Lock the big button", ONOFF)
 	dial("button", "shown", "Show the big button", ONOFF)
 	dial("button", "keepClosed", "Keep the big button on screen when closed", ONOFF)
-	dial("char", "starter", "List me in Soulcab's starter list (this character)", ONOFF)
+	dial("char", "starter", "Let others pass on my name (this character)", ONOFF)
 
 	-- the first-open coach marks (W.db.coach: true once they were seen or skipped; a fresh player has false)
 	Hunt.dial{

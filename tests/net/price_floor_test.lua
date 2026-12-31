@@ -175,9 +175,9 @@ local function between(driverSide, riderSide, price, fare)
 		paidRide(w, d, r, fare)
 	end)
 end
-test("price floor: a version 3 rider books a 2.9 driver at 50s and pays 50s", function() between("old", "new", 5000, 5000) end)
-test("price floor: a 2.9 rider books a version 3 driver at 1g and pays 1g", function() between("new", "old", 10000, 10000) end)
-test("price floor: a version 3 driver saved at 50s drives a 2.9 rider for 1g, the fare both see", function() between("new", "old", 5000, 10000) end)
+test("price floor: a Soulcab rider books a driver on the original Wuber at 1g and pays 1g", function() between("old", "new", 10000, 10000) end)
+test("price floor: a rider on the original Wuber books a Soulcab driver at 1g and pays 1g", function() between("new", "old", 10000, 10000) end)
+test("price floor: a Soulcab driver saved at 50s drives a rider on the original Wuber for 1g, the fare both see", function() between("new", "old", 5000, 10000) end)
 
 local SRV = 1797783540 -- (16:19 on a realm's day, tests/wuberhour/)
 local function hour(driverSide, riderSide)

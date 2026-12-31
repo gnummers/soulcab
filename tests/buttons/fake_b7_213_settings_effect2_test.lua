@@ -88,7 +88,7 @@ end)
 -- starter
 ---------------------------------------------------------------------------
 
-test("fake b7 213 settings effect: List me in Soulcab's starter list off makes other Soulcabs hear the driver as unlisted; on lists him again", function()
+test("fake b7 213 settings effect: Let others pass on my name off makes other Soulcabs hear the driver as unlisted; on lists him again", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA)
 	local r = T.rider(w, T.TESTCHAR)

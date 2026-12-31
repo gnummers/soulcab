@@ -1905,7 +1905,7 @@ function DR.ShiftSummary()
 	return out
 end
 
--- /wuber drive log: this account's takings today and over seven days.
+-- /soulcab drive log: this account's takings today and over seven days.
 function DR.LogReport()
 	for _, row in ipairs({ { "today", "today" }, { W.L["last 7 days"], 7 } }) do
 		local s = DR.LogTotals(sinceOf(row[2]))

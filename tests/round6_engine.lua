@@ -108,7 +108,7 @@ end)
 test("r6 engine: founder (#1): an invitation from 'Anita Lift' is left alone on every ruleset", function()
 	for _, case in ipairs({ { realm = "CAMWOW US2 Realm 1 PvE" }, { realm = "CAMWOW EU5 Realm 5 PvP" }, { realm = "CAMWOW EU5 Realm 5 PvE" } }) do
 		local w = H.NewWorld({ clubs = true })
-		w:addClub({ id = 77, name = "Soulcab", members = { [ANITA] = 1 } })
+		w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1 } })
 		local d = w:addClient(BOB, { spot = "Ratchet", class = "WARLOCK", realm = case.realm })
 		settle(w)
 		w:clubInvite(w:club(77), ANITA, BOB)
@@ -315,11 +315,11 @@ test("r6 engine: rrmentions (#4): no OptionalDeps on the old addon; the lock and
 	clean(w)
 end)
 
-test("r6 engine: curse (#29): TOC metadata: Author Anita Lift, Category, X-Category, the live X-Curse-Project-ID (2.3.0)", function()
+test("r6 engine: curse (#29): TOC metadata: Author (crediting Anita Lift), Category, X-Category, the live X-Curse-Project-ID (2.3.0)", function()
 	local toc = T.readFile(T.dir .. "/../Soulcab/Soulcab.toc")
-	ok(toc:find("\n## Author: Anita Lift\n", 1, true), "author")
+	ok(toc:find("\n## Author: Moose, based on Wuber by Anita Lift\n", 1, true), "author")
 	ok(toc:find("\n## Category: ", 1, true) and toc:find("\n## X-Category: ", 1, true), "categories")
-	ok(toc:find("\n## X-Curse-Project-ID: 1813140\n", 1, true), "the CurseForge project id (18 Nov)")
+	ok(toc:find("\n## X-Curse-Project-ID: 1923603\n", 1, true), "the CurseForge project id (18 Nov)")
 	ok(not toc:find("\n# ## X-Curse-Project-ID", 1, true), "no commented placeholder left")
 end)
 
@@ -379,7 +379,7 @@ end)
 
 test("r6 engine: community (#7): no stream channel, nothing sent there; online members (Warlocks first) are whisper seeds", function()
 	local w = H.NewWorld({ clubs = true })
-	w:addClub({ id = 77, name = "Soulcab", members = { [ANITA] = 1, [BOB] = 4, [TESTCHAR] = 4, [CAL] = 4, [ANA] = 4 } })
+	w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1, [BOB] = 4, [TESTCHAR] = 4, [CAL] = 4, [ANA] = 4 } })
 	local d = w:addClient(BOB, { spot = "Ratchet", class = "WARLOCK", realm = "CAMWOW EU4 Realm 7 PvE" })
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", channelCopy = "realm5" })
 	w:addBot(CAL, { spot = "Orgrimmar", class = "WARRIOR" }) -- online, not a Warlock

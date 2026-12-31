@@ -295,7 +295,7 @@ L.AddCheck({ id = "ride_invited", title = "Invite taken", scene = "ride", who = 
 
 local function summonButton(ctx)
 	local t = J.title() or ""
-	if t:find("^Summon Soulcab") then
+	if t:find("^Summon Wuber") then
 		local ok, why = J.button()
 		if not ok then return "fail", why end
 		return "pass", "it says '" .. t .. "' (" .. why .. ")"
@@ -317,7 +317,7 @@ local function castOn(role)
 end
 
 L.AddCheck({ id = "ride_cast", title = "The summon starts", scene = "ride", who = "driver", secs = 15, timeout = 45,
-	click = "click the big button (it says {button})", buttonText = "Summon Soulcab",
+	click = "click the big button (it says {button})", buttonText = "Summon Wuber",
 	poll = function(ctx)
 		if castOn("rider") then return "pass", "the ritual started on Wuber Rocks" .. (ctx.sim and " (pretend)" or "") end
 	end })
@@ -543,7 +543,7 @@ function L.RaidWatchTick(now)
 	if watch.clash then return end
 	if castOn("rider") then
 		watch.clash = "it was casting on Wuber Rocks too"
-	elseif now - watch.claimAt > 1.5 and (J.title() or ""):find("^Summon Soulcab") then
+	elseif now - watch.claimAt > 1.5 and (J.title() or ""):find("^Summon Wuber") then
 		watch.clash = "its big button still offered '" .. J.title() .. "'"
 	end
 end
@@ -551,7 +551,7 @@ end
 L.OnLogin(function() L.Every(0.5, function() L.RaidWatchTick(L.Now()) end) end)
 
 L.AddCheck({ id = "raid_cast", title = "Anita summons the raider", scene = "raid", who = "driver", secs = 15, timeout = 45,
-	click = "click the big button (it says {button})", buttonText = "Summon Soulcab",
+	click = "click the big button (it says {button})", buttonText = "Summon Wuber",
 	poll = function(ctx)
 		if castOn("rider") then return "pass", "Anita's ritual started on Wuber Rocks" .. (ctx.sim and " (pretend)" or "") end
 	end })

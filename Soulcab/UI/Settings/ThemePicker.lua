@@ -1,7 +1,7 @@
 -- Module: UI.Settings.ThemePicker
 -- Purpose: Settings > Look and size: the look (four, and the player's own), the theme (each drawn as a small picture of the window), the living
 --   skins (the same picture, moving), the window's size, streaming, the language and the realm type; and the 20-second
---   /wuber theme test showcase.
+--   /soulcab theme test showcase.
 -- API: UI.ThemePicker (RunTest, StopTest, IsTesting, Sync, SyncGlass, PreviewHost, GlassRow, GlassSlider), Mod.Data, Mod.Value, Mod.Acts,
 --   Mod.LookChoices, Mod.ThemeChoices, Mod.SkinChoices, Mod.LookName, Mod.Grid, Mod.Material, Mod.Sample (UI.QuickSetup draws with these),
 --   Mod.buildWindowPage (UI.Settings.Panel calls it), Mod.syncSizes, Mod.syncRealmType, Mod.SetRealmTypePickerOpen
@@ -753,7 +753,7 @@ local function liven(cell)
 end
 
 ---------------------------------------------------------------------------
--- /wuber theme test: 20-second living effects & particles showcase
+-- /soulcab theme test: 20-second living effects & particles showcase
 ---------------------------------------------------------------------------
 
 local function stopTest()

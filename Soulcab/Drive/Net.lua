@@ -194,7 +194,7 @@ function DR.ChosenMismatch(as)
 end
 
 -- The other names riders use for `place` ("Also called"): the saved ones when it is the saved place, else none ("uc" never goes along to
--- Ratchet). Asked by whoever chooses a place: the price sheet and /wuber drive dest.
+-- Ratchet). Asked by whoever chooses a place: the price sheet and /soulcab drive dest.
 function DR.NamesFor(place)
 	local ch = call("char")
 	local saved = type(ch) == "table" and str(ch.dest) or ""

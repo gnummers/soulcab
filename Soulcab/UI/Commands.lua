@@ -1,36 +1,36 @@
 -- Module: UI.Commands
--- Purpose: /wuber and /ride (was Commands.lua): open or close the app; older words still work; W.SelfTest
+-- Purpose: /soulcab and /ride (was Commands.lua): open or close the app; older words still work; W.SelfTest
 --   for Settings' "Check my game".
 -- API: W.SelfTest, W.SlashCommand, W.MissingParts, W.RestartWords, SLASH_WUBER1, SLASH_WUBER2, BINDING_HEADER_WUBER, BINDING_NAME_WUBER_TOGGLE
 -- Internals: (none)
 -- Uses: (none: Core via W)
--- Later: Core.Perf (W.Perf.Command: /wuber perf), FX.Emblem (W.Emblem.Command: /wuber emblem), UI.Bug (UI.Bug.Open: /wuber bug, improve, netreport), Drive.Careful (DR.ClearUnsure: /wuber improve clear), UI.Tips (ShowAgain: /wuber tips),
---   /wuber why: UI.Bird (Why), UI.FlightPins (Why), UI.Driver.Customers (WhyInvite), UI.Rider.Home (WhyUsual, WhyBounty), Net.Update (Why)
+-- Later: Core.Perf (W.Perf.Command: /soulcab perf), FX.Emblem (W.Emblem.Command: /soulcab emblem), UI.Bug (UI.Bug.Open: /soulcab bug, improve, netreport), Drive.Careful (DR.ClearUnsure: /soulcab improve clear), UI.Tips (ShowAgain: /soulcab tips),
+--   /soulcab why: UI.Bird (Why), UI.FlightPins (Why), UI.Driver.Customers (WhyInvite), UI.Rider.Home (WhyUsual, WhyBounty), Net.Update (Why)
 -- Events: listens login; fires SETTINGS
 -- Standalone: no
 -- Test: tests/ui/commands_test.lua
 -- From: Commands.lua 1-481 (Wuber 2.2.1)
 --
--- Commands: /wuber (and /ride) open or close the app; everything else lives in the app's
--- Settings screen. "/wuber help" opens Settings. Any other words are read as a place ("/wuber tanaris",
+-- Commands: /soulcab (and /ride) open or close the app; everything else lives in the app's
+-- Settings screen. "/soulcab help" opens Settings. Any other words are read as a place ("/soulcab tanaris",
 -- "/ride take me to booty bay": W.PlaceFromWords), and open its page, or "Where to?" with the words in it.
--- "/wuber bug" opens the bug report to copy (UI.Bug; also "Bug report", the first row of Settings). So do the commands that made a report of
--- their own before 3.0.0: "/wuber netreport", "/wuber improve", "/wuber drive log".
+-- "/soulcab bug" opens the bug report to copy (UI.Bug; also "Bug report", the first row of Settings). So do the commands that made a report of
+-- their own before 3.0.0: "/soulcab netreport", "/soulcab improve", "/soulcab drive log".
 --
--- "/wuber tips" shows a short tip: none comes by itself.
--- "/wuber advanced" switches Advanced mode on or off (W.SetAdvanced; also the switch at the top of Settings).
--- "/wuber updates [on|off]" turns the newer-version note on or off (SoulcabDB.updateNotes); alone, says which it is.
--- "/wuber fx [off|light|on]" sets the effects level (SoulcabDB.fx: "off", "light", or "full"); alone, says which it is.
--- "/wuber theme [id|list|test|setup|cb on|off|particles off|low|medium|high]" switches Living Themes and effects.
--- "/wuber eats off" / "/wuber eats on" switches Wuber Eats off or on at once (SoulcabDB.eatsOff; also Settings > Riding).
--- "/wuber why" lists what is hidden right now (Skip the bird, an invite, ...) and the first rule that hides each, one line each.
+-- "/soulcab tips" shows a short tip: none comes by itself.
+-- "/soulcab advanced" switches Advanced mode on or off (W.SetAdvanced; also the switch at the top of Settings).
+-- "/soulcab updates [on|off]" turns the newer-version note on or off (SoulcabDB.updateNotes); alone, says which it is.
+-- "/soulcab fx [off|light|on]" sets the effects level (SoulcabDB.fx: "off", "light", or "full"); alone, says which it is.
+-- "/soulcab theme [id|list|test|setup|cb on|off|particles off|low|medium|high]" switches Living Themes and effects.
+-- "/soulcab eats off" / "/soulcab eats on" switches Wuber Eats off or on at once (SoulcabDB.eatsOff; also Settings > Riding).
+-- "/soulcab why" lists what is hidden right now (Skip the bird, an invite, ...) and the first rule that hides each, one line each.
 --
 -- Older words still work, quietly, and are not advertised anywhere:
 --   drive [on|off], price 1g, ping, map, minimap, status, mem, test (the self-test's summary), findlog [clear], improve [clear]
 --   emblem [1|2|3|preview|stop|on|off|mine on|off] (the Pioneers' emblem: FX.Emblem)
 --
 -- W.SelfTest() -> { { name, ok, detail }, ... }: what this game client supports, for
--- Settings' "Check my game" panel (and /wuber test).
+-- Settings' "Check my game" panel (and /soulcab test).
 
 local _, W = ... if W.OFF then return end
 local Mod = W.Module("UI.Commands", {})
@@ -75,7 +75,7 @@ local function help()
 	end
 end
 
--- /wuber bug, and the commands that made a report of their own before 3.0.0 (improve, netreport, drive log): the one bug
+-- /soulcab bug, and the commands that made a report of their own before 3.0.0 (improve, netreport, drive log): the one bug
 -- report (UI.Bug), the first row of Settings; nothing is sent.
 local function bug()
 	local ui = W.UI
@@ -87,7 +87,7 @@ local function bug()
 	end
 end
 
--- /wuber improve clear: the public requests Wuber was unsure about are forgotten
+-- /soulcab improve clear: the public requests Wuber was unsure about are forgotten
 local function clearUnsure()
 	local DR = W.Drive
 	if type(DR) == "table" and type(DR.ClearUnsure) == "function" then
@@ -127,7 +127,7 @@ local function drive(arg)
 	end
 end
 
--- The built-in engine (W.Drive) runs here: "/wuber drive <command>" goes to it.
+-- The built-in engine (W.Drive) runs here: "/soulcab drive <command>" goes to it.
 local function engineOn()
 	local DR = W.Drive
 	if type(DR) ~= "table" or type(DR.Command) ~= "function" or type(DR.Active) ~= "function" then return false end
@@ -135,7 +135,7 @@ local function engineOn()
 	return ok and on == true
 end
 
--- "/wuber drive" alone opens the Drive tab; "/wuber drive <command>" runs Ritual Rides'
+-- "/soulcab drive" alone opens the Drive tab; "/soulcab drive <command>" runs Ritual Rides'
 -- old commands under their names (Drive_Commands.lua). Without the engine (another addon
 -- drives, or a character that never set up driving) the 1.x words still work: drive [on|off].
 local function driveCommand(rest)
@@ -211,7 +211,7 @@ local function ping()
 	end
 end
 
--- /wuber tips: this session's last tip again, or the next one. (Tips come only when asked for, so there is nothing to turn off.)
+-- /soulcab tips: this session's last tip again, or the next one. (Tips come only when asked for, so there is nothing to turn off.)
 local function tips()
 	local m = W.Mod("UI.Tips")
 	if type(m) ~= "table" or type(m.ShowAgain) ~= "function" then return end
@@ -219,7 +219,7 @@ local function tips()
 	if ok and shown == false then say(m.NoTip(why)) end
 end
 
--- /wuber updates [on|off]: SoulcabDB.updateNotes (false = off; anything else = on).
+-- /soulcab updates [on|off]: SoulcabDB.updateNotes (false = off; anything else = on).
 local function updates(rest)
 	local db = W.db or W.InitDB()
 	local v = (rest or ""):lower()
@@ -230,7 +230,7 @@ local function updates(rest)
 	say(db.updateNotes ~= false and W.L["Update notes: on."] or W.L["Update notes: off."])
 end
 
--- /wuber fx [off|light|on|full]: SoulcabDB.fx ("full" | "light" | "off"). Alone, says which it is.
+-- /soulcab fx [off|light|on|full]: SoulcabDB.fx ("full" | "light" | "off"). Alone, says which it is.
 local function fxCommand(rest)
 	local db = W.db or W.InitDB()
 	local v = (str(rest) or ""):gsub("^%s+", ""):gsub("%s+$", ""):lower()
@@ -252,7 +252,7 @@ local function fxCommand(rest)
 	end
 end
 
--- /wuber theme [id|list|test|setup|cb on|off|particles off|low|medium|high]
+-- /soulcab theme [id|list|test|setup|cb on|off|particles off|low|medium|high]
 local function themeCommand(rest)
 	local raw = (str(rest) or ""):gsub("^%s+", ""):gsub("%s+$", "")
 	local sub, arg = raw:match("^(%S*)%s*(.-)$")
@@ -341,7 +341,7 @@ local function themeCommand(rest)
 	say(W.L["Use /soulcab theme <id|list|test|setup|cb on|off|particles off|low|medium|high>."])
 end
 
--- /wuber why: each surface a rule can hide says (Mod.Why-style, no arguments) nil or one line naming
+-- /soulcab why: each surface a rule can hide says (Mod.Why-style, no arguments) nil or one line naming
 -- the first rule that hides it; looked up at run time, a missing module or function is skipped, one
 -- that throws is skipped and the rest still print.
 local WHY = {
@@ -407,7 +407,7 @@ local function status()
 	local n = W.net
 	local msgs = W.Lf("Messages: %s sent, %s heard, %s failed, %s waiting.", n.sent, n.heard, n.failed, W.QueueLength())
 	-- (2.9.0) the Request button's secure overlay: ready, or what keeps it off the button (UI.Secure). On the Messages line, so
-	-- /wuber status prints no more lines than 1.0 did (tests/round2.lua)
+	-- /soulcab status prints no more lines than 1.0 did (tests/round2.lua)
 	local U = W.UI
 	if type(U) == "table" and type(U.RequestButtonLine) == "function" then
 		local ok, line = pcall(U.RequestButtonLine)
@@ -416,7 +416,7 @@ local function status()
 	say(msgs)
 end
 
--- /wuber mem: Wuber's own memory usage from the game client.
+-- /soulcab mem: Wuber's own memory usage from the game client.
 local function mem()
 	local update = _G["UpdateAddOnMemoryUsage"]
 	local get = _G["GetAddOnMemoryUsage"]
@@ -439,7 +439,7 @@ local function mem()
 end
 
 ---------------------------------------------------------------------------
--- /wuber test: what this client supports, each call under pcall
+-- /soulcab test: what this client supports, each call under pcall
 ---------------------------------------------------------------------------
 
 local MEDIA = { "icon", "arc", "back", "badge", "check", "circle", "close", "crest", "fade", "glow", "gradient",
@@ -719,7 +719,7 @@ function W.SelfTest()
 	return out
 end
 
--- /wuber test: one line, or the names of what failed.
+-- /soulcab test: one line, or the names of what failed.
 local function selfTest()
 	local list = W.SelfTest()
 	local failed = {}
@@ -735,7 +735,7 @@ end
 
 ---------------------------------------------------------------------------
 
--- "/wuber <place>" (and "/ride <place>"): the place's page, for this character's side. A zone opens the "Where to?"
+-- "/soulcab <place>" (and "/ride <place>"): the place's page, for this character's side. A zone opens the "Where to?"
 -- list of the drivers going anywhere in it. A line that names no place, or two equally, opens "Where to?" with the
 -- words in the box. It only opens pages: a request always needs the player's own click.
 local function goTo(line)
@@ -826,7 +826,7 @@ local function run(msg)
 	elseif cmd == "language" and type(W.Locale) == "table" and type(W.Locale.Command) == "function" then
 		W.Safe("language", W.Locale.Command, rest)
 	elseif cmd == "eats" and type(W.Eats) == "table" and type(W.Eats.Command) == "function" then
-		W.Safe("eats", W.Eats.Command, rest) -- (2.6.0) /wuber eats on | off: Wuber Eats' saved switch (Eats/Switch.lua)
+		W.Safe("eats", W.Eats.Command, rest) -- (2.6.0) /soulcab eats on | off: Wuber Eats' saved switch (Eats/Switch.lua)
 	elseif cmd == "feature" and type(W.FeatureCommand) == "function" and W.FeatureCommand(rest) then
 		return -- (a word that names no feature goes on as a place, below)
 	elseif cmd == "xmas" then
@@ -852,7 +852,7 @@ local DRIVE_PARTS = {
 }
 -- Rider-side parts that load late: a table of that name under W.UI (UI.Bug, UI.Fold, UI.Share, UI.Bird, UI.Tips).
 local UI_PARTS = { "Bug", "Fold", "Share" }
-local MOD_PARTS = { { "UI.Bird", "Show" }, { "UI.Tips", "ShowNow" }, { "UI.Rider.ScrollHop", "HomeSlot" }, { "Net.ChannelSlots", "tick" }, { "Net.ChannelScale", "hold" }, { "UI.StreamMark", "Show" }, { "UI.Driver.Reach", "DrawReach" }, { "Net.Vig", "tick" }, { "Net.ChannelSpread", "tick" }, { "UI.Driver.FindClickers", "Offer" }, { "UI.Driver.ICanClick", "Offer" } } -- modules without a UI.* table: a function on the module
+local MOD_PARTS = { { "UI.Bird", "Show" }, { "UI.Tips", "ShowNow" }, { "UI.Rider.ScrollHop", "HomeSlot" }, { "Net.ChannelSlots", "tick" }, { "Net.ChannelScale", "hold" }, { "UI.StreamMark", "Show" }, { "UI.Driver.Reach", "DrawReach" }, { "Net.Vig", "fit" }, { "Net.ChannelSpread", "tick" }, { "UI.Driver.FindClickers", "Offer" }, { "UI.Driver.ICanClick", "Offer" } } -- modules without a UI.* table: a function on the module
 -- (3.0.0) An update that brings only new pictures: after a /reload the game does not know them, and says so: a texture that was given
 -- such a file has no file number, one with a file the game knows has (seen in game 27 Dec 2026, docs/RELOAD-PROOF.md; SetTexture answers
 -- true for both). NEWEST_PICTURE: the picture that came last, one name is enough. A release with a new picture names it here. Only a clear
@@ -996,7 +996,6 @@ local noSlash = W.GamepadUI()
 if not noSlash then
 	SLASH_WUBER1 = "/soulcab"
 	SLASH_WUBER2 = "/ride"
-	SLASH_WUBER3 = "/wuber" -- (what players of the original know; both addons never run at once: Core.StandAside)
 end
 
 -- The game's Key Bindings list (Soulcab/Bindings.xml, which the game loads by itself): the heading and the two names.

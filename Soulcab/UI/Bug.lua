@@ -14,8 +14,8 @@
 --
 -- UI.Bug.Report() -> the whole text (UI.BugText). UI.Bug.frame: the sheet (f.step1, f.tick, f.step2, f.copy: T.Field, f.close: the x; f.holder:
 -- the frame WuberBug it sits in); UI.Bug.feedbackFrame: that of Send feedback (f.note, f.send, f.status; WuberFeedback); UI.Bug.claimFrame: the claim (as the report, and f.main; WuberClaim). Each is built on its first open.
--- (3.0.0) What they say: Mod.Data (tests/v3_commands); what they do: Mod.Acts; both are drawn by one paint. The older reports (/wuber improve,
--- /wuber netreport) are this same one: their names stay for whoever calls them.
+-- (3.0.0) What they say: Mod.Data (tests/v3_commands); what they do: Mod.Acts; both are drawn by one paint. The older reports (/soulcab improve,
+-- /soulcab netreport) are this same one: their names stay for whoever calls them.
 
 local _, W = ... if W.OFF then return end
 local Mod = W.Module("UI.Bug", { "UI.Kit" })

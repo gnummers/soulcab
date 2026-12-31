@@ -703,7 +703,7 @@ function Eats.OpenOrder(kinds)
 	return true
 end
 
--- (2.8.3) whether one of the copy sheets (the bug report, /wuber improve, /wuber netreport, Send feedback) covers the window:
+-- (2.8.3) whether one of the copy sheets (the bug report, /soulcab improve, /soulcab netreport, Send feedback) covers the window:
 -- those open the window themselves, and that is not the player opening Wuber Eats
 local SHEETS = { "Shown", "ImproveShown", "NetReportShown", "FeedbackShown" }
 local function sheetUp()

@@ -1,7 +1,7 @@
 -- Module: UI.Rider.Home
 -- Purpose: Ride home, the first page every player sees: the drivers, and what helps while nobody drives. Mod.Data says what is shown,
 --   Mod.Acts what a click does, the rest only draws.
--- API: Mod.Data, Mod.Acts, UI.RaidHere, Mod.buildHome, Mod.homeFrame, Mod.foldLayout, Mod.WhyUsual, Mod.WhyBounty (/wuber why),
+-- API: Mod.Data, Mod.Acts, UI.RaidHere, Mod.buildHome, Mod.homeFrame, Mod.foldLayout, Mod.WhyUsual, Mod.WhyBounty (/soulcab why),
 --   Mod.usualHours, Mod.usualPlace, Mod.lastSeenDriver, Mod.defaultWatchPlace, Mod.HORDE_CAPITALS, Mod.ALLIANCE_CAPITALS
 -- Internals: headInto, rideInto, raidInto, usualInto, missedUsual, groupInto, emptyInto, moreInto, orderInto; buildTitle, OWN, buildEmpty,
 --   buildMore, soften, placePortal, showWhere, followScroll, draw; host, stand
@@ -1521,7 +1521,7 @@ end
 function Mod.pickWhereTiles(all) return ConfirmMod.pickWhereTiles(all) end
 Mod.defaultWatchPlace = defaultWatchPlace
 
--- (REC-01) /wuber why, read only: why "Your usual" (the card, s.update) is not on Home, or nil when it
+-- (REC-01) /soulcab why, read only: why "Your usual" (the card, s.update) is not on Home, or nil when it
 -- shows; the first rule in s.update's order.
 function Mod.WhyUsual()
 	if ui.filter then return W.L["Your usual: hidden while you search."] end
@@ -1584,7 +1584,7 @@ local function bountyMiss(place, all)
 	end
 	return BOUNTY_WHY.place
 end
--- (REC-01) /wuber why, read only: why no bounty is offered on Home (the empty state's bounty card for a
+-- (REC-01) /soulcab why, read only: why no bounty is offered on Home (the empty state's bounty card for a
 -- searched place, or its "Pin a bounty for" pill for the usual place), in s.update's order; for an open
 -- driver, the console's "Show what riders want" switch first. nil when an offer shows or none is due.
 function Mod.WhyBounty()

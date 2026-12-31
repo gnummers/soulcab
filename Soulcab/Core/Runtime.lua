@@ -40,7 +40,7 @@ function W.LogPlace() return nil end
 function W.LogRefused() end
 
 local seenErrors, errorCount = {}, 0
--- (2.3.2, R3) the last 10 errors, for /wuber bug (UI.Bug): { at, where, text, n }, oldest
+-- (2.3.2, R3) the last 10 errors, for /soulcab bug (UI.Bug): { at, where, text, n }, oldest
 -- first; the same error again only counts (n) and moves its time. Session only, never sent.
 W.errorLog = W.errorLog or {}
 local function remember(log, cap, same, entry)
@@ -175,7 +175,7 @@ end)
 -- Names in use (see SPEC.md): "DRIVERS" (the driver list changed), "RIDE" (the buyer's
 -- ride changed state), "REQUESTS" (a driver's incoming requests changed), "SETTINGS".
 local listeners = {}
--- (2.3.2, R3) the last 20 internal messages, by name only (never their values), for /wuber bug:
+-- (2.3.2, R3) the last 20 internal messages, by name only (never their values), for /soulcab bug:
 -- W.eventLog { at, name, n }, oldest first; a run of the same name only counts (n).
 W.eventLog = W.eventLog or {}
 local function sameEvent(a, b) return a.name == b.name end
@@ -849,7 +849,7 @@ function W.IsProven(cap)
 	return type(p) == "table" and p[cap] == true
 end
 
--- "Retry blocked actions" (Settings; /wuber drive retry): forgets this build's
+-- "Retry blocked actions" (Settings; /soulcab drive retry): forgets this build's
 -- refusals, so every capability is tried once more.
 function W.RetryBlocked()
 	local db = W.db or W.InitDB()

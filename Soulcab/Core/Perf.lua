@@ -1,5 +1,5 @@
 -- Module: Core.Perf
--- Purpose: Off-by-default handler-timing probe (/wuber perf on|off|report) using debugprofilestop.
+-- Purpose: Off-by-default handler-timing probe (/soulcab perf on|off|report) using debugprofilestop.
 --   Switches itself off after 10 minutes; never saved as on across a reload.
 -- API: W.Perf
 -- Internals: (none)

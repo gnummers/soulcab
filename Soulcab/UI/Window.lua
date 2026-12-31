@@ -2133,7 +2133,7 @@ function UI.Show(screen, arg, passive)
 	if UI.NeedsRestart(true) then return false end
 	screen = S(screen) or "home"
 	local shut = not UI.IsShown() -- (design 2, N) a window that was shut opens on the settled page: nothing slides
-	-- Settings ("/wuber help", "/wuber settings")
+	-- Settings ("/soulcab help", "/soulcab settings")
 	local low = screen:lower()
 	if low == "settings" or low == "options" or low == "help" then
 		UI.Toggle(true)

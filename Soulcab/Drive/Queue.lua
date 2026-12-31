@@ -3262,7 +3262,7 @@ function DR.PlaceStale(c, served)
 	return true
 end
 
--- A Warlock who typed a place (Settings, /wuber drive dest) and stood there,
+-- A Warlock who typed a place (Settings, /soulcab drive dest) and stood there,
 -- then left it (a hearth, a flight): they summon where they stand now, not to the typed place, and
 -- the console says so. Not with several stations or another chosen summoner (the place is theirs).
 local follow = { at = nil }

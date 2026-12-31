@@ -6,7 +6,7 @@ local ANITA, TESTCHAR, BOB = T.ANITA, T.TESTCHAR, T.BOB
 
 test("net.portal: contract (registered, deps, header, public names); idle with no ride", function()
 	local W, w, r, Mod = T.contract("Net.Portal", "tests/net/portal_test.lua", {
-		["W.FounderSummon"] = "function",
+		["W.GoldSummon"] = "function",
 		["W.Passphrase"] = "function",
 		["W.SendRitual"] = "function",
 		["W.PASS_WORDS"] = "table",
@@ -16,8 +16,8 @@ test("net.portal: contract (registered, deps, header, public names); idle with n
 	local sent = #w.addonLog
 	eq(W.SendRitual("rIdAbc", "Wuber TestCharacter", "c", 0, 2, "Anita Lift", 0), false, "no 2.3.0 R from them: nothing sent")
 	eq(#w.addonLog, sent, "no addon message")
-	eq(W.FounderSummon(nil), false, "no ride: violet")
-	eq(W.FounderSummon({ driverKey = "anita lift" }), false, "not in my group: violet")
+	eq(W.GoldSummon(nil), false, "no ride: violet")
+	eq(W.GoldSummon({ driverKey = "anita lift" }), false, "not in my group: violet")
 	eq(W.ride, nil, "no ride")
 	T.clean(w)
 end)
@@ -178,7 +178,7 @@ test("net.portal: passphrase: the spec's hash; the same words both sides for 100
 	-- spelling of one player (a realm, a hyphen, capitals) gives the same words
 	local mine = r.W.Passphrase("AbCdEf", r.W.myKey)
 	eq(r.W.myKey, "wuber testcharacter", "the rider's key")
-	for _, who in ipairs({ "Wuber TestCharacter", "Soulcab-TestCharacter", "WUBER TESTCHARACTER", "Wuber TestCharacter-CAMWOW EU4 Realm 5", r.W.Key("Wuber TestCharacter") }) do
+	for _, who in ipairs({ "Wuber TestCharacter", "Wuber-TestCharacter", "WUBER TESTCHARACTER", "Wuber TestCharacter-CAMWOW EU4 Realm 5", r.W.Key("Wuber TestCharacter") }) do
 		eq(d.W.Passphrase("AbCdEf", d.W.Key(who)), mine, "driver side, " .. who)
 		eq(d.W.Passphrase("AbCdEf", who), mine, "driver side (a name), " .. who)
 	end

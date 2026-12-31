@@ -395,8 +395,8 @@ local function ridersAndNotes()
 		rows[1] = item("riderNote", "driverNote", LW.noteName, LW.noteDesc, LW.noteTip, { max = DL.NOTE_MAX or 32, hint = LW.notePlaceholder, seen = LW.noteSeen, warn = warn })
 		rows[2] = { id = "seen", kind = "text", title = LW.seenName, sub = LW.seenShort, tip = LW.seenText }
 	end
-	rows[#rows + 1] = switch("starter", W.L["List me in Soulcab's starter list"], W.L["Your name ships in the next Soulcab release so new riders can find you."],
-		W.L["On: your character's name may be written into the next Soulcab release, as a driver new riders can ask. Off: it is left out of the next release; a release already out keeps it until the one after. New Soulcab users start with a short list of drivers to ask. On: you can be on it (only your name; riders still see you only when you answer them yourself). Off: you are never put on it. Off also keeps you out of riders' \"Seen in the last 48 hours\" counts."])
+	rows[#rows + 1] = switch("starter", W.L["Let others pass on my name"], W.L["Riders who have not met you yet can hear of you from other Soulcab users."],
+		W.L["On: Soulcab users who heard you in the last 24 hours may pass your name on, so riders who have not met you can ask whether you are open (they see you only when you answer yourself). Off: your name is not passed on for longer than 30 minutes after you were last heard. Off also keeps you out of riders' \"Seen in the last 48 hours\" counts."])
 	-- (Group Finder, B1) no row while W.GroupFinder.ENABLED is off; its words are drafts kept in W.GroupFinder.DRAFT_WORDS
 	local gw = type(W.GroupFinder) == "table" and W.GroupFinder.ENABLED == true and W.GroupFinder.DRAFT_WORDS
 	if type(gw) == "table" then rows[#rows + 1] = switch("groupFinder", gw.settingName, gw.settingHint, gw.settingHint) end
@@ -615,7 +615,7 @@ local SAVE = {
 		if not on or type(d.SetAutoPublic) ~= "function" then return setOpt("autoPublic", on) end
 		local res = call(d.SetAutoPublic, true, function() UI.UpdateSettings() end)
 		if res == "asked" then return false, "asked" end -- (the switch stands at off until the answer is Yes)
-		-- (review #6) no popup to ask with: say so, as /wuber drive market does
+		-- (review #6) no popup to ask with: say so, as /soulcab drive market does
 		if res == nil then return false, "noask", W.L["Invite public chat riders: off (the warning can't be shown right now)."] end
 	end,
 	["drive.autoReply"] = function(on)

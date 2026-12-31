@@ -303,7 +303,7 @@ function W.ChannelLog(kind, text)
 	while #log > K.LOG_MAX do table.remove(log, 1) end
 end
 
--- The log as text for /wuber netreport (nil when it is off or empty).
+-- The log as text for /soulcab netreport (nil when it is off or empty).
 function W.ChannelLogText()
 	local log = W.channelLog
 	if W.ChannelLogOn ~= true or type(log) ~= "table" or #log == 0 then return nil end

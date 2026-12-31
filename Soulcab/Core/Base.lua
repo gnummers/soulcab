@@ -880,7 +880,7 @@ W.BALLER_SHADES_TEX = "Interface\\AddOns\\Soulcab\\Media\\fx\\baller_shades"
 W.XMAS_HAT_TEX = "Interface\\AddOns\\Soulcab\\Media\\fx\\xmas_hat"
 
 -- 2.9.0 Christmas hat: server time decides 24 & 25 Dec (falls back to local date if server time is missing),
--- repeats every year, turns off on 26 Dec. Session-only preview override via /wuber xmas.
+-- repeats every year, turns off on 26 Dec. Session-only preview override via /soulcab xmas.
 local xmasPreview = false
 local xmasCache = {}
 local function xmasDate()

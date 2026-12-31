@@ -793,7 +793,7 @@ end
 --   one            true: one portal at a time until the next login or /reload
 --   misses         casts refused in a row while another portal was up
 --   closed         my last portal whose end was seen (castUnder)
---   watch          summons whose box is looked for, for the counts of /wuber debug (DR.PortalFacts; no names are saved)
+--   watch          summons whose box is looked for, for the counts of /soulcab debug (DR.PortalFacts; no names are saved)
 local two = { up = {}, starting = {}, misses = 0, watch = {}, lost = {} }
 local CUT, STARTING = 1.5, 6
 
@@ -948,7 +948,7 @@ end
 -- Why this Warlock clicks the portal of `caster` (a crew key) instead of taking the next rider. What the driver can change
 -- first comes first. Returns an id (its words: DR.PortalWhyLine), the crew leader's key for "old", and how many crew
 -- clickers are counted here (always). "old", "leader" and "unheard" (a crew leader with an older Wuber: DR.TakesNext) and
--- "turn" have no words on the button, only in /wuber debug: nobody can change them here.
+-- "turn" have no words on the button, only in /soulcab debug: nobody can change them here.
 local WHY_VERSION = "2.7.5" -- the first Wuber that tells its crew about the next rider (CFG field 15)
 function DR.PortalWhy(caster)
 	local n = DR.PortalClickers(W.myKey, true, caster)
@@ -2056,7 +2056,7 @@ local function watchSummons(t)
 	end
 end
 
--- /wuber debug: the crew clickers counted here, and why this Warlock would click the other one's portal and not be offered the
+-- /soulcab debug: the crew clickers counted here, and why this Warlock would click the other one's portal and not be offered the
 -- next rider (the button's own reason; with no portal up, as if the other Warlock's were).
 -- (people paste it: no name in it)
 local WHY_DEBUG = { leader = "the crew leader has an older Soulcab that takes one rider after the other", unheard = "the crew leader's settings were not heard yet",
@@ -2081,7 +2081,7 @@ local function whyLine()
 	return ("Crew clickers counted here: %d. Why click and not the next rider: %s."):format(n, why)
 end
 
--- /wuber debug: what the game did with two portals and with a cast right after the last one. Counts only, on this PC only.
+-- /soulcab debug: what the game did with two portals and with a cast right after the last one. Counts only, on this PC only.
 function DR.PortalFactLines()
 	local f = DR.PortalFacts()
 	local function n(k) return num(f[k]) or 0 end
