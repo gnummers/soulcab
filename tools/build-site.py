@@ -702,8 +702,12 @@ def main(argv):
         cfg["base_url"] = argv[argv.index("--base-url") + 1]
     if not cfg["base_url"].endswith("/"):
         cfg["base_url"] += "/"
-    m = re.search(r"^## Version:\s*(\S+)", read(os.path.join(ROOT, "Wuber", "Wuber.toc")), re.M)
-    cfg["version"] = m.group(1) if m else "?"
+    toc = os.path.join(ROOT, "Wuber", "Wuber.toc")
+    if os.path.exists(toc):
+        m = re.search(r"^## Version:\s*(\S+)", read(toc), re.M)
+        cfg["version"] = m.group(1) if m else "?"
+    else:   # the addon folder is Soulcab/ now, with its own version; this site describes Wuber, whose last release was 4.2.0
+        cfg["version"] = "4.2.0"
     if "--offline" in argv:
         cfg["downloads_count"] = f"{int(cfg.get('downloads_fallback') or 0):,}"
     else:
