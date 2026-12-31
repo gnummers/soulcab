@@ -73,6 +73,19 @@ class Jobs(unittest.TestCase):
             env = C.test_env(self.plan(), "lua5.1")
             self.assertEqual({env[k] for k in ("TMPDIR", "TEMP", "TMP")}, {there})
 
+    def test_a_temp_folder_that_tar_would_misread_is_refused(self):
+        with mock.patch.object(C, "WINDOWS", True), mock.patch.object(C.os.path, "abspath", lambda p: p), \
+                mock.patch.dict(os.environ), mock.patch.object(C.os, "makedirs"), mock.patch.object(tempfile, "tempdir", None):
+            for name, ok in (("temp", False), ("7", False), ("Temp", True), ("scratch", True), ("wuber-ci", True)):
+                path = "X:" + chr(92) + name
+                if ok:
+                    C.use_temp(path)
+                else:
+                    with self.assertRaises(C.Stop):
+                        C.use_temp(path)
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(os.path.basename(C.own_temp({}, os.path.join(d, "tree"))["TEMP"]), "scratch")
+
     def test_choose(self):
         jobs = C.suite_jobs(self.plan(), "bash") + C.layout_jobs(self.plan(), "lua")
         self.assertEqual([j.name for j in C.choose(jobs, "suite-7,layout-extra")], ["suite-7", "layout-extra"])

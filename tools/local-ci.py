@@ -160,6 +160,9 @@ def use_temp(folder):
     """WUBER_CI_TEMP: the worktrees and every temporary file of the tests go there (another drive, when the first one is full)."""
     if folder:
         folder = os.path.abspath(os.path.expanduser(folder))
+        if WINDOWS and re.search(r"\\[abfnrtv0-9]", folder):
+            raise Stop("WUBER_CI_TEMP: no folder in %s may start with a, b, f, n, r, t, v in lower case or with a digit: Git Bash's tar "
+                       "reads a backslash and that letter as a special character, and tests fail" % folder)
         os.makedirs(folder, exist_ok=True)
         for name in ("TMPDIR", "TEMP", "TMP"):
             os.environ[name] = folder
@@ -535,7 +538,7 @@ def remove_folder(folder):
 
 def own_temp(env, tree):
     """The tests get a temp folder beside the worktree, so what they leave there goes when the worktree goes."""
-    folder = os.path.join(os.path.dirname(tree), "t")
+    folder = os.path.join(os.path.dirname(tree), "scratch")  # (a name that use_temp would take)
     os.makedirs(folder, exist_ok=True)
     return dict(env, TMPDIR=folder, TEMP=folder, TMP=folder)
 
