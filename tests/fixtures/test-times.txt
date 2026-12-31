@@ -279,7 +279,7 @@
 2.170	drive: Soulcab: a request at a price riders were not shown is declined 'price'; one shown in the last 150 s is honoured
 0.236	drive: Soulcab: another destination is declined 'closed'; a crew mate's request is a crew ride at no fare (2.7.0)
 0.239	drive: Soulcab: not grouped, only the captain's window beacons
-0.139	drive: Soulcab: a fare under 1g clamps to 1g and says so
+0.139	drive: Soulcab: a fare under 1g stays as typed, and the beacon shows it
 0.528	drive: Soulcab: Accept carries the price charged (after a cut, or an older one honoured)
 0.334	drive: Soulcab: a rider put back in the queue keeps their ride for 10 minutes; its steps still go out
 0.503	drive: Soulcab: riders waiting are told their place and the wait, by one window, as it changes

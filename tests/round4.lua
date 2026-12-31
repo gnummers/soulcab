@@ -2044,18 +2044,18 @@ test("drive: Soulcab: not grouped, only the captain's window beacons", function(
 	clean(w)
 end)
 
--- SPEC3 decision 8: the fare floor is 1g for all driving; the price clamps and says so
-test("drive: Soulcab: a fare under 1g clamps to 1g and says so", function()
+-- (Soulcab 1.0.0) No fare floor: the price stays as typed
+test("drive: Soulcab: a fare under 1g stays as typed, and the beacon shows it", function()
 	local w, ana = team()
 	local price, clamped = DRof(ana).SetPrice(9000)
-	eq(price, 10000)
-	eq(ana.W.Char().price, 10000, "clamped to 1g")
-	eq(clamped, true, "and says so (the sheet's note)")
-	slash(ana, "price 90s")
+	eq(price, 9000)
+	eq(ana.W.Char().price, 9000, "as set")
+	eq(clamped, false, "nothing raised")
+	slash(ana, "price 80s")
 	w:advance(2)
-	eq(ana.W.Char().price, 10000)
+	eq(ana.W.Char().price, 8000)
 	w:advance(2)
-	eq(DRof(ana).NetBeacon() and DRof(ana).NetBeacon().price, 10000, "the beacon shows 1g")
+	eq(DRof(ana).NetBeacon() and DRof(ana).NetBeacon().price, 8000, "the beacon shows 80s")
 	clean(w)
 end)
 
