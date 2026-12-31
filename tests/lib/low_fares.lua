@@ -821,7 +821,7 @@ vig seen: nobody is asked for a proof during a ride of mine, nor with the window
 vig seen: questions for proofs take no room of the others: the minute's list is untouched, and places in the outbox stay free
 vig_first: a claim without a proof is listed by its price, not first
 weak guess 296: a wrong pick put right: every driver is heard again at once, and what was saved counts
-weak guess 296: the answer counts at once: VIG gold, the channel's memory, the Helper's list, the drivers listed
+weak guess 296: the answer counts at once: the channel's memory, the Helper's list, the drivers listed
 weak guess 296: two wrong picks put right: every driver is heard again at once, and what was saved counts
 weak guess 296: with only the Helper's one list to go by the question is asked, also with drivers listed
 where to drive now: a driver heard open or busy there, or going open myself, takes it away

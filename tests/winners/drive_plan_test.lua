@@ -472,7 +472,7 @@ test("breakit Drive.Plan: the trade hint tells the driver to accept the rider's 
 	c.state, c.gone = "arrived", true
 	DR.trade = { key = key, name = T.TESTCHAR, giving = true, mine = 0, money = 0, due = 5000, ready = false }
 	DR.Button.Refresh()
-	ok(#d:findText("Soulcab is trading", nil, true) > 0, "the button names the rider who is trading")
+	ok(#d:findText("Wuber is trading", nil, true) > 0, "the button names the rider who is trading")
 	ok(#d:findText("you put something in - accept by hand", nil, true) > 0, "and says the driver must accept by hand")
 	T.clean(w)
 end)

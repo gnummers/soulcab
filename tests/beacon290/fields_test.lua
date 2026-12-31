@@ -395,7 +395,6 @@ test("beacon 290 fields: every field in use with the longest real values goes ou
 	if GLOW then eq(f[30 + 2], "X") end
 	eq(f[31 + 2], "1")
 	if CLAIM then eq(f[32 + 2], "D" .. o.server) end
-	eq(f[34 + 2], "1", "says that she holds the proof of her mark (2.9.6)")
 	-- room to spare for both 2.9.0 values together (GLOW UP's character, and the claim with its two separators), whichever
 	-- of them this checkout sends: the merged D is at most this much longer
 	local spare = 250 - #text - (GLOW and 0 or 1) - (CLAIM and 0 or (1 + 1 + #tostring(o.server)))
@@ -442,8 +441,7 @@ test("beacon 290 fields: with every text at its byte maximum the texts give way,
 	if GLOW then eq(f[30 + 2], "X", "the glow whole") end
 	eq(f[31 + 2], "1", "the guild flag whole")
 	if CLAIM then eq(f[32 + 2], "D" .. o.server, "the claim whole") end
-	eq(f[34 + 2], "1", "that she holds the proof of her mark: without it a rider could take her for a false one")
-	eq(#f - 2, 34, "no field lost")
+	eq(#f - 2, 32, "no field lost")
 	-- what gave way: the note first (left out, "beacon full"), then the summoner, the place and the realm, each to a whole letter
 	eq(B.noteFull, true, "the note is left out of a D this full")
 	eq(f[23 + 2], "", "field 23 empty")

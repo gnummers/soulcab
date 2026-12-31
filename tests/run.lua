@@ -1135,10 +1135,10 @@ for _, mode in ipairs({ { "modern, key-down on", "modern", true }, { "modern, ke
 end
 
 -- () deleted, superseded by the 2.0 engine: "full ride (Driver.lua): accept, invite, summon, arrive, pay, rate"
---   covered by round4 "drive: Wuber: a request is invited and accepted once; each step goes to the rider once, from one window"
+--   covered by round4 "drive: Soulcab: a request is invited and accepted once; each step goes to the rider once, from one window"
 
 -- () deleted, superseded by the 2.0 engine: "decline: the rider is told and can try another driver"
---   covered by round4 "drive: Wuber: blocked is declined 'blocked'; closed and paused are declined 'closed'"
+--   covered by round4 "drive: Soulcab: blocked is declined 'blocked'; closed and paused are declined 'closed'"
 
 -- () deleted, superseded by the 2.0 engine: "driver's own mode: no answer in 30 s -> N busy"
 --   covered by round4 "scenario 9: an old (1.0) rider rides with a 2.0 crew; the away guard pauses an idle driver" (no ACCEPT_WINDOW with the engine)
@@ -2204,7 +2204,7 @@ end)
 --   covered by round4 "scenario 18: secret values on names, money, trade money, spell ids and senders: no errors"
 
 -- () deleted, superseded by the 2.0 engine: "two riders at once: the driver takes one, shows busy, the other is declined"
---   covered by round4 "drive: Wuber: the chat line first, then the request: still one rider; a second rider waits and is told"
+--   covered by round4 "drive: Soulcab: the chat line first, then the request: still one rider; a second rider waits and is told"
 
 ---------------------------------------------------------------------------
 -- Round two (tests/round2.lua): the same helpers, handed over in one table

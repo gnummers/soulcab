@@ -1,14 +1,14 @@
 ---
 name: Bug
-about: Something in Wuber does not work as it should
+about: Something in Soulcab does not work as it should
 labels: bug
 ---
 
-<!-- Paste the whole report text from the game here: in the game, type /wuber bug and press the main button to copy it. Add one line above it saying what happened, if you can. -->
+<!-- Paste the whole report text from the game here: in the game, type /soulcab bug and press the main button to copy it. Add one line above it saying what happened, if you can. -->
 
 **What happened (one line):**
 
-**Report text (paste from /wuber bug):**
+**Report text (paste from /soulcab bug):**
 
 ```
 (paste here)

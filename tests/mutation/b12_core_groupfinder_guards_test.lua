@@ -139,7 +139,7 @@ end)
 test("mutation b12 core gf: ListedZone uses leader's own zone among members and falls back to member 1", function()
 	local w, d, r = gfWorld(true)
 	local GF = r.W.GroupFinder
-	d:lfgPost("Soulcab summons to Ashenvale", 1001, "Ashenvale")
+	d:lfgPost("Wuber summons to Ashenvale", 1001, "Ashenvale")
 	local origInfo = r.env.C_LFGList.GetSearchResultInfo
 	r.env.C_LFGList.GetSearchResultInfo = function(id)
 		local info = origInfo(id)
@@ -169,7 +169,7 @@ end)
 test("mutation b12 core gf: rider's own listing in search results is ignored", function()
 	local w, _, r = gfWorld(true)
 	local GF = r.W.GroupFinder
-	r:lfgPost("Soulcab summons to Orgrimmar", 1001, "Orgrimmar")
+	r:lfgPost("Wuber summons to Orgrimmar", 1001, "Orgrimmar")
 	clicked(r, function() return GF.Search() end)
 	w:advance(1.5)
 	eq(GF.ExtraCount(), 0, "own listing is not counted in ExtraCount")
@@ -202,7 +202,7 @@ test("mutation b12 core gf: ExtraCount expires after 10 minutes", function()
 	local w, _, r = gfWorld(true)
 	local bob = T.rider(w, T.BOB)
 	T.settle(w)
-	bob:lfgPost("Soulcab summons to Duskwood", 1001, "Duskwood")
+	bob:lfgPost("Wuber summons to Duskwood", 1001, "Duskwood")
 	clicked(r, function() return r.W.GroupFinder.Search() end)
 	w:advance(1.5)
 	eq(r.W.GroupFinder.ExtraCount(), 1, "counted right after search")
@@ -216,7 +216,7 @@ test("mutation b12 core gf: StillListed uses W.Char().drive when W.Drive.IsOpen 
 	local w, d, _ = gfWorld(true)
 	d.W.db.groupFinder = true
 	local GF = d.W.GroupFinder
-	d:lfgPost("Soulcab summons to Ashenvale", 1001, "Ashenvale")
+	d:lfgPost("Wuber summons to Ashenvale", 1001, "Ashenvale")
 	local origDrive = d.W.Drive
 	d.W.Drive = nil
 	d.W.Char().drive = true

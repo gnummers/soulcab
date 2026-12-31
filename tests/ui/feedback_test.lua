@@ -93,7 +93,7 @@ test("ui.feedback: typing and pressing Send saves {id, at, ver, text}, shows sta
 	eq(keyCount(e), 4, "entry has only 4 fields (id, at, ver, text)")
 	ok(type(e.id) == "string" and e.id:match("^%d+%-%d%d%d%d%d%d$") ~= nil, "id is time()-sixdigits: " .. tostring(e.id))
 	eq(type(e.at), "number", "at is a number")
-	eq(e.ver, W.VERSION, "ver is W.VERSION")
+	eq(e.ver, W.SOULCAB_VERSION, "ver is W.SOULCAB_VERSION")
 	eq(e.text, "Add a sound when a driver is near.", "text is trimmed")
 	-- Bug report must not pick up saved feedback messages
 	local report = UI.Bug.Report("")
