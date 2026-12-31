@@ -581,36 +581,26 @@ end
 -- Sounds
 ---------------------------------------------------------------------------
 
--- What plays for each name: a file of Wuber's own (Media/sound, 3.0.0), or the number of a sound of the game's.
+-- What plays for each name: the number of a sound of the game's (the ones from before 3.0.0; no sound file is needed for them).
 -- request: a rider asks this driver; yes: the driver said yes; ready: the summon is up; coin/tip: a fare paid; click: a button; wrong:
 -- something did not work; meal: the food is on its way; served: it is here; baller: BALLER MODE; hour: WUBER HOUR begins; lead: somebody in
--- chat may want a ride; trade: the gold is in the trade window; milestone: a ride milestone. (GLOW UP's three: FX.Moments.)
--- Of the game's: open/close the bag sounds; found the ready check; alert (the driver's alerts) the raid warning; ping; invite: somebody
+-- chat may want a ride; trade: the gold is in the trade window; milestone: a ride milestone. (GLOW UP's three are files: FX.Moments.)
+-- open/close the bag sounds; found the ready check; alert (the driver's alerts) the raid warning; ping; invite: somebody
 -- joined the raid while driving; fare1..fare8: the rising run of fares.
-local OWN = "Interface\\AddOns\\Wuber\\Media\\sound\\"
 W.SOUND = {
-	request = OWN .. "ride_request.ogg", yes = OWN .. "driver_yes.ogg", ready = OWN .. "summon_ready.ogg", coin = OWN .. "paid.ogg", tip = OWN .. "paid.ogg",
-	click = OWN .. "tap.ogg", wrong = OWN .. "error.ogg", meal = OWN .. "food_on_way.ogg", served = OWN .. "food_arrived.ogg",
-	baller = OWN .. "baller_mode.ogg", hour = OWN .. "wuber_hour.ogg", lead = OWN .. "chat_lead.ogg", trade = OWN .. "payment_ready.ogg",
-	milestone = OWN .. "milestone.ogg",
+	request = 8960, yes = 8960, ready = 8959, coin = 120, tip = 888, click = 856, wrong = 847, meal = 8960, served = 8960,
+	baller = 888, hour = 8959, lead = 278769, trade = 39516, milestone = 888,
 	open = 850, close = 851, ping = 3175, found = 8960, alert = 8959,
 	invite = (rawget(_G, "SOUNDKIT") or {}).IG_PLAYER_INVITE or 880,
 	fare1 = 856, fare2 = 841, fare3 = 850, fare4 = 851, fare5 = 3175, fare6 = 5274, fare7 = 8960, fare8 = 8959,
 }
--- What plays instead when the game will not play the file (it only knows the files that were there when it started): the first that does
-W.SOUND_ELSE = { request = { 8960 }, yes = { 8960 }, ready = { 8959 }, coin = { 120 }, tip = { 888 }, click = { 856 }, meal = { 8960 }, served = { 8960 },
-	wrong = { 847 }, baller = { 888 }, hour = { 8959 }, lead = { 278769, 3175 }, trade = { 39516, 891 }, milestone = { 888 } }
+-- What plays instead when the game will not play that number: the first that does
+W.SOUND_ELSE = { lead = { 3175 }, trade = { 891 } }
 
--- true when the game plays it (a file's own channel is the one a number has: the effects)
+-- true when the game plays it
 local function playOne(id, master)
 	local ok, plays
-	if type(id) == "string" then
-		ok, plays = pcall(rawget(_G, "PlaySoundFile"), id, master and "Master" or "SFX")
-	elseif master then
-		ok, plays = pcall(PlaySound, id, "Master")
-	else
-		ok, plays = pcall(PlaySound, id)
-	end
+	if master then ok, plays = pcall(PlaySound, id, "Master") else ok, plays = pcall(PlaySound, id) end
 	return ok and plays and true or false
 end
 

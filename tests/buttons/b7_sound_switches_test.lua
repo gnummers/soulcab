@@ -78,7 +78,7 @@ test("sound switches: clicking Master channel switch toggles W.db.soundMaster an
 	local n0 = #c.sounds
 	W.Sound("click")
 	eq(#c.sounds, n0 + 1, "initial click sound played")
-	eq(c.soundChannels and c.soundChannels[n0 + 1], "SFX", "soundMaster off: the sound effects channel")
+	eq(c.soundChannels and c.soundChannels[n0 + 1], nil, "soundMaster off: no channel passed")
 
 	-- Click ON
 	c:scrollIntoView(ctl)
@@ -102,7 +102,7 @@ test("sound switches: clicking Master channel switch toggles W.db.soundMaster an
 	local n2 = #c.sounds
 	W.Sound("click")
 	eq(#c.sounds, n2 + 1, "click sound played with Master off again")
-	eq(c.soundChannels and c.soundChannels[n2 + 1], "SFX", "soundMaster off again: the sound effects channel")
+	eq(c.soundChannels and c.soundChannels[n2 + 1], nil, "soundMaster off again: no channel passed")
 	eq(#w.errors, 0, "no Lua errors")
 end)
 

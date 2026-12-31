@@ -20,7 +20,7 @@ Soulcab is a community fork of [Wuber](https://www.curseforge.com/wow/addons/wub
 - **Clearer destination:** the place you picked is the largest line on the summon button.
 - **Fair turns for groups:** drivers in the same group share one turn when fares are close.
 - **Quiet thank-yous:** turn off alerts for riders who only say thanks.
-- **New look and sounds:** the logo and all sixteen sound effects were made for Soulcab.
+- **New look, classic sounds:** the logo and art were made for Soulcab, and rides, coins and food use the game's own sounds again.
 - **Keeps your history:** Soulcab copies your Wuber rides, favourites and settings once, and leaves Wuber's own data alone.
 
 ## Works with Wuber
