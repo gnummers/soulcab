@@ -69,25 +69,25 @@ not the folder.
 
 | Folder | Modules | Lines |
 |---|---|---|
-| `Soulcab/Core/` | 16 | 9152 |
-| `Soulcab/Locales/` | 9 | 49001 |
-| `Soulcab/Net/` | 42 | 34326 |
+| `Soulcab/Core/` | 16 | 9193 |
+| `Soulcab/Locales/` | 9 | 49010 |
+| `Soulcab/Net/` | 42 | 34329 |
 | `Soulcab/Theme/` | 7 | 13236 |
 | `Soulcab/Theme/Skins/` | 10 | 1145 |
 | `Soulcab/FX/` | 4 | 7437 |
 | `Soulcab/FX/Living/` | 2 | 5600 |
 | `Soulcab/UI/` | 25 | 20436 |
-| `Soulcab/UI/Rider/` | 17 | 16429 |
+| `Soulcab/UI/Rider/` | 17 | 16417 |
 | `Soulcab/UI/Settings/` | 5 | 6916 |
 | `Soulcab/UI/Map/` | 4 | 3127 |
-| `Soulcab/Drive/` | 30 | 33367 |
+| `Soulcab/Drive/` | 30 | 33393 |
 | `Soulcab/UI/Driver/` | 19 | 22037 |
 | `Soulcab/Eats/` | 11 | 4957 |
 | `Soulcab/UI/Eats/` | 6 | 3408 |
 | `Soulcab/Stow/` | 6 | 1005 |
 | `Soulcab/UI/Stow/` | 3 | 1827 |
 | `Soulcab/Features/BagMarks/` | 2 | 78 |
-| total | 218 | 233484 |
+| total | 218 | 233551 |
 
 ### Features
 
@@ -100,7 +100,7 @@ at run time through `W.Mod` handles (they load after it). Events: `On X` = game 
 event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook slot in another module.
 
 #### 1. Core.Registry
-`Soulcab/Core/Registry.lua`, 286 lines. NEW. The module registry. Every other file starts with local Mod = W.Module("Area.Name", { "Dep.One", ... })
+`Soulcab/Core/Registry.lua`, 299 lines. NEW. The module registry. Every other file starts with local Mod = W.Module("Area.Name", { "Dep.One", ... })
 
 - API: W.Module, W.Mod, W.modules, W.CheckModules, W.Feature, W.features, W.FEATURE_PARTS, W.FeatureOn, W.FeatureShown, W.SetFeature, W.FeatureSetting, W.FeatureCards, W.FeatureCommand
 - Uses: (none); Later: Core.Runtime (W.OnLogin, W.Safe, W.Fire, W.Print), Core.Locale (Locale.Add), Net.Base (W.NetKind, netHandler), UI.Settings.Rows (UI.settings: is the page built?): only when a feature declares itself, starts or is switched
@@ -108,7 +108,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/core/registry_test.lua`; standalone: no
 
 #### 2. Locales.deDE
-`Soulcab/Locales/deDE.lua`, 5431 lines. the German (deDE) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/deDE.lua`, 5432 lines. the German (deDE) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.deDE
 - Uses: (none); Later: (none)
@@ -116,7 +116,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 3. Locales.esES
-`Soulcab/Locales/esES.lua`, 5430 lines. the Spanish (Spain) (esES) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/esES.lua`, 5431 lines. the Spanish (Spain) (esES) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.esES
 - Uses: (none); Later: (none)
@@ -124,7 +124,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 4. Locales.esMX
-`Soulcab/Locales/esMX.lua`, 5432 lines. the Spanish (Latin America) (esMX) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/esMX.lua`, 5433 lines. the Spanish (Latin America) (esMX) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.esMX
 - Uses: (none); Later: (none)
@@ -132,7 +132,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 5. Locales.frFR
-`Soulcab/Locales/frFR.lua`, 5430 lines. the French (frFR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/frFR.lua`, 5431 lines. the French (frFR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.frFR
 - Uses: (none); Later: (none)
@@ -140,7 +140,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 6. Locales.koKR
-`Soulcab/Locales/koKR.lua`, 5430 lines. the Korean (koKR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/koKR.lua`, 5431 lines. the Korean (koKR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.koKR
 - Uses: (none); Later: (none)
@@ -148,7 +148,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 7. Locales.ptBR
-`Soulcab/Locales/ptBR.lua`, 5438 lines. the Portuguese (Brazil) (ptBR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/ptBR.lua`, 5439 lines. the Portuguese (Brazil) (ptBR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.ptBR
 - Uses: (none); Later: (none)
@@ -156,7 +156,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 8. Locales.ruRU
-`Soulcab/Locales/ruRU.lua`, 5550 lines. the Russian (ruRU) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/ruRU.lua`, 5551 lines. the Russian (ruRU) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.ruRU
 - Uses: (none); Later: (none)
@@ -164,7 +164,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 9. Locales.zhCN
-`Soulcab/Locales/zhCN.lua`, 5430 lines. the Simplified Chinese (zhCN) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/zhCN.lua`, 5431 lines. the Simplified Chinese (zhCN) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.zhCN
 - Uses: (none); Later: (none)
@@ -172,7 +172,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 10. Locales.zhTW
-`Soulcab/Locales/zhTW.lua`, 5430 lines. the Traditional Chinese (zhTW) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/zhTW.lua`, 5431 lines. the Traditional Chinese (zhTW) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.zhTW
 - Uses: (none); Later: (none)
@@ -188,7 +188,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/locale/gate_test.lua`; standalone: yes
 
 #### 12. Core.StandAside
-`Soulcab/Core/StandAside.lua`, 145 lines. two addons that drive the same summons must never run at once. When the original Wuber runs too, Soulcab stays off (W.OFF, set by Core.Registry before anything else loads): this file alone works then. It copies the player's Wuber data into SoulcabDB, as long as Soulcab has never run by itself, and shows a card with one button that switches Wuber off. WuberDB is only read.
+`Soulcab/Core/StandAside.lua`, 159 lines. two addons that drive the same summons must never run at once. When the original Wuber runs too, Soulcab stays off (W.OFF, set by Core.Registry before anything else loads): this file alone works then. It copies the player's Wuber data into SoulcabDB, as long as Soulcab has never run by itself, and shows a card with one button that switches Wuber off. WuberDB is only read. The same card stands for the other addons made from Wuber (W.BESIDE, Core.Registry): it names the one that runs and switches off that one and no other. Their data is not copied.
 
 - API: W.OFF (set in Core/Registry.lua)
 - Uses: (none); Later: Core.Locale (W.L)
@@ -220,7 +220,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/core/stats_test.lua`; standalone: no
 
 #### 16. Core.Runtime
-`Soulcab/Core/Runtime.lua`, 1081 lines. Print/Error/Safe/Debug, timers, the event bus (W.On, W.Listen, W.Fire, W.OnLogin), names, money and text helpers, sounds, combat/group facts, the blocked-action guard, and start-up (ADDON_LOADED -> InitDB, PLAYER_LOGIN -> W.CheckModules, then the login functions).
+`Soulcab/Core/Runtime.lua`, 1095 lines. Print/Error/Safe/Debug, timers, the event bus (W.On, W.Listen, W.Fire, W.OnLogin), names, money and text helpers, sounds, combat/group facts, the blocked-action guard, and start-up (ADDON_LOADED -> InitDB, PLAYER_LOGIN -> W.CheckModules, then the login functions).
 
 - API: W.Print, W.Error, W.Safe, W.errorLog, W.eventLog, W.debugLog, W.Debug, W.After, W.Every, W.Now, W.frame, W.On, W.Listen, W.Fire, W.Sep, W.IsRealmTail, W.SplitName, W.Key, W.Tell, W.Short, W.Full, W.StreamOn, W.ShowName, W.ShowService, W.streamAlias, W.UnitName, W.Me, W.Int, W.Split, W.Money, W.MoneyIcons, W.CheapWords, W.ParseMoney, W.NoCodes, W.Clean, W.Ago, W.SOUND, W.SOUND_ELSE, W.Sound, W.QuietWhy, W.InBattleground, W.NewsHeldInside, W.InCombat, W.InGroup, W.AfterCombat, W.InInstance, W.Restricted, W.blocked, W.blockedAt, W.crumbs, W.Log (none until Core.Log is loaded), W.Crumb, W.Build, W.IsBlocked, W.IsProven, W.Try, W.RetryBlocked, W.OnLogin, W.GamepadUI
 - Uses: (none); Later: Core.Perf, Core.Log (W.Log, W.LogState, W.LogPlace, W.LogRefused)
@@ -436,7 +436,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/net/outreach_test.lua` (not written yet); standalone: no
 
 #### 43. Net.Heard
-`Soulcab/Net/Heard.lua`, 453 lines. Sellers heard in public chat (setting heardSellers, off by default): a short-lived list in memory for the rider's "Heard in chat" block. Not drivers: nothing here reaches W.drivers, a map, a count or a ride record.
+`Soulcab/Net/Heard.lua`, 456 lines. Sellers heard in public chat (setting heardSellers, on by default): a short-lived list in memory for the rider's "Heard in chat" block. Not drivers: nothing here reaches W.drivers, a map, a count or a ride record.
 
 - API: W.Heard (On, List, Line, Whisper, CapLeft, Whispered, WasWhispered, Hide, Clear, Card, SayThanks, CardDone, DropCard, THANKS), NETK.{HEARD_TTL, HEARD_MAX, HEARD_WHISPER_GAP, HEARD_WHISPER_CAP, HEARD_LINE_MAX, HEARD_READ_RATE, THANKS_TTL, THANKS_LAND, THANKS_MAX, HEARD_INVITE_FOR}
 - Uses: Net.Base, Net.Beacons, Net.Rides; Later: Drive.Careful (DR.SellerLine at run time, through W.Drive, with a nil check), Drive.Book (DR.HasWuber), Drive.Chat (DR.ChatMode, DR.ChatBox), the same way
@@ -876,7 +876,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/v3_drivers/data_test.lua`; standalone: no
 
 #### 98. UI.Rider.HeardRows
-`Soulcab/UI/Rider/HeardRows.lua`, 299 lines. The "Heard in chat" block on Home (setting heardSellers, off by default): sellers heard in public chat, one row each, under the drivers (or under the empty state's cards). They are not Wuber drivers: no card, no heart, no price type, no map, no count, no ride. Each row has a Whisper button; the real click is on UI.Secure's WuberHeardButton.
+`Soulcab/UI/Rider/HeardRows.lua`, 290 lines. The "Heard in chat" block on Home (setting heardSellers, on by default): sellers heard in public chat, one row each, under the drivers (or under the empty state's cards). They are not Wuber drivers: no card, no heart, no price type, no map, no count, no ride. Each row has a Whisper button; the real click is on UI.Secure's WuberHeardButton.
 
 - API: UI.HeardBlock (Layout, Target, Key, Tick, Scrolled)
 - Uses: UI.Kit; Later: Net.Heard (W.Heard.List, Whisper, CapLeft, Whispered, WasWhispered at run time)
@@ -900,7 +900,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/ui/rider/flightmap_test.lua`; standalone: no
 
 #### 101. UI.Rider.Home
-`Soulcab/UI/Rider/Home.lua`, 1629 lines. Ride home, the first page every player sees: the drivers, and what helps while nobody drives. Mod.Data says what is shown, Mod.Acts what a click does, the rest only draws.
+`Soulcab/UI/Rider/Home.lua`, 1626 lines. Ride home, the first page every player sees: the drivers, and what helps while nobody drives. Mod.Data says what is shown, Mod.Acts what a click does, the rest only draws.
 
 - API: Mod.Data, Mod.Acts, UI.RaidHere, Mod.buildHome, Mod.homeFrame, Mod.foldLayout, Mod.WhyUsual, Mod.WhyBounty (/soulcab why), Mod.usualHours, Mod.usualPlace, Mod.lastSeenDriver, Mod.defaultWatchPlace, Mod.HORDE_CAPITALS, Mod.ALLIANCE_CAPITALS
 - Uses: UI.Kit, UI.Rider.HomeMap, UI.Rider.Cards, UI.Rider.ListBar, Theme.Flow; Later: UI.Rider.Booking (the bell), UI.Rider.Confirm (the bounty, "Where to?", the raid's ask), UI.Rider.Trips (Scrolling: soft edges on glass), UI.Rider.WorldMap (the world beside the list), UI.Fold (the wide window), UI.Share ("Tell a Warlock"), UI.Secure (UI.Picked), UI.Eats.Handover (Live: an order on its way)
@@ -1188,7 +1188,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/drive/places_test.lua` (not written yet); standalone: no
 
 #### 137. Drive.Careful
-`Soulcab/Drive/Careful.lua`, 1394 lines. Strict auto-invite gate DR.Careful(text, channel, sender) and oops learning for whispers and public chat.
+`Soulcab/Drive/Careful.lua`, 1420 lines. Strict auto-invite gate DR.Careful(text, channel, sender) and oops learning for whispers and public chat.
 
 - API: W.Drive, DR.Careful, DR.CanOops, DR.Oops, DR.CanFalseLead, DR.MarkFalseLead, DR.FalseLead, DR.FalseLeadLog, DR.FalseLeadNames, DR.OopsPortal, DR.OopsForget, DR.OopsLog, DR.RecordUnsure, DR.UnsureLog, DR.ClearUnsure, DR.OfferedPrice, DR.AskAtFare (2.9.15), DR.PriceFor, DR.OfferBelowPrice, DR.LowestPrice, DR.SetLowestPrice, DR.OfferDeal, DR.OfferVerdict, DR.SellerLine, DR.WhisperAsks, DR.BareAsk, DR.PlaceIsChat, DR.OnlyTalk, DR.WantsNow (3.0.0), DR.OnlyThanks (3.0.4)
 - Uses: Drive.Places; Later: Drive.Queue, Drive.Log (DR.AskedFor, DR.Remove, DR.Changed, DR.CountWrong at run time), Drive.Chat (DR.Keyword), Drive.Team (DR.KnownFriend), Net.Beacons (W.InMyGuild)

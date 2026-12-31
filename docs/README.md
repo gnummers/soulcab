@@ -9,6 +9,8 @@
 | [../SECURITY.md](../SECURITY.md) | How to report a security problem |
 | [../CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | How we treat each other |
 | [PLAYER-GUIDE.md](PLAYER-GUIDE.md) | The player guide for Wuber 2.4.3: install, riding, driving, settings, commands, troubleshooting |
+| [COMPATIBILITY.md](COMPATIBILITY.md) | How Soulcab and the original Wuber work together, and what must stay as it is |
+| [OTHER-ADDONS.md](OTHER-ADDONS.md) | The other ride addons, which ones share the network, and a proposal for one pool |
 | [RUNNING-TESTS.md](RUNNING-TESTS.md) | How to run the checks |
 | [RELOAD-PROOF.md](RELOAD-PROOF.md) | What happens to a ride when a player updates and types `/reload`: what is proven, and what only the real game can show |
 | [RELEASING.md](RELEASING.md) | The release checklist: tag, zip, changelog, what is not shipped |
