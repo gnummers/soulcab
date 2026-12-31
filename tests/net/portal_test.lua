@@ -178,7 +178,7 @@ test("net.portal: passphrase: the spec's hash; the same words both sides for 100
 	-- spelling of one player (a realm, a hyphen, capitals) gives the same words
 	local mine = r.W.Passphrase("AbCdEf", r.W.myKey)
 	eq(r.W.myKey, "wuber testcharacter", "the rider's key")
-	for _, who in ipairs({ "Wuber TestCharacter", "Wuber-TestCharacter", "WUBER TESTCHARACTER", "Wuber TestCharacter-CAMWOW EU4 Realm 5", r.W.Key("Wuber TestCharacter") }) do
+	for _, who in ipairs({ "Wuber TestCharacter", "Soulcab-TestCharacter", "WUBER TESTCHARACTER", "Wuber TestCharacter-CAMWOW EU4 Realm 5", r.W.Key("Wuber TestCharacter") }) do
 		eq(d.W.Passphrase("AbCdEf", d.W.Key(who)), mine, "driver side, " .. who)
 		eq(d.W.Passphrase("AbCdEf", who), mine, "driver side (a name), " .. who)
 	end
@@ -313,7 +313,7 @@ test("net.portal: FounderSummon: the founder's own cast; a CONFIRM_SUMMON fills 
 	local r = T.rider(w)
 	eq(d.W.FounderSummon({ own = true }), true, "Anita's own screen")
 	eq(d.W.FounderSummon({ own = true, caster = BOB }), false, "someone else's cast on my screen")
-	eq(r.W.FounderSummon({ own = true }), false, "Wuber is no founder")
+	eq(r.W.FounderSummon({ own = true }), false, "Soulcab is no founder")
 	T.clean(w)
 	-- the game's own summoner, read at CONFIRM_SUMMON
 	local w2 = T.newWorld({ realm = T.H.FOUNDER_REALM })

@@ -132,7 +132,7 @@ test("LivingThemes.ThemePicker: builds live picker, controls particle intensity 
 	ok(type(TP) == "table", "UI.ThemePicker loaded")
 
 	-- Open the real Settings panel first so ThemePicker builds inside Settings > This window
-	r:slash("/wuber settings")
+	r:slash("/soulcab settings")
 	T.settle(w)
 
 	local h = TP.Sync and TP.Sync() or true
@@ -162,18 +162,18 @@ test("LivingThemes.ThemePicker: builds live picker, controls particle intensity 
 	eq(TP.IsTesting(), false, "StopTest stopped showcase")
 
 	-- Slash commands work end-to-end
-	r:slash("/wuber theme particles low")
-	eq(W.db.particleIntensity, "low", "/wuber theme particles low")
-	r:slash("/wuber theme particles high")
-	eq(W.db.particleIntensity, "high", "/wuber theme particles high")
-	r:slash("/wuber theme cb on")
-	eq(W.db.colorblind, true, "/wuber theme cb on")
-	r:slash("/wuber theme cb off")
-	eq(W.db.colorblind, false, "/wuber theme cb off")
-	r:slash("/wuber theme frost")
-	eq(W.Theme.activeTheme, "frost", "/wuber theme frost")
-	r:slash("/wuber theme test")
-	eq(TP.IsTesting(), true, "/wuber theme test starts showcase")
+	r:slash("/soulcab theme particles low")
+	eq(W.db.particleIntensity, "low", "/soulcab theme particles low")
+	r:slash("/soulcab theme particles high")
+	eq(W.db.particleIntensity, "high", "/soulcab theme particles high")
+	r:slash("/soulcab theme cb on")
+	eq(W.db.colorblind, true, "/soulcab theme cb on")
+	r:slash("/soulcab theme cb off")
+	eq(W.db.colorblind, false, "/soulcab theme cb off")
+	r:slash("/soulcab theme frost")
+	eq(W.Theme.activeTheme, "frost", "/soulcab theme frost")
+	r:slash("/soulcab theme test")
+	eq(TP.IsTesting(), true, "/soulcab theme test starts showcase")
 	TP.StopTest()
 
 	T.clean(w)
@@ -298,9 +298,9 @@ test("LivingThemes.Assets: default look untouched; all painted TGAs exist, power
 	local W, w = loadWorld()
 	local S = W.Theme.Skins
 	-- Default Wuber look must remain opt-in (not a living skin at fresh login)
-	eq(S.Active(), nil, "default Wuber theme is not a living skin on fresh login")
+	eq(S.Active(), nil, "default Soulcab theme is not a living skin on fresh login")
 
-	local mediaDir = T.dir .. "/../Wuber/Media/skins/"
+	local mediaDir = T.dir .. "/../Soulcab/Media/skins/"
 	local required = {
 		"coin_burst_sheet",
 		"ready_flash_sheet",
@@ -330,7 +330,7 @@ test("LivingThemes.Assets: default look untouched; all painted TGAs exist, power
 			end
 		end
 	end
-	-- Also include any other .tga files in Wuber/Media/skins/ in the 12 MB budget
+	-- Also include any other .tga files in Soulcab/Media/skins/ in the 12 MB budget
 	local extraFiles = {
 		"border_runner", "cta_border_sweep", "expanding_ring", "glow_halo",
 		"liquid_fill_body", "liquid_wave_mask", "mat_fel_flames", "mat_frost_corners",
@@ -351,7 +351,7 @@ test("LivingThemes.Assets: default look untouched; all painted TGAs exist, power
 	eq(#missing, 0, "missing painted TGAs: " .. table.concat(missing, ", "))
 	eq(#badDim, 0, "non-power-of-two TGAs: " .. table.concat(badDim, ", "))
 	local maxBytes = 12 * 1024 * 1024
-	ok(totalBytes < maxBytes, ("Wuber/Media/skins total %.2f MB >= 12 MB limit"):format(totalBytes / (1024 * 1024)))
+	ok(totalBytes < maxBytes, ("Soulcab/Media/skins total %.2f MB >= 12 MB limit"):format(totalBytes / (1024 * 1024)))
 	T.clean(w)
 end)
 

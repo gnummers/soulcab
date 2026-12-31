@@ -37,16 +37,16 @@ local function plain(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", "")
 local function client(w, name, class, loc, spot, coachNew)
 	-- (the layout check's game window: 1920x1080 at UI scale 1, 768 units high)
 	local opts = { spot = spot or "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI,
-		saved = { Wuber = { coach = not coachNew or nil } }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
+		saved = { Soulcab = { coach = not coachNew or nil } }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved.Wuber.languageTest = true
+		opts.saved.Soulcab.languageTest = true
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local c = w:addClient(name, opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), loc or "enUS", "the language Wuber shows")
+	eq(c.W.Locale.Code(), loc or "enUS", "the language Soulcab shows")
 	return c
 end
 
@@ -206,7 +206,7 @@ PROBES[#PROBES + 1] = { name = "bird Book", run = function(loc)
 	w:advance(10)
 	W.drivers = W.drivers or {}
 	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3,
-		service = "Wuber", heard = r.env.GetTime() }
+		service = "Soulcab", heard = r.env.GetTime() }
 	w:advance(5)
 	w:openTaxiMap(r, NODES)
 	w:advance(1)

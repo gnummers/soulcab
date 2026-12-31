@@ -10,7 +10,7 @@ local function wait(w, c, seconds)
 end
 local function player(seconds)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Soulcab = { coach = true } } })
 	wait(w, c, seconds or 15)
 	return w, c, c.W, c.W.UI
 end

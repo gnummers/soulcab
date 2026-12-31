@@ -123,7 +123,7 @@ test("first fare card: Tell the guild pill tooltip describes the first fare and 
 	local pill = pillOf(d):GetParent()
 	local firstTip = pill.wuberTip and pill.wuberTip.text or ""
 	ok(not firstTip:find("new title", 1, true), "first fare pill tooltip must not say new title (got: " .. firstTip .. ")")
-	ok(firstTip:find("first Wuber fare", 1, true) ~= nil, "first fare pill tooltip describes first Wuber fare (got: " .. firstTip .. ")")
+	ok(firstTip:find("first Soulcab fare", 1, true) ~= nil, "first fare pill tooltip describes first Soulcab fare (got: " .. firstTip .. ")")
 	local rankCard = cardOf(pill)
 	ok(rankCard ~= nil, "found rankCard")
 	rankCard:Close(true)

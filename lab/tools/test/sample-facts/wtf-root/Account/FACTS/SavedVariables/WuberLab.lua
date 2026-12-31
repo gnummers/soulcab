@@ -113,7 +113,7 @@ WuberLabDB = {
 					["count"] = 1,
 					["list"] = {
 						[1] = {
-							["addon"] = "Wuber",
+							["addon"] = "Soulcab",
 							["combat"] = false,
 							["event"] = "ADDON_ACTION_BLOCKED",
 							["func"] = "ShowUIPanel()",
@@ -121,7 +121,7 @@ WuberLabDB = {
 					},
 				},
 				["build"] = "1.60.1 (71037)",
-				["line"] = "blocked actions this session: 1 (last: BLOCKED Wuber ShowUIPanel())",
+				["line"] = "blocked actions this session: 1 (last: BLOCKED Soulcab ShowUIPanel())",
 				["t"] = 1794943028,
 			},
 		},
@@ -156,7 +156,7 @@ WuberLabDB = {
 		["L15"] = {
 			[1] = {
 				["a"] = {
-					["afterWuber"] = "Wuber's window not shown",
+					["afterWuber"] = "Soulcab's window not shown",
 					["bareBoxFont"] = {
 					},
 					["chat"] = {
@@ -201,7 +201,7 @@ WuberLabDB = {
 					["wuberRuleset"] = "EU-PvE",
 				},
 				["build"] = "1.60.1 (71037)",
-				["line"] = "realm CAMWOW EU5 Realm 5 PvE (CAMWOWEU5Realm5PvE, id no such call), region no such call, hardcore no such call, war mode no such call (wanted no such call), realm in the full name Forever; Wuber says EU-PvE, remembered EU-PvE",
+				["line"] = "realm CAMWOW EU5 Realm 5 PvE (CAMWOWEU5Realm5PvE, id no such call), region no such call, hardcore no such call, war mode no such call (wanted no such call), realm in the full name Forever; Soulcab says EU-PvE, remembered EU-PvE",
 				["t"] = 1794943006,
 			},
 		},
@@ -265,7 +265,7 @@ WuberLabDB = {
 					},
 				},
 				["build"] = "1.60.1 (71037)",
-				["line"] = "PLAYER_ENTERING_WORLD: chat lockdown false, not in an instance; Wuber sent 0, failed 0 in 6 s",
+				["line"] = "PLAYER_ENTERING_WORLD: chat lockdown false, not in an instance; Soulcab sent 0, failed 0 in 6 s",
 				["t"] = 1794943000,
 			},
 			[2] = {
@@ -286,7 +286,7 @@ WuberLabDB = {
 					},
 				},
 				["build"] = "1.60.1 (71037)",
-				["line"] = "ENCOUNTER_START: chat lockdown false, not in an instance; Wuber sent 0, failed 0 in 6 s",
+				["line"] = "ENCOUNTER_START: chat lockdown false, not in an instance; Soulcab sent 0, failed 0 in 6 s",
 				["t"] = 1794943028,
 			},
 		},
@@ -382,7 +382,7 @@ WuberLabDB = {
 						["IsSpellKnown"] = 0,
 					},
 					["id"] = 698,
-					["idFrom"] = "Wuber",
+					["idFrom"] = "Soulcab",
 					["noCall"] = {
 					},
 				},
@@ -406,7 +406,7 @@ WuberLabDB = {
 					["texts"] = 0,
 				},
 				["build"] = "1.60.1 (71037)",
-				["line"] = "0 texts on shown Wuber frames: 0 blank, 0 cut now, 0 cut a frame later (0 only later)",
+				["line"] = "0 texts on shown Soulcab frames: 0 blank, 0 cut now, 0 cut a frame later (0 only later)",
 				["t"] = 1794943028,
 			},
 		},
@@ -1744,7 +1744,7 @@ WuberLabDB = {
 					["wuberBlocked"] = false,
 				},
 				["build"] = "1.60.1 (71037)",
-				["line"] = "TradeFrameTradeButton: constraints no such call, ScriptedInput no such call, forbidden false, protected false, Wuber's recorded refusal false: the secure click would be unknown",
+				["line"] = "TradeFrameTradeButton: constraints no such call, ScriptedInput no such call, forbidden false, protected false, Soulcab's recorded refusal false: the secure click would be unknown",
 				["t"] = 1794943028,
 			},
 		},

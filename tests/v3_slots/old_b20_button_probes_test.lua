@@ -67,7 +67,7 @@ test("probes2 b20 HeardRows: Whisper button clicks through WuberHeardButton, sen
 	w:advance(2.5)
 
 	ok(hasText(c, "Heard in chat"), "Heard in chat heading is visible")
-	ok(hasText(c, "Not Wuber drivers. Wuber can't check what they wrote in public chat."), "non-driver warning is visible")
+	ok(hasText(c, "Not Soulcab drivers. Soulcab can't check what they wrote in public chat."), "non-driver warning is visible")
 	ok(hasText(c, "Cal Seller") and hasText(c, "Bea Seller"), "both sellers listed")
 
 	-- Most recently heard seller (Bea Seller) is row 1; Cal Seller is row 2
@@ -167,7 +167,7 @@ test("probes2 b20 Mini: Main window pill opens Drive tab, and refuses in combat 
 	w:advance(1.2)
 	W.UI.SyncSecure()
 	W.Driver.UpdateMini()
-	eq(W.UI.IsShown(), true, "clicking Main window opened Wuber window")
+	eq(W.UI.IsShown(), true, "clicking Main window opened Soulcab window")
 	eq(W.UI.state.tab, "Drive", "Main window opened Drive tab")
 	eq(#w.errors, ctx.errors0, "no Lua errors")
 end)

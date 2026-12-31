@@ -19,7 +19,7 @@ end
 local function setup(boxMode)
 	local w = T.newWorld()
 	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE",
-		saved = { Wuber = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }, { [BEA] = false }) } })
+		saved = { Soulcab = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }, { [BEA] = false }) } })
 	w:addBot(BEA, { spot = SPOT, class = "WARLOCK", shards = 10 })
 	w:addBot(PAT, { spot = SPOT, class = "PRIEST" })
 	w:group({ MIA, BEA, PAT })
@@ -52,7 +52,7 @@ test("r33 o4 AUD-101: control, whispers on (macro): the call line goes with Dan'
 	T.clean(w)
 end)
 
-test("r33 o4 AUD-101: whispers by chat box: Dan, summoned by a Warlock without Wuber, still gets his greeting", function()
+test("r33 o4 AUD-101: whispers by chat box: Dan, summoned by a Warlock without Soulcab, still gets his greeting", function()
 	local w, mia, DR = setup(true)
 	eq(DR.ChatMode(), "box")
 	local p = DR.Plan()
@@ -87,7 +87,7 @@ local FARE = 10000
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- WuberDB with this character's crew agreed (as the wizard or the import leaves it)
+-- SoulcabDB with this character's crew agreed (as the wizard or the import leaves it)
 local function crewSaved(me, names, captain, extra, roles)
 	local crew = {}
 	for _, n in ipairs(names) do
@@ -105,7 +105,7 @@ local function team(opts)
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, n in ipairs(names) do
-		local saved = opts.named ~= false and { Wuber = crewSaved(n, names, ANA) } or nil
+		local saved = opts.named ~= false and { Soulcab = crewSaved(n, names, ANA) } or nil
 		cs[i] = w:addClient(n, { spot = opts.spot or SPOT, class = "WARLOCK", shards = (i == 1 and opts.anaShards) or nil,
 			prepare = opts.prepare, saved = saved })
 	end

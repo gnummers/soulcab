@@ -8,8 +8,8 @@
 -- The FAST gate (check.lua, the new tests 3 times, the click ratchet, scrub) is enough when the branch can change no other test's result
 -- except through shared state, which the hosted full suite on the pull request catches. That holds when every changed path is
 --   * a NEW test file tests/<folder>/<name>_test.lua in a folder that already exists on the base and that run.lua loads by itself, or
---   * a Markdown file outside Wuber/ and lab/ (the tests that name it are run too: see "doc=" below).
--- Anything else (a file under Wuber/ or lab/, tools/, .github/, a changed, renamed or deleted test, test machinery, a new tests folder)
+--   * a Markdown file outside Soulcab/ and lab/ (the tests that name it are run too: see "doc=" below).
+-- Anything else (a file under Soulcab/ or lab/, tools/, .github/, a changed, renamed or deleted test, test machinery, a new tests folder)
 -- needs the FULL gate.
 -- SMALL (the maintainer, 3 Dec 2026: "skip for small things"): no local gate beyond the scrub check, the hosted checks and main's
 -- own hosted full suite are the safety net. Every changed path is added or modified (no delete or rename) and is one of
@@ -41,7 +41,7 @@ end
 
 local P = {}
 -- paths whose change can move what the layout check sees (the addon, the check itself, the fake game it draws with)
-local LAYOUT = { "^Wuber/", "^tools/layout%-check%.lua$", "^tools/preview/", "^tests/layout/", "^tests/preview/", "^tests/harness", "^tests/lib/", "^tests/fixtures/" }
+local LAYOUT = { "^Soulcab/", "^tools/layout%-check%.lua$", "^tools/preview/", "^tests/layout/", "^tests/preview/", "^tests/harness", "^tests/lib/", "^tests/fixtures/" }
 function P.layoutTouched(path)
 	for _, pat in ipairs(LAYOUT) do if path:find(pat) then return true end end
 	return false
@@ -65,7 +65,7 @@ local CODE = { lua = true, py = true, sh = true, js = true, ps1 = true, cmd = tr
 function P.small(status, path, folders, notAuto)
 	local s = status:sub(1, 1)
 	if s ~= "A" and s ~= "M" then return false, "deletes or renames " .. path end
-	if path:find("^Wuber/") or path:find("^%.github/") or path:find("^scrub") then return false, "gate or addon file: " .. path end
+	if path:find("^Soulcab/") or path:find("^%.github/") or path:find("^scrub") then return false, "gate or addon file: " .. path end
 	if RULES[path] then return false, "a rule file (it can change what the gates do): " .. path end
 	if path:find("^lab/") then return true end
 	if path:find("^tests/") then
@@ -90,7 +90,7 @@ end
 -- one changed path: "part", "doc" or nil plus the reason it needs the full gate
 function P.classify(status, path, folders, notAuto)
 	local s = status:sub(1, 1)
-	if path:find("^Wuber/") or path:find("^lab/") then return nil, "changes addon code: " .. path end
+	if path:find("^Soulcab/") or path:find("^lab/") then return nil, "changes addon code: " .. path end
 	if path:match("%.md$") and s ~= "D" and s ~= "R" then return "doc" end
 	local folder, name = path:match("^tests/([%w_]+)/([%w_]+_test)%.lua$")
 	if folder then

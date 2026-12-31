@@ -40,7 +40,7 @@ local META = {
 		{ id = "What riders see about you <Button> @Find.lua", file = "Find.lua", screen = "settings_search" },
 		{ id = "Lowest price I accept <Button> @Find.lua", file = "Find.lua", screen = "settings_search" },
 		{ id = "Guild rides on the house <Button> @Find.lua", file = "Find.lua", screen = "settings_search" }, -- (2.8.2) "price" is in its help line
-		{ id = "What Wuber sends <Button> @Find.lua", file = "Find.lua", screen = "settings_search" },
+		{ id = "What Soulcab sends <Button> @Find.lua", file = "Find.lua", screen = "settings_search" },
 		{ id = "(long text) <Button> @Find.lua", file = "Find.lua", screen = "settings_search" },
 		-- (2.6.0) the Trips tab's Show my week button (UI.Weekly); its topmost click probe is tests/look260/weekly_recap_test.lua 7
 		{ id = "Show my week <Button> @Weekly.lua", file = "Weekly.lua", screen = "trips" },

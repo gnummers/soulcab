@@ -79,7 +79,7 @@ local BACK = {
 		for i = 1, 3 do if s.where.tiles[i].place == "Darnassus" then r:clickOn(s.where.tiles[i]) end end
 		r.world:advance(1) toList(r, s) r:type(s.search.edit, "everlook", true) r.world:advance(1) r:clickOn(s.back)
 	end },
-	{ "/wuber everlook and home", function(r) r:slash("/wuber everlook") r.world:advance(1) r.W.UI.Show("home") end },
+	{ "/soulcab everlook and home", function(r) r:slash("/soulcab everlook") r.world:advance(1) r.W.UI.Show("home") end },
 	{ "searched from another page, and the cross", function(r, s) r.W.UI.SetSearch("Everlook") r.world:advance(1) r:clickOn(s.search.clear) end },
 }
 for _, b in ipairs(BACK) do

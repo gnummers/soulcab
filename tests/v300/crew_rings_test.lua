@@ -19,7 +19,7 @@ local function world(o)
 		for _, m in ipairs(s[2] or {}) do ch.crew[#ch.crew + 1] = { name = m, role = "lock", app = true } end
 		for k, v in pairs(s[4] or {}) do ch[k] = v end
 		cs[n] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true,
-			saved = { Wuber = { coach = true, drive = s[3] and { mates = s[3] } or nil, chars = { [key(n)] = ch } } } })
+			saved = { Soulcab = { coach = true, drive = s[3] and { mates = s[3] } or nil, chars = { [key(n)] = ch } } } })
 	end
 	for _, n in ipairs({ A, B, C }) do
 		if o.saved[n] then
@@ -345,7 +345,7 @@ local function comesLater(do_)
 	eq(captain(cs[A]), OLD, "Ana waits for him: she did not leave")
 	do_(w, cs)
 	cs[OLD] = w:addClient(OLD, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true,
-		saved = { Wuber = { coach = true, chars = { [key(OLD)] = { wizard = true, price = 90000, crew = { { name = A, role = "lock", app = true } } } } } } })
+		saved = { Soulcab = { coach = true, chars = { [key(OLD)] = { wizard = true, price = 90000, crew = { { name = A, role = "lock", app = true } } } } } } })
 	w:advance(1) w:join(w:player(A), w:player(OLD)) w:advance(25)
 	return w, cs, sent
 end
@@ -434,7 +434,7 @@ test("crew rings: both asked and both said yes, and the other window is older: o
 	for i, with in ipairs({ {}, { PAT, PAM }, { PAT, PAM } }) do
 		local w, cs, sent = world({ saved = { [A] = {} }, late = A })
 		w:addBot(B, { spot = "Undercity", class = "WARLOCK" })
-		cs[A] = w:addClient(A, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Wuber = { coach = true, chars = { [key(A)] = { wizard = true, price = 10000 } } } } })
+		cs[A] = w:addClient(A, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Soulcab = { coach = true, chars = { [key(A)] = { wizard = true, price = 10000 } } } } })
 		w:advance(1) w:group({ B, A, unpack(with) }) w:advance(5)
 		local DR = cs[A].W.Drive
 		DR.OnTeamAddon("WUBERT", "HI~1~2.9.14~20~1~0~0~L~WARLOCK~Undercity~1458~~~1", "PARTY", B)

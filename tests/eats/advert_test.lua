@@ -1,5 +1,5 @@
--- Wuber Eats E5, the Mage's advert (Wuber/Eats/Advert.lua, the third secure overlay WuberEatsAdvertButton in
--- Wuber/UI/Secure.lua, the Eats line in Net.Outreach's heardChatLine): the line is the approved one with the Mage's fee,
+-- Wuber Eats E5, the Mage's advert (Soulcab/Eats/Advert.lua, the third secure overlay WuberEatsAdvertButton in
+-- Soulcab/UI/Secure.lua, the Eats line in Net.Outreach's heardChatLine): the line is the approved one with the Mage's fee,
 -- sent in English; it goes out only through the overlay's PreClick on the Mage's own left-button release; nothing on
 -- Delivering: on, on a timer or on an event; SendChatMessage is never called by Eats Lua; the 15-minute wait is shared
 -- with the driver advert; refused in combat and in the test addon's test mode; a heard Eats line counts no driver

@@ -21,7 +21,7 @@ local function landed(order)
 	P.takeSummon(w, r)
 	P.reach(w, r, "arrived")
 	w:advance(26)
-	eq(d.env.WuberDriveButton.title:GetText(), "Remind Wuber", "control: a rider who has not paid is due for a reminder")
+	eq(d.env.WuberDriveButton.title:GetText(), "Remind Soulcab", "control: a rider who has not paid is due for a reminder")
 	return w, d, r
 end
 
@@ -107,7 +107,7 @@ test("v300 reminder: a trade with another rider does not hold the reminder back"
 	w:tradeAccept(p)
 	w:advance(0.3)
 	w:tradeAccept(d)
-	eq(d.env.WuberDriveButton.title:GetText(), "Remind Wuber", "at once")
+	eq(d.env.WuberDriveButton.title:GetText(), "Remind Soulcab", "at once")
 	T.clean(w)
 end)
 

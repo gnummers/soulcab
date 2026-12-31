@@ -226,7 +226,7 @@ end
 
 test("vig own: the proof is this character's, kept per character; db.vig alone means nothing; one friendly line", function()
 	local w = T.newWorld()
-	local c = client(w, GOLD, { light = true, saved = { Wuber = { vig = true, vigNo = 12, vigSeen = true } } })
+	local c = client(w, GOLD, { light = true, saved = { Soulcab = { vig = true, vigNo = 12, vigSeen = true } } })
 	local W, lines = c.W, told(c)
 	T.settle(w)
 	eq(W.VigFlag(), nil, "the old unlock claims nothing")
@@ -343,7 +343,7 @@ end)
 -- 4. Honest drivers
 ---------------------------------------------------------------------------
 
-test("vig honest: an older Wuber's mark or one of an unknown version: no gold, by its price, never asked, never left out", function()
+test("vig honest: an older Soulcab's mark or one of an unknown version: no gold, by its price, never asked, never left out", function()
 	local w, _, r = scene()
 	hear(w, r, "Cheap Lock", { price = 5000 })
 	for name, ver in pairs({ ["Old Lock"] = "2.9.5", ["Older Lock"] = "2.8.0", ["Dark Lock"] = "" }) do
@@ -402,7 +402,7 @@ honest("the rider's account cannot send (a trial account)", { before = function(
 	r.addonFails = true
 end })
 
-honest("a proof made with a key this rider does not know yet (a newer Wuber)", { before = function(_, d)
+honest("a proof made with a key this rider does not know yet (a newer Soulcab)", { before = function(_, d)
 	d.W.VERSION = "2.9.9"
 	d.W.Mod("Core.Proof").PUBLIC = ("f"):rep(256)
 	d.W.VigProof = function() return "5." .. ("B"):rep(170) .. "A" end
@@ -835,7 +835,7 @@ test("vig releases: a new VIG driver with an old rider, an old VIG driver with a
 		local w = T.newWorld()
 		local d = client(w, GOLD, { light = true, driver = true })
 		claimant(d, "real")
-		local r = Swarm.addClient(w, SPY, { light = true, addonDirs = { Wuber = dir } })
+		local r = Swarm.addClient(w, SPY, { light = true, addonDirs = { Soulcab = dir } })
 		T.settle(w)
 		d.W.SetDriving(true)
 		Swarm.setWindow(r, true)
@@ -852,7 +852,7 @@ test("vig releases: a new VIG driver with an old rider, an old VIG driver with a
 		T.clean(w)
 		-- the old driver with the old mark, the new rider: listed, no gold, never asked
 		w = T.newWorld()
-		local od = Swarm.addClient(w, GOLD, { light = true, driver = true, addonDirs = { Wuber = dir }, saved = { Wuber = { vig = true, vigSeen = true } } })
+		local od = Swarm.addClient(w, GOLD, { light = true, driver = true, addonDirs = { Soulcab = dir }, saved = { Soulcab = { vig = true, vigSeen = true } } })
 		local nr = client(w, SPY, { light = true })
 		T.settle(w)
 		eq(od.W.VigFlag(), "1", tag .. ": claims it as it always did")

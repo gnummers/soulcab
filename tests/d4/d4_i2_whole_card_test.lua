@@ -87,7 +87,7 @@ test("d4 i2 whole: the hover rides on the nearest mouse-taking ancestor (up to 3
 end)
 
 test("d4 i2 whole: the Messages chips ask no side for their tip (the card's own order applies, never under the chips)", function()
-	local fh = io.open("Wuber/UI/Driver/Messages.lua", "r")
+	local fh = io.open("Soulcab/UI/Driver/Messages.lua", "r")
 	ok(fh, "Messages.lua reads")
 	local src = fh:read("*a")
 	fh:close()
@@ -101,7 +101,7 @@ if H.exists(LAB_DIR .. "/Photo.lua") and T.HAVE_UI then
 	test("d4 i2 whole: tour-wide, the labels that get a hover-only frame are counted and few", function()
 		local w = T.newWorld()
 		w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-		local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" }, screenW = 1920, screenH = 1080 })
+		local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Soulcab", "WuberLab" }, screenW = 1920, screenH = 1080 })
 		T.settle(w)
 		local Th = c.W.Theme
 		local seen, only, all = {}, {}, 0

@@ -18,7 +18,7 @@
 --
 -- Safety: Wuber is only driven through its own public calls (UI.Toggle, UI.SelectTab, UI.Show, UI.OpenSettings, UI.OpenHelp,
 -- Driver.ShowScreen, UI.Fold.Apply), the same ones the tour's screens use. The tour has every sender of Wuber's stubbed (Photo.lua)
--- and puts WuberDB back; the fold choice is put back here too. Nothing is sent: no chat, no addon message. The Lab's one small frame
+-- and puts SoulcabDB back; the fold choice is put back here too. Nothing is sent: no chat, no addon message. The Lab's one small frame
 -- carries its OnUpdate only while a change is being watched. A click, a fight or the end of the tour stops the pass at once
 -- (the rows so far are kept). Off for everything but the Auto check: it is only an Auto check screen.
 -- New file: restart the game once (WuberLab.toc lists it after AutoSteps6.lua).
@@ -53,7 +53,7 @@ local function memKB()
 	if type(get) ~= "function" and type(ca) == "table" and type(ca.GetAddOnMemoryUsage) == "function" then get = ca.GetAddOnMemoryUsage end
 	if type(get) ~= "function" then return nil end
 	if type(upd) == "function" then pcall(upd) end
-	local ok, v = pcall(get, "Wuber")
+	local ok, v = pcall(get, "Soulcab")
 	return ok and num(v) or nil
 end
 
@@ -365,7 +365,7 @@ local screen = { id = "a_speed", side = "rider", maxWait = 90, wait = 0.3, auto 
 		end
 		local worst, wid = 0, "-"
 		for _, r in ipairs(d.rows) do if r.frame > worst then worst, wid = r.frame, r.id end end
-		local text = ("%d changes timed; worst frame %.0f ms (%s); Wuber's memory %s KB at the start, %s KB at the end%s"):format(#d.rows, worst, wid,
+		local text = ("%d changes timed; worst frame %.0f ms (%s); Soulcab's memory %s KB at the start, %s KB at the end%s"):format(#d.rows, worst, wid,
 			d.startKB and ("%.0f"):format(d.startKB) or "?", d.endKB and ("%.0f"):format(d.endKB) or "?", d.why and (" (stopped: " .. tostring(d.why) .. ")") or "")
 		d = nil
 		return "info", text

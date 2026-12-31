@@ -1,3 +1,3 @@
-# The last main commit merged into this branch: the Wuber that tests/oldnew/ holds this tree against.
-# After merging main, change the one line below. tests/oldnew/a_baseline_test.lua is red until it is right, and prints the line.
-a1b3587b44090f3b7825f683deebe15678ef25da
+# The unmodified Wuber that tests/oldnew/ holds this tree against: 4.2.0, the last version its author released.
+# Soulcab must ride together with it (docs/COMPATIBILITY.md). Change the line below only when Soulcab drops support for 4.2.0.
+f4aa6ca0ac08060a9aef9475abd73c8d6741bc67

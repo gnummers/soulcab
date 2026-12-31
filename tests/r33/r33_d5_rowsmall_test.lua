@@ -92,10 +92,10 @@ local ANA, BEA, DAN = "Ana Smith", "Bea Jones", "Dan Miller"
 local function scenario(openConsole)
 	local w = T.newWorld()
 	local ana = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true,
+		saved = { Soulcab = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true,
 			summoners = { ANA, BEA }, crew = { { name = BEA, role = "lock", app = true } } } } } } })
 	w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(BEA)] = { wizard = true, captain = ANA, crew = { { name = ANA, role = "lock", app = true } } } } } } })
+		saved = { Soulcab = { chars = { [key(BEA)] = { wizard = true, captain = ANA, crew = { { name = ANA, role = "lock", app = true } } } } } } })
 	w:group({ ANA, BEA })
 	w:advance(10)
 	local DR = ana.W.Drive

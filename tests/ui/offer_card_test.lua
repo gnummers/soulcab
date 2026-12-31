@@ -21,7 +21,7 @@ local function setup(loc, scale)
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved = { Wuber = { languageTest = true } }
+		opts.saved = { Soulcab = { languageTest = true } }
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local r = loc and w:addClient(T.TESTCHAR, opts) or T.rider(w, T.TESTCHAR, opts)
@@ -136,7 +136,7 @@ end)
 for _, loc in ipairs(NINE) do
 	test("offer card: in " .. loc .. " the Book pill stands alone and the card is whole (no link, no second row)", function()
 		local w, r, W, Mod = setup(loc)
-		eq(W.Locale.Code(), loc, "the language Wuber shows")
+		eq(W.Locale.Code(), loc, "the language Soulcab shows")
 		w:openTaxiMap(r, NODES)
 		w:advance(0.5)
 		local c = Mod.Card()
@@ -167,7 +167,7 @@ test("offer card: the x's sentence is in all nine languages above the marker; th
 	local gone = { "No more flight master tips. Turn them back on in Settings > Riding > Flight offers.",
 		"No more of these tips. Turn them back on in Settings > Riding > Flight offers.", "Hide this tip." }
 	for _, loc in ipairs(NINE) do
-		local s = read("Wuber/Locales/" .. loc .. ".lua")
+		local s = read("Soulcab/Locales/" .. loc .. ".lua")
 		local at = s:find('L["' .. X_TIP .. '"] = "', 1, true)
 		ok(at, loc .. " has the sentence")
 		local marker = s:find("-- No longer in the code", 1, true)
@@ -176,7 +176,7 @@ test("offer card: the x's sentence is in all nine languages above the marker; th
 		ok(line and line ~= "" and line ~= X_TIP, loc .. ": translated")
 		for _, g in ipairs(gone) do ok(not s:find('L["' .. g .. '"]', 1, true), loc .. ": no line for '" .. g .. "'") end
 	end
-	local bird = read("Wuber/UI/Bird.lua")
+	local bird = read("Soulcab/UI/Bird.lua")
 	ok(not bird:find("birdTip = false", 1, true), "Bird.lua no longer switches the offers off")
 	ok(not bird:find("LABEL_MIN", 1, true), "and keeps no width for the link")
 end)

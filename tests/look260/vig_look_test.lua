@@ -3,7 +3,7 @@
 local T = ...
 local test, eq, ok, H, S = T.test, T.eq, T.ok, T.H, T.S
 
-local MEDIA = T.dir .. "/../Wuber/Media"
+local MEDIA = T.dir .. "/../Soulcab/Media"
 
 local V = dofile(T.dir .. "/lib/vig.lua")
 
@@ -278,10 +278,10 @@ test("vig nameplates: priority, over head, own crown, and tooltip lines", functi
 	local tNonDrv, cr, cg, cb = P.TooltipLine("pio vig")
 	ok(tNonDrv and tNonDrv:find("Very Important Geezer", 1, true), "non-driver VIG has VIG tooltip line")
 	local tDrv = P.TooltipLine("plain vig")
-	ok(tDrv and tDrv:find("Wuber driver", 1, true) and tDrv:find("Very Important Geezer", 1, true), "driver VIG has driver + VIG line")
+	ok(tDrv and tDrv:find("Soulcab driver", 1, true) and tDrv:find("Very Important Geezer", 1, true), "driver VIG has driver + VIG line")
 	ok(tDrv:find("marks_gold", 1, true), "driver VIG tooltip uses gold badge icon")
 	local tFounder = P.TooltipLine("anita lift")
-	ok(tFounder and tFounder:find("Wuber founder", 1, true) and tFounder:find("Very Important Geezer", 1, true), "founder+VIG has founder + VIG line")
+	ok(tFounder and tFounder:find("Soulcab founder", 1, true) and tFounder:find("Very Important Geezer", 1, true), "founder+VIG has founder + VIG line")
 
 	-- Own crown after unlock
 	eq(P.SelfCrown(), nil, "no self crown before unlock")

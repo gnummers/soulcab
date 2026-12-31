@@ -23,7 +23,7 @@ test("perf: contract and off by default", function()
 	T.clean(w)
 end)
 
-test("perf: /wuber perf on and off switch, never saved across reload", function()
+test("perf: /soulcab perf on and off switch, never saved across reload", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	T.settle(w)
@@ -31,17 +31,17 @@ test("perf: /wuber perf on and off switch, never saved across reload", function(
 
 	eq(W.Perf.IsOn(), false, "starts off")
 	W.SlashCommand("perf on")
-	eq(W.Perf.IsOn(), true, "/wuber perf on enables probe")
+	eq(W.Perf.IsOn(), true, "/soulcab perf on enables probe")
 	eq(W.db and W.db.perf, nil, "not saved in W.db")
 
-	-- Simulate a UI reload with the same SavedVariables (WuberDB)
-	local saved = r.env.WuberDB
+	-- Simulate a UI reload with the same SavedVariables (SoulcabDB)
+	local saved = r.env.SoulcabDB
 	local r2 = T.rider(w, T.TESTCHAR, { db = saved })
 	T.settle(w)
 	eq(r2.W.Perf.IsOn(), false, "reload never restores on")
 
 	W.SlashCommand("perf off")
-	eq(W.Perf.IsOn(), false, "/wuber perf off disables probe")
+	eq(W.Perf.IsOn(), false, "/soulcab perf off disables probe")
 	T.clean(w)
 end)
 

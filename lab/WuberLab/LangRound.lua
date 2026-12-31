@@ -157,7 +157,7 @@ local function englishClient(W, steps)
 	local code, client = locale(W)
 	if client == "enUS" or client == "enGB" then return {} end
 	if code == "enUS" then
-		return { { name = "the language round", status = "look", detail = ("client %s but Wuber shows English (the saved choice of English, or the language is off)"):format(tostring(client)), steps = steps } }
+		return { { name = "the language round", status = "look", detail = ("client %s but Soulcab shows English (the saved choice of English, or the language is off)"):format(tostring(client)), steps = steps } }
 	end
 	return nil
 end
@@ -315,12 +315,12 @@ local function rowControl(W)
 	return type(c) == "table" and c or nil
 end
 screen({ id = "a_lang_row", side = "settings", unfold = true, wait = 0.15, maxWait = 0.5, lang = true, steps = { "LNG-9" },
-	title = "Language round: Settings, This window, Show Wuber in English",
+	title = "Language round: Settings, This window, Show Soulcab in English",
 	run = function(W)
 		return P.settings(W, function(UI, Pn)
-			local own = words(W, "Show Wuber in English")
+			local own = words(W, "Show Soulcab in English")
 			local r = L.PhotoOpenSetting(UI, Pn, own)
-			if r ~= true and own ~= "Show Wuber in English" then r = L.PhotoOpenSetting(UI, Pn, "Show Wuber in English") end
+			if r ~= true and own ~= "Show Soulcab in English" then r = L.PhotoOpenSetting(UI, Pn, "Show Soulcab in English") end
 			if r ~= true then
 				local _, _, offered = locale(W)
 				if not offered then return true end -- (no such row on this client: verify says why)
@@ -334,7 +334,7 @@ screen({ id = "a_lang_row", side = "settings", unfold = true, wait = 0.15, maxWa
 		local c = rowControl(W)
 		local row = c and c.row
 		local holder = row and function() return row end or rowOf(1)
-		return { (wholeText(W, X.scan(W), "Show Wuber in English", "LNG-9", "the row Show Wuber in English", holder)) }
+		return { (wholeText(W, X.scan(W), "Show Soulcab in English", "LNG-9", "the row Show Soulcab in English", holder)) }
 	end })
 
 L.LANG_SCREENS = { "home_search", "home_empty", "console_open", "crew", "wizard_notlock", "messages", "messages_edit", "a_lang_row" }
@@ -378,7 +378,7 @@ do
 	if type(orig) == "function" then
 		L.LuaError = function(msg, source, ...)
 			local m = tostring(msg)
-			if m:find("AddOns[\/]Wuber[\/]") or m:find("^Wuber[\/]") then
+			if m:find("AddOns[\/]Soulcab[\/]") or m:find("^Soulcab[\/]") then
 				if #wuberErrors < 20 then wuberErrors[#wuberErrors + 1] = m:sub(1, 160) end
 			end
 			return orig(msg, source, ...)
@@ -389,13 +389,13 @@ L.LangWuberErrors = function() return wuberErrors end
 function L.LangLoadCheck(W)
 	W = W or L.W()
 	local bad = {}
-	if type(W) ~= "table" then return "look", "Wuber is not loaded" end
+	if type(W) ~= "table" then return "look", "Soulcab is not loaded" end
 	if type(W.Locale) ~= "table" or not fn(W.Locale, "Code") then bad[#bad + 1] = "no language module (W.Locale)" end
 	if type(W.UI) ~= "table" then bad[#bad + 1] = "no window (W.UI)" end
-	if #wuberErrors > 0 then bad[#bad + 1] = #wuberErrors .. " Lua error(s) in Wuber: " .. wuberErrors[1] end
+	if #wuberErrors > 0 then bad[#bad + 1] = #wuberErrors .. " Lua error(s) in Soulcab: " .. wuberErrors[1] end
 	local code, client = locale(W)
 	if #bad > 0 then return "look", table.concat(bad, "; ") end
-	return "pass", ("Wuber %s loaded, shows %s on a %s client, no Lua error from Wuber"):format(tostring(W.VERSION), tostring(code), tostring(client))
+	return "pass", ("Soulcab %s loaded, shows %s on a %s client, no Lua error from Soulcab"):format(tostring(W.VERSION), tostring(code), tostring(client))
 end
 
 ---------------------------------------------------------------------------
@@ -498,7 +498,7 @@ function L.RoundStart(opts)
 	if L.AutoRunning and L.AutoRunning() then say("the Auto round is running (/lab round stop stops it)") return false, "running" end
 	local d = db()
 	if d and type(d.langRound) == "table" and (d.langRound.phase == "english" or d.langRound.phase == "back") then
-		showButton(d.langRound.phase == "english" and "Reload (1 of 2): Wuber comes back in English" or "Reload (2 of 2): Wuber goes back to " .. tostring(d.langRound.client))
+		showButton(d.langRound.phase == "english" and "Reload (1 of 2): Soulcab comes back in English" or "Reload (2 of 2): Soulcab goes back to " .. tostring(d.langRound.client))
 		return false, "a Reload is waiting"
 	end
 	local words = type(opts.words) == "table" and #opts.words > 0 and opts.words or nil
@@ -552,17 +552,17 @@ function L.AutoAfter(saved, reason)
 	end
 	if not (d and offered and W and type(W.Locale) == "table" and fn(W.Locale, "Command")) then
 		if d then d.langRound = { v = 1, locale = code, client = client, started = epoch(), phase = "done",
-			steps = { [L.LANG_IDS.ENG] = "skip", [L.LANG_IDS.BACK] = "skip" }, details = { [L.LANG_IDS.ENG] = "not a client whose language Wuber shows" } } end
+			steps = { [L.LANG_IDS.ENG] = "skip", [L.LANG_IDS.BACK] = "skip" }, details = { [L.LANG_IDS.ENG] = "not a client whose language Soulcab shows" } } end
 		finished("")
 		return true
 	end
-	local wdb = rawget(_G, "WuberDB")
+	local wdb = rawget(_G, "SoulcabDB")
 	d.langRound = { v = 1, locale = code, client = client, started = epoch(), orig = type(wdb) == "table" and wdb.showEnglish == true or false,
 		phase = "english", steps = {}, details = {}, shots = {} }
 	pcall(W.Locale.Command, "off")
 	local c = saved.counts or {}
 	say(("Auto round: the checks are done (%d passed, %d need a look). Two Reloads are left for the English switch."):format(c.pass or 0, c.look or 0))
-	showButton("Reload (1 of 2): Wuber comes back in English")
+	showButton("Reload (1 of 2): Soulcab comes back in English")
 	return true
 end
 
@@ -573,20 +573,20 @@ local function afterReload()
 	local W = L.W()
 	if not (W and type(W.Locale) == "table") then return end
 	local code, client = locale(W)
-	local probe = P.say(W, "Show Wuber in English")
+	local probe = P.say(W, "Show Soulcab in English")
 	if lr.phase == "english" then
-		local okE = code == "enUS" and probe == "Show Wuber in English"
-		mark(lr, L.LANG_IDS.ENG, okE and "pass" or "look", ("after the Reload Wuber shows %s (client %s); the row reads \"%s\""):format(tostring(code), tostring(client), tostring(probe)))
+		local okE = code == "enUS" and probe == "Show Soulcab in English"
+		mark(lr, L.LANG_IDS.ENG, okE and "pass" or "look", ("after the Reload Soulcab shows %s (client %s); the row reads \"%s\""):format(tostring(code), tostring(client), tostring(probe)))
 		shot(lr, "english")
 		lr.phase = "back"
 		L.After(3, function()
 			pcall(W.Locale.Command, lr.orig and "off" or "on")
-			showButton("Reload (2 of 2): Wuber goes back to " .. tostring(client))
+			showButton("Reload (2 of 2): Soulcab goes back to " .. tostring(client))
 		end)
 	else
 		local want = lr.orig and "enUS" or client
-		local okB = code == want and (want == "enUS" or probe ~= "Show Wuber in English")
-		mark(lr, L.LANG_IDS.BACK, okB and "pass" or "look", ("after the second Reload Wuber shows %s (wanted %s); the row reads \"%s\""):format(tostring(code), tostring(want), tostring(probe)))
+		local okB = code == want and (want == "enUS" or probe ~= "Show Soulcab in English")
+		mark(lr, L.LANG_IDS.BACK, okB and "pass" or "look", ("after the second Reload Soulcab shows %s (wanted %s); the row reads \"%s\""):format(tostring(code), tostring(want), tostring(probe)))
 		shot(lr, "back")
 		lr.phase = "done"
 		lr.ended = epoch()
@@ -616,7 +616,7 @@ function L.LangSlash(rest)
 	local W = L.W()
 	local code, client, offered = locale(W)
 	local lr = d and d.langRound
-	say(("language switch: client %s, Wuber shows %s%s; %s%s"):format(tostring(client), tostring(code), offered and "" or " (no Show Wuber in English row here)",
+	say(("language switch: client %s, Soulcab shows %s%s; %s%s"):format(tostring(client), tostring(code), offered and "" or " (no Show Soulcab in English row here)",
 		type(lr) == "table" and tostring(lr.phase) or "not run",
 		type(lr) == "table" and type(lr.steps) == "table" and (" (English " .. tostring(lr.steps[L.LANG_IDS.ENG]) .. ", back " .. tostring(lr.steps[L.LANG_IDS.BACK]) .. ")") or ""))
 end

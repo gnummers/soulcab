@@ -112,9 +112,9 @@ A{ id = "phone", weight = 8,
 		if not c then return "phone: no window" end
 		if a.how == "minimap" then
 			local b = c.env.WuberMinimapButton
-			if b and H.visible(b) then quietClick(c, b) else pcall(c.slash, c, "/wuber") end
+			if b and H.visible(b) then quietClick(c, b) else pcall(c.slash, c, "/soulcab") end
 		elseif a.how == "ride" then pcall(c.slash, c, "/ride")
-		else pcall(c.slash, c, "/wuber") end
+		else pcall(c.slash, c, "/soulcab") end
 		ctx:advance(0.5)
 		return "phone via " .. a.how
 	end }
@@ -210,9 +210,9 @@ A{ id = "type", weight = 6,
 		return "type #" .. a.sample .. (a.enter and " + Enter" or "") .. (ok and "" or " (not possible)")
 	end }
 
-local SLASH = { "/wuber", "/ride", "/wuber drive", "/wuber drive on", "/wuber drive off", "/wuber drive price 60", "/wuber drive price 1g",
-	"/wuber drive dest Undercity", "/wuber drive dest auto", "/wuber price 75", "/wuber ping", "/wuber map", "/wuber minimap", "/wuber status",
-	"/wuber test", "/wuber tips", "/wuber tips off", "/wuber bug", "/wuber help", "/wuber settings", "/wuber nonsense", "/wuber emblem" }
+local SLASH = { "/soulcab", "/ride", "/soulcab drive", "/soulcab drive on", "/soulcab drive off", "/soulcab drive price 60", "/soulcab drive price 1g",
+	"/soulcab drive dest Undercity", "/soulcab drive dest auto", "/soulcab price 75", "/soulcab ping", "/soulcab map", "/soulcab minimap", "/soulcab status",
+	"/soulcab test", "/soulcab tips", "/soulcab tips off", "/soulcab bug", "/soulcab help", "/soulcab settings", "/soulcab nonsense", "/soulcab emblem" }
 A{ id = "slash", weight = 5,
 	pick = function(ctx, rng) if not client(ctx) then return nil end return { n = rng:int(#SLASH) } end,
 	run = function(ctx, a)
@@ -319,7 +319,7 @@ A{ id = "driver_online", weight = 3,
 	run = function(ctx, a)
 		local p = peer(ctx, "driver")
 		if not p then return "driver: gone" end
-		pcall(p.slash, p, a.on and "/wuber drive on" or "/wuber drive off")
+		pcall(p.slash, p, a.on and "/soulcab drive on" or "/soulcab drive off")
 		ctx:advance(3)
 		return a.on and "a driver goes online" or "a driver goes offline"
 	end }
@@ -329,7 +329,7 @@ A{ id = "driver_price", weight = 2,
 	run = function(ctx, a)
 		local p = peer(ctx, "driver")
 		if not p then return "driver: gone" end
-		pcall(p.slash, p, "/wuber drive price " .. a.price .. "s")
+		pcall(p.slash, p, "/soulcab drive price " .. a.price .. "s")
 		ctx:advance(8)
 		return "driver changes price to " .. a.price .. "s"
 	end }

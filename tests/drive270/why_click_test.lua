@@ -24,7 +24,7 @@ local function portalUp(opts)
 	local function saved(me)
 		local crew = { { name = me == ANA and BEA or ANA, role = "lock", app = true } }
 		for _, n in ipairs(crewed) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true,
+		return { Soulcab = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true,
 			summoners = me == ANA and opts.summoners or nil, caster = me == ANA and opts.caster or nil } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = saved(ANA),
@@ -72,10 +72,10 @@ test("why click: only one clicker is in the crew, the other is only in the group
 	T.clean(w)
 end)
 
-test("why click: the crew leader has an older Wuber and it off there: the button claims nothing; switched on by the leader: the next rider", function()
+test("why click: the crew leader has an older Soulcab and it off there: the button claims nothing; switched on by the leader: the next rider", function()
 	local w, ana, bea = portalUp({ off = true })
 	reads(bea, nil)
-	debugSays(bea, 2, "the crew leader has an older Wuber that takes one rider after the other")
+	debugSays(bea, 2, "the crew leader has an older Soulcab that takes one rider after the other")
 	Old.switch(ana, true)
 	w:advance(2)
 	eq(bea.W.Drive.Plan().title, "Summon Eve")
@@ -83,16 +83,16 @@ test("why click: the crew leader has an older Wuber and it off there: the button
 	T.clean(w)
 end)
 
-test("why click: the crew leader's Wuber is older than the setting (only when its version was heard)", function()
+test("why click: the crew leader's Soulcab is older than the setting (only when its version was heard)", function()
 	local w, _, bea = portalUp({ off = true, version = "2.7.4" })
 	reads(bea, nil)
-	debugSays(bea, 2, "the crew leader's Wuber is older than 2.7.5")
+	debugSays(bea, 2, "the crew leader's Soulcab is older than 2.7.5")
 	bea.W.Drive.peers[key(ANA)].version = "?"
-	debugSays(bea, 2, "the crew leader has an older Wuber that takes one rider after the other")
+	debugSays(bea, 2, "the crew leader has an older Soulcab that takes one rider after the other")
 	T.clean(w)
 end)
 
-test("why click: nothing heard of the crew leader's settings yet: nothing is claimed on the button, /wuber debug says so", function()
+test("why click: nothing heard of the crew leader's settings yet: nothing is claimed on the button, /soulcab debug says so", function()
 	local w, _, bea = portalUp({ off = true })
 	bea.W.Drive.ClearTakeNext()
 	reads(bea, nil)
@@ -132,14 +132,14 @@ test("why click: the one the driver can change first: too few clickers before an
 	T.clean(w)
 end)
 
-test("why click: off with the crew leader and too few clickers: the line is as it was, word for word; /wuber debug has the count", function()
+test("why click: off with the crew leader and too few clickers: the line is as it was, word for word; /soulcab debug has the count", function()
 	local w, _, bea = portalUp({ off = true, crew = { BOB } })
 	reads(bea, nil)
-	debugSays(bea, 1, "the crew leader has an older Wuber that takes one rider after the other")
+	debugSays(bea, 1, "the crew leader has an older Soulcab that takes one rider after the other")
 	T.clean(w)
 end)
 
-test("why click: a saved switch of an older Wuber on this window changes nothing: on or off, the button claims nothing", function()
+test("why click: a saved switch of an older Soulcab on this window changes nothing: on or off, the button claims nothing", function()
 	for _, v in ipairs({ true, false }) do
 		local w, _, bea = portalUp({ off = true, before = function(_, _, b) b.W.Drive.opts().takeNextRider = v end })
 		reads(bea, nil)
@@ -147,7 +147,7 @@ test("why click: a saved switch of an older Wuber on this window changes nothing
 	end
 end)
 
-test("why click: a whisper that is due keeps its place in the line: the reason is left to /wuber debug", function()
+test("why click: a whisper that is due keeps its place in the line: the reason is left to /soulcab debug", function()
 	local w, _, bea = portalUp({ crew = { BOB } })
 	local DR = bea.W.Drive
 	DR.Pending = function() return { { c = DR.customers[key(EVE)], kind = "price" } } end -- stub: a price whisper due right now
@@ -166,7 +166,7 @@ test("why click: stream mode hides the crew leader's name", function()
 	T.clean(w)
 end)
 
-test("why click: /wuber debug on a Warlock alone: no reason, no error", function()
+test("why click: /soulcab debug on a Warlock alone: no reason, no error", function()
 	local w = H.NewWorld({})
 	local c = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 3 })
 	w:advance(2)

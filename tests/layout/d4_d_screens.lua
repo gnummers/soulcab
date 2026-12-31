@@ -44,7 +44,7 @@ local function tipped(w)
 	for _, f in ipairs(children(win, {})) do
 		-- (a control: the window's thin drag edges have a tip too and are no place to show one)
 		if type(f.wuberTip) == "table" and f:IsVisible() and f:GetRight() and f:GetLeft()
-			and (f:GetWidth() or 0) >= 16 and (f:GetHeight() or 0) >= 16 and (said(f.wuberTip.title, f) or "Wuber") ~= "Wuber" then
+			and (f:GetWidth() or 0) >= 16 and (f:GetHeight() or 0) >= 16 and (said(f.wuberTip.title, f) or "Soulcab") ~= "Soulcab" then
 			list[#list + 1] = f
 		end
 	end
@@ -72,7 +72,7 @@ function X.install(L, W)
 		if reset then return reset(w, ...) end
 	end
 	L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "tip_edge", side = "driver", unfold = true,
-		title = "Wuber's tooltip at the screen's edge: the tip of the control nearest the right edge, beside it and on the screen",
+		title = "Soulcab's tooltip at the screen's edge: the tip of the control nearest the right edge, beside it and on the screen",
 		run = function(w) return base.run(w) end,
 		post = function(w)
 			local best
@@ -83,7 +83,7 @@ function X.install(L, W)
 		end }
 	added[#added + 1] = "tip_edge"
 	L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "tip_long", side = "driver", unfold = true,
-		title = "Wuber's tooltip with many words: it wraps at the card's width and nothing is cut",
+		title = "Soulcab's tooltip with many words: it wraps at the card's width and nothing is cut",
 		run = function(w) return base.run(w) end,
 		post = function(w)
 			local best, most = nil, 0
@@ -100,7 +100,7 @@ function X.install(L, W)
 	added[#added + 1] = "tip_long"
 	-- (group I2) a driver row whose name is cut: hovering it shows the name whole, first, on the same card
 	L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "tip_whole", side = "driver", unfold = true,
-		title = "Wuber's tooltip over a cut driver-row name: the whole name first, then the row's own words, beside the row",
+		title = "Soulcab's tooltip over a cut driver-row name: the whole name first, then the row's own words, beside the row",
 		run = function(w) return base.run(w) end,
 		post = function(w)
 			local env = type(getfenv) == "function" and getfenv(w.Theme.Tip)

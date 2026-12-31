@@ -13,7 +13,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 6. Wuber/UI/Coach.lua
+-- 6. Soulcab/UI/Coach.lua
 ---------------------------------------------------------------------------
 
 local function startCoach(ctx)

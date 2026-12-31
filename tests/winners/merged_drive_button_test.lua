@@ -127,7 +127,7 @@ test("breakit Drive.Button: dragging the big button saves its new place (2 cases
 	    w:advance(2)
 	    local b = d.env.WuberDriveButton
 	    ok(b, "drive button exists")
-	    local wdb = d.env.WuberDB
+	    local wdb = d.env.SoulcabDB
 	    ok(type(wdb) == "table" and type(wdb.drive) == "table" and type(wdb.drive.button) == "table", "drive button settings exist")
 	    eq(d.W.Drive.PlacedPosition(), nil, "no saved button position initially")
 	    local start = b:GetScript("OnDragStart")
@@ -167,7 +167,7 @@ test("breakit Drive.Button: shift-dragging the big button (2 cases)", function()
 		b.StopMovingOrSizing = function(self) end
 		b:ClearAllPoints()
 		b:SetPoint("TOPLEFT", d.env.UIParent, "TOPLEFT", 111, -222)
-		local wdb = d.env.WuberDB
+		local wdb = d.env.SoulcabDB
 		ok(type(wdb) == "table" and type(wdb.drive) == "table", "the drive settings exist")
 		eq(d.W.Drive.PlacedPosition(), nil, "no button position is saved before the drag")
 		b:GetScript("OnDragStart")(b)

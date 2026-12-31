@@ -107,9 +107,9 @@ def load_changes(root):
 
 
 def toc_version(root):
-    m = re.search(r"^## Version: *(\S+)", read(os.path.join(root, "Wuber", "Wuber.toc")), re.M)
+    m = re.search(r"^## Version: *(\S+)", read(os.path.join(root, "Soulcab", "Soulcab.toc")), re.M)
     if not m:
-        raise SystemExit("release-warm: Wuber/Wuber.toc has no ## Version")
+        raise SystemExit("release-warm: Soulcab/Soulcab.toc has no ## Version")
     return m.group(1)
 
 

@@ -35,7 +35,7 @@ return function(Hunt)
 		ctx:note(line)
 	end
 	local function ensureOpen(ctx)
-		if not shown(ctx) then slash(ctx, "/wuber", 0.4) end
+		if not shown(ctx) then slash(ctx, "/soulcab", 0.4) end
 		return shown(ctx)
 	end
 	local function settle(ctx) ctx:advance(2.4) end
@@ -85,7 +85,7 @@ return function(Hunt)
 		local ratio = obj:GetEffectiveScale() / ctx.me.env.UIParent:GetEffectiveScale()
 		local hit = ctx.me:frameAt(cx * ratio, cy * ratio)
 		if not hit or inside(hit, obj) then return true end
-		return false, "the open Wuber window is drawn over the button"
+		return false, "the open Soulcab window is drawn over the button"
 	end
 
 	---------------------------------------------------------------------------
@@ -94,17 +94,17 @@ return function(Hunt)
 	Hunt.promise{
 		id = "phone.slash_toggles",
 		area = "Phone",
-		text = "Typing /wuber opens Wuber, typing it again closes it, and /ride does the same.",
-		source = "Help (\"/wuber opens this app\"); Commands.lua header", kind = "scenario",
+		text = "Typing /soulcab opens Soulcab, typing it again closes it, and /ride does the same.",
+		source = "Help (\"/soulcab opens this app\"); Commands.lua header", kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
-			for _, word in ipairs({ "/wuber", "/ride" }) do
+			for _, word in ipairs({ "/soulcab", "/ride" }) do
 				slash(ctx, word, 0.5)
-				if not shown(ctx) then ctx:fail(("You type %s and Wuber does not open."):format(word), onScreen(ctx)) end
+				if not shown(ctx) then ctx:fail(("You type %s and Soulcab does not open."):format(word), onScreen(ctx)) end
 				slash(ctx, word, 0.8)
-				if shown(ctx) then ctx:fail(("You type %s with Wuber open and it does not close."):format(word), onScreen(ctx)) end
+				if shown(ctx) then ctx:fail(("You type %s with Soulcab open and it does not close."):format(word), onScreen(ctx)) end
 			end
 		end,
 	}
@@ -112,7 +112,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "phone.escape_closes_keeps_ride",
 		area = "Phone",
-		text = "Escape closes Wuber, and a ride you have going carries on.",
+		text = "Escape closes Soulcab, and a ride you have going carries on.",
 		source = "Window.lua header (Escape or the close button hides the window; the ride continues)", kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
@@ -138,9 +138,9 @@ return function(Hunt)
 				ctx:note("press Escape" .. (card and " (a card was up: it closes first)" or ""))
 				if not (card and shown(ctx)) then break end
 			end
-			if shown(ctx) then ctx:fail("You press Escape with Wuber open and it stays open.", onScreen(ctx)) end
+			if shown(ctx) then ctx:fail("You press Escape with Soulcab open and it stays open.", onScreen(ctx)) end
 			if before and not rideOn(ctx) then
-				ctx:fail("You have a ride going, press Escape to close Wuber, and the ride is gone.", tostring(ride0) .. " -> " .. tostring(ctx.W.ride and ctx.W.ride.state))
+				ctx:fail("You have a ride going, press Escape to close Soulcab, and the ride is gone.", tostring(ride0) .. " -> " .. tostring(ctx.W.ride and ctx.W.ride.state))
 			end
 		end,
 	}
@@ -148,7 +148,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "phone.minimap_button_toggles",
 		area = "Phone",
-		text = "Clicking the Wuber button by the minimap opens Wuber, and clicking it again closes it.",
+		text = "Clicking the Soulcab button by the minimap opens Soulcab, and clicking it again closes it.",
 		source = "Minimap.lua; Settings > Map > Minimap button", kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return is(sit, "combat", "no") and sit.minimapHidden ~= "on" end,
@@ -158,37 +158,37 @@ return function(Hunt)
 			if not b then ctx:cannot("no minimap button in this game") end
 			if not ctx:visible(b) then
 				if ctx.W.db.minimapHidden == true then ctx:na("the minimap button is switched off") end
-				ctx:fail("The Minimap button switch is on and there is no Wuber button by the minimap.")
+				ctx:fail("The Minimap button switch is on and there is no Soulcab button by the minimap.")
 			end
 			ctx.me:clickOn(b)
 			ctx:advance(0.6)
 			ctx:note("click the minimap button")
-			if not shown(ctx) then ctx:fail("You click the Wuber button by the minimap and Wuber does not open.", onScreen(ctx)) end
+			if not shown(ctx) then ctx:fail("You click the Soulcab button by the minimap and Soulcab does not open.", onScreen(ctx)) end
 			ctx:advance(2)
 			local reach = reachable(ctx, b)
-			if not reach then ctx:na("the open Wuber window covers the minimap button at this size, so a click on it lands on the window (the player closes with Escape)") end
+			if not reach then ctx:na("the open Soulcab window covers the minimap button at this size, so a click on it lands on the window (the player closes with Escape)") end
 			ctx.me:clickOn(b)
 			ctx:advance(0.8)
 			ctx:note("click the minimap button again")
-			if shown(ctx) then ctx:fail("You click the Wuber button by the minimap with Wuber open and it does not close.") end
+			if shown(ctx) then ctx:fail("You click the Soulcab button by the minimap with Soulcab open and it does not close.") end
 		end,
 	}
 
 	Hunt.promise{
 		id = "phone.splash_ends",
 		area = "Phone",
-		text = "The splash is over within a couple of seconds of opening Wuber, and the page behind it can be used.",
+		text = "The splash is over within a couple of seconds of opening Soulcab, and the page behind it can be used.",
 		source = "Phone.lua header (the splash fades out after 1.2 s)", kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
-			slash(ctx, "/wuber", 0.2)
+			slash(ctx, "/soulcab", 0.2)
 			if not shown(ctx) then ctx:cannot("the phone did not open") end
 			ctx:advance(2.5)
 			local sp = ui(ctx).splash
-			if sp and ctx:visible(sp) then ctx:fail("You open Wuber and the splash is still covering it two and a half seconds later.", onScreen(ctx)) end
-			if ui(ctx).splashing then ctx:fail("You open Wuber and, two and a half seconds later, it still thinks the splash is playing.") end
+			if sp and ctx:visible(sp) then ctx:fail("You open Soulcab and the splash is still covering it two and a half seconds later.", onScreen(ctx)) end
+			if ui(ctx).splashing then ctx:fail("You open Soulcab and, two and a half seconds later, it still thinks the splash is playing.") end
 		end,
 	}
 
@@ -211,13 +211,13 @@ return function(Hunt)
 	Hunt.promise{
 		id = "phone.place_remembered",
 		area = "Phone",
-		text = "Where you drag Wuber is where it opens next time, after closing it and after a /reload.",
+		text = "Where you drag Soulcab is where it opens next time, after closing it and after a /reload.",
 		source = "Window.lua header (a saved place is never moved); BRIEF19 R6", kind = "scenario",
 		needs = { pos = "usual", phone = "closed" },
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
-			slash(ctx, "/wuber", 0.3)
+			slash(ctx, "/soulcab", 0.3)
 			settle(ctx)
 			local top = topBar(ctx)
 			if not (top and ctx:visible(top)) then ctx:cannot("no top bar to drag") end
@@ -227,17 +227,17 @@ return function(Hunt)
 			local dragged, dspot = point(ctx), spot(ctx)
 			ctx.me:pressEscape()
 			ctx:advance(0.8)
-			slash(ctx, "/wuber", 0.3)
+			slash(ctx, "/soulcab", 0.3)
 			settle(ctx)
 			if not sameSpot(spot(ctx), dspot) then
-				ctx:fail("You drag Wuber to a new place, close it, open it again and it is somewhere else.", "dragged to " .. dragged .. ", reopened at " .. point(ctx))
+				ctx:fail("You drag Soulcab to a new place, close it, open it again and it is somewhere else.", "dragged to " .. dragged .. ", reopened at " .. point(ctx))
 			end
 			ctx:reload()
 			ctx:advance(1)
-			slash(ctx, "/wuber", 0.3)
+			slash(ctx, "/soulcab", 0.3)
 			settle(ctx)
 			if not sameSpot(spot(ctx), dspot) then
-				ctx:fail("You drag Wuber to a new place, /reload, open it and it is somewhere else.", "dragged to " .. dragged .. ", after the reload " .. point(ctx))
+				ctx:fail("You drag Soulcab to a new place, /reload, open it and it is somewhere else.", "dragged to " .. dragged .. ", after the reload " .. point(ctx))
 			end
 		end,
 	}
@@ -245,7 +245,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "phone.opens_on_screen",
 		area = "Phone", gap = "the fake game does not clamp a frame that asks to stay on screen, so an off-screen saved place is not tested",
-		text = "Wuber always opens inside the game window, whatever place it was left in or how the window is sized.",
+		text = "Soulcab always opens inside the game window, whatever place it was left in or how the window is sized.",
 		source = "Window.lua header; Settings > Window position", kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
@@ -258,7 +258,7 @@ return function(Hunt)
 			if not b then ctx:cannot("the window has no place") end
 			local sw, sh = P:GetWidth(), P:GetHeight()
 			if b.l < -1 or b.b < -1 or b.r > sw + 1 or b.t > sh + 1 then
-				ctx:fail("You open Wuber and part of it is off the edge of the game window.",
+				ctx:fail("You open Soulcab and part of it is off the edge of the game window.",
 					("window %.0f..%.0f x %.0f..%.0f in a %.0f x %.0f screen, saved place %s"):format(b.l, b.r, b.b, b.t, sw, sh, ctx.W.db.pos and table.concat(ctx.W.db.pos, ",") or "none"))
 			end
 		end,
@@ -267,7 +267,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "phone.default_place_clear_of_chat", gap = "the fake game's chat frame has no size: the check places one like the game's",
 		area = "Phone",
-		text = "When you have never moved Wuber it opens clear of your chat window, not on top of it.",
+		text = "When you have never moved Soulcab it opens clear of your chat window, not on top of it.",
 		source = "CHANGELOG 2.3.2 / BRIEF19 R6 (the window keeps clear of the chat box)", kind = "scenario",
 		needs = { pos = "usual", phone = "closed" },
 		when = function(sit) return is(sit, "combat", "no") end,
@@ -279,7 +279,7 @@ return function(Hunt)
 				cf:SetSize(430, 180) cf:ClearAllPoints() cf:SetPoint("BOTTOMLEFT", ctx.me.env.UIParent, "BOTTOMLEFT", 35, 100) cf:Show()
 				ctx:note("the chat frame is given a place (stand-in for the game's)")
 			end
-			slash(ctx, "/wuber", 0.3)
+			slash(ctx, "/soulcab", 0.3)
 			ctx:advance(2.4)
 			local chat, win = chatBox(ctx), ui(ctx).win
 			if ctx.W.db.pos ~= nil then ctx:na("this player's saved data already holds a place for the window") end
@@ -287,7 +287,7 @@ return function(Hunt)
 			if not (win and shown(ctx)) then ctx:cannot("the phone did not open") end
 			local b = box(ctx, win)
 			if b and overlap(b, chat, 2) then
-				ctx:fail("You have never moved Wuber, open it, and it sits on top of your chat window.",
+				ctx:fail("You have never moved Soulcab, open it, and it sits on top of your chat window.",
 					("window %.0f..%.0f x %.0f..%.0f, chat %.0f..%.0f x %.0f..%.0f"):format(b.l, b.r, b.b, b.t, chat.l, chat.r, chat.b, chat.t))
 			end
 		end,
@@ -328,7 +328,7 @@ return function(Hunt)
 	---------------------------------------------------------------------------
 	local function foldMod(ctx)
 		local F = ctx.W.UI and ctx.W.UI.Fold
-		if not (F and type(F.IsUnfolded) == "function") then ctx:cannot("this Wuber has no fold") end
+		if not (F and type(F.IsUnfolded) == "function") then ctx:cannot("this Soulcab has no fold") end
 		return F
 	end
 	local function widthOf(ctx) return ui(ctx).win:GetWidth() end
@@ -336,14 +336,14 @@ return function(Hunt)
 	Hunt.promise{
 		id = "phone.fold_button_remembered",
 		area = "Phone",
-		text = "On a page that can open out to two panes, the fold button folds and unfolds it, and Wuber remembers your choice for that page after a /reload.",
+		text = "On a page that can open out to two panes, the fold button folds and unfolds it, and Soulcab remembers your choice for that page after a /reload.",
 		source = "Settings > Wide pages (\"Wide or narrow, per page\"; Forget what you chose on each page)", kind = "scenario",
 		needs = { phone = "closed", fold = "unfolded" },
 		when = function(sit) return is(sit, "combat", "no") and is(sit, "ride", "none") and sit.session ~= "first" end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
 			local F = foldMod(ctx)
-			slash(ctx, "/wuber", 0.3)
+			slash(ctx, "/soulcab", 0.3)
 			settle(ctx)
 			local btn = ui(ctx).phone and ui(ctx).phone.fold
 			if ui(ctx).coaching then ctx:na("the first-open tips are showing (phone.narrow_while_coaching covers that)") end
@@ -358,10 +358,10 @@ return function(Hunt)
 			end
 			ctx:reload()
 			ctx:advance(1)
-			slash(ctx, "/wuber", 0.3)
+			slash(ctx, "/soulcab", 0.3)
 			settle(ctx)
 			local F2 = foldMod(ctx)
-			if F2.IsUnfolded() then ctx:fail("You fold the page up, /reload, open Wuber and the page has opened out again.") end
+			if F2.IsUnfolded() then ctx:fail("You fold the page up, /reload, open Soulcab and the page has opened out again.") end
 		end,
 	}
 
@@ -375,12 +375,12 @@ return function(Hunt)
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
 			local F = foldMod(ctx)
-			slash(ctx, "/wuber", 0.3)
+			slash(ctx, "/soulcab", 0.3)
 			settle(ctx)
-			if F.IsUnfolded() then ctx:fail("Wide pages is on Always narrow and Wuber opens out to two panes.", ("width %.0f"):format(widthOf(ctx))) end
-			ctx.me:slash("/wuber help")
+			if F.IsUnfolded() then ctx:fail("Wide pages is on Always narrow and Soulcab opens out to two panes.", ("width %.0f"):format(widthOf(ctx))) end
+			ctx.me:slash("/soulcab help")
 			ctx:advance(2)
-			ctx:note("/wuber help")
+			ctx:note("/soulcab help")
 			if F.IsUnfolded() then ctx:fail("Wide pages is on Always narrow and Settings opens out to two panes.", ("width %.0f"):format(widthOf(ctx))) end
 		end,
 	}
@@ -389,18 +389,18 @@ return function(Hunt)
 	Hunt.promise{
 		id = "phone.narrow_while_coaching",
 		area = "Phone",
-		text = "While the first-open tips are showing, Wuber stays one narrow pane and does not open out.",
+		text = "While the first-open tips are showing, Soulcab stays one narrow pane and does not open out.",
 		source = "SPEC7 section 2.1 (splash and coach running: always folded); Fold.lua header", kind = "scenario",
 		needs = { coach = "not_done", phone = "closed" },
 		when = function(sit) return is(sit, "combat", "no") and is(sit, "ride", "none") end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
 			local F = foldMod(ctx)
-			slash(ctx, "/wuber", 0.3)
+			slash(ctx, "/soulcab", 0.3)
 			ctx:advance(3)
 			if not ui(ctx).coaching then ctx:na("the first-open tips are not showing here") end
 			if F.IsUnfolded() or widthOf(ctx) > 400 then
-				ctx:fail("You open Wuber for the first time, the first-open tips show, and the window is already opened out to two panes.",
+				ctx:fail("You open Soulcab for the first time, the first-open tips show, and the window is already opened out to two panes.",
 					("width %.0f, tips showing %s"):format(widthOf(ctx), tostring(ui(ctx).coaching)))
 			end
 		end,
@@ -410,7 +410,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "phone.unfold_has_room",
 		area = "Phone",
-		text = "Wuber only opens out to two panes where the game window has room: it is never wider than the screen, and a window you never moved does not open out over your chat.",
+		text = "Soulcab only opens out to two panes where the game window has room: it is never wider than the screen, and a window you never moved does not open out over your chat.",
 		source = "Fold.lua header; BRIEF19 R6", kind = "always",
 		check = function(ctx)
 			local win = ui(ctx).win
@@ -419,13 +419,13 @@ return function(Hunt)
 			if not b then ctx:na("no place") end
 			local P = ctx.me.env.UIParent
 			if (b.r - b.l) > P:GetWidth() + 1 then
-				ctx:fail("Wuber opens out wider than your game window.", ("window %.0f wide, screen %.0f"):format(b.r - b.l, P:GetWidth()))
+				ctx:fail("Soulcab opens out wider than your game window.", ("window %.0f wide, screen %.0f"):format(b.r - b.l, P:GetWidth()))
 			end
 			local F = ctx.W.UI.Fold
 			if F and type(F.IsUnfolded) == "function" and F.IsUnfolded() and ctx.W.db.pos == nil then
 				local chat = chatBox(ctx)
 				if chat and overlap(b, chat, 2) then
-					ctx:fail("You never moved Wuber, it opens out to two panes and covers your chat window.",
+					ctx:fail("You never moved Soulcab, it opens out to two panes and covers your chat window.",
 						("window %.0f..%.0f x %.0f..%.0f, chat %.0f..%.0f x %.0f..%.0f"):format(b.l, b.r, b.b, b.t, chat.l, chat.r, chat.b, chat.t))
 				end
 			end
@@ -435,13 +435,13 @@ return function(Hunt)
 	Hunt.promise{
 		id = "phone.fold_frozen_in_combat",
 		area = "Phone",
-		text = "Once a fight starts Wuber keeps its width: the fold button does not change it mid-fight.",
+		text = "Once a fight starts Soulcab keeps its width: the fold button does not change it mid-fight.",
 		source = "Fold.lua header (in combat the width never changes: the game blocks it)", kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return is(sit, "combat", "no") and sit.session ~= "first" end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
-			slash(ctx, "/wuber", 0.3)
+			slash(ctx, "/soulcab", 0.3)
 			settle(ctx)
 			local btn = ui(ctx).phone and ui(ctx).phone.fold
 			if not (btn and ctx:visible(btn)) then ctx:cannot("no fold button on this page") end
@@ -450,12 +450,12 @@ return function(Hunt)
 			ctx:advance(1)
 			ctx:note("combat starts")
 			local w1 = widthOf(ctx)
-			if math.abs(w1 - w0) > 0.5 then ctx:fail("A fight starts while Wuber is open and its width changes.", ("%.0f -> %.0f"):format(w0, w1)) end
+			if math.abs(w1 - w0) > 0.5 then ctx:fail("A fight starts while Soulcab is open and its width changes.", ("%.0f -> %.0f"):format(w0, w1)) end
 			pcall(function() ctx.me:click(btn) end)
 			ctx:advance(1)
 			ctx:note("click the fold button in combat")
 			if math.abs(widthOf(ctx) - w0) > 0.5 then
-				ctx:fail("You press the fold button in a fight and Wuber changes width.", ("%.0f -> %.0f"):format(w0, widthOf(ctx)))
+				ctx:fail("You press the fold button in a fight and Soulcab changes width.", ("%.0f -> %.0f"):format(w0, widthOf(ctx)))
 			end
 		end,
 	}
@@ -474,7 +474,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "phone.toast_clear_of_phone_and_chat",
 		area = "Phone",
-		text = "A pop-up note (toast) never covers Wuber's tabs, the open window or your chat.",
+		text = "A pop-up note (toast) never covers Soulcab's tabs, the open window or your chat.",
 		source = "Toasts.lua header (clear of the open window and the chat box); BRIEF19 R6", kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
@@ -493,13 +493,13 @@ return function(Hunt)
 				local ph = box(ctx, ui(ctx).phone or ui(ctx).win)
 				local sw, sh = P:GetWidth(), P:GetHeight()
 				if ph and sw and sh and not (sh - ph.t >= 72 or sw - ph.r >= 336 or ph.l >= 336 or ph.b >= 72 or ph.r < sw / 2 - 160 or ph.l > sw / 2 + 160) then
-					ctx:na("the Wuber window leaves no room on screen for a toast")
+					ctx:na("the Soulcab window leaves no room on screen for a toast")
 				end
 			end
 			for _, t in ipairs(toasts) do
 				local tb = box(ctx, t)
 				if tb and wb and overlap(tb, wb, 1) then
-					ctx:fail("A pop-up note shows while Wuber is open and it sits over the Wuber window.",
+					ctx:fail("A pop-up note shows while Soulcab is open and it sits over the Soulcab window.",
 						("toast %.0f..%.0f x %.0f..%.0f, window %.0f..%.0f x %.0f..%.0f"):format(tb.l, tb.r, tb.b, tb.t, wb.l, wb.r, wb.b, wb.t))
 				end
 				if tb and chat and overlap(tb, chat, 1) then ctx:fail("A pop-up note shows over your chat window.") end
@@ -515,8 +515,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "phone.slash_words",
 		area = "Phone",
-		text = "/wuber help, /wuber settings and a word Wuber does not know open Settings; /wuber bug opens the bug report; /wuber drive opens the Drive tab; /wuber test says how the check went.",
-		source = "Commands.lua header (what /wuber, help, bug, drive, test do)", kind = "scenario",
+		text = "/soulcab help, /soulcab settings and a word Soulcab does not know open Settings; /soulcab bug opens the bug report; /soulcab drive opens the Drive tab; /soulcab test says how the check went.",
+		source = "Commands.lua header (what /soulcab, help, bug, drive, test do)", kind = "scenario",
 		needs = { phone = "closed", tipsOn = "off" }, -- (the first-open tip moves a first open to Home on purpose: Tips.lua header)
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
@@ -524,25 +524,25 @@ return function(Hunt)
 			local U = ctx.W.UI
 			for _, word in ipairs({ "help", "settings", "options", "gibberish" }) do
 				if shown(ctx) then ctx.me:pressEscape() ctx:advance(0.8) end
-				slash(ctx, "/wuber " .. word, 2.5)
+				slash(ctx, "/soulcab " .. word, 2.5)
 				if not (ui(ctx).settingsOpen and shown(ctx)) then
-					ctx:fail(("You type /wuber %s and Settings does not open."):format(word), onScreen(ctx))
+					ctx:fail(("You type /soulcab %s and Settings does not open."):format(word), onScreen(ctx))
 				end
 			end
 			if shown(ctx) then ctx.me:pressEscape() ctx:advance(0.8) end
-			slash(ctx, "/wuber bug", 1.5)
-			if not (U.Bug and U.Bug.Shown and U.Bug.Shown()) then ctx:fail("You type /wuber bug and the bug report does not open.", onScreen(ctx)) end
+			slash(ctx, "/soulcab bug", 1.5)
+			if not (U.Bug and U.Bug.Shown and U.Bug.Shown()) then ctx:fail("You type /soulcab bug and the bug report does not open.", onScreen(ctx)) end
 			if U.Bug and U.Bug.Close then U.Bug.Close() ctx:advance(0.5) end
 			if shown(ctx) then ctx.me:pressEscape() ctx:advance(0.8) end
-			slash(ctx, "/wuber drive", 2.5)
+			slash(ctx, "/soulcab drive", 2.5)
 			if not (shown(ctx) and ui(ctx).tab == "Drive") then
-				ctx:fail("You type /wuber drive and the Drive tab does not open.", "tab " .. tostring(ui(ctx).tab) .. "; " .. onScreen(ctx))
+				ctx:fail("You type /soulcab drive and the Drive tab does not open.", "tab " .. tostring(ui(ctx).tab) .. "; " .. onScreen(ctx))
 			end
 			local n = #ctx.me.chatLines
-			slash(ctx, "/wuber test", 0.5)
-			if #ctx.me.chatLines == n then ctx:fail("You type /wuber test and nothing is said in chat.") end
+			slash(ctx, "/soulcab test", 0.5)
+			if #ctx.me.chatLines == n then ctx:fail("You type /soulcab test and nothing is said in chat.") end
 			if not (chatSaw(ctx, "checks passed") or chatSaw(ctx, "checks failed")) then
-				ctx:fail("You type /wuber test and chat does not say how many checks passed.", tostring(ctx.me.chatLines[#ctx.me.chatLines]))
+				ctx:fail("You type /soulcab test and chat does not say how many checks passed.", tostring(ctx.me.chatLines[#ctx.me.chatLines]))
 			end
 		end,
 	}
@@ -579,7 +579,7 @@ return function(Hunt)
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
 			local U = ctx.W.UI
-			if not (U.Bug and U.Bug.Open) then ctx:cannot("no bug report in this Wuber") end
+			if not (U.Bug and U.Bug.Open) then ctx:cannot("no bug report in this Soulcab") end
 			local peerName
 			for _, key in ipairs({ "driver", "rider", "captain", "helper" }) do
 				local p = ctx.peers and ctx.peers[key]
@@ -589,13 +589,13 @@ return function(Hunt)
 			if type(log) ~= "table" then ctx:cannot("no error log") end
 			local n = #log + 1
 			log[n] = { at = 0, where = "hunt", text = "I am " .. ctx.name .. (peerName and (" and " .. peerName .. " saw it") or " and it broke"), n = 1 }
-			slash(ctx, "/wuber bug", 1.5)
+			slash(ctx, "/soulcab bug", 1.5)
 			if log[n] and log[n].where == "hunt" then table.remove(log, n) end -- (it was put there by this check)
 			local f = U.Bug.frame
 			if not (f and f.copy) then ctx:cannot("the report window has no box") end
 			ctx:note("an error with names in it (" .. ctx.name .. (peerName and (", " .. peerName) or "") .. ")")
 			local report = f.copy.edit:GetText() or ""
-			if report == "" then ctx:fail("You type /wuber bug and the report box is empty.") end
+			if report == "" then ctx:fail("You type /soulcab bug and the report box is empty.") end
 			if report:find(ctx.name, 1, true) then
 				ctx:fail("An error has your own name and your name is in the report you would copy.", report:sub(1, 300))
 			end
@@ -618,8 +618,8 @@ return function(Hunt)
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
 			local U = ctx.W.UI
-			if not (U.Bug and U.Bug.Open) then ctx:cannot("no bug report in this Wuber") end
-			slash(ctx, "/wuber bug", 1.5)
+			if not (U.Bug and U.Bug.Open) then ctx:cannot("no bug report in this Soulcab") end
+			slash(ctx, "/soulcab bug", 1.5)
 			local f = U.Bug.frame
 			if not (f and f.copy) then ctx:cannot("the report window has no box") end
 			local log = ctx.W.errorLog
@@ -629,7 +629,7 @@ return function(Hunt)
 			if shown(ctx) then ctx.me:pressEscape() ctx:advance(0.8) end
 			local n = #log + 1
 			log[n] = { at = 0, where = "hunt", text = "something newer", n = 1 }
-			slash(ctx, "/wuber bug", 1.5)
+			slash(ctx, "/soulcab bug", 1.5)
 			if log[n] and log[n].where == "hunt" then table.remove(log, n) end -- (it was put there by this check)
 			f = U.Bug.frame
 			if not (f.copy.edit:GetText() or ""):find("something newer", 1, true) then
@@ -650,7 +650,7 @@ return function(Hunt)
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
 			local Share = ctx.W.UI and ctx.W.UI.Share
-			if not (Share and type(Share.Target) == "function") then ctx:cannot("this Wuber has no share pills") end
+			if not (Share and type(Share.Target) == "function") then ctx:cannot("this Soulcab has no share pills") end
 			ensureOpen(ctx)
 			ctx:advance(2.6)
 			local pill = Share.Target()
@@ -683,18 +683,18 @@ return function(Hunt)
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
 			local U = ctx.W.UI
-			if not (U.Bug and U.Bug.Open and type(ctx.W.Error) == "function") then ctx:cannot("no bug report / error log in this Wuber") end
+			if not (U.Bug and U.Bug.Open and type(ctx.W.Error) == "function") then ctx:cannot("no bug report / error log in this Soulcab") end
 			local first
 			for _, key in ipairs({ "driver", "rider", "captain", "helper" }) do
 				local p = ctx.peers and ctx.peers[key]
 				local n = type(p) == "table" and p.player and p.player.name
 				if n and holds(ctx, n) then first = n:match("^(%S+)") break end
 			end
-			if not first then ctx:na("Wuber holds no other player's name here") end
+			if not first then ctx:na("Soulcab holds no other player's name here") end
 			-- an error whose text names the player with a realm, as the game writes names
 			ctx.W.Error("hunt", "could not send to " .. first .. "-Argentdawn")
 			ctx:note("an error names " .. first .. "-Argentdawn")
-			slash(ctx, "/wuber bug", 1.5)
+			slash(ctx, "/soulcab bug", 1.5)
 			local report = U.Bug.frame and U.Bug.frame.copy and U.Bug.frame.copy.edit:GetText() or ""
 			-- the error was put there by this check: take it out again so the universal "no Lua error" promise does not count it
 			local log = ctx.W.errorLog

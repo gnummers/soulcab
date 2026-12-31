@@ -9,7 +9,7 @@ return function(T)
 		local w = H.NewWorld({})
 		w.helperEvents = false
 		if o.loc then w:setLocale(o.loc) end
-		local d = w:addClient(S.ANA, { spot = S.SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { drive = o.opts and { opts = o.opts } or nil, chars = { [S.key(S.ANA)] = { captain = "", wizard = true, crew = {
+		local d = w:addClient(S.ANA, { spot = S.SPOT, class = "WARLOCK", shards = 10, saved = { Soulcab = { drive = o.opts and { opts = o.opts } or nil, chars = { [S.key(S.ANA)] = { captain = "", wizard = true, crew = {
 			{ name = S.BOB, role = "helper", app = false }, { name = S.CAM, role = "helper", app = false } } } } } } })
 		for _, n in ipairs({ S.BOB, S.CAM }) do w:addBot(n, { spot = S.SPOT, class = "MAGE" }) end
 		for _, n in ipairs(o.riders or { S.DAN, S.EVE }) do

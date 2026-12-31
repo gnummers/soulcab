@@ -374,7 +374,7 @@ function L.FocusStart()
 			local s = F.session
 			if s and L.PassiveResult then
 				s.ended = L.Epoch()
-				L.PassiveResult("focus", "the session", "pass", ("%d focus rows, %d clicks, over Wuber"):format(s.n, s.downs))
+				L.PassiveResult("focus", "the session", "pass", ("%d focus rows, %d clicks, over Soulcab"):format(s.n, s.downs))
 			end
 		end)
 	end

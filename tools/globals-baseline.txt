@@ -147,7 +147,7 @@ read UnitRace
 read WorldFrame
 read WorldMapFrame
 read WuberAPI
-read WuberDB
+read SoulcabDB
 read WuberFrame
 read _G
 read canaccessvalue
@@ -175,8 +175,10 @@ read type
 read unpack
 write BINDING_HEADER_WUBER
 write BINDING_NAME_WUBER_TOGGLE
+write SLASH_SOULCAB1
 write SLASH_WUBER1
 write SLASH_WUBER2
+write SLASH_WUBER3
 write Wuber
 write WuberAPI
-write WuberDB
+write SoulcabDB

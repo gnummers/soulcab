@@ -64,7 +64,7 @@ function E.tag(dirs)
 	-- so r49-f failed in its shard after e3b_11b and the word-rule test but passed alone. While one is in, a repeat for the same
 	-- folders adds nothing; its restore does nothing either (the first caller's restore removes the tagger).
 	local on = H.tagActive
-	if on and on.Wuber == dirs.Wuber and on.WuberLab == dirs.WuberLab then return function() end end
+	if on and on.Soulcab == dirs.Soulcab and on.WuberLab == dirs.WuberLab then return function() end end
 	local orig = H.newWidget
 	H.tagActive = dirs
 	H.newWidget = function(client, otype, name, parent, kind)
@@ -79,11 +79,11 @@ function E.tag(dirs)
 			local info = debug.getinfo(level, "Sl")
 			if not info then break end
 			local src = info.source or ""
-			local at = src:find(dirs.Wuber, 1, true)
+			local at = src:find(dirs.Soulcab, 1, true)
 			if at then
-				local f = src:sub(at + #dirs.Wuber + 1)
+				local f = src:sub(at + #dirs.Soulcab + 1)
 				local here = f:gsub("^.*/", "") .. ":" .. tostring(info.currentline)
-				if not s.lcTag then s.lcTag, s.lcSrc = "Wuber", here end
+				if not s.lcTag then s.lcTag, s.lcSrc = "Soulcab", here end
 				if not (f:find("Theme/", 1, true) or f:find("FX/Effects", 1, true)) then
 					if s.lcSrc ~= here then s.lcSrc = here .. "(" .. s.lcSrc:gsub(":%d+$", "") .. ")" end
 					break
@@ -282,7 +282,7 @@ function E.scan(c)
 		local ot = s.otype
 		if (ot == "FontString" or ot == "Texture" or ot == "Button" or ot == "CheckButton" or ot == "EditBox") and s.shown then
 			local tag = tagOf(obj)
-			if tag == "Wuber" and H.visible(obj) and not worldly(obj) then
+			if tag == "Soulcab" and H.visible(obj) and not worldly(obj) then
 				local a = effAlpha(obj)
 				-- (a text in a see-through colour is as invisible as one at alpha 0)
 				if ot == "FontString" and s.textColor then a = a * (tonumber(s.textColor[4]) or 1) end
@@ -418,7 +418,7 @@ function E.tooltip(c, TL)
 	local s = tt and S[tt]
 	if not (s and s.shown and s.owner and #(s.tipLines or {}) > 0) then return nil end
 	if s.wuberMirror then return nil end -- Wuber's own tip card: a real frame (E.tipCard), nothing to work out
-	if tagOf(s.owner) ~= "Wuber" then return nil end
+	if tagOf(s.owner) ~= "Soulcab" then return nil end
 	local P = E.TIP
 	-- placed by points of its own (Wuber moves a tip back on): the harness's own rect when it has a size
 	local orr = H.rect(s.owner)
@@ -901,7 +901,7 @@ function E.sheets(c, ch)
 	for _, sh in ipairs(c.widgets) do
 		local ss = S[sh]
 		local dim = ss and ss.kind == "frame" and type(sh) == "table" and rawget(sh, "dim") or nil
-		if dim and S[dim] and type(rawget(sh, "card")) == "table" and tagOf(sh) == "Wuber" and H.visible(sh)
+		if dim and S[dim] and type(rawget(sh, "card")) == "table" and tagOf(sh) == "Soulcab" and H.visible(sh)
 			and effAlpha(dim) >= K.ALPHA and (not ch.win or isAncestor(ch.win, sh)) then
 			local dr = H.rect(dim)
 			if dr and dr.w > 2 and dr.h > 2 then

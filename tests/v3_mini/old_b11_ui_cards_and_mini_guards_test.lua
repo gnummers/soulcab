@@ -3,7 +3,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
--- guards Wuber/UI/Driver/Mini.lua:302 (return -> nil: mapShown returns true only when WorldMapFrame is shown)
+-- guards Soulcab/UI/Driver/Mini.lua:302 (return -> nil: mapShown returns true only when WorldMapFrame is shown)
 test("mutation b11 mini: WuberDriveMini shows when WorldMapFrame is hidden and hides when shown", function()
 	local w = T.newWorld()
 	local lead = T.driver(w, T.BOB, { spot = "Orgrimmar" })
@@ -30,7 +30,7 @@ test("mutation b11 mini: WuberDriveMini shows when WorldMapFrame is hidden and h
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Mini.lua:628 (cmp ==->~=: DR.button OnHide/OnShow hooks keep WuberDriveMini in sync)
+-- guards Soulcab/UI/Driver/Mini.lua:628 (cmp ==->~=: DR.button OnHide/OnShow hooks keep WuberDriveMini in sync)
 test("mutation b11 mini: hiding and showing WuberDriveButton syncs WuberDriveMini", function()
 	local w = T.newWorld()
 	local lead = T.driver(w, T.BOB, { spot = "Orgrimmar" })
@@ -57,11 +57,11 @@ test("mutation b11 mini: hiding and showing WuberDriveButton syncs WuberDriveMin
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Mini.lua:518 (cmp ==->~=: MAYOPEN_CLOSED does not re-schedule a hidden crew offer)
+-- guards Soulcab/UI/Driver/Mini.lua:518 (cmp ==->~=: MAYOPEN_CLOSED does not re-schedule a hidden crew offer)
 test("mutation b11 mini: MAYOPEN_CLOSED does not reopen a crew offer that was already hidden", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR, {
-		saved = { Wuber = { coach = true, newsSeen = "99.0.0" } },
+		saved = { Soulcab = { coach = true, newsSeen = "99.0.0" } },
 	})
 	w:advance(15)
 	c.W.Fire("DRIVE_OFFER", "CaptainOne", "Orgrimmar")
@@ -79,11 +79,11 @@ test("mutation b11 mini: MAYOPEN_CLOSED does not reopen a crew offer that was al
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Mini.lua:187 (IsVisible check: on-screen seconds accumulate to 60 total across resume)
+-- guards Soulcab/UI/Driver/Mini.lua:187 (IsVisible check: on-screen seconds accumulate to 60 total across resume)
 test("mutation b11 mini: crew offer preserves elapsed on-screen seconds across cinematic resume and expires at 60s", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR, {
-		saved = { Wuber = { coach = true, newsSeen = "99.0.0" } },
+		saved = { Soulcab = { coach = true, newsSeen = "99.0.0" } },
 	})
 	w:advance(15)
 	c.W.Fire("DRIVE_OFFER", "CaptainOne", "Orgrimmar")

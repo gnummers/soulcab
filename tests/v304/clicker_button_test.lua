@@ -18,7 +18,7 @@ local function start(o)
 		local crew = { { name = BOB, role = "helper", app = false } }
 		if o.bea then table.insert(crew, 1, { name = me == ANA and BEA or ANA, role = "lock", app = true }) end
 		for _, n in ipairs(o.crew or {}) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
-		return { Wuber = { chars = { [key(me)] = { captain = me == ANA and "" or ANA, wizard = true, crew = crew } } } }
+		return { Soulcab = { chars = { [key(me)] = { captain = me == ANA and "" or ANA, wizard = true, crew = crew } } } }
 	end
 	local function client(n) return w:addClient(n, { spot = SPOT, class = "WARLOCK", shards = 10, saved = saved(n) }) end
 	local a = client(ANA)
@@ -299,7 +299,7 @@ test("v304 clicker: a Warlock is taken by the rules for Warlocks", function()
 	clean(s) clean(s2)
 end)
 
-test("v304 clicker: who has Wuber gets one Yes card by itself, and their Yes makes them a full member", function()
+test("v304 clicker: who has Soulcab gets one Yes card by itself, and their Yes makes them a full member", function()
 	local s = start({ wuber = true })
 	invite(s, EVE)
 	press(s, EVE)

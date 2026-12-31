@@ -8,12 +8,12 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 if not H.exists(LAB_DIR .. "/Photo.lua") then
-	test("comfort.motion: Wuber Lab's Photo.lua not found (skipped)", function() end)
+	test("comfort.motion: Soulcab Lab's Photo.lua not found (skipped)", function() end)
 	return
 end
 H.ADDONS.WuberLab = LAB_DIR
 
--- who started it: the first Wuber line of the Lua stack, "Wuber/UI/Rider/Home.lua:576"
+-- who started it: the first Wuber line of the Lua stack, "Soulcab/UI/Rider/Home.lua:576"
 local function who()
 	local tb = debug.traceback("", 3)
 	for line in tb:gmatch("[^\n]+") do
@@ -66,7 +66,7 @@ local function install(c, found, origin)
 			local trail = {}
 			for line in debug.traceback("", 2):gmatch("[^\n]+") do
 				local f, n = line:match("(Wuber[/\\][%w_/\\%.]+):(%d+):")
-				if f and #trail < 4 then trail[#trail + 1] = (f:gsub("\\", "/")):gsub("^Wuber/", "") .. ":" .. n end
+				if f and #trail < 4 then trail[#trail + 1] = (f:gsub("\\", "/")):gsub("^Soulcab/", "") .. ":" .. n end
 			end
 			local key = (origin[g] or "(made before the tour)") .. " " .. why .. " <- " .. table.concat(trail, " <- ")
 			found[key] = (found[key] or 0) + 1
@@ -87,7 +87,7 @@ end
 -- the client with the monitor on from its first frame (so every group is named by the line that made it)
 local function client(w, name, class, found, motion)
 	local origin, unname = naming()
-	local c = w:addClient(name, { spot = "Undercity", class = class, money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient(name, { spot = "Undercity", class = class, money = 100000, addons = { "Soulcab", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	local undo0 = install(c, found, origin)
 	local undo = function() undo0() unname() end

@@ -6,7 +6,7 @@ test("r34 n3: Test the alert on the alert character itself shows the banner and 
 	local w = T.newWorld()
 	local c = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
 	w:advance(5)
-	c:slash("/wuber drive bell Wuber Rocks")
+	c:slash("/soulcab drive bell Wuber Rocks")
 	w:advance(3)
 	local U = c.W.UI
 	local toasts = {}

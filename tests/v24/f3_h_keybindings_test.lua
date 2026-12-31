@@ -1,4 +1,4 @@
--- Wuber 2.4, fix round 3 group H: Wuber in the game's own Key Bindings list (Wuber/Bindings.xml).
+-- Wuber 2.4, fix round 3 group H: Wuber in the game's own Key Bindings list (Soulcab/Bindings.xml).
 -- The game loads Bindings.xml from the addon folder by itself (the TOC must NOT list it: a listed copy registers twice;
 -- source: another addon's TOC note, FAKE-GAME-HINTS), so the fake game reads it the same way (Client:gameBindings,
 -- Client:setGameKey, Client:pressKey).
@@ -23,7 +23,7 @@ local function openDriver()
 	return w, a
 end
 
-test("v24 f3h: Bindings.xml lists Open Wuber and the big button under a Wuber heading, and the TOC leaves it to the game", function()
+test("v24 f3h: Bindings.xml lists Open Soulcab and the big button under a Soulcab heading, and the TOC leaves it to the game", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)
@@ -35,16 +35,16 @@ test("v24 f3h: Bindings.xml lists Open Wuber and the big button under a Wuber he
 	local c = bindingNamed(a, CLICK)
 	ok(c, "a click binding on the existing secure button")
 	eq(c and c.category, "BINDING_HEADER_WUBER", "in the same section")
-	eq(a.env.BINDING_HEADER_WUBER, "Wuber", "the heading text")
-	eq(a.env.BINDING_NAME_WUBER_TOGGLE, "Open or close Wuber", "the toggle's name")
+	eq(a.env.BINDING_HEADER_WUBER, "Soulcab", "the heading text")
+	eq(a.env.BINDING_NAME_WUBER_TOGGLE, "Open or close Soulcab", "the toggle's name")
 	eq(a.env["BINDING_NAME_" .. CLICK], "Key for the big button", "the big button's name is the Settings row's")
-	for _, f in ipairs(T.H.tocFiles("Wuber")) do
+	for _, f in ipairs(T.H.tocFiles("Soulcab")) do
 		ok(not f:lower():match("bindings"), "the TOC does not list " .. f)
 	end
 	for _, b in ipairs(a.gameBindings) do ok(#(a.env["BINDING_NAME_" .. b.name] or "") <= 22, "short name: " .. b.name) end
 end)
 
-test("v24 f3h: a key bound to Open Wuber in the game's list opens and closes the window", function()
+test("v24 f3h: a key bound to Open Soulcab in the game's list opens and closes the window", function()
 	local w, a = openDriver()
 	ok(a:setGameKey("F6", TOGGLE), "the key is set in the game's list")
 	local ui = a.W.UI

@@ -7,7 +7,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = assert(loadfile(T.dir .. "/layout/engine.lua"))(H)
 
 test("#227: WorldMapFrame and WuberDriveMini do not overlap when opening the world map", function()
-	local tagOff = E.tag({ Wuber = H.ADDONS.Wuber })
+	local tagOff = E.tag({ Soulcab = H.ADDONS.Soulcab })
 	local pw, ph, ui = 1920, 1080, 1.0
 	local unitH = 768 / ui
 	local unitW = pw / ph * unitH
@@ -16,7 +16,7 @@ test("#227: WorldMapFrame and WuberDriveMini do not overlap when opening the wor
 	local d = w:addClient("Anita Lift", {
 		spot = "Orgrimmar",
 		class = "MAGE",
-		addons = { "Wuber" },
+		addons = { "Soulcab" },
 		screenW = unitW,
 		screenH = unitH,
 		physW = pw,

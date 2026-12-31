@@ -63,7 +63,7 @@ return {
 				driver(g, "Ann Lee", "Grom'gol", 125000) driver(g, "Kit Marsh", "Booty Bay", 30000)
 				return { points = EDGES }
 			end, shows = { "1g 50s", "2g 25s", "%s · no flight" } },
-		{ id = "window", title = "beside Wuber's window", data = function(g)
+		{ id = "window", title = "beside Soulcab's window", data = function(g)
 				driver(g, "Lou Carter", "Ratchet", 15000) driver(g, "Mia Runner", "Crossroads", 5000)
 				return { window = true }
 			end, shows = { "1g 50s", "50s" } },

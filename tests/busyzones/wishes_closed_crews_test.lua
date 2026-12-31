@@ -42,7 +42,7 @@ local function makeWorld(opts)
 		spot = SPOT,
 		class = class,
 		crewRule = true,
-		saved = { Wuber = { chars = chars } },
+		saved = { Soulcab = { chars = chars } },
 	})
 	d.crewRule = true
 	w:addBot(C1, { spot = SPOT, class = "MAGE" })

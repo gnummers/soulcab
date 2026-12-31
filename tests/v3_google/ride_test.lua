@@ -76,7 +76,7 @@ local function toBox()
 	return w, d, r, DR
 end
 
-test("v3 google ride: Accept in the game's own summon box: the driver hears it, as from Wuber's button, once", function()
+test("v3 google ride: Accept in the game's own summon box: the driver hears it, as from Soulcab's button, once", function()
 	local w, d, r = toBox()
 	r.env.C_SummonInfo.ConfirmSummon()
 	w:advance(0.5)
@@ -89,7 +89,7 @@ test("v3 google ride: Accept in the game's own summon box: the driver hears it, 
 	w, d, r = toBox()
 	eq(r.W.AcceptSummon(), true)
 	w:advance(1)
-	eq(sent(w, "Y", P.RIDER), 1, "Wuber's button: once too")
+	eq(sent(w, "Y", P.RIDER), 1, "Soulcab's button: once too")
 	T.clean(w)
 end)
 

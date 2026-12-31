@@ -25,11 +25,11 @@ local function sheet(dest)
 	return w, d, sh
 end
 
-test("gf typed note 1: the note is big letters of 'Wuber summons to <destination>', not a box", function()
+test("gf typed note 1: the note is big letters of 'Soulcab summons to <destination>', not a box", function()
 	local w, d, sh = sheet("Orgrimmar")
-	eq(sh.note:GetText(), "Wuber summons to Orgrimmar", "the note names the destination")
+	eq(sh.note:GetText(), "Soulcab summons to Orgrimmar", "the note names the destination")
 	ok(sh.note.GetText and not sh.note.edit, "a label, not an edit box (nothing to select or copy)")
-	ok(#d:findText("Wuber summons to Orgrimmar", true, true) > 0, "it is on screen")
+	ok(#d:findText("Soulcab summons to Orgrimmar", true, true) > 0, "it is on screen")
 	T.clean(w)
 end)
 
@@ -43,12 +43,12 @@ test("gf typed note 2: the steps say type, never paste or Ctrl", function()
 	T.clean(w)
 end)
 
-test("gf typed note 3: the note still matches Wuber's own detection (a rider's search marks the driver)", function()
+test("gf typed note 3: the note still matches Soulcab's own detection (a rider's search marks the driver)", function()
 	local w, d, sh = sheet("Ashenvale")
 	local WD = d.W.GroupFinder.DRAFT_WORDS
-	ok(sh.note:GetText():lower():find("wuber", 1, true), "the note holds Wuber")
+	ok(sh.note:GetText():lower():find("wuber", 1, true), "the note holds Soulcab")
 	for _, dest in ipairs({ "Orgrimmar", "Booty Bay", WD.here }) do
-		ok(string.format(WD.note, dest):lower():find("wuber", 1, true), "Wuber is in the note for " .. dest)
+		ok(string.format(WD.note, dest):lower():find("wuber", 1, true), "Soulcab is in the note for " .. dest)
 	end
 	T.clean(w)
 end)

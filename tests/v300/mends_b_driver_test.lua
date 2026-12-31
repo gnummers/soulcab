@@ -76,7 +76,7 @@ test("a rider who leaves owing for a second ride owes for both", function()
 	T.clean(w)
 end)
 
-test("/wuber drive paid says nothing is marked for a crew ride", function()
+test("/soulcab drive paid says nothing is marked for a crew ride", function()
 	local w = T.newWorld({ seed = 3 })
 	local d = P.driver(w) P.open(w, d)
 	local c = d.W.Drive.Create("Dan Rider", "joined", "whisper")
@@ -84,7 +84,7 @@ test("/wuber drive paid says nothing is marked for a crew ride", function()
 	local said = {}
 	local real = d.W.Print
 	d.W.Print = function(t, ...) said[#said + 1] = tostring(t) return real(t, ...) end
-	d:slash("/wuber drive paid Dan Rider")
+	d:slash("/soulcab drive paid Dan Rider")
 	w:advance(1)
 	said = table.concat(said, "\n")
 	ok(not said:find("marked as paid", 1, true), "not said: " .. said)

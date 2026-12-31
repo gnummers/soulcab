@@ -1,5 +1,5 @@
 -- A toast holds its whole text: a long message (or one long word) makes the toast taller, never cuts the words.
--- Found by a hunt walk: "No place called xxxxxxxxxxxx~" (Wuber/UI/Rider/Cards.lua, UI.Toast("No place called " .. text))
+-- Found by a hunt walk: "No place called xxxxxxxxxxxx~" (Soulcab/UI/Rider/Cards.lua, UI.Toast("No place called " .. text))
 -- read "Text is cut off". Judged with the layout engine's own rules (tests/layout/engine.lua: kinds cut, clipped, offscreen).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -8,7 +8,7 @@ local root = T.root or H.root
 local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 
 local function toastWorld(text, kind)
-	local untag = E.tag({ Wuber = H.ADDONS.Wuber }) -- widgets made from now on are tagged Wuber's, as the sweep does
+	local untag = E.tag({ Soulcab = H.ADDONS.Soulcab }) -- widgets made from now on are tagged Wuber's, as the sweep does
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, {})
 	T.settle(w)
@@ -66,7 +66,7 @@ end)
 
 -- the phone open at the left of a narrow screen, room above it: the toast is centred on the phone, and must stay on the screen
 local function phoneLeft(text, scale)
-	local untag = E.tag({ Wuber = H.ADDONS.Wuber })
+	local untag = E.tag({ Soulcab = H.ADDONS.Soulcab })
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, {})
 	T.settle(w)

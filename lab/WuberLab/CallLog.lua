@@ -27,8 +27,8 @@ C.list = {}
 C.count = 0
 
 local function own(stack)
-	-- code of the Wuber addon itself: AddOns/Wuber/ (never WuberLab, WuberNet ...)
-	return type(stack) == "string" and (stack:find("AddOns[\\/]Wuber[\\/]") ~= nil)
+	-- code of the Wuber addon itself: AddOns/Soulcab/ (never WuberLab, WuberNet ...)
+	return type(stack) == "string" and (stack:find("AddOns[\\/]Soulcab[\\/]") ~= nil)
 end
 local function inClick(stack)
 	for _, w in ipairs(CLICK_WORDS) do if stack:find(w, 1, true) then return true end end
@@ -65,12 +65,12 @@ function C.Save()
 	if not (G and G.Put) then return end
 	local e = C.entry
 	if not e then
-		e = G.Put("L13.calls", "calls of curated functions by Wuber: 0", { count = 0, list = {} }, false, true)
+		e = G.Put("L13.calls", "calls of curated functions by Soulcab: 0", { count = 0, list = {} }, false, true)
 		C.entry = e
 	end
 	if e then
 		e.a.count, e.a.list = C.count, C.list
-		e.line = "calls of curated functions by Wuber: " .. C.count
+		e.line = "calls of curated functions by Soulcab: " .. C.count
 	end
 end
 

@@ -1,5 +1,5 @@
 -- Rings: a 2.6.4 client and a newer client still find each other with Leylines on.
--- 2.6.4 is commit eef37d4 (from before its tag): its Wuber/ folder is extracted outside the repo with git archive and half of a small
+-- 2.6.4 is commit eef37d4 (from before its tag): its Soulcab/ folder is extracted outside the repo with git archive and half of a small
 -- swarm loads from it (the swarm's o.oldDir / o.oldShare). The run must show, in both directions, a rider holding an open
 -- driver of the other version, a rider whose ring home is a driver of the other version, and no Lua error.
 -- Two runs: the newer clients with the lists pinned to M (the frozen 2.6.4 format, and the packed list's off switch), and the

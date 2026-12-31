@@ -197,10 +197,10 @@ function X.install(L, W)
 	end
 
 	local SKIN_SCENES = {
-		{ id = "home_vig_arcane", theme = "arcane_plasma", cb = false, title = "Rider home (Arcane Plasma): VIG gold row, VIG + WUBER HOUR row, and normal row" },
-		{ id = "home_vig_liquidgold", theme = "liquid_gold", cb = false, title = "Rider home (Liquid Gold): VIG gold row, VIG + WUBER HOUR row, and normal row" },
-		{ id = "home_vig_daylight", theme = "daylight_deluxe", cb = false, title = "Rider home (Daylight Deluxe): VIG gold row, VIG + WUBER HOUR row, and normal row" },
-		{ id = "home_vig_colorblind", theme = "colorblind_safe", cb = true, title = "Rider home (Colourblind-Safe): VIG gold row, VIG + WUBER HOUR row, and normal row" },
+		{ id = "home_vig_arcane", theme = "arcane_plasma", cb = false, title = "Rider home (Arcane Plasma): VIG gold row, VIG + SOULCAB HOUR row, and normal row" },
+		{ id = "home_vig_liquidgold", theme = "liquid_gold", cb = false, title = "Rider home (Liquid Gold): VIG gold row, VIG + SOULCAB HOUR row, and normal row" },
+		{ id = "home_vig_daylight", theme = "daylight_deluxe", cb = false, title = "Rider home (Daylight Deluxe): VIG gold row, VIG + SOULCAB HOUR row, and normal row" },
+		{ id = "home_vig_colorblind", theme = "colorblind_safe", cb = true, title = "Rider home (Colourblind-Safe): VIG gold row, VIG + SOULCAB HOUR row, and normal row" },
 	}
 	for _, sc in ipairs(SKIN_SCENES) do
 		addScreen({
@@ -216,7 +216,7 @@ function X.install(L, W)
 	addScreen({
 		id = "confirm_vig_wh",
 		side = "rider",
-		title = "Confirm card (Arcane Plasma): VIG gold driver header with WUBER HOUR banner and Favourite heart",
+		title = "Confirm card (Arcane Plasma): VIG gold driver header with SOULCAB HOUR banner and Favourite heart",
 		run = function(w)
 			local r = runVigHome(w, "arcane_plasma", false)
 			if r ~= true then return r end

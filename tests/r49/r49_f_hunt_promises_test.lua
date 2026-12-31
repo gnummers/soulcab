@@ -22,7 +22,7 @@ end
 test("r49-f: F005 the crew setup asks nothing and has one big button (promise and repro)", function()
 	local Hunt = dofile("tests/hunt/lib.lua")
 	local rc = Hunt.repro({
-		addon = "Wuber",
+		addon = "Soulcab",
 		id = "wizard.one_button--phone-drive_wizard--role-warlock",
 		promise = "wizard.one_button",
 		seed = 2145741390,
@@ -41,7 +41,7 @@ for id, sit in pairs({ ["wizard.start_opens"] = { phone = "drive_wizard", role =
 	["wizard.lists_my_group"] = { phone = "drive_wizard", role = "warlock", group = "party" } }) do
 	test("r49-f: the crew setup keeps its promise " .. id, function()
 		local Hunt = dofile("tests/hunt/lib.lua")
-		eq(Hunt.repro({ addon = "Wuber", id = id, promise = id, seed = 2145741390, seen = "", situation = sit, text = "" }), 0)
+		eq(Hunt.repro({ addon = "Soulcab", id = id, promise = id, seed = 2145741390, seen = "", situation = sit, text = "" }), 0)
 	end)
 end
 
@@ -58,7 +58,7 @@ test("r49-f: F033, F037-F042 the layout promise passes where the hunt found the 
 		{ id = "universal.layout--fold-narrow--net-oldpeer--tipsOn-off--after-net.old_peer_listed-1bcce4", seed = 57339038, after = "net.old_peer_listed", situation = { fold = "narrow", net = "oldpeer", tipsOn = "off" } },
 	}
 	for _, c in ipairs(cases) do
-		c.addon = "Wuber"
+		c.addon = "Soulcab"
 		c.promise = "universal.layout"
 		c.seen = "A layout problem (boxes)"
 		eq(Hunt.repro(c), 0, c.id .. " passes on the base code")

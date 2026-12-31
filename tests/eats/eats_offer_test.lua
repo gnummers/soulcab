@@ -112,7 +112,7 @@ test("eats offer: a Mage who could deliver gets no tip; the Eats tab has Start d
 	T.clean(w)
 end)
 
-test("eats offer: the mark's switch is under Wuber Eats, on by default; off: no mark; the offers' own switch is gone", function()
+test("eats offer: the mark's switch is under Soulcab Eats, on by default; off: no mark; the offers' own switch is gone", function()
 	if not T.HAVE_UI then return end
 	local w, m, b = world()
 	ok(markUp(b), "the mark shows")
@@ -120,7 +120,7 @@ test("eats offer: the mark's switch is under Wuber Eats, on by default; off: no 
 	w:advance(0.5)
 	local st = b.W.UI.settings
 	-- (3.0.0) the mark's row stands for who switched it off in an older version: Wuber Eats off takes the mark away for everybody else
-	ok(not (st.controls.eatsMark and H.visible(st.controls.eatsMark)), "no second row under Wuber Eats")
+	ok(not (st.controls.eatsMark and H.visible(st.controls.eatsMark)), "no second row under Soulcab Eats")
 	b.W.UI.CloseSettings(true)
 	b.W.db.eatsMark = false
 	b.W.UI.OpenSettings("eats")
@@ -130,7 +130,7 @@ test("eats offer: the mark's switch is under Wuber Eats, on by default; off: no 
 	if not marks then T.clean(w) return end
 	eq(st.controls.eatsOffers, nil, "nothing to switch off: the cards are gone")
 	local eatsSw = st.controls.eatsOff
-	ok(eatsSw and marks:GetTop() <= eatsSw:GetBottom(), "under Wuber Eats")
+	ok(eatsSw and marks:GetTop() <= eatsSw:GetBottom(), "under Soulcab Eats")
 	eq(marks.on, false, "off, as it was saved")
 	b:scrollIntoView(marks)
 	w:advance(0.2)
@@ -180,7 +180,7 @@ test("eats offer: the mark sends nothing to anyone, no chat line, no whisper, no
 	T.clean(w)
 end)
 
-test("eats offer: the Wuber Eats mark beside the minimap button while a Mage is open, with its count, tip and click", function()
+test("eats offer: the Soulcab Eats mark beside the minimap button while a Mage is open, with its count, tip and click", function()
 	if not T.HAVE_UI then return end
 	local w, m, b = world({ closed = true })
 	w:advance(2)
@@ -203,7 +203,7 @@ test("eats offer: the Wuber Eats mark beside the minimap button while a Mage is 
 	ok(d >= r + mk:GetWidth() / 2 - 0.5, "never over the minimap")
 	ok(math.abs(kx) < 1e6 and kx - mk:GetWidth() / 2 >= 0 and kx + mk:GetWidth() / 2 <= b.env.UIParent:GetWidth() + 0.5, "on the screen")
 	-- the tip
-	eq(offer(b).MarkTip(), b.W.Plural(1, "Wuber Eats: %d Mage delivering. Click to order.", "Wuber Eats: %d Mages delivering. Click to order."), "its tip")
+	eq(offer(b).MarkTip(), b.W.Plural(1, "Soulcab Eats: %d Mage delivering. Click to order.", "Soulcab Eats: %d Mages delivering. Click to order."), "its tip")
 	-- a click opens the order screen
 	b:clickOn(mk)
 	w:advance(0.5)

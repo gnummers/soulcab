@@ -78,7 +78,7 @@ WuberLabDB = {
 					["by"] = "provider",
 					["r"] = "auto",
 					["sec"] = "Setup",
-					["text"] = "Ritual Rides drives for Wuber",
+					["text"] = "Ritual Rides drives for Soulcab",
 				},
 				["d_rating"] = {
 					["at"] = 1794943053.599,
@@ -93,7 +93,7 @@ WuberLabDB = {
 					["by"] = "prov_request",
 					["r"] = "auto",
 					["sec"] = "Ride",
-					["text"] = "Wuber request arrives",
+					["text"] = "Soulcab request arrives",
 				},
 				["d_summoning"] = {
 					["at"] = 1794943038.5,
@@ -110,9 +110,9 @@ WuberLabDB = {
 				"1794943000.000|Anita Lift|rr|says: Services only works in a capital city (or you have not joined it: /join services). Here the advert goes to LookingForGroup, and Trade when you are in a city.", -- [1]
 				"1794943000.000|Anita Lift|api|SetDriver Ritual Rides", -- [2]
 				"1794943000.000|Anita Lift|fire|PROVIDER Ritual Rides", -- [3]
-				"1794943000.000|Anita Lift|login|char=Anita Lift realm=Forever role=driver build=1.60.1/70938/Nov 12 2026/16001 lab=1.0.0 Wuber=1.0.0 RitualRides=1.4.0 OpenMap=off Moo=off !BugGrabber=off BugSack=off W.VERSION=1.1.0 RR.VERSION=1.4.1 channels=4 errhandler=replaced later buggrabber=no", -- [4]
+				"1794943000.000|Anita Lift|login|char=Anita Lift realm=Forever role=driver build=1.60.1/70938/Nov 12 2026/16001 lab=1.0.0 Soulcab=1.0.0 RitualRides=1.4.0 OpenMap=off Moo=off !BugGrabber=off BugSack=off W.VERSION=1.1.0 RR.VERSION=1.4.1 channels=4 errhandler=replaced later buggrabber=no", -- [4]
 				"1794943000.000|Anita Lift|fire|provider at login: Ritual Rides", -- [5]
-				"1794943000.000|Anita Lift|check|d_provider;auto;by=provider;took=-;Ritual Rides drives for Wuber", -- [6]
+				"1794943000.000|Anita Lift|check|d_provider;auto;by=provider;took=-;Ritual Rides drives for Soulcab", -- [6]
 				"1794943000.000|Anita Lift|probe|channels=4 wuberIndex=nil (login)", -- [7]
 				"1794943000.000|Anita Lift|ev|PLAYER_ENTERING_WORLD login=true reload=false", -- [8]
 				"1794943000.000|Anita Lift|ev|ZONE_CHANGED_NEW_AREA zone=The Barrens sub=Ratchet", -- [9]
@@ -124,7 +124,7 @@ WuberLabDB = {
 				"1794943002.100|Anita Lift|prov|beacon Ratchet/50000/open/3/7/0", -- [15]
 				"1794943002.100|Anita Lift|check|d_online;auto;by=beacon_open;took=2.1;Beacon: open", -- [16]
 				"1794943002.100|Anita Lift|plan|s3_d1;auto;by=beacon_open;who=Anita Lift;src=local", -- [17]
-				"1794943003.000|Anita Lift|probe|font Poppins SetFont ok=true returned=true GetFont=Interface\\AddOns\\Wuber\\Media\\fonts\\Poppins-Regular.ttf T.poppins=true", -- [18]
+				"1794943003.000|Anita Lift|probe|font Poppins SetFont ok=true returned=true GetFont=Interface\\AddOns\\Soulcab\\Media\\fonts\\Poppins-Regular.ttf T.poppins=true", -- [18]
 				"1794943003.000|Anita Lift|rr|says: /cffffd200time to advertise/r in Trade: click /cffffd200Advertise/r, then press Enter.", -- [19]
 				"1794943006.000|Anita Lift|probe|JoinTemporaryChannel(WuberNet) called combat=false", -- [20]
 				"1794943006.000|Anita Lift|probe|CheckChannel(true) -> false index=nil channels=4 fails=nil", -- [21]
@@ -174,9 +174,9 @@ WuberLabDB = {
 				"1794943027.600|Anita Lift|fire|REQUESTS n=1", -- [65]
 				"1794943027.600|Anita Lift|prov|onRequest id=VKNhsP buyer=Wuber Rocks dest=Ratchet price=50000 tier=0 rides=0", -- [66]
 				"1794943027.600|Anita Lift|drv|VKNhsP;request;dt=0.0;tot=0.0;buyer=Wuber Rocks;dest=Ratchet;price=50000", -- [67]
-				"1794943027.600|Anita Lift|check|d_request;auto;by=prov_request;took=-;Wuber request arrives", -- [68]
+				"1794943027.600|Anita Lift|check|d_request;auto;by=prov_request;took=-;Soulcab request arrives", -- [68]
 				"1794943027.600|Anita Lift|rr|LogWuber wreq", -- [69]
-				"1794943027.600|Anita Lift|rr|bell sent: Anita: Wuber ride request from Wuber Rocks", -- [70]
+				"1794943027.600|Anita Lift|rr|bell sent: Anita: Soulcab ride request from Wuber Rocks", -- [70]
 				"1794943027.600|Anita Lift|rr|Request Wuber Rocks source=wuber msg='WTB summon to Ratchet (Wuber)' -> customer invited", -- [71]
 				"1794943027.600|Anita Lift|api|Accept id=VKNhsP buyer=Wuber Rocks eta=5 price=50000", -- [72]
 				"1794943027.600|Anita Lift|drv|VKNhsP;accepted;dt=0.0;tot=0.0;eta=5;price=50000", -- [73]
@@ -191,7 +191,7 @@ WuberLabDB = {
 				"1794943027.700|Anita Lift|rr|customer Wuber Rocks invited>joined wuber=VKNhsP", -- [82]
 				"1794943027.700|Anita Lift|ev|GROUP_ROSTER_UPDATE members=3 Farra Way,Hayley Cab,Wuber Rocks", -- [83]
 				"1794943027.700|Anita Lift|sys|You have invited Wuber Rocks to join your group.", -- [84]
-				"1794943027.750|Anita Lift|rr|bell sent: Anita: Summon Wuber", -- [85]
+				"1794943027.750|Anita Lift|rr|bell sent: Anita: Summon Soulcab", -- [85]
 				"1794943028.000|Anita Lift|prov|beacon Ratchet/50000/busy/3/6/0", -- [86]
 				"1794943029.610|Anita Lift|api|Beacon", -- [87]
 				"1794943032.100|Anita Lift|plan|s3_c2;auto;by=auto_accept;who=Wuber Rocks;src=sync", -- [88]
@@ -235,14 +235,14 @@ WuberLabDB = {
 				"1794943048.800|Anita Lift|check|d_paidfx;auto;by=fx_paid;took=-;Paid burst plays", -- [126]
 				"1794943048.800|Anita Lift|rr|bell sent: Anita: Wuber Rocks paid 5g", -- [127]
 				"1794943048.800|Anita Lift|rr|says: Wuber Rocks paid 5g.", -- [128]
-				"1794943048.850|Anita Lift|rr|bell sent: Anita: Thank Wuber, Remove Wuber", -- [129]
+				"1794943048.850|Anita Lift|rr|bell sent: Anita: Thank Soulcab, Remove Soulcab", -- [129]
 				"1794943048.900|Anita Lift|api|Beacon", -- [130]
 				"1794943048.900|Anita Lift|prov|beacon Ratchet/50000/open/3/6/0", -- [131]
 				"1794943048.900|Anita Lift|msg>|D C>5 D~1~Ratchet~1413~627~370~50000~Ritual Rides~open~3~6~H~1.1.0~~0", -- [132]
 				"1794943048.999|Anita Lift|msg<|D C<Anita Lift D~1~Ratchet~1413~627~370~50000~Ritual Rides~open~3~6~H~1.1.0~~0", -- [133]
 				"1794943050.099|Anita Lift|plan|s3_c4;auto;by=pay_exact;who=Wuber Rocks;src=sync", -- [134]
 				"1794943051.499|Anita Lift|ev|GROUP_ROSTER_UPDATE members=2 Farra Way,Hayley Cab", -- [135]
-				"1794943051.549|Anita Lift|rr|bell sent: Anita: Thank Wuber", -- [136]
+				"1794943051.549|Anita Lift|rr|bell sent: Anita: Thank Soulcab", -- [136]
 				"1794943051.599|Anita Lift|api|Beacon", -- [137]
 				"1794943051.599|Anita Lift|prov|beacon Ratchet/50000/open/3/7/0", -- [138]
 				"1794943051.599|Anita Lift|plan|s3_c5;auto;by=auto_left;who=Wuber Rocks;src=sync", -- [139]
@@ -289,7 +289,7 @@ WuberLabDB = {
 						["ok"] = true,
 					}, -- [5]
 					{
-						["name"] = "Wuber network",
+						["name"] = "Soulcab network",
 						["ok"] = true,
 					}, -- [6]
 					{
@@ -336,7 +336,7 @@ WuberLabDB = {
 				{
 					["id"] = "d_provider",
 					["sec"] = "Setup",
-					["text"] = "Ritual Rides drives for Wuber",
+					["text"] = "Ritual Rides drives for Soulcab",
 				}, -- [1]
 				{
 					["id"] = "d_online",
@@ -357,7 +357,7 @@ WuberLabDB = {
 				{
 					["id"] = "d_request",
 					["sec"] = "Ride",
-					["text"] = "Wuber request arrives",
+					["text"] = "Soulcab request arrives",
 				}, -- [5]
 				{
 					["id"] = "d_accept",
@@ -650,7 +650,7 @@ WuberLabDB = {
 			["auto"] = true,
 			["id"] = "s0_2",
 			["sec"] = "Before you start",
-			["text"] = "At the character screen on each account, open AddOns and set: Wuber ticked on all four; Ritual Rides ticked on Anita, Farra and Hayley, and left ticked on Wuber Rocks too (needed for the bell); Wuber Test unticked everywhere; Wuber Lab ticked on all four; OpenMap ticked if you use it.",
+			["text"] = "At the character screen on each account, open AddOns and set: Soulcab ticked on all four; Ritual Rides ticked on Anita, Farra and Hayley, and left ticked on Wuber Rocks too (needed for the bell); Soulcab Test unticked everywhere; Soulcab Lab ticked on all four; OpenMap ticked if you use it.",
 			["who"] = "all four",
 		}, -- [2]
 		{
@@ -732,7 +732,7 @@ WuberLabDB = {
 			},
 			["id"] = "s2_1",
 			["sec"] = "Test 1: the app on Wuber Rocks (5 minutes)",
-			["text"] = "Type /wuber. The app opens on Home with the logo top left and Ride, Trips and Drive tabs.",
+			["text"] = "Type /soulcab. The app opens on Home with the logo top left and Ride, Trips and Drive tabs.",
 			["who"] = "Wuber Rocks",
 		}, -- [13]
 		{
@@ -842,7 +842,7 @@ WuberLabDB = {
 		{
 			["id"] = "s3_r1",
 			["sec"] = "Test 2: a full ride, Wuber Rocks to your team",
-			["text"] = "/wuber. Anita's card is at the top with the crown, Founder chip and the strongest glow.",
+			["text"] = "/soulcab. Anita's card is at the top with the crown, Founder chip and the strongest glow.",
 			["who"] = "Wuber Rocks",
 		}, -- [26]
 		{
@@ -900,7 +900,7 @@ WuberLabDB = {
 			},
 			["id"] = "s3_r7",
 			["sec"] = "Test 2: a full ride, Wuber Rocks to your team",
-			["text"] = "A trade opens from the cashier. Click Pay 50s in Wuber: exactly the fare, and it accepts.",
+			["text"] = "A trade opens from the cashier. Click Pay 50s in Soulcab: exactly the fare, and it accepts.",
 			["who"] = "Wuber Rocks",
 		}, -- [32]
 		{
@@ -989,7 +989,7 @@ WuberLabDB = {
 		{
 			["id"] = "s4_1",
 			["sec"] = "Test 3: shortcuts and things going wrong",
-			["text"] = "Rebook: open /wuber after Test 2 -> a \"Your usual\" card with Ride again at the top of Home.",
+			["text"] = "Rebook: open /soulcab after Test 2 -> a \"Your usual\" card with Ride again at the top of Home.",
 			["who"] = "Wuber Rocks",
 		}, -- [41]
 		{
@@ -1016,7 +1016,7 @@ WuberLabDB = {
 			},
 			["id"] = "s4_4",
 			["sec"] = "Test 3: shortcuts and things going wrong",
-			["text"] = "Combat: Request while fighting a mob -> Wuber waits or tells you to finish the fight; no Lua error.",
+			["text"] = "Combat: Request while fighting a mob -> Soulcab waits or tells you to finish the fight; no Lua error.",
 			["who"] = "Wuber Rocks",
 		}, -- [44]
 		{
@@ -1044,7 +1044,7 @@ WuberLabDB = {
 			},
 			["id"] = "s4_7",
 			["sec"] = "Test 3: shortcuts and things going wrong",
-			["text"] = "Price below 50s: on Anita /rr price 30s -> Anita disappears from Wuber with a message to set 50s. Set it back.",
+			["text"] = "Price below 50s: on Anita /rr price 30s -> Anita disappears from Soulcab with a message to set 50s. Set it back.",
 			["who"] = "Anita",
 		}, -- [47]
 		{
@@ -1074,7 +1074,7 @@ WuberLabDB = {
 		{
 			["id"] = "s5_2",
 			["sec"] = "Test 4: looks and fun (judged by eye)",
-			["text"] = "Mouse over Anita: tooltip says \"Wuber founder\".",
+			["text"] = "Mouse over Anita: tooltip says \"Soulcab founder\".",
 			["who"] = "Wuber Rocks",
 		}, -- [51]
 		{

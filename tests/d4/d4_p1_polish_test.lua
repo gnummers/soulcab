@@ -66,7 +66,7 @@ for _, founder in ipairs({ false, true }) do
 	end)
 end
 
-test("d4 p1: Wuber's tip card has a one-pixel outline in the line token's colour at full alpha, round its card2 fill", function()
+test("d4 p1: Soulcab's tip card has a one-pixel outline in the line token's colour at full alpha, round its card2 fill", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
 	w:advance(5)

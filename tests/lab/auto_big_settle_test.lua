@@ -14,7 +14,7 @@ H.ADDONS.WuberLab = LAB_DIR
 -- one Auto check of one screen: the stand-in lies over the phone's Settings cog, and leaves after `leaves` seconds (nil: never)
 local function run(leaves, hold)
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Soulcab", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	local L, W, env = c.ns.WuberLab, c.W, c.env

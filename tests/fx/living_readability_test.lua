@@ -422,7 +422,7 @@ test("LivingReadability.MiniRide: the mini Ride previews in Settings and Quick S
 	local W, w, env, r = loadWorld()
 	local client = clientOf(env)
 	local bad, seen = {}, {}
-	r:slash("/wuber settings")
+	r:slash("/soulcab settings")
 	T.settle(w)
 	-- the previews live on This window (Pages.fxRow) and are made the first time their row shows: open that page
 	W.UI.OpenSettings("window")

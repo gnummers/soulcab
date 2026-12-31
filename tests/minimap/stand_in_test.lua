@@ -32,7 +32,7 @@ end
 -- a client whose game has the library before Wuber's first file is read
 local function with(w, name, fn)
 	local made = false
-	local r = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" }, rewrite = function(_, _, text)
+	local r = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", addons = { "Soulcab" }, rewrite = function(_, _, text)
 		if not made then
 			made = true
 			fn(w.clients[#w.clients].env)
@@ -56,8 +56,8 @@ local function hover(b, on)
 	if f then f(b) end
 end
 
-for _, o in ipairs({ { "made 6 s after login" }, { "there before Wuber looked, with an older library", early = true } }) do
-	test("minimap stand-in: another addon's button in place of Wuber's shows Wuber's own tip, with the count of open drivers: " .. o[1], function()
+for _, o in ipairs({ { "made 6 s after login" }, { "there before Soulcab looked, with an older library", early = true } }) do
+	test("minimap stand-in: another addon's button in place of Soulcab's shows Soulcab's own tip, with the count of open drivers: " .. o[1], function()
 		local w = T.newWorld()
 		local lib, b
 		local r = with(w, T.TESTCHAR, function(env)
@@ -75,14 +75,14 @@ for _, o in ipairs({ { "made 6 s after login" }, { "there before Wuber looked, w
 		r.env.GameTooltip:HookScript("OnHide", function() gone = gone + 1 end)
 		hover(b, true)
 		local own = tip(r)
-		ok(own:find("Wuber", 1, true) == 1 and own:find("1 driver open now", 1, true), "Wuber's own tip: " .. own)
+		ok(own:find("Soulcab", 1, true) == 1 and own:find("1 driver open now", 1, true), "Soulcab's own tip: " .. own)
 		eq(gone, 1, "the other one is gone")
 		hover(b, false)
 		w:advance(1)
 		eq(tip(r), "", "and it goes with the mouse")
 		-- the same words as on Wuber's own button
 		hover(r.env.WuberMinimapButton, true)
-		eq(tip(r), own, "as on Wuber's button")
+		eq(tip(r), own, "as on Soulcab's button")
 		hover(r.env.WuberMinimapButton, false)
 		T.clean(w)
 	end)
@@ -98,7 +98,7 @@ test("minimap stand-in: without that addon nothing is asked and nothing changes;
 	local b = lib.make("LeaPlusCustomIcon_Other")
 	w:advance(20)
 	hover(b, true)
-	eq(tip(c), "", "not Wuber's button")
+	eq(tip(c), "", "not Soulcab's button")
 	eq(c.env.GameTooltip:IsShown(), true, "its own tip stays")
 	eq(c.W.Mod("UI.Minimap").standIn, nil, "nothing taken")
 	T.clean(w)

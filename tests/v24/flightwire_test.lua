@@ -18,7 +18,7 @@ end
 
 local function runWhy(c)
 	local from = #c.chatLines + 1
-	c:slash("/wuber why")
+	c:slash("/soulcab why")
 	local lines = {}
 	for i = from, #c.chatLines do
 		lines[#lines + 1] = c.chatLines[i]
@@ -42,7 +42,7 @@ local function findRowByLabel(st, label)
 	end
 end
 
-test("v24 flightwire: /wuber why prints Flight map prices only in its three cases and is quiet when nothing is hidden", function()
+test("v24 flightwire: /soulcab why prints Flight map prices only in its three cases and is quiet when nothing is hidden", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
 	T.settle(w)
@@ -78,7 +78,7 @@ test("v24 flightwire: /wuber why prints Flight map prices only in its three case
 	w:advance(0.2)
 	lines = runWhy(r)
 	ln = findLine(lines, "Flight map prices:")
-	ok(ln and ln:find("Flight map prices: this flight map is not one Wuber knows.", 1, true) ~= nil, "why explains unknown flight map")
+	ok(ln and ln:find("Flight map prices: this flight map is not one Soulcab knows.", 1, true) ~= nil, "why explains unknown flight map")
 	eq(findLine(lines, "Mid-flight offer:"), nil, "still quiet for Mid-flight offer")
 	fm:Hide()
 	r.env.FlightMapFrame = nil

@@ -17,7 +17,7 @@ local function scene()
 	w:advance(9)
 	local DR = d.W.Drive
 	local c = DR.customers[key(RIDER)]
-	ok(c and c.wuberRide, "the driver took the Wuber ride")
+	ok(c and c.wuberRide, "the driver took the Soulcab ride")
 	local toasts = {}
 	local toast = r.W.UI.Toast
 	r.W.UI.Toast = function(text, ...)
@@ -142,7 +142,7 @@ test("gift ride: gifted before the summon, the rider is told and no trade is eve
 	ok(DR.GiftRide(s.c), "gifted")
 	w:advance(3)
 	local ride = r.W.ride
-	eq(ride.gifted, true, "the rider's Wuber got the mark")
+	eq(ride.gifted, true, "the rider's Soulcab got the mark")
 	eq(ride.price, 0, "nothing to pay")
 	ok(told(s), "the rider is told")
 	summoning(s)
@@ -189,7 +189,7 @@ test("gift ride: gifted after arriving, the rider's ride ends with no reminder",
 	T.clean(w)
 end)
 
-test("gift ride: the driver's Wuber whispers nothing of its own for a gift", function()
+test("gift ride: the driver's Soulcab whispers nothing of its own for a gift", function()
 	local s = scene()
 	local w, DR = s.w, s.DR
 	local function chats() return #w:whispersTo(RIDER) end

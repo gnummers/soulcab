@@ -119,7 +119,7 @@ test("rider walkthrough: second summon after CANCEL_SUMMON updates rider state t
 	eq(r.W.ride.state, "summoning", "second summon should advance rider state back to summoning")
 end)
 
-test("rider walkthrough: declining invite with autoAccept off does not claim Wuber accepted it",
+test("rider walkthrough: declining invite with autoAccept off does not claim Soulcab accepted it",
 	function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Ratchet", price = 5000, lockEngine = true })
@@ -131,7 +131,7 @@ test("rider walkthrough: declining invite with autoAccept off does not claim Wub
 
 	T.requestVia(r, a.player.name)
 	local rideId = r.W.ride and r.W.ride.id
-	r:chatEvent("CHAT_MSG_ADDON", "Wuber", "A~" .. rideId, "WHISPER", a.player.name)
+	r:chatEvent("CHAT_MSG_ADDON", "Soulcab", "A~" .. rideId, "WHISPER", a.player.name)
 	w:advance(0.2)
 	r:fire("PARTY_INVITE_REQUEST", a.player.name)
 	w:advance(0.2)
@@ -144,10 +144,10 @@ test("rider walkthrough: declining invite with autoAccept off does not claim Wub
 
 	local shown = T.list(r:visibleTexts())
 	ok(not shown:find("Joining ", 1, true), "should not show Joining text/spinner after invite declined: " .. shown)
-	ok(not shown:find("Wuber accepted", 1, true), "should not claim Wuber accepted invite: " .. shown)
+	ok(not shown:find("Soulcab accepted", 1, true), "should not claim Soulcab accepted invite: " .. shown)
 end)
 
-test("rider walkthrough: auto-accepting invite with autoAccept on shows Joining spinner and Wuber accepted tip",
+test("rider walkthrough: auto-accepting invite with autoAccept on shows Joining spinner and Soulcab accepted tip",
 	function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Ratchet", price = 5000, lockEngine = true })
@@ -159,7 +159,7 @@ test("rider walkthrough: auto-accepting invite with autoAccept on shows Joining 
 
 	T.requestVia(r, a.player.name)
 	local rideId = r.W.ride and r.W.ride.id
-	r:chatEvent("CHAT_MSG_ADDON", "Wuber", "A~" .. rideId, "WHISPER", a.player.name)
+	r:chatEvent("CHAT_MSG_ADDON", "Soulcab", "A~" .. rideId, "WHISPER", a.player.name)
 	w:advance(0.2)
 	r:fire("PARTY_INVITE_REQUEST", a.player.name)
 	w:advance(0.2)
@@ -167,7 +167,7 @@ test("rider walkthrough: auto-accepting invite with autoAccept on shows Joining 
 	ok(r.W.ride.autoAccepted == true, "ride marked autoAccepted")
 
 	local shown = T.list(r:visibleTexts())
-	ok(shown:find("Wuber accepted", 1, true), "autoAccepted invite shows Wuber accepted tip: " .. shown)
+	ok(shown:find("Soulcab accepted", 1, true), "autoAccepted invite shows Soulcab accepted tip: " .. shown)
 end)
 
 test("rider walkthrough: Simple mode Where-to count matches the tiles that can be booked, a dear driver included",
@@ -248,17 +248,17 @@ local function reachSorryWithoutRide()
 	return w, r, c
 end
 
-test("rider walkthrough: /wuber Booty Bay from sorry screen without clicking Try another driver opens Booty Bay",
+test("rider walkthrough: /soulcab Booty Bay from sorry screen without clicking Try another driver opens Booty Bay",
 	function()
 	local w, r = reachSorryWithoutRide()
 	r.env.SlashCmdList.WUBER("Booty Bay")
 	w:advance(0.2)
-	eq(r.W.UI.state.screen, "confirm", "/wuber Booty Bay from sorry opens place page")
+	eq(r.W.UI.state.screen, "confirm", "/soulcab Booty Bay from sorry opens place page")
 	eq(r.W.UI.state.placeName, "Booty Bay", "place page is Booty Bay")
 	T.clean(w)
 end)
 
-test("rider walkthrough: /wuber Booty Bay after closing and reopening sorry screen opens Booty Bay",
+test("rider walkthrough: /soulcab Booty Bay after closing and reopening sorry screen opens Booty Bay",
 	function()
 	local w, r = reachSorryWithoutRide()
 	r.W.UI.Toggle(false)
@@ -268,7 +268,7 @@ test("rider walkthrough: /wuber Booty Bay after closing and reopening sorry scre
 	eq(r.W.UI.state.screen, "sorry", "reopening still shows sorry before leaving")
 	r.env.SlashCmdList.WUBER("Booty Bay")
 	w:advance(0.2)
-	eq(r.W.UI.state.screen, "confirm", "/wuber Booty Bay after reopen opens place page")
+	eq(r.W.UI.state.screen, "confirm", "/soulcab Booty Bay after reopen opens place page")
 	eq(r.W.UI.state.placeName, "Booty Bay", "place page is Booty Bay")
 	T.clean(w)
 end)
@@ -348,7 +348,7 @@ test("rider walkthrough: the window opened again on Trips after a paid ride stay
 	eq(r.W.UI.state.tab, "Trips", "control: tab is Trips before reopen")
 	r.W.UI.Toggle(false)
 	w:advance(20)
-	eq(r.W.UI.IsShown(), false, "(3.0.0) once the fare is paid Wuber does not open by itself")
+	eq(r.W.UI.IsShown(), false, "(3.0.0) once the fare is paid Soulcab does not open by itself")
 
 	-- Reopen the window on Trips without clicking anything: nothing moves the rider
 	r.W.UI.Toggle(true)
@@ -448,7 +448,7 @@ test("rider walkthrough: second booking from another place's page while Sorry is
 	r.W.Mod("UI.Rider.Cards").OpenPlace("Gadgetzan")
 	w:advance(0.2)
 
-	eq(r.W.UI.IsShown(), true, "it opens the Wuber window")
+	eq(r.W.UI.IsShown(), true, "it opens the Soulcab window")
 	eq(r.W.UI.state.screen, "confirm", "on the normal booking screen")
 	eq(r.W.UI.state.placeName, "Gadgetzan", "booking screen targets Gadgetzan")
 	eq(r.W.Booking.State().active, false, "and books nothing by itself")

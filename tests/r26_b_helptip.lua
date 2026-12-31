@@ -9,7 +9,7 @@ local function open()
 	return w, r, r.W
 end
 
-test("r26 B: Help has no Show a tip row (3.0.0): /wuber tips calls UI.Tips.ShowAgain once", function()
+test("r26 B: Help has no Show a tip row (3.0.0): /soulcab tips calls UI.Tips.ShowAgain once", function()
 	local w, r, W = open()
 	local n, s = 0, 0
 	local m = W.Mod("UI.Tips")

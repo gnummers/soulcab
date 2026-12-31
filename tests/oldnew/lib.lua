@@ -153,7 +153,7 @@ return function(T)
 		eq(d.W.Drive.IsOpen(), true, d.player.name .. " is open")
 	end
 
-	-- WuberDB of a crew member, as the wizard leaves it: lock1 is the captain
+	-- SoulcabDB of a crew member, as the wizard leaves it: lock1 is the captain
 	function P.crewSaved(me, locks, helpers, extra)
 		local crew = {}
 		for i, list in ipairs({ locks, helpers }) do
@@ -161,7 +161,7 @@ return function(T)
 		end
 		local ch = { crew = crew, captain = me == locks[1] and "" or locks[1], wizard = true, price = 10000 }
 		for k, v in pairs(extra or {}) do ch[k] = v end
-		return { Wuber = { chars = { [key(me)] = ch } } }
+		return { Soulcab = { chars = { [key(me)] = ch } } }
 	end
 
 	-- a whole crew of Wuber windows, grouped, the captain (locks[1]) open. o.extra: more saved fields of the captain

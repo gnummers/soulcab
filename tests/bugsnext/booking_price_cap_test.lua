@@ -158,7 +158,7 @@ test("booking price cap: an armed button that says no price keeps the limit from
 	T.clean(w)
 end)
 
-test("booking price cap: a limit an older Wuber saved is not read: what the button said is what counts", function()
+test("booking price cap: a limit an older Soulcab saved is not read: what the button said is what counts", function()
 	local w, r, toasts, button = onPlace()
 	for _, who in ipairs({ ANA, BEA, CAL }) do heardAt(r, who, 30000) end
 	r.W.UI.RefreshNow()

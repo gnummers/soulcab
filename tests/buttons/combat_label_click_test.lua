@@ -57,7 +57,7 @@ test("T243-2 combat: Settings opened in the fight, a click on a Settings control
 	eq(W.UI.SettingsShown(), true, "Settings shows")
 	local bx, by = centre(b)
 	local f = d:frameAt(bx, by)
-	ok(f ~= b, "the topmost frame at the paused button's centre is a Wuber control or page, not the secure button")
+	ok(f ~= b, "the topmost frame at the paused button's centre is a Soulcab control or page, not the secure button")
 	eq(#w.violations, 0, "no protected call in combat: " .. table.concat(w.violations, "; "))
 	w:leaveCombat(d) w:advance(1.5)
 	T.clean(w)

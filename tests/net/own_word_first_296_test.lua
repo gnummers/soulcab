@@ -34,7 +34,7 @@ local function setClock(r, h, m) r.env.GetGameTime = function() return h, m end 
 -- WUBER HOUR
 ---------------------------------------------------------------------------
 
-test("own word 296 hour: a WUBER HOUR mark counts in the hour by the realm's clock, a minute at both ends, and at 67s or less", function()
+test("own word 296 hour: a SOULCAB HOUR mark counts in the hour by the realm's clock, a minute at both ends, and at 67s or less", function()
 	local w = T.newWorld({ seed = 11 })
 	local r = T.rider(w, ME)
 	T.settle(w)
@@ -452,10 +452,10 @@ test("own word 296 order: the dungeon card names a driver heard first-hand befor
 	T.settle(w)
 	local card = { instances = { { name = "Wailing Caverns", raid = false, bosses = {} } } }
 	put(r, "Tod Told", "Crossroads", 5000, { told = true })
-	local _, lines = r.openMap.sections.Wuber(card)
+	local _, lines = r.openMap.sections.Soulcab(card)
 	ok(lines and lines[1]:find("Tod Told", 1, true), "told alone: as before")
 	put(r, "Ann Own", "Gadgetzan", 9000)
-	_, lines = r.openMap.sections.Wuber(card)
+	_, lines = r.openMap.sections.Soulcab(card)
 	ok(lines[1]:find("Ann Own", 1, true), "heard first-hand goes first: " .. lines[1])
 	T.clean(w)
 end)
@@ -501,7 +501,7 @@ test("own word 296 version: the founder's word stands in for a higher one others
 end)
 
 test("own word 296 version: a third of the players who say a newer one decide, and they may lower a saved one", function()
-	local w, r = versionRider({ Wuber = { newer = { ver = "3.9.9", at = H.EPOCH - 3600 } } }, 30)
+	local w, r = versionRider({ Soulcab = { newer = { ver = "3.9.9", at = H.EPOCH - 3600 } } }, 30)
 	local W = r.W
 	eq(W.NewerVersion(), "3.9.9", "saved before")
 	for i, n in ipairs({ "ea", "eb" }) do W.HeardVersion(n, "3.9.9") end
@@ -540,7 +540,7 @@ test("own word 296 version: 3.0.0 is announced to a 2.9.x copy, by two drivers' 
 		for _, n in ipairs(who) do say(w, r, n, { ver = "3.0.0" }) end
 		w:advance(30)
 		eq(r.W.NewerVersion(), "3.0.0", "heard from " .. #who)
-		eq(told[1] and told[1].text, "Wuber 3.0.0 is out. Get it on CurseForge.", "the line")
+		eq(told[1] and told[1].text, "Soulcab 3.0.0 is out. Get it on CurseForge.", "the line")
 		eq(told[1] and told[1].kind, "chat", "in the own chat window")
 		eq(#told, 1, "once")
 		T.clean(w)
@@ -549,7 +549,7 @@ end)
 
 test("own word 296 version: a saved one that cannot be is cleared at login, one that can stays", function()
 	for i, c in ipairs({ { "99.99.99", nil }, { "4.0.0", nil }, { "3.0.0", "3.0.0" }, { "2.9.7", "2.9.7" } }) do
-		local w, r = versionRider({ Wuber = { newer = { ver = c[1], at = H.EPOCH - 86400 } } }, 20 + i)
+		local w, r = versionRider({ Soulcab = { newer = { ver = c[1], at = H.EPOCH - 86400 } } }, 20 + i)
 		eq(r.W.db.newer and r.W.db.newer.ver, c[2], "saved " .. c[1])
 		eq(r.W.NewerVersion(), c[2], "the notice for " .. c[1])
 		T.clean(w)

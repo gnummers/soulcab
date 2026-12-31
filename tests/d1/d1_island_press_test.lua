@@ -3,7 +3,7 @@
 -- This test fails on today's code (0 clicks) and passes with the one-line fix: T.Press(ph.island) after its OnClick in Phone.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local CLICK = "Interface\\AddOns\\Wuber\\Media\\sound\\tap.ogg"
+local CLICK = "Interface\\AddOns\\Soulcab\\Media\\sound\\tap.ogg"
 
 local function clicks(c, from)
 	local n = 0
@@ -14,7 +14,7 @@ local function clicks(c, from)
 end
 
 -- Pending: it FAILS on today's code (0 clicks) and PASSES with the one-line fix (T.Press(ph.island) after line 311 of Phone.lua).
-T.pending("d1 island press: the live ride pill clicks once for a whole press", "#130: the island has no T.Press (Wuber/UI/Phone.lua); un-pend when fixed", function()
+T.pending("d1 island press: the live ride pill clicks once for a whole press", "#130: the island has no T.Press (Soulcab/UI/Phone.lua); un-pend when fixed", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Ratchet" })
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })

@@ -1,6 +1,6 @@
 -- (2.9.3) GOOGLE-REQUEST-COVERED: "One moment - click again" on the first click, with /wuber status saying:
 --   "Request button: ready. Last missed click: covered WuberFrame > Button."
--- Root causes proved here before fixing Wuber/UI/Secure.lua and Wuber/UI/Window.lua:
+-- Root causes proved here before fixing Soulcab/UI/Secure.lua and Soulcab/UI/Window.lua:
 --   1. WuberFrame:SetToplevel(true) raises WuberFrame (and its subtree, including the Request pill) on Raise / Show /
 --      mouse-down above every peer in its strata. When WuberFrame enters FULLSCREEN_DIALOG (WorldMapFrame open,
 --      overOptions, overPaused / DRIVE_BUTTON_STALE), placeOverlay kept overlays in FULLSCREEN_DIALOG too, so any raise
@@ -359,7 +359,7 @@ test("request_covered 2.9.3 trigger 7: UIParent scale 0.64 + offset + FULLSCREEN
 end)
 
 -- (8) Second Wuber window / floating bar shown (WuberDriveMini, WuberDriveButton)
-test("request_covered 2.9.3 trigger 8: showing floating bar / second Wuber window keeps Request on top", function()
+test("request_covered 2.9.3 trigger 8: showing floating bar / second Soulcab window keeps Request on top", function()
 	local w, r, _, toasts = setup()
 	raiseWinFullscreen(r, w)
 	local mini = r.env.WuberDriveMini or r.env.CreateFrame("Frame", "WuberDriveMini", r.env.UIParent)
@@ -600,7 +600,7 @@ test("request_covered 2.9.3 overlays: EatsAdvert and EatsTarget stay on top afte
 	if r.W.UI.state.splashing and r.W.UI.EndSplash then r.W.UI.EndSplash() end
 	r.W.UI.RefreshNow()
 	if type(r.W.Eats) ~= "table" or not r.env.WuberEatsAdvertButton then
-		ok(true, "Wuber Eats overlays not enabled in this build")
+		ok(true, "Soulcab Eats overlays not enabled in this build")
 		T.clean(w)
 		return
 	end

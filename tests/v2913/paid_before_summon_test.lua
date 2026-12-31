@@ -19,11 +19,11 @@ end
 local function setup()
 	local w = H.NewWorld()
 	local bob, cam = { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false }
-	local ana = w:addClient(ANA, { spot = TOWN, class = "MAGE", saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true,
+	local ana = w:addClient(ANA, { spot = TOWN, class = "MAGE", saved = { Soulcab = { chars = { [key(ANA)] = { captain = "", wizard = true,
 		price = 10000, summoners = { key(BEA), key(CAL) }, crew = { { name = BEA, role = "lock", app = true }, { name = CAL, role = "lock", app = true }, bob, cam } } } } } })
-	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [key(BEA)] = { captain = ANA,
+	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Soulcab = { chars = { [key(BEA)] = { captain = ANA,
 		wizard = true, price = 10000, crew = { { name = ANA, role = "helper", app = true }, { name = CAL, role = "lock", app = true }, bob, cam } } } } } })
-	w:addClient(CAL, { spot = OTHER, class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [key(CAL)] = { captain = ANA,
+	w:addClient(CAL, { spot = OTHER, class = "WARLOCK", shards = 20, saved = { Soulcab = { chars = { [key(CAL)] = { captain = ANA,
 		wizard = true, price = 10000, crew = { { name = ANA, role = "helper", app = true }, { name = BEA, role = "lock", app = true }, bob, cam } } } } } })
 	w:addBot(BOB, { spot = STONE, class = "WARRIOR" })
 	w:addBot(CAM, { spot = STONE, class = "WARRIOR" })
@@ -82,7 +82,7 @@ local function asked(w)
 	return n
 end
 
-test("paid before the summon: a rider without Wuber is summoned, one fare and one ride in both windows", function()
+test("paid before the summon: a rider without Soulcab is summoned, one fare and one ride in both windows", function()
 	local w, ana, bea = setup()
 	join(w, ana)
 	pay(w, ana, 1)
@@ -142,7 +142,7 @@ test("half paid before the summon: the rest is owed after it", function()
 end)
 
 for _, how in ipairs({ "is declined", "runs out", "is cancelled at the portal" }) do
-	test("the first summon " .. how .. ", then the rider without Wuber pays: summoned again, one fare and one ride", function()
+	test("the first summon " .. how .. ", then the rider without Soulcab pays: summoned again, one fare and one ride", function()
 		local w, ana, bea = setup()
 		join(w, ana)
 		local before = w.casts

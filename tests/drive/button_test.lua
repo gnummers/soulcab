@@ -240,20 +240,20 @@ local function planTexts()
 			texts[field][#texts[field] + 1] = t
 		end
 	end
-	for _, a in ipairs(assignments("Wuber/Drive/Plan.lua")) do
+	for _, a in ipairs(assignments("Soulcab/Drive/Plan.lua")) do
 		local got, made = evaluate(a.code)
 		if made == 0 then bad[#bad + 1] = "Plan.lua:" .. a.line end
 		for _, r in ipairs(got) do add(r[1], r[2]) end
 	end
 	-- the button's own plans (the fight's "Paused during combat")
-	local f = assert(io.open("Wuber/Drive/Button.lua", "r"))
+	local f = assert(io.open("Soulcab/Drive/Button.lua", "r"))
 	local src = f:read("*a")
 	f:close()
 	for t, s in src:gmatch('title = "([^"]+)", sub = "([^"]+)"') do add("title", t) add("sub", s) end
 	-- (localisation) the same plan with its words through W.L["..."]
 	for t, s in src:gmatch('title = W%.L%["([^"]+)"%], sub = W%.L%["([^"]+)"%]') do add("title", t) add("sub", s) end
 	-- (3.0.0) "Closed" and "Paused" open and resume at a click: their small words go in through turnsOn
-	f = assert(io.open("Wuber/Drive/Plan.lua", "r"))
+	f = assert(io.open("Soulcab/Drive/Plan.lua", "r"))
 	for s in f:read("*a"):gmatch('turnsOn%(plan, "%a+", W%.L%["([^"]+)"%]%)') do add("sub", s) end
 	f:close()
 	return texts, bad
@@ -593,9 +593,9 @@ test("Drive.Button #1238: docked slim button lies exactly over console.slot, sta
 	end
 	local w = H.NewWorld({ restricted = true })
 	local names = { ANA, BEA, CAL }
-	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = crewSaved(ANA, names) } })
-	w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = crewSaved(BEA, names) } })
-	w:addClient(CAL, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = crewSaved(CAL, names) } })
+	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Soulcab = crewSaved(ANA, names) } })
+	w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", saved = { Soulcab = crewSaved(BEA, names) } })
+	w:addClient(CAL, { spot = "Undercity", class = "WARLOCK", saved = { Soulcab = crewSaved(CAL, names) } })
 	w:group(names)
 	w:advance(1)
 	local W = ana.W
@@ -654,7 +654,7 @@ test("Drive.Button #1238: slim docked 1-line heading, full tooltip, combat-safe 
 	local realPlan = DR.Plan
 	local realTip = W.Theme.TipShow
 	local realCombat = d.env.InCombatLockdown
-	local longTitle = "Thank Elm, Wuber tip for Birch, Remove Elm, Summon Bartholomewz"
+	local longTitle = "Thank Elm, Soulcab tip for Birch, Remove Elm, Summon Bartholomewz"
 	local longSub = "Open needs 2 others in your group to click the portal: invite them from Crew right now please."
 	local longHere = "Click Open below after inviting 2 others in your group from Crew to click the portal."
 	-- stub: real DR.Plan builds a state table from live queue/group; fake game cannot inject arbitrary over-long titles/subs

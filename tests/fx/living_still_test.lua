@@ -74,7 +74,7 @@ local function openWorld(opts)
 	T.settle(w)
 	W.db = W.db or {}
 	for k, v in pairs(opts or {}) do W.db[k] = v end
-	r:slash("/wuber settings")
+	r:slash("/soulcab settings")
 	T.settle(w)
 	if W.UI.OpenSettings then W.UI.OpenSettings("window") end
 	T.settle(w)

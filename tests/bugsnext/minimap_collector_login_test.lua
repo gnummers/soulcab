@@ -26,7 +26,7 @@ end
 
 test("minimap login: a collector that adopts the button after login keeps it through the settle step and the 10 s refresh", function()
 	local w = T.newWorld()
-	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" } })
+	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Soulcab" } })
 	w:advance(0.3)
 	local env = a.env
 	local b = env.WuberMinimapButton
@@ -45,7 +45,7 @@ end)
 
 test("minimap login: without a collector the button sits on the minimap ring after login and after the refresh", function()
 	local w = T.newWorld()
-	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" } })
+	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Soulcab" } })
 	w:advance(15)
 	local env = a.env
 	local b = env.WuberMinimapButton

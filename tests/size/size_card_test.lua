@@ -8,7 +8,7 @@ local function rider(saved, o)
 	local w = T.newWorld()
 	o = o or {}
 	saved = saved or { coach = true }
-	o.saved = { Wuber = saved }
+	o.saved = { Soulcab = saved }
 	local r = T.rider(w, T.TESTCHAR, o)
 	T.settle(w)
 	return w, r

@@ -244,7 +244,7 @@ end
 -- Scene: the 2.3 probes (loose: each stands alone; after the ride)
 ---------------------------------------------------------------------------
 
-L.AddScene({ id = "probes8", title = "Wuber 2.3 probes", linked = false, prio = 3, after = "ride" })
+L.AddScene({ id = "probes8", title = "Soulcab 2.3 probes", linked = false, prio = 3, after = "ride" })
 
 -- 1. The Fold: a width tween (never a scale), both ways; the small windows stay folded.
 local function foldHooks(ctx)
@@ -293,7 +293,7 @@ local function foldVerdict(ctx)
 end
 
 L.AddCheck({ id = "pb_fold", title = "The Fold (4K)", scene = "probes8", who = "driver", secs = 40, timeout = 180,
-	click = "open Wuber's Settings (it unfolds), press the fold button twice (fold, unfold), then answer",
+	click = "open Soulcab's Settings (it unfolds), press the fold button twice (fold, unfold), then answer",
 	also = { "rider", "crew1", "crew2" },
 	observe = function(o)
 		local F = fold()
@@ -302,7 +302,7 @@ L.AddCheck({ id = "pb_fold", title = "The Fold (4K)", scene = "probes8", who = "
 		o.Tell((fits and "fits" or tostring(why or "no room")) .. ", " .. (call(F.IsUnfolded) and "unfolded" or "folded"))
 	end,
 	when = function()
-		if not fn(fold(), "IsUnfolded") then return "skip", "UI.Fold is missing (an older Wuber)" end
+		if not fn(fold(), "IsUnfolded") then return "skip", "UI.Fold is missing (an older Soulcab)" end
 		return true
 	end,
 	begin = function(ctx)
@@ -322,7 +322,7 @@ L.AddCheck({ id = "pb_fold", title = "The Fold (4K)", scene = "probes8", who = "
 		if a then ctx.data.opened = true else ctx.data.closed = true end
 	end,
 	poll = function(ctx)
-		if not foldHooks(ctx) then ctx.data.waitWhy = "Wuber's window isn't built yet: open it" return end
+		if not foldHooks(ctx) then ctx.data.waitWhy = "Soulcab's window isn't built yet: open it" return end
 		local r, why = foldVerdict(ctx)
 		if r == "fail" then return r, why end
 		ctx.data.auto = r == "pass" and why or nil
@@ -347,7 +347,7 @@ local function lineProbe()
 		if not ok or type(line) ~= "table" then
 			P8.line = { false, "CreateLine failed: " .. tostring(line) }
 		else
-			local okT = pcall(line.SetTexture, line, "Interface\\AddOns\\Wuber\\Media\\dash", "REPEAT", "REPEAT")
+			local okT = pcall(line.SetTexture, line, "Interface\\AddOns\\Soulcab\\Media\\dash", "REPEAT", "REPEAT")
 			pcall(line.SetTexCoord, line, 0, 4, 0, 1)
 			local tc = { call(line.GetTexCoord, line) }
 			local okS = pcall(line.SetStartPoint, line, "LEFT", f, 0, 0) and pcall(line.SetEndPoint, line, "RIGHT", f, 0, 0)
@@ -364,12 +364,12 @@ end
 L.Probe8Line = lineProbe
 
 L.AddCheck({ id = "pb_worldmap", title = "World map art and routes", scene = "probes8", who = "rider", secs = 40, timeout = 180,
-	click = "in Wuber tap Anita's card (Confirm unfolds), then World at the top of the right pane",
+	click = "in Soulcab tap Anita's card (Confirm unfolds), then World at the top of the right pane",
 	poll = function(ctx)
 		local ok, why = lineProbe()
 		if not ok then return "fail", why end
 		local F, WM = fold(), mod("UI.Rider.WorldMap")
-		if not (fn(F, "IsUnfolded") and fn(WM, "Probe")) then return "skip", "UI.Fold or the world map is missing (an older Wuber)" end
+		if not (fn(F, "IsUnfolded") and fn(WM, "Probe")) then return "skip", "UI.Fold or the world map is missing (an older Soulcab)" end
 		if call(F.IsUnfolded) ~= true then ctx.data.waitWhy = "the window never unfolded" return end
 		local art = str(call(WM.Probe)) or "?"
 		ctx.data.auto = "art: " .. art .. "; " .. why
@@ -387,7 +387,7 @@ L.AddCheck({ id = "pb_flight", title = "A flight timed", scene = "probes8", who 
 	click = "fly Undercity to Tarren Mill (or Orgrimmar to the Crossroads) and land there",
 	when = function()
 		local W = L.W()
-		if not fn(W, "FlightTime") then return "skip", "W.FlightTime is missing (an older Wuber)" end
+		if not fn(W, "FlightTime") then return "skip", "W.FlightTime is missing (an older Soulcab)" end
 		if noPaths() then return "skip", NO_PATHS end
 		return true
 	end,
@@ -428,10 +428,10 @@ L.AddCheck({ id = "pb_flight", title = "A flight timed", scene = "probes8", who 
 	end })
 
 L.AddCheck({ id = "pb_flycal", title = "Flight estimate calibrated", scene = "probes8", who = "rider", secs = 2, timeout = 10,
-	say = "Wuber calibrates its flight estimate after 3 of your own flights",
+	say = "Soulcab calibrates its flight estimate after 3 of your own flights",
 	begin = function()
 		local FT = mod("Core.FlightTimes")
-		if not fn(FT, "Calibration") then return "skip", "Core.FlightTimes is missing (an older Wuber)" end
+		if not fn(FT, "Calibration") then return "skip", "Core.FlightTimes is missing (an older Soulcab)" end
 		local ratio, n = call(FT.Calibration)
 		ratio, n = num(ratio) or 1, num(n) or 0
 		if n < 3 and noPaths() then return "skip", NO_PATHS end
@@ -487,7 +487,7 @@ L.AddCheck({ id = "pb_bird", title = "Skip the bird card", scene = "probes8", wh
 	click = "with Anita open (selling), open the flight map far from her",
 	poll = function(ctx)
 		local B, W = mod("UI.Bird"), L.W()
-		if not fn(B, "Card") then return "skip", "UI.Bird is missing (an older Wuber)" end
+		if not fn(B, "Card") then return "skip", "UI.Bird is missing (an older Soulcab)" end
 		local map, name = taxiMap()
 		if not map then ctx.data.waitWhy = "the flight map never opened" ctx.data.mapAt = nil return end
 		ctx.data.mapAt = ctx.data.mapAt or ctx.t
@@ -536,12 +536,12 @@ L.AddCheck({ id = "pb_gold", title = "Gold portal from Anita", scene = "probes8"
 	when = realSummon,
 	begin = function(ctx)
 		local W, s = L.W(), store()
-		if not fn(W, "FounderSummon") then return "skip", "W.FounderSummon is missing (an older Wuber)" end
+		if not fn(W, "FounderSummon") then return "skip", "W.FounderSummon is missing (an older Soulcab)" end
 		if fn(W, "OnFounderRuleset") and call(W.OnFounderRuleset) ~= true then return "skip", "not the founders' ruleset (EU-PvE): every portal is violet here" end
 		local a, b = s and s.arrival, s and s.summon
 		local rec = (a and a.founder and not a.sim) and a or ((b and b.ride and b.founder and not b.sim) and b or nil)
 		if not rec then return "skip", "no summon by a founder seen yet (the ride does it)" end
-		if not rec.gold then return "fail", "Wuber chose violet for " .. tostring(rec.by or rec.name) .. "'s summon (W.FounderSummon false)" end
+		if not rec.gold then return "fail", "Soulcab chose violet for " .. tostring(rec.by or rec.name) .. "'s summon (W.FounderSummon false)" end
 		ctx.data.auto = "W.FounderSummon: gold for " .. tostring(rec.by or rec.name)
 	end,
 	ask = "When Anita summoned Wuber Rocks, were the portal and arrival gold?",
@@ -566,7 +566,7 @@ L.AddCheck({ id = "pb_violet", title = "Violet for a non-founder", scene = "prob
 -- 7. The share macro: /p in a party, /ra in a raid, nothing in combat.
 local function shareCheck(prefix, kind, inRaid)
 	return function(ctx)
-		if not share() then return "skip", "UI.Share is missing (an older Wuber)" end
+		if not share() then return "skip", "UI.Share is missing (an older Soulcab)" end
 		if P8.combatBad then return "fail", P8.combatBad end
 		if not hookShare() then ctx.data.waitWhy = "no WuberShareButton (Wuber's secure share button)" return end
 		if not J.inGroup() then ctx.data.waitWhy = "Wuber Rocks isn't in a group" return end
@@ -588,7 +588,7 @@ L.AddCheck({ id = "pb_share_raid", title = "Share in a raid (/ra)", scene = "pro
 L.AddCheck({ id = "pb_share_combat", title = "No share in combat", scene = "probes8", who = "rider", secs = 30, timeout = 120,
 	click = "start a fight (attack a mob or a dummy), tap Share during it",
 	poll = function(ctx)
-		if not share() then return "skip", "UI.Share is missing (an older Wuber)" end
+		if not share() then return "skip", "UI.Share is missing (an older Soulcab)" end
 		if P8.combatBad then return "fail", P8.combatBad end
 		for _, s in ipairs(P8.shares) do
 			if s.t >= ctx.started and s.combat and s.macro ~= "" then return "fail", "a share went in combat: " .. s.macro:sub(1, 40) end

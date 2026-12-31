@@ -334,7 +334,7 @@ test("reply chip: Drive tab wraps chip below Riders/count when wide in ptBR and 
 		local w = T.newWorld()
 		local d = T.driver(w, T.ANA, {
 			spot = "Orgrimmar", screenW = 1365, screenH = 768, locale = tc.loc, languageOn = true,
-			saved = { Wuber = { coach = false, advanced = true } },
+			saved = { Soulcab = { coach = false, advanced = true } },
 		})
 		w:advance(5)
 		d.W.SetAdvanced(true)

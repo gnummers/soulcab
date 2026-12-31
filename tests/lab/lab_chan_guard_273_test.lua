@@ -14,7 +14,7 @@ local GAME = { "General", "Trade", "Services", "LocalDefense", "LookingForGroup"
 local function setup(prepare, opts)
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000,
-		faction = "Horde", addons = { "Wuber", "WuberLab" }, prepare = prepare, channels = opts and opts.channels })
+		faction = "Horde", addons = { "Soulcab", "WuberLab" }, prepare = prepare, channels = opts and opts.channels })
 	settle(w)
 	return w, c, function() clean(w) end
 end
@@ -51,7 +51,7 @@ test("lab chan guard 273: on the live game without /lab chantests on, the Lab jo
 	done()
 end)
 
-test("lab chan guard 273: /lab chantests on allows them; Wuber's Streaming settings refuse them on that character", function()
+test("lab chan guard 273: /lab chantests on allows them; Soulcab's Streaming settings refuse them on that character", function()
 	local w, c, done = setup()
 	local G = c.env.WuberLabChanGuard
 	c.env.SlashCmdList.WUBERLAB("chantests on")
@@ -93,7 +93,7 @@ test("lab chan guard 273: never joins or leaves a name of the game's or the play
 	for _, x in ipairs(calls) do
 		local name = x:match("^%a+ (.*)$") or ""
 		local low = name:lower()
-		ok(low:find("^wuber") or low:find("^wlab") or low:find("^zz"), "the Lab only ever touched its own or Wuber's: " .. x)
+		ok(low:find("^wuber") or low:find("^wlab") or low:find("^zz"), "the Lab only ever touched its own or Soulcab's: " .. x)
 	end
 	done()
 end)
@@ -134,7 +134,7 @@ test("lab chan guard 273: the Lab Bar's Network test buttons do nothing while ch
 	local calls = {}
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, faction = "Horde",
-		addons = { "Wuber", "WuberLab", "WuberLabBar" }, allowMissing = true, prepare = function(env) spy(env, calls) end })
+		addons = { "Soulcab", "WuberLab", "WuberLabBar" }, allowMissing = true, prepare = function(env) spy(env, calls) end })
 	settle(w)
 	w:advance(10)
 	local n0 = #calls

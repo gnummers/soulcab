@@ -9,9 +9,9 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 -- clickers in range, four raiders waiting in Orgrimmar. Ana summons Ra; the two clickers hold the portal.
 local function run(helpSeenOn)
 	local w = T.newWorld()
-	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Wuber = { chars = { [key(DRU)] = {
+	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Soulcab = { chars = { [key(DRU)] = {
 		crew = { { name = ANA, role = "lock", app = true } }, captain = "", wizard = true, runner = true, summoners = { ANA } } } } } })
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Soulcab = { chars = { [key(ANA)] = {
 		crew = { { name = DRU, role = "lock", app = true } }, captain = DRU, wizard = true } } } } })
 	local names = { "Rex Lead", DRU, ANA, "Cid Click" }
 	w:addBot("Rex Lead", { spot = SPOT, class = "WARRIOR" })
@@ -74,10 +74,10 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 -- One raider (Ra) waits. bea is online or not.
 local function run(beaOnline)
 	local w = T.newWorld()
-	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Wuber = { chars = { [key(DRU)] = {
+	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Soulcab = { chars = { [key(DRU)] = {
 		crew = { { name = ANA, role = "lock", app = true }, { name = BEA, role = "lock", app = false } },
 		captain = "", wizard = true, runner = true, summoners = { BEA, ANA } } } } } })
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Soulcab = { chars = { [key(ANA)] = {
 		crew = { { name = DRU, role = "lock", app = true } }, captain = DRU, wizard = true } } } } })
 	local names = { "Rex Lead", DRU, ANA, BEA, "Cid Click" }
 	w:addBot("Rex Lead", { spot = SPOT, class = "WARRIOR" })

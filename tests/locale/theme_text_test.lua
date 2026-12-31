@@ -12,24 +12,24 @@ end
 
 local function chat(c) return table.concat(c.chatLines or {}, "\n") end
 
-test("locale theme text: /wuber theme replies read in the client's language, English clients keep the English", function()
+test("locale theme text: /soulcab theme replies read in the client's language, English clients keep the English", function()
 	local c, w = client("deDE")
-	c:slash("/wuber theme cb on")
+	c:slash("/soulcab theme cb on")
 	ok(chat(c):find("Farben bei Farbenblindheit: an.", 1, true), "German on-line: " .. chat(c))
 	ok(not chat(c):find("Colourblind colours: on.", 1, true), "no English on-line in German")
-	c:slash("/wuber theme particles low")
+	c:slash("/soulcab theme particles low")
 	ok(chat(c):find("Partikel: low.", 1, true), "German particles line keeps the command word: " .. chat(c))
-	c:slash("/wuber theme nonsense")
-	ok(chat(c):find("Nutze /wuber theme", 1, true), "German usage line")
+	c:slash("/soulcab theme nonsense")
+	ok(chat(c):find("Nutze /soulcab theme", 1, true), "German usage line")
 	T.clean(w)
 
 	local c2, w2 = client(nil)
-	c2:slash("/wuber theme cb on")
+	c2:slash("/soulcab theme cb on")
 	ok(chat(c2):find("Colourblind colours: on.", 1, true), "English client: the English line")
-	c2:slash("/wuber theme particles low")
+	c2:slash("/soulcab theme particles low")
 	ok(chat(c2):find("Particles: low.", 1, true), "English particles line")
-	c2:slash("/wuber theme nonsense")
-	ok(chat(c2):find("Use /wuber theme <id|list", 1, true), "English usage line")
+	c2:slash("/soulcab theme nonsense")
+	ok(chat(c2):find("Use /soulcab theme <id|list", 1, true), "English usage line")
 	T.clean(w2)
 end)
 

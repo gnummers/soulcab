@@ -8,7 +8,7 @@ local P = dofile(T.dir .. "/lib/player.lua")(T) -- what the player sees and pres
 local function alone(guild)
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, class = "MAGE", guild = guild or nil,
-		saved = { Wuber = { coach = false, advanced = false } } })
+		saved = { Soulcab = { coach = false, advanced = false } } })
 	w:advance(15)
 	r.W.SetAdvanced(false)
 	if guild then w:player(T.TESTCHAR).guild = guild end

@@ -70,7 +70,7 @@ end
 
 test("perf: the minimap button takes the same spot as before, after every change of its inputs, with fewer calls", function()
 	local w = T.newWorld()
-	local c = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" } })
+	local c = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Soulcab" } })
 	w:advance(2)
 	local W, env = c.W, c.env
 	local Mod = W.Mod("UI.Minimap")

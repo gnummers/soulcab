@@ -35,8 +35,8 @@ test("#89: universal.layout reports nothing while the splash fades out, and stil
 	local function saved115(ctx)
 		local s = ctx.saved
 		if type(s) ~= "table" then s = {} ctx.saved = s end
-		local db = (type(s.Wuber) == "table" and s.Wuber) or ((s.chars ~= nil or s.rides ~= nil or s.fx ~= nil) and s) or nil
-		if not db then db = {} s.Wuber = db end
+		local db = (type(s.Soulcab) == "table" and s.Soulcab) or ((s.chars ~= nil or s.rides ~= nil or s.fx ~= nil) and s) or nil
+		if not db then db = {} s.Soulcab = db end
 		db.scale, db.scaleV = 1.15, 2
 	end
 	-- keepCards: skip the 1.5 s quiet start so the build still ends inside the splash's 0.4 s fade

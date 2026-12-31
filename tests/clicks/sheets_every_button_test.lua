@@ -38,7 +38,7 @@ for _, name in ipairs(O.NAMES) do
 end
 
 test("clicks sheets: every invisible button the addon makes has a scene here", function()
-	local src = T.readFile(H.ADDONS.Wuber .. "/UI/Secure.lua")
+	local src = T.readFile(H.ADDONS.Soulcab .. "/UI/Secure.lua")
 	local known, n = {}, 0
 	for _, name in ipairs(O.NAMES) do
 		known[name] = true
@@ -55,7 +55,7 @@ end)
 -- (3.0.0: the login tip and the "Have a Warlock friend?" card are no sheets now, but cards beside the window: sheets_over_test and
 -- v3_cards/draw_test)
 local SHEETS = {
-	["UI/Bug.lua"] = { 1, "C.anywhere: one line builds both, Report a bug (also Improve Wuber and Network report) and Send feedback" },
+	["UI/Bug.lua"] = { 1, "C.anywhere: one line builds both, Report a bug (also Improve Soulcab and Network report) and Send feedback" },
 	["UI/Driver/Customers.lua"] = { 1, "sheets_over_test: note, on the Drive tab" },
 	["UI/Driver/Demand.lua"] = { 1, "sheets_over_test: demand, on the Drive tab" },
 	["UI/Driver/Reach.lua"] = { 1, "sheets_over_test: reach, on the Drive tab" },
@@ -63,14 +63,14 @@ local SHEETS = {
 	["UI/Rider/Shelf.lua"] = { 1, "not laid over one: the Trips page, where it opens, has no invisible button of its own" },
 }
 test("clicks sheets: every sheet the addon builds is laid over the buttons by a test", function()
-	local toc = T.readFile(H.ADDONS.Wuber .. "/Wuber.toc")
+	local toc = T.readFile(H.ADDONS.Soulcab .. "/Soulcab.toc")
 	local seen = {}
 	for line in toc:gmatch("[^\r\n]+") do
 		local file = line:match("^%s*([^#%s].-%.lua)%s*$")
 		if file then
 			file = file:gsub("\\", "/")
 			local n = 0
-			for code in (T.readFile(H.ADDONS.Wuber .. "/" .. file) or ""):gmatch("[^\r\n]+") do
+			for code in (T.readFile(H.ADDONS.Soulcab .. "/" .. file) or ""):gmatch("[^\r\n]+") do
 				if not code:find("^%s*%-%-") and code:find("T%.Sheet%(") and not code:find("function T%.Sheet") then n = n + 1 end
 			end
 			if n > 0 then

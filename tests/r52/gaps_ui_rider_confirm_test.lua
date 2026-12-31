@@ -133,7 +133,7 @@ end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
 test("ui.rider.confirm: you cannot book yourself", function()
-	local w, r = setup(nil, { name = "Wuber TestCharacter", key = "wuber testcharacter", service = "Wuber's Rides" })
+	local w, r = setup(nil, { name = "Wuber TestCharacter", key = "wuber testcharacter", service = "Soulcab's Rides" })
 	open(w, r, "wuber testcharacter")
 	ok(has(r, "That's you!"), "the pill says so (" .. T.list(r:visibleTexts()):sub(1, 400) .. ")") -- Secure.lua:54
 	press(r)

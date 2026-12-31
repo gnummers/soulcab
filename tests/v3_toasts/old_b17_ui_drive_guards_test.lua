@@ -20,7 +20,7 @@ end
 -- UI.Minimap
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Minimap.lua:89 (cmp ==->~=: placeMinimap does not move button in combat lockdown)
+-- guards Soulcab/UI/Minimap.lua:89 (cmp ==->~=: placeMinimap does not move button in combat lockdown)
 test("mutation b17 minimap placeMinimap does not move button during combat lockdown", function()
 	local w, c, W = setupClient()
 	local Mod = W.Mod("UI.Minimap")
@@ -40,7 +40,7 @@ test("mutation b17 minimap placeMinimap does not move button during combat lockd
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:88 (cmp ~=->==: placeMinimap leaves button alone when reparented by collector)
+-- guards Soulcab/UI/Minimap.lua:88 (cmp ~=->==: placeMinimap leaves button alone when reparented by collector)
 test("mutation b17 minimap placeMinimap leaves reparented button untouched", function()
 	local w, c, W = setupClient()
 	local Mod = W.Mod("UI.Minimap")
@@ -59,7 +59,7 @@ test("mutation b17 minimap placeMinimap leaves reparented button untouched", fun
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:101 (cmp ~=->==: MayPause respects Driver.CanPause)
+-- guards Soulcab/UI/Minimap.lua:101 (cmp ~=->==: MayPause respects Driver.CanPause)
 test("mutation b17 minimap MayPause respects Driver CanPause", function()
 	local w, c, W, _, UI = setupClient()
 	W.Driver = W.Driver or {}
@@ -72,7 +72,7 @@ test("mutation b17 minimap MayPause respects Driver CanPause", function()
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:132 (cmp ==->~=: left-click toggles window rather than opening drive tab)
+-- guards Soulcab/UI/Minimap.lua:132 (cmp ==->~=: left-click toggles window rather than opening drive tab)
 test("mutation b17 minimap left click toggles main window", function()
 	local w, c, W, _, UI = setupClient()
 	local b = c.env.WuberMinimapButton
@@ -85,7 +85,7 @@ test("mutation b17 minimap left click toggles main window", function()
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:204 (cmp ~=->==: FlashMinimap updates pulse colour when colour changes)
+-- guards Soulcab/UI/Minimap.lua:204 (cmp ~=->==: FlashMinimap updates pulse colour when colour changes)
 test("mutation b17 minimap FlashMinimap switches pulse colour from magenta to gold", function()
 	local w, c, W, _, UI = setupClient()
 	local b = c.env.WuberMinimapButton
@@ -97,7 +97,7 @@ test("mutation b17 minimap FlashMinimap switches pulse colour from magenta to go
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:234 (cmp ==->~=: RefreshMinimap shows badge only when an open driver exists)
+-- guards Soulcab/UI/Minimap.lua:234 (cmp ==->~=: RefreshMinimap shows badge only when an open driver exists)
 test("mutation b17 minimap RefreshMinimap shows badge only when a driver is open", function()
 	local w, c, W, _, UI = setupClient()
 	local b = c.env.WuberMinimapButton

@@ -68,7 +68,7 @@ test("vig own codes: what an old code saved (db.vig, db.vigNo) is worth nothing 
 		W.InitDB()
 		eq(W.IsVig(W.myKey), false, "db.vigNo " .. tostring(no))
 		eq(W.VigFlag(), nil)
-		eq(W.db.vig, true, "the saved flag is left alone (an older Wuber may read it)")
+		eq(W.db.vig, true, "the saved flag is left alone (an older Soulcab may read it)")
 	end
 	T.clean(w)
 end)
@@ -85,13 +85,13 @@ test("vig own codes: garbage, empty, and non-string inputs return false", functi
 	T.clean(w)
 end)
 
-test("vig own codes: no secret VIG- code text appears anywhere in Wuber/", function()
-	local toc = T.readFile(T.dir .. "/../Wuber/Wuber.toc")
-	ok(type(toc) == "string" and #toc > 0, "Wuber.toc readable")
+test("vig own codes: no secret VIG- code text appears anywhere in Soulcab/", function()
+	local toc = T.readFile(T.dir .. "/../Soulcab/Soulcab.toc")
+	ok(type(toc) == "string" and #toc > 0, "Soulcab.toc readable")
 	for line in toc:gmatch("[^\r\n]+") do
 		local f = line:gsub("\\", "/"):gsub("%s+$", "")
 		if f ~= "" and not f:match("^#") and f:match("%.lua$") then
-			local src = T.readFile(T.dir .. "/../Wuber/" .. f)
+			local src = T.readFile(T.dir .. "/../Soulcab/" .. f)
 			ok(type(src) == "string", "readable: " .. f)
 			local hit = src:upper():find("VIG%-[A-Z0-9]+%-[A-Z0-9]+")
 			eq(hit, nil, "no VIG- code-like group in " .. f)

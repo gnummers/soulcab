@@ -7,8 +7,8 @@ The changelog: a docs/release-notes-<x.y.z>.md file is sent from below its first
 the CurseForge changelog box); any other file is sent whole.
 
 It sends the zip it is given, byte for byte (the zip tools/release.sh built from the tag and the maintainer attached to the GitHub
-release); it never builds one. Before anything is sent it checks the zip: every entry is under Wuber/ (nothing from lab/, tests/,
-tools/, docs/, brand/, release/ or the website), Wuber/Wuber.toc says "## Version: <x.y.z>", and Wuber/LICENSE is there.
+release); it never builds one. Before anything is sent it checks the zip: every entry is under Soulcab/ (nothing from lab/, tests/,
+tools/, docs/, brand/, release/ or the website), Soulcab/Soulcab.toc says "## Version: <x.y.z>", and Soulcab/LICENSE is there.
 
 A site is SKIPPED, with one line saying why, when its token or its project id is not set, so nothing fails before the maintainer has
 set a site up. Tokens come only from the environment (repository secrets in the workflow) and are never printed:

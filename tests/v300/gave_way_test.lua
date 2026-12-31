@@ -31,7 +31,7 @@ local function setup(lat)
 	end
 	local c = {}
 	for i, me in ipairs({ ANA, BEA }) do
-		c[i] = w:addClient(me, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(me)] = { wizard = true, price = 10000,
+		c[i] = w:addClient(me, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Soulcab = { chars = { [key(me)] = { wizard = true, price = 10000,
 			captain = i == 1 and "" or ANA, crew = { { name = i == 1 and BEA or ANA, role = "lock", app = true }, { name = BOB, role = "helper", app = false } } } } } } })
 	end
 	w:addBot(BOB, { spot = SPOT, class = "MAGE" })

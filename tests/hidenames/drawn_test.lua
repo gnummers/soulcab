@@ -16,7 +16,7 @@ end
 
 local function riderWorld()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Soulcab = { coach = false } } })
 	w:advance(15)
 	local W = r.W
 	-- stub: the real W.TravelSaved reads the flight paths the character knows; the fake game has none, and the page only needs a number
@@ -236,7 +236,7 @@ test("hide names: on, Eats.StatusText, FirstFareCard, Bell prints, and Wrapped s
 
 	-- 3) FirstFareCard via DRIVE_PAID: keeps raw who so numbering matches W.ShowName("Ferris Wrenlow", "rider", "as")
 	local w2 = T.newWorld()
-	local a = T.driver(w2, T.ANITA, { spot = "Undercity", saved = { Wuber = { coach = false } } })
+	local a = T.driver(w2, T.ANITA, { spot = "Undercity", saved = { Soulcab = { coach = false } } })
 	w2:advance(45)
 	local W2 = a.W
 	W2.db.streamHide = true

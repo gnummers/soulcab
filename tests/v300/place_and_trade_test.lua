@@ -11,7 +11,7 @@ local DAN, EVE = "Dan Miller", "Eve Moss"
 local function trading()
 	local w = H.NewWorld({})
 	w.helperEvents = false
-	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Soulcab = { chars = { [key(ANA)] = {
 		crew = { { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false } }, captain = "", wizard = true } } } } })
 	for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = "Undercity", class = "MAGE" }) end
 	w:addBot(DAN, { spot = "Orgrimmar", class = "ROGUE", money = 500000 })
@@ -150,9 +150,9 @@ test("v300 place: a full group: who waits outside counts those inside too, and n
 	T.clean(w)
 end)
 
-test("v300 place: a rider with an older Wuber is told place and time in the queue as before", function()
+test("v300 place: a rider with an older Soulcab is told place and time in the queue as before", function()
 	local w, _, rs = six({ [5] = "2.9.25" })
 	eq(rs[5].W.ride.position .. " " .. rs[5].W.ride.eta, "1 0", "the first of the queue")
-	eq(rs[6].W.ride.position .. " " .. rs[6].W.ride.eta, "2 300", "the newer Wuber behind them: five summons first")
+	eq(rs[6].W.ride.position .. " " .. rs[6].W.ride.eta, "2 300", "the newer Soulcab behind them: five summons first")
 	T.clean(w)
 end)

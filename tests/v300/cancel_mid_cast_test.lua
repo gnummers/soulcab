@@ -4,7 +4,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
-local SAID = P.RIDER .. " cancelled on Wuber, but the summon has begun."
+local SAID = P.RIDER .. " cancelled on Soulcab, but the summon has begun."
 
 -- the portal is up for the rider. o.shut: the driver's window is shut, the small console is there; o.crew: a crew of Wuber windows, two Warlocks
 local function casting(o)
@@ -71,7 +71,7 @@ for _, shut in ipairs({ false, true }) do
 		cancel(s)
 		eq(count(got.alerts, SAID), 1, "one alert")
 		eq(got.sounds, 1, "with its sound")
-		local alert = seen(s.d, "cancelled on Wuber, but the summon has begun.")
+		local alert = seen(s.d, "cancelled on Soulcab, but the summon has begun.")
 		ok(alert, "on the screen")
 		ok(apart(H.rect(s.d.W.UI.ToastFrames()[1]), H.rect(b)), "and not over the big button")
 		ok(s.d:said(SAID), "and in the chat, as before")
@@ -145,7 +145,7 @@ test("v300 cancel mid-cast: before the cast it is told as before, once", functio
 	d.W.Listen("DRIVE_ALERT", function(text) alerts[#alerts + 1] = text end)
 	r.W.CancelRide()
 	w:advance(1)
-	eq(count(alerts, P.RIDER .. " cancelled their Wuber ride."), 1)
+	eq(count(alerts, P.RIDER .. " cancelled their Soulcab ride."), 1)
 	eq(count(alerts, SAID), 0)
 	eq(P.row(d, P.RIDER), nil, "off the list")
 	T.clean(w)

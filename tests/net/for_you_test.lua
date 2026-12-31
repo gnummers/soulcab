@@ -266,17 +266,17 @@ test("net.for_you: Polestar absent, bad API/Compat shapes, and combat never call
 end)
 
 local function loadBareHeading(W, env)
-	local f = assert(io.open("Wuber/Net/Heading.lua", "r"))
+	local f = assert(io.open("Soulcab/Net/Heading.lua", "r"))
 	local src = f:read("*a")
 	f:close()
 	src = src:gsub("(%-%- %[reader:[^%]]+%])(.-)(%-%- %[/reader:[^%]]+%])", "%1\n%3")
-	local fn = assert(loadstring(src, "@Wuber/Net/Heading.lua"))
+	local fn = assert(loadstring(src, "@Soulcab/Net/Heading.lua"))
 	if env then setfenv(fn, env) end
 	local savedMod = W.Module
 	if type(W.modules) == "table" and W.modules["Net.Heading"] then
 		W.Module = function() return W.Mod("Net.Heading") end
 	end
-	local okLoad, err = pcall(fn, "Wuber", W)
+	local okLoad, err = pcall(fn, "Soulcab", W)
 	W.Module = savedMod
 	if not okLoad then error(err, 0) end
 end
@@ -538,7 +538,7 @@ test("net.for_you: top-level OnChange listener before OnLogin sees fresh data (c
 	}
 
 	local okLoad, errLoad = pcall(function()
-		assert(loadfile("Wuber/Net/ForYou.lua"))("Wuber", mockW)
+		assert(loadfile("Soulcab/Net/ForYou.lua"))("Soulcab", mockW)
 		loadBareHeading(mockW)
 
 		local fire

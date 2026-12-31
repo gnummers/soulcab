@@ -26,22 +26,22 @@ test("ui.rider.place_page: bookMaxGold defaults to 10 on new and old saved files
 	eq(W.DEFAULTS.bookMaxGold, 10, "default in W.DEFAULTS is 10")
 	eq(W.db.bookMaxGold, 10, "new saved file gets 10")
 	-- Old saved file (bookMaxGold missing)
-	r.env.WuberDB.bookMaxGold = nil
+	r.env.SoulcabDB.bookMaxGold = nil
 	W.InitDB()
 	eq(W.db.bookMaxGold, 10, "old saved file gets 10")
 	-- Clamp low
-	r.env.WuberDB.bookMaxGold = 0
+	r.env.SoulcabDB.bookMaxGold = 0
 	W.InitDB()
 	eq(W.db.bookMaxGold, 1, "clamps 0 to 1")
-	r.env.WuberDB.bookMaxGold = -5
+	r.env.SoulcabDB.bookMaxGold = -5
 	W.InitDB()
 	eq(W.db.bookMaxGold, 1, "clamps -5 to 1")
 	-- Clamp high
-	r.env.WuberDB.bookMaxGold = 25
+	r.env.SoulcabDB.bookMaxGold = 25
 	W.InitDB()
 	eq(W.db.bookMaxGold, 20, "clamps 25 to 20")
 	-- Rounds fractional
-	r.env.WuberDB.bookMaxGold = 7.6
+	r.env.SoulcabDB.bookMaxGold = 7.6
 	W.InitDB()
 	eq(W.db.bookMaxGold, 8, "rounds 7.6 to 8")
 	T.clean(w)
@@ -130,7 +130,7 @@ test("ui.rider.place_page: UI.ArmPlaceRequest works outside Confirm and on UIPar
 	ext:Show()
 	if not r.env.WuberRequestButton then W.UI.Show("home") end
 	if W.UI.IsShown() then W.UI.Toggle(false) end
-	eq(W.UI.IsShown(), false, "Wuber window is hidden")
+	eq(W.UI.IsShown(), false, "Soulcab window is hidden")
 
 	W.UI.ArmPlaceRequest(ext, "Booty Bay")
 	w:advance(0.5) -- (3.0.0: Request takes no click in its first 0.4 s on the screen)

@@ -21,7 +21,7 @@ local function crew(o)
 	local class = o.class or "WARLOCK"
 	local role = o.role or (class == "WARLOCK" and "lock" or "helper")
 	local w = H.NewWorld({})
-	local function saved(name, ch) ch.wizard = true return { Wuber = { chars = { [key(name)] = ch } } } end
+	local function saved(name, ch) ch.wizard = true return { Soulcab = { chars = { [key(name)] = ch } } } end
 	local a = w:addClient(ANA, { spot = SPOT, class = o.runner and "MAGE" or "WARLOCK", shards = 10, locale = o.locale, languageOn = o.locale and true or nil, saved = saved(ANA, {
 		crew = { { name = BEA, role = role, app = true }, { name = CAL, role = "helper", app = true }, { name = DEE, role = "helper", app = false } }, captain = "",
 		runner = o.runner, summoners = o.runner and { BEA } or nil, price = PRICE }) })
@@ -511,11 +511,11 @@ test("open sign 296: a group that ends while the driver's screen loads ends the 
 	s.wait()
 	s.A.SetOpen(false)
 	s.wait()
-	local p, saved = s.a, s.a.env.WuberDB
+	local p, saved = s.a, s.a.env.SoulcabDB
 	s.w:closeClient(p, false)
 	for _, n in ipairs({ CAL, DEE, ANA }) do s.w:leave(n) end
 	s.wait()
-	s.a = s.w:addClient(ANA, { saved = { Wuber = saved }, class = "WARLOCK", reload = true, keepChannels = true, realm = p.realm })
+	s.a = s.w:addClient(ANA, { saved = { Soulcab = saved }, class = "WARLOCK", reload = true, keepChannels = true, realm = p.realm })
 	s.A = s.a.W.Drive
 	s.wait(15)
 	s.w:group({ BEA, ANA, CAL, DEE })

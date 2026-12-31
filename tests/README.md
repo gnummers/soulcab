@@ -4,7 +4,7 @@
 
 Wuber talks to the game through hundreds of API calls (frames, chat, groups, trades, maps). We cannot start the game for
 every change, so `tests/harness.lua` is a **fake game**: a small model of the client that the addon is loaded into, file by
-file, exactly as the game loads it from `Wuber/Wuber.toc`. A test builds a world, adds one or more game windows
+file, exactly as the game loads it from `Soulcab/Soulcab.toc`. A test builds a world, adds one or more game windows
 ("clients": a rider, a driver), moves the clock, clicks things where they are drawn, and asserts on what the addon did.
 
 The mental model:
@@ -133,7 +133,7 @@ a throttled addon message, a missing media file or an addon message over 255 byt
   error naming it) and is listed in the report. Arguments are checked like the client does
   (anchor points, strata, draw layers, blend modes, smoothing, looping, font flags, script
   names, event names, `SetScale(0)`, anchoring loops, `SetText` without a font...).
-  Textures, fonts and sounds under `Interface\AddOns\Wuber\...` must exist on disk.
+  Textures, fonts and sounds under `Interface\AddOns\Soulcab\...` must exist on disk.
 - **Layout.** Positions follow anchors, sizes and scales, so `GetLeft/GetBottom/GetCenter`
   are real, and `client:clickOn(region)` / `client:clickText(text)` click where a thing is
   drawn: the topmost mouse-enabled frame there (strata, level) gets the click, as in the game.

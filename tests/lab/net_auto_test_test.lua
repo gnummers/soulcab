@@ -11,7 +11,7 @@ if not H.exists(BAR_DIR .. "/NetFull.lua") then
 end
 
 H.ADDONS.WuberLabBar = BAR_DIR
-local ADDONS = { "Wuber", "WuberLabBar" }
+local ADDONS = { "Soulcab", "WuberLabBar" }
 
 -- the Auto round is Wuber Lab's own (tested there): here it starts, runs a minute and finds nothing
 local function stubLab(c)
@@ -54,7 +54,7 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	T.settle(w)
 	-- the real game's crew rule (the fake keeps it off for older tests), on a test install: the run waives it for A
 	-- (only once this build has the waiver: it comes in on its own pull request)
-	local svc = assert(io.open(H.root .. "/Wuber/Drive/Service.lua", "rb"))
+	local svc = assert(io.open(H.root .. "/Soulcab/Drive/Service.lua", "rb"))
 	local hasWaiver = svc:read("*a"):find("LabCrewWaiver", 1, true) ~= nil
 	svc:close()
 	if hasWaiver then a.crewRule, a.testBuild, b.testBuild = true, true, true end
@@ -62,8 +62,8 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	stubLab(b)
 	guard(a)
 	guard(b)
-	b.env.WuberDB.favs = b.env.WuberDB.favs or {}
-	b.env.WuberDB.favs["old friend"] = true
+	b.env.SoulcabDB.favs = b.env.SoulcabDB.favs or {}
+	b.env.SoulcabDB.favs["old friend"] = true
 	local nudges, asked = {}, {}
 	local function listen(c, who)
 		local print0 = c.env.print
@@ -127,7 +127,7 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	end
 	eq(table.concat(fails, "; "), "", "no check fails")
 	ok(passes >= 30, "checks passed: " .. passes)
-	ok(b.env.WuberDB.favs["old friend"], "what the rider had saved comes back")
+	ok(b.env.SoulcabDB.favs["old friend"], "what the rider had saved comes back")
 	local save = b.env.WuberLabAutoReload
 	ok(not (save and save:IsShown()), "no save button at the end")
 	eq(b.env.WuberLabBarReload:GetAttribute("useOnKeyDown"), false, "More > Reload acts on the mouse coming up too")

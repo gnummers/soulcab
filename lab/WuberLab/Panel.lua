@@ -473,7 +473,7 @@ local TOOL_BUTTONS = {
 	{ "pioneer", "Pretend confirmed summons: off", function()
 		if L.pretendCount then L.PretendCountStop() else L.PretendCountStart(417) end
 	end,
-		tip = "Pretend confirmed summons: makes DR.RankInfo() report 417 (or /lab pioneer <n>) in this window only. Nothing is saved to WuberDB; gone on /reload or stop." },
+		tip = "Pretend confirmed summons: makes DR.RankInfo() report 417 (or /lab pioneer <n>) in this window only. Nothing is saved to SoulcabDB; gone on /reload or stop." },
 	{ "fakes", "Fake drivers: off", function() if L.fakesOn then L.FakesOff() else L.FakesOn() end end },
 	{ "sim", "Pretend to summon (no shards): off", function() L.SimToggle() end },
 	{ "simclick", "Pretend I clicked", function() L.SimHelperClick() end },
@@ -496,19 +496,19 @@ local TOOL_BUTTONS = {
 		L.SetRole(nextRole or nil)
 	end },
 	{ "reset", "Reset checklist", function()
-		L.Confirm("Wuber Lab: clear every tick, Pass/Fail and note on this character's checklist?", function() L.ResetChecks() end)
+		L.Confirm("Soulcab Lab: clear every tick, Pass/Fail and note on this character's checklist?", function() L.ResetChecks() end)
 	end },
 	{ "planreset", "Reset plan (all four)", function()
-		L.Confirm("Wuber Lab: clear every tick and note of the test plan on all four characters?", function() L.PlanReset() end)
+		L.Confirm("Soulcab Lab: clear every tick and note of the test plan on all four characters?", function() L.PlanReset() end)
 	end },
 	{ "mini", "Mini Now strip", function() L.SetMini(not L.MiniShown()) end },
 	{ "snap", "Snap (screenshot)", function() L.Snap() end },
 	{ "tour", "Photo tour (every screen)", function() if L.Touring() then L.TourStop() else L.TourFull() end end },	{ "login", "Login checks again", function() L.RunLoginChecks() end },
 	{ "results", "Reset test run results", function()
-		L.Confirm("Wuber Lab: forget every test run result, so every check runs again?", function() L.RunResetResults() end)
+		L.Confirm("Soulcab Lab: forget every test run result, so every check runs again?", function() L.RunResetResults() end)
 	end },
 	{ "trail", "Usage trail: off", function() if L.TrailSet then L.TrailSet(not L.TrailOn()) end end,
-		tip = "Usage trail: logs every Wuber window, tab, screen, click, hover and setting with the clock time, so the report "
+		tip = "Usage trail: logs every Soulcab window, tab, screen, click, hover and setting with the clock time, so the report "
 			.. "can show where you struggled (Struggles). Play as usual; no screen recording needed. Same as /lab trail on|off." },
 	{ "huh", "Huh (mark + screenshot)", function()
 		local t = P.note and P.note:GetText() or ""
@@ -599,7 +599,7 @@ local function build()
 	fill(head, C.head, "BORDER")
 	local title = text(head, 16, C.gold, "LEFT")
 	title:SetPoint("LEFT", head, "LEFT", 10, 0)
-	title:SetText("Wuber Lab")
+	title:SetText("Soulcab Lab")
 	P.who = text(head, 11, C.muted, "LEFT")
 	P.who:SetPoint("LEFT", head, "LEFT", 96, 0)
 	P.who:SetWidth(170)
@@ -1008,7 +1008,7 @@ function L.Slash(msg)
 	elseif cmd == "check" or cmd == "checks" then
 		L.RunChecks()
 	elseif cmd == "reset" then
-		L.Confirm("Wuber Lab: clear every tick, Pass/Fail and note on this character's checklist?", function() L.ResetChecks() end)
+		L.Confirm("Soulcab Lab: clear every tick, Pass/Fail and note on this character's checklist?", function() L.ResetChecks() end)
 	elseif cmd == "nettest" then
 		L.NetTest()
 	elseif cmd == "chanlog" then
@@ -1017,7 +1017,7 @@ function L.Slash(msg)
 		local W = L.W()
 		local log = W and rawget(W, "channelLog")
 		if type(log) ~= "table" or #log == 0 then
-			L.Say("channel log: empty" .. ((W and rawget(W, "ChannelLog")) and "" or " (this Wuber has none: before 2.6.5)"))
+			L.Say("channel log: empty" .. ((W and rawget(W, "ChannelLog")) and "" or " (this Soulcab has none: before 2.6.5)"))
 		else
 			local n = math.min(#log, tonumber(rest) or 20)
 			L.Say(("channel log: the last %d of %d lines"):format(n, #log))
@@ -1131,7 +1131,7 @@ function L.Slash(msg)
 		local r = rest:lower()
 		if r == "on" or r == "off" then L.ChanGuard.setSwitch(r == "on") end
 		L.Say("channel tests on the live game: " .. (L.ChanGuard.switchOn() and "on" or "off")
-			.. (L.ChanGuard.streaming() and " (Streaming is on in Wuber's settings: they stay off on this character)" or "")
+			.. (L.ChanGuard.streaming() and " (Streaming is on in Soulcab's settings: they stay off on this character)" or "")
 			.. "; usage: /lab chantests on | off")
 	elseif cmd == "leylines" then
 		local r = rest:lower()
@@ -1142,7 +1142,7 @@ function L.Slash(msg)
 	elseif cmd == "logincheck" or cmd == "login" then
 		L.Say("login checks again: " .. L.RunLoginChecks() .. " started (see the log)")
 	elseif cmd == "results" and rest:lower() == "reset" then
-		L.Confirm("Wuber Lab: forget every test run result, so every check runs again?", function() L.RunResetResults() end)
+		L.Confirm("Soulcab Lab: forget every test run result, so every check runs again?", function() L.RunResetResults() end)
 	elseif cmd == "passive" then
 		if L.PassiveSlash then L.PassiveSlash(rest) end
 	elseif cmd == "trail" then
@@ -1182,7 +1182,7 @@ function L.Slash(msg)
 			L.PortalTurn()
 		end
 	elseif cmd == "resetplan" then
-		L.Confirm("Wuber Lab: clear every tick and note of the test plan on all four characters?", function() L.PlanReset() end)
+		L.Confirm("Soulcab Lab: clear every tick and note of the test plan on all four characters?", function() L.PlanReset() end)
 	else
 		L.Say(HELP)
 	end

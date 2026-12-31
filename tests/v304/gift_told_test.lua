@@ -42,11 +42,11 @@ end
 -- (a T.Wash is no frame: its middle)
 local function shines(r) return r.gold ~= nil and r.gold.parts.M:IsShown() end
 local function clean(s)
-	eq(#(s.w.violations or {}), 0, "no rule of the game or of Wuber's own is broken: " .. tostring((s.w.violations or {})[1]))
+	eq(#(s.w.violations or {}), 0, "no rule of the game or of Soulcab's own is broken: " .. tostring((s.w.violations or {})[1]))
 	T.clean(s.w)
 end
 
-test("v304 gift told: a rider who whispered, without Wuber: one whisper once Undo is over, and the driver's chat says that they were told", function()
+test("v304 gift told: a rider who whispered, without Soulcab: one whisper once Undo is over, and the driver's chat says that they were told", function()
 	local s = scene()
 	local c = G.join(s)
 	s.w:advance(5)
@@ -127,7 +127,7 @@ test("v304 gift told: taken back: nobody hears anything", function()
 	clean(s)
 end)
 
-test("v304 gift told: a rider with Wuber who whispered hears it like anybody; one who booked gets no whisper, only their own Wuber's message", function()
+test("v304 gift told: a rider with Soulcab who whispered hears it like anybody; one who booked gets no whisper, only their own Soulcab's message", function()
 	local s = scene({ wuber = true })
 	s.w:botWhisper(DAN, s.d, "summon pls")
 	s.w:advance(6)
@@ -143,14 +143,14 @@ test("v304 gift told: a rider with Wuber who whispered hears it like anybody; on
 	G.join(s)
 	give(s)
 	s.w:advance(6)
-	eq(s.r.W.ride.gifted, true, "their Wuber knows")
+	eq(s.r.W.ride.gifted, true, "their Soulcab knows")
 	s.w:advance(30)
 	eq(gifts(s), 0, "booked: no whisper")
 	eq(s.said(), TOLD, "the driver reads that they were told")
 	clean(s)
 end)
 
-test("v304 gift told: a greeting in Wuber's own words says that the ride is free: no whisper on top; the driver's own words say the fare: the whisper goes", function()
+test("v304 gift told: a greeting in Soulcab's own words says that the ride is free: no whisper on top; the driver's own words say the fare: the whisper goes", function()
 	for _, own in ipairs({ false, true }) do
 		local s = scene()
 		if own then ok(s.DR.SetTemplate("greet", "Hello {name}, your summon is on its way, it is {price}."), "the driver's own greeting") end
@@ -310,7 +310,7 @@ test("v304 gift told: two windows of one crew: only the one whose driver clicked
 		local booked = i == 3
 		local w = H.NewWorld({})
 		local function saved(me, other)
-			return { Wuber = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true, price = G.FARE } } } }
+			return { Soulcab = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true, price = G.FARE } } } }
 		end
 		local a = w:addClient(LOCK, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(LOCK, BEA), version = G.VER })
 		local b = w:addClient(BEA, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(BEA, LOCK), version = G.VER })
@@ -338,7 +338,7 @@ test("v304 gift told: two windows of one crew: only the one whose driver clicked
 		eq(other.W.Drive.customers[G.key(DAN)].gifted, true, "control: the other window knows")
 		eq(theirs(), "", "its chat says nothing")
 		if booked then
-			eq(r.W.ride.gifted, true, "his Wuber knows")
+			eq(r.W.ride.gifted, true, "his Soulcab knows")
 			eq(gifts(s), 0) eq(mine(), GIVEN, "this window did not tell him itself")
 			eq(G.owed(s), "", "nor has it anything to send")
 		elseif clicks == LOCK then
@@ -362,7 +362,7 @@ test("v304 gift told: a guild ride on the house is no gift of the driver's: no w
 	clean(s)
 end)
 
-test("v304 gift told: the words in every language fit a whisper, keep the name, and no Wuber reads them as a request", function()
+test("v304 gift told: the words in every language fit a whisper, keep the name, and no Soulcab reads them as a request", function()
 	for _, loc in ipairs({ "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
 		local s = scene({ locale = loc ~= "enUS" and loc or nil })
 		local c = G.join(s)

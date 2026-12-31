@@ -19,9 +19,9 @@ end
 local function setup()
 	local w = H.NewWorld()
 	local bob, cam = { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false }
-	local ana = w:addClient(ANA, { spot = TOWN, class = "MAGE", saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true,
+	local ana = w:addClient(ANA, { spot = TOWN, class = "MAGE", saved = { Soulcab = { chars = { [key(ANA)] = { captain = "", wizard = true,
 		price = 10000, summoners = { key(BEA) }, crew = { { name = BEA, role = "lock", app = true }, bob, cam } } } } } })
-	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [key(BEA)] = { captain = ANA,
+	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Soulcab = { chars = { [key(BEA)] = { captain = ANA,
 		wizard = true, price = 10000, crew = { { name = ANA, role = "helper", app = true }, bob, cam } } } } } })
 	w:addBot(BOB, { spot = STONE, class = "WARRIOR" })
 	w:addBot(CAM, { spot = STONE, class = "WARRIOR" })
@@ -180,7 +180,7 @@ test("v300 paid before the summon and gone, the Warlock's window did not see it:
 	T.clean(w)
 end)
 
-test("v300 paid before the summon and gone, with Wuber: every window of the crew notes the gold, as for a rider without", function()
+test("v300 paid before the summon and gone, with Soulcab: every window of the crew notes the gold, as for a rider without", function()
 	local w, ana, bea = setup()
 	local EVE = "Eve Moss"
 	local eve = w:addClient(EVE, { spot = TOWN, class = "MAGE", money = 900000 })

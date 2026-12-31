@@ -282,7 +282,7 @@ test("crew like the player: no setup, Soul Shards not asked for: the level 1 War
 	T.clean(w)
 end)
 
-test("crew like the player: an older Wuber on the level 1 Warlock says nothing of the spell: the level tells", function()
+test("crew like the player: an older Soulcab on the level 1 Warlock says nothing of the spell: the level tells", function()
 	local w, cl = crewOf()
 	local D = cl[ANA].W.Drive
 	D.peers[key(CAL)].ritual = nil -- (what a 2.7.5 hello leaves)
@@ -318,7 +318,7 @@ test("crew like the player: a Warlock below level 20 who knows the spell all the
 	T.clean(w)
 end)
 
-test("crew like the player: the trial clicker is a level 1 Warlock too, added without Wuber: a clicker, never called to summon", function()
+test("crew like the player: the trial clicker is a level 1 Warlock too, added without Soulcab: a clicker, never called to summon", function()
 	local w, cl = world({ dot = "WARLOCK" })
 	setup(w, cl, { ANA, BEA })
 	eq(saved(cl[ANA]), ANA .. "," .. BEA)

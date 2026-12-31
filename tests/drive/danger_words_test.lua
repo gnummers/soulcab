@@ -97,8 +97,8 @@ test("danger words: the ride alert and the driver's chip say danger, not PvP", f
 	for _, key in ipairs({ "Danger nearby", "Danger nearby · riders are warned" }) do
 		noPvP(r.W.L[key], key)
 	end
-	for _, path in ipairs({ "Wuber/UI/Rider/Cards.lua", "Wuber/UI/Rider/Confirm.lua", "Wuber/UI/Rider/Ride.lua",
-		"Wuber/UI/Driver/State.lua", "Wuber/UI/Driver/Build.lua", "Wuber/UI/Driver/Draw.lua", "Wuber/UI/Driver/Console.lua" }) do
+	for _, path in ipairs({ "Soulcab/UI/Rider/Cards.lua", "Soulcab/UI/Rider/Confirm.lua", "Soulcab/UI/Rider/Ride.lua",
+		"Soulcab/UI/Driver/State.lua", "Soulcab/UI/Driver/Build.lua", "Soulcab/UI/Driver/Draw.lua", "Soulcab/UI/Driver/Console.lua" }) do
 		local f = assert(io.open(T.dir .. "/../" .. path, "rb"))
 		local src = f:read("*a")
 		f:close()

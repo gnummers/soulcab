@@ -24,7 +24,7 @@ end
 local function login(it, opts)
 	local w = T.newWorld()
 	opts = opts or {}
-	opts.saved = { Wuber = copy(it[2]) }
+	opts.saved = { Soulcab = copy(it[2]) }
 	opts.frontDoor = not it.door
 	local c = T.rider(w, T.TESTCHAR, opts)
 	local W = c.W
@@ -58,7 +58,7 @@ end
 
 test("v3 cards: none of the four is built at login or with the window shut", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Soulcab = { coach = true } } })
 	w:advance(30)
 	for _, it in ipairs(CARDS) do eq(rawget(c.env, it.frame), nil, it[1]) end
 	T.clean(w)

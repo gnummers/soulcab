@@ -49,9 +49,9 @@ local function evening(seed)
 	for i, n in ipairs(names) do
 		local ch, was = remembers(roll, names, i)
 		local db = { coach = true, chars = { [key(n)] = ch } }
-		if i > 1 and roll(4) == 1 then db.drive = { blocklist = { [key(A)] = { reason = "you left without paying last time (1g)", at = os.time(), name = A } } } was = was .. ", blocked by Wuber" end
+		if i > 1 and roll(4) == 1 then db.drive = { blocklist = { [key(A)] = { reason = "you left without paying last time (1g)", at = os.time(), name = A } } } was = was .. ", blocked by Soulcab" end
 		local copy = roll(3) == 1 and "other" or nil
-		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Wuber = db }, channelCopy = copy })
+		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Soulcab = db }, channelCopy = copy })
 		group[i] = n
 		tell("%s: %s%s", n, was, copy and ", the other server" or "")
 	end

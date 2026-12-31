@@ -139,7 +139,7 @@ test("toasts clear: on a screen that is all button a click on the toast asks nob
 	T.clean(S.w)
 end)
 
-test("toasts clear: it steps aside for Wuber's own cards", function()
+test("toasts clear: it steps aside for Soulcab's own cards", function()
 	local w, r, W = rider(1365, 768)
 	local card = box(r, W.UI.SELF_CARDS[1], 1365 / 2 - 150, 768 - 120, 300, 110)
 	local t = W.UI.Toast(WORDS, "info")

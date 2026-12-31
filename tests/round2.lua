@@ -8,8 +8,8 @@ local pins = T.pins
 local ANITA, TESTCHAR, BOB, ANA, BEA, CAL = T.ANITA, T.TESTCHAR, T.BOB, T.ANA, T.BEA, T.CAL
 local HAVE_UI = T.HAVE_UI
 
-local WDIR = H.ADDONS.Wuber
-local ROUND1 = { Wuber = H.ADDONS.Wuber1 }
+local WDIR = H.ADDONS.Soulcab
+local ROUND1 = { Soulcab = H.ADDONS.Wuber1 }
 local F = H.F -- where an old file's code lives now (tests/lib/files.lua)
 local HAVE_FX = F.has("FX")
 local HAVE_PLATES = F.has("Nameplates")
@@ -242,7 +242,7 @@ end)
 -- (REFACTOR: the expected order is tests/fixtures/toc-order.txt, one TOC line per line, updated
 -- in the same commit as every TOC change)
 test("TOC order: SPEC3's list (Core ... Map, Drive_*, Driver, UI_Drive, Nameplates, Commands); version 2.2.1", function()
-	local files = H.tocFiles("Wuber")
+	local files = H.tocFiles("Soulcab")
 	local want = {}
 	for line in (readFile(T.dir .. "/fixtures/toc-order.txt") or ""):gmatch("[^\r\n]+") do
 		line = line:gsub("^%s+", ""):gsub("%s+$", "")
@@ -260,7 +260,7 @@ test("TOC order: SPEC3's list (Core ... Map, Drive_*, Driver, UI_Drive, Nameplat
 	end
 	ok(features, "the TOC lists the features")
 	eq(table.concat(files, ","), table.concat(want, ","), "TOC order")
-	local toc = readFile(WDIR .. "/Wuber.toc")
+	local toc = readFile(WDIR .. "/Soulcab.toc")
 	-- (the test's name keeps "2.2.1": the behaviour transcript keys on test names)
 	-- PLAN-2.3.2 release rule: internal builds say "2.3.3-dev", the CurseForge build "2.3.3"
 	-- the version is read, not typed in: the TOC line must be digits.digits.digits (optional -suffix) and match W.VERSION
@@ -277,7 +277,7 @@ end)
 
 test("every Media file the Lua names exists (Media/fx too); every TGA 32-bit (uncompressed or RLE), power of two, at most 1024", function()
 	local missing = {}
-	for _, file in ipairs((H.tocFiles("Wuber"))) do
+	for _, file in ipairs((H.tocFiles("Soulcab"))) do
 		local t = readFile(WDIR .. "/" .. file) or ""
 		for name in t:gmatch("Media\\\\([%w_\\]+)[\"']") do
 			local path = name:gsub("\\\\", "/")
@@ -566,7 +566,7 @@ end)
 
 local SPAM = { "WTS GOLD 1000", "cheap boost", "g o l d", "www goldshop", "http summons", "buy now", "Lock 12345", "Summons dot com",
 	"wtb portal", "gold", "usd rates", "best eur price", "sell sell", "Discount Ports", "Port net", "abc org", "x y Lock", "Summon com" }
-local CLEAN = { "Orgrimmar Express", "Goldshire Cabs", "Wuber Network", "Anita's Rides", "Fast Lock-Taxi", "Ritual 24", "Wuber" }
+local CLEAN = { "Orgrimmar Express", "Goldshire Cabs", "Soulcab Network", "Anita's Rides", "Fast Lock-Taxi", "Ritual 24", "Soulcab" }
 
 test("spam filter: W.SPAM_WORDS, and gold-sellers' services become the driver's name", function()
 	local w = newWorld()
@@ -660,7 +660,7 @@ test("creator: only W.CREATOR names, never claimable; W.Prominence and the tie-b
 	local prom = need(r.W.Prominence, "W.Prominence")
 	for _, n in ipairs({ "Aaron Ash", ANITA, BOB, "Cal Brown", "Evil Guy" }) do w:addBot(n) end
 	w:inject("Aaron Ash", D({ price = 15000, service = "Anita Lift" }), "CHANNEL")
-	w:inject(ANITA, D({ price = 15000, service = "Wuber" }), "CHANNEL")
+	w:inject(ANITA, D({ price = 15000, service = "Soulcab" }), "CHANNEL")
 	w:inject(BOB, D({ price = 19000 }), "CHANNEL")
 	w:inject("Cal Brown", D({ price = 16000, state = "busy" }), "CHANNEL")
 	w:inject("Evil Guy", D({ price = 15000, badge = "crown", service = "Anita Lift" }), "CHANNEL")
@@ -850,7 +850,7 @@ test("milestones: first load with old trips backfills silently (no MILESTONE, no
 	local w = newWorld()
 	local rides = {}
 	for i = 1, 30 do rides[i] = { at = H.EPOCH - i * 3600, driver = ANITA, dest = (i % 3 == 0) and "Undercity" or "Ratchet", price = 5000, stars = 5 } end
-	local r = rider(w, TESTCHAR, { saved = { Wuber = { rides = rides } } })
+	local r = rider(w, TESTCHAR, { saved = { Soulcab = { rides = rides } } })
 	settle(w)
 	if HAVE_UI then r.W.UI.Toggle(true) w:advance(3) end
 	ok(count(r.W.db.milestones or {}) >= 4, "earned ones stored: " .. count(r.W.db.milestones or {}))
@@ -916,7 +916,7 @@ test("favourites: three online at login make one merged toast (\"3 favourites on
 	settle(w)
 	for _, d in ipairs(ds) do goOnline(d, { wait = 0 }) end
 	w:advance(5)
-	local r = rider(w, TESTCHAR, { saved = { Wuber = { favs = { ["anita lift"] = true, ["bob stone"] = true, ["cal brown"] = true } } } })
+	local r = rider(w, TESTCHAR, { saved = { Soulcab = { favs = { ["anita lift"] = true, ["bob stone"] = true, ["cal brown"] = true } } } })
 	local seen, events = false, 0
 	for _ = 1, 60 do
 		w:advance(0.5)
@@ -1065,29 +1065,29 @@ test("W.SelfTest runs clean and returns results", function()
 	clean(w)
 end)
 
-test("/wuber and /ride only open and close; /wuber help opens Settings; old subcommands print nothing new", function()
+test("/soulcab and /ride only open and close; /soulcab help opens Settings; old subcommands print nothing new", function()
 	local w = newWorld()
 	local d = driver(w)
 	local old = driver(w, BOB, { addonDirs = ROUND1, spot = "Crossroads" })
 	settle(w)
-	for _, line in ipairs({ "/wuber", "/wuber", "/ride", "/ride" }) do
+	for _, line in ipairs({ "/soulcab", "/soulcab", "/ride", "/ride" }) do
 		local n = #d.chatLines
 		d:slash(line)
 		w:advance(1)
 		eq(#d.chatLines, n, line .. " printed: " .. list(d.chatLines, " / "))
 	end
 	local n = #d.chatLines
-	d:slash("/wuber help")
+	d:slash("/soulcab help")
 	w:advance(1)
-	eq(#d.chatLines, n, "/wuber help printed: " .. list(d.chatLines, " / "))
-	if HAVE_UI then ok(#d:findText("Settings") > 0, "/wuber help opens Settings (" .. texts(d) .. ")") end
-	for _, line in ipairs({ "/wuber ping", "/wuber map", "/wuber map", "/wuber minimap", "/wuber minimap", "/wuber status", "/wuber price 1g",
-		"/wuber drive", "/wuber drive off", "/wuber nonsense" }) do
+	eq(#d.chatLines, n, "/soulcab help printed: " .. list(d.chatLines, " / "))
+	if HAVE_UI then ok(#d:findText("Settings") > 0, "/soulcab help opens Settings (" .. texts(d) .. ")") end
+	for _, line in ipairs({ "/soulcab ping", "/soulcab map", "/soulcab map", "/soulcab minimap", "/soulcab minimap", "/soulcab status", "/soulcab price 1g",
+		"/soulcab drive", "/soulcab drive off", "/soulcab nonsense" }) do
 		local a, b = #d.chatLines, #old.chatLines
 		d:slash(line) old:slash(line)
 		w:advance(1)
 		ok(#d.chatLines - a <= #old.chatLines - b, line .. " prints more than 1.0 did: " .. list({ unpack(d.chatLines, a + 1) }, " / "))
-		for i = a + 1, #d.chatLines do ok(not d.chatLines[i]:find("/wuber %a"), "no command list: " .. d.chatLines[i]) end
+		for i = a + 1, #d.chatLines do ok(not d.chatLines[i]:find("/soulcab %a"), "no command list: " .. d.chatLines[i]) end
 	end
 	clean(w)
 end)
@@ -1097,7 +1097,7 @@ end)
 ---------------------------------------------------------------------------
 
 local function needFX(c)
-	ok(HAVE_FX, "Wuber's FX code (FX.lua or FX/*.lua) is not in the TOC")
+	ok(HAVE_FX, "Soulcab's FX code (FX.lua or FX/*.lua) is not in the TOC")
 	local FX = need(c.W.FX, "W.FX")
 	for _, f in ipairs({ "Play", "Fullscreen", "Flipbook", "Crown", "Badge" }) do need(FX[f], "W.FX." .. f) end
 	return FX
@@ -1310,7 +1310,7 @@ test("FX: effects Off and Light (W.db.fx)", function()
 end)
 
 test("FX plays the ride's screen moments itself: portal_open once at portal, arrival once at arrived; UI never does", function()
-	for _, file in ipairs((H.tocFiles("Wuber"))) do
+	for _, file in ipairs((H.tocFiles("Soulcab"))) do
 		if file:match("^UI") then
 			local t = readFile(WDIR .. "/" .. file) or ""
 			ok(not t:find("portal_open", 1, true), file .. " plays portal_open (FX owns it)")
@@ -1402,7 +1402,7 @@ end)
 ---------------------------------------------------------------------------
 
 local function needPlates(c)
-	ok(HAVE_PLATES, "Wuber's Nameplates code is not in the TOC")
+	ok(HAVE_PLATES, "Soulcab's Nameplates code is not in the TOC")
 end
 
 -- a rider who can see friendly plates (the CVar set by the player, not by Wuber)
@@ -1540,7 +1540,7 @@ test("nameplates: \"Crowns and badges over heads\" off hides them (W.db.plates);
 end)
 
 for _, style in ipairs({ "processor", "legacy" }) do
-	test("tooltip lines: \"Wuber founder\" and \"Wuber driver · 1g to ...\" (" .. style .. ")", function()
+	test("tooltip lines: \"Soulcab founder\" and \"Soulcab driver · 1g to ...\" (" .. style .. ")", function()
 		local w = newWorld({ tooltipStyle = style, realm = T.H.FOUNDER_REALM })
 		w:addBot(ANITA, { spot = "Orgrimmar" })
 		local d = driver(w, BOB, { spot = "Ratchet" })
@@ -1550,17 +1550,17 @@ for _, style in ipairs({ "processor", "legacy" }) do
 		needPlates(r)
 		goOnline(d)
 		local function has(lines, pat) for _, l in ipairs(lines) do if l:find(pat) then return l end end end
-		ok(has(r:hover(ANITA), "Wuber founder"), "founder line: " .. list(r:hover(ANITA)))
-		local l = has(r:hover(BOB), "Wuber driver")
+		ok(has(r:hover(ANITA), "Soulcab founder"), "founder line: " .. list(r:hover(ANITA)))
+		local l = has(r:hover(BOB), "Soulcab driver")
 		ok(l and l:find("1g") and l:find("Ratchet"), "driver line: " .. tostring(l))
-		eq(has(r:hover("Zed Ox"), "Wuber"), nil, "nothing for others")
+		eq(has(r:hover("Zed Ox"), "Soulcab"), nil, "nothing for others")
 		-- other tooltips and combat
 		r.mouseoverPlayer = w:player(ANITA)
 		r.env.ItemRefTooltip:SetOwner(r.env.UIParent, "ANCHOR_NONE")
 		r.env.ItemRefTooltip:SetUnit("mouseover")
-		eq(has(S[r.env.ItemRefTooltip].tipLines, "Wuber"), nil, "only GameTooltip")
+		eq(has(S[r.env.ItemRefTooltip].tipLines, "Soulcab"), nil, "only GameTooltip")
 		w:enterCombat(r)
-		eq(has(r:hover(ANITA), "Wuber"), nil, "skipped in combat")
+		eq(has(r:hover(ANITA), "Soulcab"), nil, "skipped in combat")
 		w:leaveCombat(r)
 		clean(w)
 	end)
@@ -1573,9 +1573,9 @@ test("nameplates: the friendly nameplates button sets the CVar once, out of comb
 	needPlates(r)
 	needUI(r)
 	eq(#r.cvarSets, 0, "nothing at login")
-	r:slash("/wuber help")
+	r:slash("/soulcab help")
 	w:advance(2.5)
-	ok(r.W.UI.SettingsShown(), "/wuber help opens Settings")
+	ok(r.W.UI.SettingsShown(), "/soulcab help opens Settings")
 	r.W.UI.OpenSettings("sound") -- (round 9, G1: the button is in the Sound section)
 	w:advance(1)
 	local b = r:button("Turn on friendly nameplates", { pattern = true })
@@ -2307,7 +2307,7 @@ end)
 ---------------------------------------------------------------------------
 
 test("every effect sheet FX.lua names exists in Media/fx", function()
-	ok(HAVE_FX, "Wuber's FX code (FX.lua or FX/*.lua) is not in the TOC")
+	ok(HAVE_FX, "Soulcab's FX code (FX.lua or FX/*.lua) is not in the TOC")
 	local t = F.read("FX")
 	local names, missing = {}, {}
 	for n in t:gmatch("file%s*=%s*\"([%w_]+)\"") do names[n] = true end
@@ -2322,14 +2322,14 @@ end)
 
 local function checkGlobals(c)
 	for k in pairs(c.env) do
-		local allowed = k == "_G" or k == "Wuber" or k == "WuberDB" or k == "WuberAPI"
-			or k == "BINDING_HEADER_WUBER" or k == "BINDING_NAME_WUBER_TOGGLE" or k == "BINDING_NAME_CLICK WuberDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Wuber/Bindings.xml
+		local allowed = k == "_G" or k == "Wuber" or k == "SoulcabDB" or k == "WuberAPI"
+			or k == "BINDING_HEADER_WUBER" or k == "BINDING_NAME_WUBER_TOGGLE" or k == "BINDING_NAME_CLICK WuberDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Soulcab/Bindings.xml
 			or (type(k) == "string" and (k:match("^SLASH_WUBER%d+$") or (k:match("^Wuber") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]]))))
 			or (type(c.env[k]) == "table" and H.state[c.env[k]] ~= nil and H.state[c.env[k]].atLogin == true) -- (the game's own frames made at login: TaxiFrame, TaxiRouteMap)
 		ok(allowed, c.player.name .. ": a stray global: " .. tostring(k) .. " (written at " .. tostring(c.globalWrites[k]) .. ")")
 	end
 	for k, at in pairs(c.globalWrites) do
-		ok(k == "Wuber" or k == "WuberDB" or k == "WuberAPI" or k == "_G" or tostring(k):match("^SLASH_WUBER%d+$") or k == "BINDING_HEADER_WUBER" or k == "BINDING_NAME_WUBER_TOGGLE" or k == "BINDING_NAME_CLICK WuberDriveButton:LeftButton"
+		ok(k == "Wuber" or k == "SoulcabDB" or k == "WuberAPI" or k == "_G" or tostring(k):match("^SLASH_WUBER%d+$") or k == "BINDING_HEADER_WUBER" or k == "BINDING_NAME_WUBER_TOGGLE" or k == "BINDING_NAME_CLICK WuberDriveButton:LeftButton"
 			or (tostring(k):match("^Wuber") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]])) or at == "harness", "global write " .. tostring(k) .. " at " .. tostring(at))
 	end
 end

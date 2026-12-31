@@ -78,7 +78,7 @@ end
 
 test("d1 b: the rider's phone draws no glow, shine or glowing outline", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Soulcab = { coach = true } } })
 	w:advance(2)
 	local W = c.W
 	W.UI.Toggle(true)
@@ -93,7 +93,7 @@ test("d1 b: the rider's phone draws no glow, shine or glowing outline", function
 	-- (guard) a glow behind a button of that same page is still a find
 	local bell = W.UI.state.screens.home.main
 	local halo = bell:CreateTexture(nil, "ARTWORK")
-	halo:SetTexture("Interface\\AddOns\\Wuber\\Media\\glow")
+	halo:SetTexture("Interface\\AddOns\\Soulcab\\Media\\glow")
 	halo:SetAllPoints(bell)
 	eq(#scan(c, extra), 1, "a glow behind the page's gold button is found")
 	T.clean(w)

@@ -57,7 +57,7 @@ local function clean(w)
 	T.clean(w)
 end
 
-for _, how in ipairs({ { "a rider with Wuber", wuber, T.TESTCHAR }, { "a rider who only whispered", chat, "Dan Miller" } }) do
+for _, how in ipairs({ { "a rider with Soulcab", wuber, T.TESTCHAR }, { "a rider who only whispered", chat, "Dan Miller" } }) do
 	for _, s in ipairs({ "queued", "invited", "joined", "summoning", "waiting", "arrived" }) do
 		test("skip and gift: " .. how[1] .. ", " .. s .. ": Gift ride is on the small bar and works, and the big button does not change", function()
 			local w, d, DR = world()

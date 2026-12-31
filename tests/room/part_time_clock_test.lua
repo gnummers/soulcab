@@ -243,13 +243,13 @@ test("part-time clock: slash command open sets no end, and DR.SetOpen(false) cle
 
 	-- Reopen later via slash command: no end; nor after the slash close
 	at(a, 2000)
-	a:slash("/wuber drive on")
+	a:slash("/soulcab drive on")
 	w:advance(1)
 	ok(DR.IsOpen(), "driver reopened via slash command")
 	eq(W.Char().shiftEndsAt, 0, "slash open sets no end")
 	ok(not hasText(a, "more minute"), "nothing counts down")
 
-	a:slash("/wuber drive off")
+	a:slash("/soulcab drive off")
 	w:advance(1)
 	ok(not DR.IsOpen(), "driver closed via slash command")
 	eq(W.Char().shiftEndsAt, 0, "none after the slash close")

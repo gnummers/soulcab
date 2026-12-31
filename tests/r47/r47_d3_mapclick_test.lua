@@ -3,7 +3,7 @@ local test, ok, eq = T.test, T.ok, T.eq
 
 -- (2.9.5, a player's report) Ctrl-click on the world map is the game's own "place a pin" shortcut. Wuber used to open on the
 -- place under the cursor; now it leaves the map's clicks alone, and only its own Ride here button books from the map.
-test("r47 d3: Ctrl-click on Gadgetzan on the Kalimdor map (a pin) books nothing and Wuber stays shut", function()
+test("r47 d3: Ctrl-click on Gadgetzan on the Kalimdor map (a pin) books nothing and Soulcab stays shut", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	T.settle(w)
@@ -35,6 +35,6 @@ test("r47 d3: Ctrl-click on Gadgetzan on the Kalimdor map (a pin) books nothing 
 	w:advance(1)
 	eq(booked, nil, "a Ctrl-click books nothing")
 	local f = r.env.WuberFrame
-	ok(not (f and f:IsShown()), "Wuber stays shut")
+	ok(not (f and f:IsShown()), "Soulcab stays shut")
 	T.clean(w)
 end)

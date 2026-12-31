@@ -129,7 +129,7 @@ local function loadSaved(path)
 		io.stderr:write("pull-oops: error in " .. tostring(path) .. ": " .. tostring(runErr) .. "\n")
 		os.exit(1)
 	end
-	return env.WuberDB
+	return env.SoulcabDB
 end
 
 local function main(args)

@@ -1,5 +1,5 @@
 -- While the Wuber window is moved, the driver's big docked card ("Open - waiting for riders") must stay on its slot.
--- It is a secure button anchored to UIParent, so it is re-placed by a 0.25 s ticker (Wuber/Drive/Button.lua, W.Every(0.25)),
+-- It is a secure button anchored to UIParent, so it is re-placed by a 0.25 s ticker (Soulcab/Drive/Button.lua, W.Every(0.25)),
 -- and during a drag it is left behind the window.
 local T = ...
 local test, ok = T.test, T.ok

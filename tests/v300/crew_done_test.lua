@@ -27,7 +27,7 @@ local function world(o)
 		elseif o.link == "half" and me == ANA then add(BEA, "lock", true) end
 		add(BOB, "helper", false)
 		add(CAM, "helper", false)
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = o.link == "crew" and me == BEA and ANA or "", wizard = true,
+		return { Soulcab = { chars = { [key(me)] = { crew = crew, captain = o.link == "crew" and me == BEA and ANA or "", wizard = true,
 			caster = o.link == "crew" and me == ANA and "-" or nil } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = saved(ANA) })
@@ -522,9 +522,9 @@ test("crew done: raid summons: a raider another Warlock is casting on is not cas
 	local DRU, WES, RA = "Dru Oak", "Wes Other", "Ra Raider"
 	local w = H.NewWorld({})
 	w.helperEvents = false
-	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Wuber = { chars = { [key(DRU)] = {
+	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Soulcab = { chars = { [key(DRU)] = {
 		crew = { { name = BEA, role = "lock", app = true } }, captain = "", wizard = true, runner = true, summoners = { BEA } } } } } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(BEA)] = {
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Soulcab = { chars = { [key(BEA)] = {
 		crew = { { name = DRU, role = "lock", app = true } }, captain = DRU, wizard = true } } } } })
 	w:addBot("Rex Lead", { spot = SPOT, class = "WARRIOR" })
 	w:addBot(CAM, { spot = SPOT })

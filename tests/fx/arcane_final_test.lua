@@ -6,7 +6,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local ROOT = T.dir .. "/../"
-local FX = ROOT .. "Wuber/Media/fx/"
+local FX = ROOT .. "Soulcab/Media/fx/"
 
 -- piece = { sheet, generator, preview, size, adler a, adler b, djb }
 local CHOSEN = {
@@ -22,9 +22,9 @@ local CHOSEN = {
 
 -- files of the versions that were not picked; none may be in the tree
 local NOT_CHOSEN = {
-	"Wuber/Media/fx/rift.tga", "Wuber/Media/fx/wisps.tga", "Wuber/Media/fx/titles.tga", "Wuber/Media/fx/tether.tga",
-	"Wuber/Media/fx/stamp.tga", "Wuber/Media/fx/soul_shard.tga", "Wuber/Media/fx/summon_circle_build.tga",
-	"Wuber/Media/fx/summon_circle_loop.tga", "Wuber/Media/fx/constellation_ring.tga",
+	"Soulcab/Media/fx/rift.tga", "Soulcab/Media/fx/wisps.tga", "Soulcab/Media/fx/titles.tga", "Soulcab/Media/fx/tether.tga",
+	"Soulcab/Media/fx/stamp.tga", "Soulcab/Media/fx/soul_shard.tga", "Soulcab/Media/fx/summon_circle_build.tga",
+	"Soulcab/Media/fx/summon_circle_loop.tga", "Soulcab/Media/fx/constellation_ring.tga",
 	"tools/fx/rift_arcane_blend.py", "tools/fx/wisps_arcane_blend.py", "tools/fx/titles_arcane_blend.py",
 	"tools/fx/tether_arcane_blend.py", "tools/fx/hourglass_arcane_blend.py", "tools/fx/stamp_arcane_blend.py",
 	"tools/fx/soul_shard_blend.py", "tools/fx/summon_circle_blend.py", "tools/fx/constellation_ring_blend.py",

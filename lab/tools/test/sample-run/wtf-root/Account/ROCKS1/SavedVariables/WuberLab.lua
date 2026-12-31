@@ -100,13 +100,13 @@ WuberLabDB = {
 			["dropped"] = 0,
 			["lastLogin"] = 1794943000,
 			["lines"] = {
-				"1794943000.000|Wuber Rocks|login|char=Wuber Rocks realm=CAMWOW EU5 Realm 5 PvE role=rider build=1.60.1/70938/Nov 12 2026/16001 lab=1.1.0 Wuber=1.0.0 RitualRides=off OpenMap=off Moo=off !BugGrabber=off BugSack=off W.VERSION=2.2.1 channels=4 errhandler=replaced later buggrabber=no", -- [1]
+				"1794943000.000|Wuber Rocks|login|char=Wuber Rocks realm=CAMWOW EU5 Realm 5 PvE role=rider build=1.60.1/70938/Nov 12 2026/16001 lab=1.1.0 Soulcab=1.0.0 RitualRides=off OpenMap=off Moo=off !BugGrabber=off BugSack=off W.VERSION=2.2.1 channels=4 errhandler=replaced later buggrabber=no", -- [1]
 				"1794943000.000|Wuber Rocks|probe|channels=4 wuberIndex=nil (login)", -- [2]
 				"1794943000.000|Wuber Rocks|ev|PLAYER_ENTERING_WORLD login=true reload=false", -- [3]
 				"1794943000.000|Wuber Rocks|ev|ZONE_CHANGED_NEW_AREA zone=Orgrimmar sub=Valley of Strength", -- [4]
 				"1794943000.050|Wuber Rocks|fire|DRIVE ", -- [5]
 				"1794943002.000|Wuber Rocks|tool|test mode on (developer only). /lab opens the test plan. Role: rider", -- [6]
-				"1794943003.000|Wuber Rocks|probe|font Poppins SetFont ok=true returned=true GetFont=Interface\\AddOns\\Wuber\\Media\\fonts\\Poppins-Regular.ttf T.poppins=nil", -- [7]
+				"1794943003.000|Wuber Rocks|probe|font Poppins SetFont ok=true returned=true GetFont=Interface\\AddOns\\Soulcab\\Media\\fonts\\Poppins-Regular.ttf T.poppins=nil", -- [7]
 				"1794943006.000|Wuber Rocks|probe|JoinTemporaryChannel(WuberNet) called combat=false", -- [8]
 				"1794943006.000|Wuber Rocks|probe|CheckChannel(true) -> false index=nil channels=4 fails=nil", -- [9]
 				"1794943006.500|Wuber Rocks|fire|NETWORK true", -- [10]
@@ -119,13 +119,13 @@ WuberLabDB = {
 				"1794943006.600|Wuber Rocks|msg<|Q C<Wuber Rocks Q~1", -- [17]
 				"1794943008.000|Wuber Rocks|self|[login] 14 of 14 passed", -- [18]
 				"1794943008.000|Wuber Rocks|run|send RUN~V~2.2.1~1.1.0~1", -- [19]
-				"1794943008.000|Wuber Rocks|run|login login_wuber pass: Wuber 2.2.1, lab 1.1.0", -- [20]
+				"1794943008.000|Wuber Rocks|run|login login_wuber pass: Soulcab 2.2.1, lab 1.1.0", -- [20]
 				"1794943008.000|Wuber Rocks|run|login login_old_addon pass: the old summoning addon is off", -- [21]
 				"1794943008.000|Wuber Rocks|run|login login_prefixes pass: WUBER, WUBERT and WLAB registered", -- [22]
-				"1794943008.000|Wuber Rocks|run|login login_channel pass: on Wuber's channel (/5)", -- [23]
+				"1794943008.000|Wuber Rocks|run|login login_channel pass: on Soulcab's channel (/5)", -- [23]
 				"1794943008.000|Wuber Rocks|run|login login_flights pass: flight prices loaded (Orgrimmar to Thunder Bluff: 50c)", -- [24]
 				"1794943008.000|Wuber Rocks|run|login login_settings pass: settings look sane (price 50s)", -- [25]
-				"1794943008.000|Wuber Rocks|run|login login_selftest pass: Wuber's self-test: all 14 passed", -- [26]
+				"1794943008.000|Wuber Rocks|run|login login_selftest pass: Soulcab's self-test: all 14 passed", -- [26]
 				"1794943008.000|Wuber Rocks|run|login login_sound skip: this client can't tell", -- [27]
 				"1794943008.000|Wuber Rocks|run|login login_f1 skip: this client can't tell", -- [28]
 				"1794943008.000|Wuber Rocks|run|login checks: 14 started", -- [29]
@@ -165,7 +165,7 @@ WuberLabDB = {
 				"1794943035.100|Wuber Rocks|sim|send Hayley Cab: SIM~hello", -- [63]
 				"1794943035.100|Wuber Rocks|sim|send Anita Lift: SIM~hello", -- [64]
 				"1794943035.100|Wuber Rocks|sim|pretend-to-summon ON (no shards needed; nobody is really summoned)", -- [65]
-				"1794943035.100|Wuber Rocks|run|step 1/37 ride_open on Anita Lift: open Wuber (/wuber), Drive tab, choose Sell summons and press Open", -- [66]
+				"1794943035.100|Wuber Rocks|run|step 1/37 ride_open on Anita Lift: open Soulcab (/soulcab), Drive tab, choose Sell summons and press Open", -- [66]
 				"1794943035.150|Wuber Rocks|fire|DRIVE ", -- [67]
 				"1794943035.300|Wuber Rocks|sim|peer (test mode on there too): Anita Lift", -- [68]
 				"1794943035.350|Wuber Rocks|fire|DRIVE ", -- [69]
@@ -178,11 +178,11 @@ WuberLabDB = {
 				"1794943040.500|Wuber Rocks|check|r_open;auto;by=app_open;took=-;App opens", -- [76]
 				"1794943040.500|Wuber Rocks|plan|s2_1;auto;by=app_open;who=Wuber Rocks;src=local", -- [77]
 				"1794943040.600|Wuber Rocks|run|ride_open pass Anita Lift: open, selling at 50s (5.5 s)", -- [78]
-				"1794943040.600|Wuber Rocks|run|step 2/37 ride_beacon on Anita Lift: Wuber tells riders Anita is open", -- [79]
+				"1794943040.600|Wuber Rocks|run|step 2/37 ride_beacon on Anita Lift: Soulcab tells riders Anita is open", -- [79]
 				"1794943041.100|Wuber Rocks|msg<|D W<Anita Lift D~1~Undercity~1458~500~500~5000~Anita Lift~open~3~7~H~2.2.1~~0~1~CAMWOW EU5 Realm 5 PvE~1", -- [80]
 				"1794943041.200|Wuber Rocks|fire|DRIVERS n=1 anita lift", -- [81]
 				"1794943042.100|Wuber Rocks|run|ride_beacon pass Anita Lift: beacon open: 50s to Undercity (0.0 s)", -- [82]
-				"1794943042.100|Wuber Rocks|run|step 3/37 ride_seen on Wuber Rocks: type /wuber: Anita's card is on Home", -- [83]
+				"1794943042.100|Wuber Rocks|run|step 3/37 ride_seen on Wuber Rocks: type /soulcab: Anita's card is on Home", -- [83]
 				"1794943042.100|Wuber Rocks|run|ride_seen pass Wuber Rocks: Anita listed (open, 50s) (0.0 s)", -- [84]
 				"1794943042.100|Wuber Rocks|run|send RUN~R~6afca83b37~3~ride_seen~pass~0.0~Wuber Rocks~Anita listed (open, 50s)", -- [85]
 				"1794943042.100|Wuber Rocks|run|step 4/37 ride_confirm on Wuber Rocks: tap Anita's card", -- [86]
@@ -222,7 +222,7 @@ WuberLabDB = {
 				"1794943046.250|Wuber Rocks|fire|DRIVE ", -- [120]
 				"1794943046.500|Wuber Rocks|run|ride_request pass Wuber Rocks: booked; whispered 'WTB summon to Undercity for 50s' (3.5 s)", -- [121]
 				"1794943046.500|Wuber Rocks|run|send RUN~R~6afca83b37~5~ride_request~pass~3.5~Wuber Rocks~booked; whispered 'WTB summon to Undercity for 50s'", -- [122]
-				"1794943046.500|Wuber Rocks|run|step 6/37 ride_taken on Anita Lift: Anita's Wuber takes the request", -- [123]
+				"1794943046.500|Wuber Rocks|run|step 6/37 ride_taken on Anita Lift: Anita's Soulcab takes the request", -- [123]
 				"1794943046.600|Wuber Rocks|plan|s3_c1;auto;by=whisper_wtb_in;who=Anita Lift;src=sync", -- [124]
 				"1794943046.700|Wuber Rocks|probe|invite 0.6s later: wuberAutoAccepted=true inGroup=true rideState=ingroup autoAcceptSetting=true blocked=false", -- [125]
 				"1794943046.700|Wuber Rocks|run|ride_taken pass Anita Lift: Wuber Rocks is in Anita's queue (joined) (0.0 s)", -- [126]
@@ -232,7 +232,7 @@ WuberLabDB = {
 				"1794943046.700|Wuber Rocks|run|step 8/37 ride_button on Anita Lift: the big button offers the summon", -- [130]
 				"1794943047.023|Wuber Rocks|msg<|K W<Hayley Cab K~1~Anita Lift", -- [131]
 				"1794943047.100|Wuber Rocks|msg<|D W<Anita Lift D~1~Undercity~1458~500~500~5000~Anita Lift~busy~3~6~H~2.2.1~~0~1~CAMWOW EU5 Realm 5 PvE~1", -- [132]
-				"1794943047.200|Wuber Rocks|run|ride_button pass Anita Lift: it says 'Summon Wuber' (floating, MEDIUM) (0.0 s)", -- [133]
+				"1794943047.200|Wuber Rocks|run|ride_button pass Anita Lift: it says 'Summon Soulcab' (floating, MEDIUM) (0.0 s)", -- [133]
 				"1794943047.200|Wuber Rocks|run|step 9/37 ride_cast on Anita Lift: click the big button (it says {button})", -- [134]
 				"1794943047.500|Wuber Rocks|whsp|< Anita Lift: Anita Lift: summoning you to Undercity now - please accept the summon! The ride is 50s; just open trade with any of us when you land.", -- [135]
 				"1794943048.041|Wuber Rocks|msg<|K W<Farra Way K~1~Anita Lift", -- [136]
@@ -264,7 +264,7 @@ WuberLabDB = {
 				"1794943053.150|Wuber Rocks|plan|s3_c3;auto;by=ride_arrived+fx_arrival;who=Wuber Rocks;src=local", -- [162]
 				"1794943053.500|Wuber Rocks|run|ride_arrive pass Wuber Rocks: arrived (arrived) (5.2 s)", -- [163]
 				"1794943053.500|Wuber Rocks|run|send RUN~R~6afca83b37~12~ride_arrive~pass~5.2~Wuber Rocks~arrived (arrived)", -- [164]
-				"1794943053.500|Wuber Rocks|run|step 13/37 ride_landed on Anita Lift: Anita's Wuber sees Wuber Rocks arrive", -- [165]
+				"1794943053.500|Wuber Rocks|run|step 13/37 ride_landed on Anita Lift: Anita's Soulcab sees Wuber Rocks arrive", -- [165]
 				"1794943053.700|Wuber Rocks|run|ride_landed pass Anita Lift: Wuber Rocks counts as here (arrived) (0.0 s)", -- [166]
 				"1794943053.700|Wuber Rocks|run|step 14/37 ride_trade on Wuber Rocks: function: 0x56275fc12400", -- [167]
 				"1794943054.000|Wuber Rocks|ev|ZONE_CHANGED_NEW_AREA zone=Undercity sub=", -- [168]
@@ -289,7 +289,7 @@ WuberLabDB = {
 				"1794943057.000|Wuber Rocks|ev|TRADE_CLOSED", -- [187]
 				"1794943057.050|Wuber Rocks|fire|DRIVE ", -- [188]
 				"1794943057.400|Wuber Rocks|run|ride_paid pass Anita Lift: paid 50s by Wuber Rocks (1.2 s)", -- [189]
-				"1794943057.400|Wuber Rocks|run|step 16/37 ride_done on Wuber Rocks: Wuber Rocks' Wuber marks the ride paid", -- [190]
+				"1794943057.400|Wuber Rocks|run|step 16/37 ride_done on Wuber Rocks: Wuber Rocks' Soulcab marks the ride paid", -- [190]
 				"1794943057.400|Wuber Rocks|run|ride_done pass Wuber Rocks: done, paid 50s (0.0 s)", -- [191]
 				"1794943057.400|Wuber Rocks|run|send RUN~R~6afca83b37~16~ride_done~pass~0.0~Wuber Rocks~done, paid 50s", -- [192]
 				"1794943057.400|Wuber Rocks|run|step 17/37 ride_left on Wuber Rocks: Wuber Rocks leaves the group by itself", -- [193]
@@ -318,7 +318,7 @@ WuberLabDB = {
 				"1794943065.000|Wuber Rocks|run|send RUN~R~6afca83b37~18~ride_rate~pass~5.0~Wuber Rocks~rated 5 stars", -- [216]
 				"1794943065.000|Wuber Rocks|run|step 19/37 ride_thanks on Anita Lift: click the big button (it says {button})", -- [217]
 				"1794943066.100|Wuber Rocks|plan|s5_6;auto;by=fx_paid+fx_coins;who=Anita Lift;src=sync", -- [218]
-				"1794943070.500|Wuber Rocks|whsp|< Anita Lift: Thank you, Wuber! Enjoy Undercity - Anita Lift is here whenever you need a lift.", -- [219]
+				"1794943070.500|Wuber Rocks|whsp|< Anita Lift: Thank you, Soulcab! Enjoy Undercity - Anita Lift is here whenever you need a lift.", -- [219]
 				"1794943070.600|Wuber Rocks|run|ride_thanks pass Anita Lift: thank-you whisper sent to Wuber Rocks (0.4 s)", -- [220]
 				"1794943070.600|Wuber Rocks|run|step 20/37 ride_earnings on Anita Lift: Drive tab: open Earnings, then click Snap (below)", -- [221]
 				"1794943070.600|Wuber Rocks|msg<|S W<Anita Lift S~1~BSnQHF~done~~Farra Way~Hayley Cab", -- [222]
@@ -343,7 +343,7 @@ WuberLabDB = {
 				"1794943078.100|Wuber Rocks|run|step 24/37 raid_start on Anita Lift: Drive tab: Raid summons, tick Anita, Farra and Hayley as summoners, press Start", -- [241]
 				"1794943080.100|Wuber Rocks|fire|DRIVE_RAID ", -- [242]
 				"1794943080.600|Wuber Rocks|run|raid_start pass Anita Lift: raid summons on, 3 summoners (2.5 s)", -- [243]
-				"1794943080.600|Wuber Rocks|run|step 25/37 raid_window on Anita Lift: keep Wuber's window open on the Drive tab (open it if it closed)", -- [244]
+				"1794943080.600|Wuber Rocks|run|step 25/37 raid_window on Anita Lift: keep Soulcab's window open on the Drive tab (open it if it closed)", -- [244]
 				"1794943083.100|Wuber Rocks|fire|DRIVE_RAID ", -- [245]
 				"1794943083.100|Wuber Rocks|fire|DRIVE_RAID ", -- [246]
 				"1794943083.600|Wuber Rocks|run|raid_window pass Anita Lift: window open, big button docked on top (FULLSCREEN_DIALOG over HIGH) (3.0 s)", -- [247]
@@ -353,7 +353,7 @@ WuberLabDB = {
 				"1794943084.000|Wuber Rocks|sim|moved: told Anita Lift", -- [251]
 				"1794943084.500|Wuber Rocks|try|cap=comm ok=true result=0 combat=false", -- [252]
 				"1794943084.600|Wuber Rocks|run|raid_away pass Wuber Rocks: Wuber Rocks is away from the spot (Orgrimmar) (1.0 s)", -- [253]
-				"1794943084.600|Wuber Rocks|run|step 27/37 raid_tap on Wuber Rocks: type /wuber and tap Request a summon", -- [254]
+				"1794943084.600|Wuber Rocks|run|step 27/37 raid_tap on Wuber Rocks: type /soulcab and tap Request a summon", -- [254]
 				"1794943084.700|Wuber Rocks|fire|DRIVE_RAID ", -- [255]
 				"1794943084.750|Wuber Rocks|fire|DRIVE ", -- [256]
 				"1794943085.100|Wuber Rocks|run|raid_tap pass Wuber Rocks: queued from the app (Request a summon) (0.5 s)", -- [257]
@@ -367,10 +367,10 @@ WuberLabDB = {
 				"1794943086.000|Wuber Rocks|whsp|< Anita Lift: Summon coming from Anita - accept it when it pops", -- [265]
 				"1794943086.100|Wuber Rocks|run|raid_ask pass Wuber Rocks: Wuber Rocks queued (queued) (0.5 s)", -- [266]
 				"1794943086.100|Wuber Rocks|run|step 30/37 raid_button on Anita Lift: the big button offers the summon", -- [267]
-				"1794943086.100|Wuber Rocks|run|raid_button pass Anita Lift: it says 'Summon Wuber' (docked on top (FULLSCREEN_DIALOG over HIGH)) (0.0 s)", -- [268]
+				"1794943086.100|Wuber Rocks|run|raid_button pass Anita Lift: it says 'Summon Soulcab' (docked on top (FULLSCREEN_DIALOG over HIGH)) (0.0 s)", -- [268]
 				"1794943086.100|Wuber Rocks|run|step 31/37 raid_cast on Anita Lift: click the big button (it says {button})", -- [269]
-				"1794943086.100|Wuber Rocks|fire|DRIVE_ALERT Click the summoning portal - Wuber is on the way! portal", -- [270]
-				"1794943086.100|Wuber Rocks|ui|toast [portal] Click the summoning portal - Wuber is on the way!", -- [271]
+				"1794943086.100|Wuber Rocks|fire|DRIVE_ALERT Click the summoning portal - Soulcab is on the way! portal", -- [270]
+				"1794943086.100|Wuber Rocks|ui|toast [portal] Click the summoning portal - Soulcab is on the way!", -- [271]
 				"1794943086.100|Wuber Rocks|fire|DRIVE_RAID ", -- [272]
 				"1794943086.100|Wuber Rocks|fire|DRIVE_RAID ", -- [273]
 				"1794943086.150|Wuber Rocks|fire|DRIVE ", -- [274]
@@ -387,7 +387,7 @@ WuberLabDB = {
 				"1794943091.000|Wuber Rocks|sim|accepted Anita Lift", -- [285]
 				"1794943091.200|Wuber Rocks|sim|arrived (pretend): wuber rocks", -- [286]
 				"1794943092.100|Wuber Rocks|run|raid_arrive pass Wuber Rocks: summoned, counted, off the list (5.2 s)", -- [287]
-				"1794943092.100|Wuber Rocks|run|step 35/37 raid_one on Anita Lift: Farra's and Hayley's Wuber left Wuber Rocks to Anita", -- [288]
+				"1794943092.100|Wuber Rocks|run|step 35/37 raid_one on Anita Lift: Farra's and Hayley's Soulcab left Wuber Rocks to Anita", -- [288]
 				"1794943092.300|Wuber Rocks|run|raid_one pass Anita Lift: Farra's and Hayley's buttons and rituals left Wuber Rocks alone (0.2 s)", -- [289]
 				"1794943092.300|Wuber Rocks|run|step 36/37 raid_stop on Anita Lift: press Stop on the Drive tab", -- [290]
 				"1794943092.600|Wuber Rocks|fire|DRIVE_RAID ", -- [291]
@@ -429,7 +429,7 @@ WuberLabDB = {
 						["ok"] = true,
 					}, -- [5]
 					{
-						["name"] = "Wuber network",
+						["name"] = "Soulcab network",
 						["ok"] = true,
 					}, -- [6]
 					{
@@ -647,13 +647,13 @@ WuberLabDB = {
 			["at"] = 1794943008,
 			["lab"] = "1.1.0",
 			["lines"] = {
-				"login_wuber|pass|Wuber 2.2.1, lab 1.1.0|1794943008.000|0.0", -- [1]
+				"login_wuber|pass|Soulcab 2.2.1, lab 1.1.0|1794943008.000|0.0", -- [1]
 				"login_old_addon|pass|the old summoning addon is off|1794943008.000|0.0", -- [2]
 				"login_prefixes|pass|WUBER, WUBERT and WLAB registered|1794943008.000|0.0", -- [3]
-				"login_channel|pass|on Wuber's channel (/5)|1794943008.000|0.0", -- [4]
+				"login_channel|pass|on Soulcab's channel (/5)|1794943008.000|0.0", -- [4]
 				"login_flights|pass|flight prices loaded (Orgrimmar to Thunder Bluff: 50c)|1794943008.000|0.0", -- [5]
 				"login_settings|pass|settings look sane (price 50s)|1794943008.000|0.0", -- [6]
-				"login_selftest|pass|Wuber's self-test: all 14 passed|1794943008.000|0.0", -- [7]
+				"login_selftest|pass|Soulcab's self-test: all 14 passed|1794943008.000|0.0", -- [7]
 				"login_sound|skip|this client can't tell|1794943008.000|0.0", -- [8]
 				"login_f1|skip|this client can't tell|1794943008.000|0.0", -- [9]
 				"login_versions|pass|same versions as Anita, Farra, Hayley (2.2.1/1.1.0/1)|1794943008.500|0.5", -- [10]
@@ -839,86 +839,86 @@ WuberLabDB = {
 	["planSteps"] = {
 		{
 			["id"] = "v22_1",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Drive tab on each Warlock: if it says your old summoning addon is still on, switch it off and let it reload.",
 			["who"] = "Warlocks",
 		}, -- [1]
 		{
 			["id"] = "v22_2",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Anita: Set up driving > My own characters > send offers; Yes on Farra and Hayley; Done; press Open.",
 			["who"] = "Anita",
 		}, -- [2]
 		{
 			["id"] = "v22_3",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Wuber Rocks next to Anita: tap Anita's card. The confirm screen is one clean sheet with a 'Flying here costs' line.",
 			["who"] = "Wuber Rocks",
 		}, -- [3]
 		{
 			["id"] = "v22_4",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Tip slider to 10%: it says 'type 55s'. Press Request summon; Anita invites by herself.",
 			["who"] = "Wuber Rocks",
 		}, -- [4]
 		{
 			["id"] = "v22_5",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Anita: click the big button (Summon Wuber Rocks). Farra and Hayley turn red CLICK THE PORTAL: /lab simclick on each.",
 			["who"] = "Anita, Farra, Hayley",
 		}, -- [5]
 		{
 			["id"] = "v22_6",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Wuber Rocks: Accept the pretend summon card. Then open a trade with Anita, type 55s, click Trade.",
 			["who"] = "Wuber Rocks",
 		}, -- [6]
 		{
 			["check"] = true,
 			["id"] = "v22_7",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Anita: thank-you whisper sent, gold coin effect, the ride on Earnings (heatmap) and the payment counted once.",
 			["who"] = "Anita",
 		}, -- [7]
 		{
 			["check"] = true,
 			["id"] = "v22_8",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Second ride: Anita's queue shows '2nd ride with you'.",
 			["who"] = "Anita",
 		}, -- [8]
 		{
 			["check"] = true,
 			["id"] = "v22_9",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Stranger check: mid-ride, Farra opens a trade with Wuber Rocks: Wuber Rocks gets a warning and no 'type the fare' strip.",
 			["who"] = "Farra, Wuber Rocks",
 		}, -- [9]
 		{
 			["check"] = true,
 			["id"] = "v22_10",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Raid summons: make a raid, Drive tab > Raid summons, tick Anita, Start. Wuber Rocks types 123 in raid chat: queued; Anita's button summons; 'nvm' drops them.",
 			["who"] = "all four",
 		}, -- [10]
 		{
 			["check"] = true,
 			["id"] = "v22_11",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Any class: on a non-Warlock set up driving with Anita as summoner: the rider's pay strip says Pay Anita.",
 			["who"] = "any",
 		}, -- [11]
 		{
 			["check"] = true,
 			["id"] = "v22_12",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Close the service on Anita: the end-of-shift card shows. Trips: time saved counts up. Settings: Replay tips works.",
 			["who"] = "Anita, Wuber Rocks",
 		}, -- [12]
 		{
 			["check"] = true,
 			["id"] = "v22_13",
-			["sec"] = "Wuber 2.2: today's tests (no shards needed)",
+			["sec"] = "Soulcab 2.2: today's tests (no shards needed)",
 			["text"] = "Toasts never cover the Ride/Trips/Drive tabs; unpaid ride end shows a grey coin, not a tick.",
 			["who"] = "Wuber Rocks",
 		}, -- [13]
@@ -933,7 +933,7 @@ WuberLabDB = {
 			["auto"] = true,
 			["id"] = "s0_2",
 			["sec"] = "Before you start",
-			["text"] = "At the character screen on each account, open AddOns and set: Wuber ticked on all four; Ritual Rides ticked on Anita, Farra and Hayley, and left ticked on Wuber Rocks too (needed for the bell); Wuber Test unticked everywhere; Wuber Lab ticked on all four; OpenMap ticked if you use it.",
+			["text"] = "At the character screen on each account, open AddOns and set: Soulcab ticked on all four; Ritual Rides ticked on Anita, Farra and Hayley, and left ticked on Wuber Rocks too (needed for the bell); Soulcab Test unticked everywhere; Soulcab Lab ticked on all four; OpenMap ticked if you use it.",
 			["who"] = "all four",
 		}, -- [15]
 		{
@@ -1015,7 +1015,7 @@ WuberLabDB = {
 			},
 			["id"] = "s2_1",
 			["sec"] = "Test 1: the app on Wuber Rocks (5 minutes)",
-			["text"] = "Type /wuber. The app opens on Home with the logo top left and Ride, Trips and Drive tabs.",
+			["text"] = "Type /soulcab. The app opens on Home with the logo top left and Ride, Trips and Drive tabs.",
 			["who"] = "Wuber Rocks",
 		}, -- [26]
 		{
@@ -1125,7 +1125,7 @@ WuberLabDB = {
 		{
 			["id"] = "s3_r1",
 			["sec"] = "Test 2: a full ride, Wuber Rocks to your team",
-			["text"] = "/wuber. Anita's card is at the top with the crown, Founder chip and the strongest glow.",
+			["text"] = "/soulcab. Anita's card is at the top with the crown, Founder chip and the strongest glow.",
 			["who"] = "Wuber Rocks",
 		}, -- [39]
 		{
@@ -1183,7 +1183,7 @@ WuberLabDB = {
 			},
 			["id"] = "s3_r7",
 			["sec"] = "Test 2: a full ride, Wuber Rocks to your team",
-			["text"] = "A trade opens from the cashier. Wuber shows what to type under the trade window: type 50 in silver, click Trade. Wuber sees the payment.",
+			["text"] = "A trade opens from the cashier. Soulcab shows what to type under the trade window: type 50 in silver, click Trade. Soulcab sees the payment.",
 			["who"] = "Wuber Rocks",
 		}, -- [45]
 		{
@@ -1235,7 +1235,7 @@ WuberLabDB = {
 			["check"] = true,
 			["id"] = "s3_c4",
 			["sec"] = "Test 2: a full ride, Wuber Rocks to your team",
-			["text"] = "Paid the fare by typing it; Wuber marked the ride paid",
+			["text"] = "Paid the fare by typing it; Soulcab marked the ride paid",
 			["who"] = "Wuber Rocks",
 		}, -- [50]
 		{
@@ -1272,7 +1272,7 @@ WuberLabDB = {
 		{
 			["id"] = "s4_1",
 			["sec"] = "Test 3: shortcuts and things going wrong",
-			["text"] = "Rebook: open /wuber after Test 2 -> a \"Your usual\" card with Ride again at the top of Home.",
+			["text"] = "Rebook: open /soulcab after Test 2 -> a \"Your usual\" card with Ride again at the top of Home.",
 			["who"] = "Wuber Rocks",
 		}, -- [54]
 		{
@@ -1299,7 +1299,7 @@ WuberLabDB = {
 			},
 			["id"] = "s4_4",
 			["sec"] = "Test 3: shortcuts and things going wrong",
-			["text"] = "Combat: Request while fighting a mob -> Wuber waits or tells you to finish the fight; no Lua error.",
+			["text"] = "Combat: Request while fighting a mob -> Soulcab waits or tells you to finish the fight; no Lua error.",
 			["who"] = "Wuber Rocks",
 		}, -- [57]
 		{
@@ -1327,7 +1327,7 @@ WuberLabDB = {
 			},
 			["id"] = "s4_7",
 			["sec"] = "Test 3: shortcuts and things going wrong",
-			["text"] = "Price below 50s: on Anita /rr price 30s -> Anita disappears from Wuber with a message to set 50s. Set it back.",
+			["text"] = "Price below 50s: on Anita /rr price 30s -> Anita disappears from Soulcab with a message to set 50s. Set it back.",
 			["who"] = "Anita",
 		}, -- [60]
 		{
@@ -1357,7 +1357,7 @@ WuberLabDB = {
 		{
 			["id"] = "s5_2",
 			["sec"] = "Test 4: looks and fun (judged by eye)",
-			["text"] = "Mouse over Anita: tooltip says \"Wuber founder\".",
+			["text"] = "Mouse over Anita: tooltip says \"Soulcab founder\".",
 			["who"] = "Wuber Rocks",
 		}, -- [64]
 		{
@@ -1469,7 +1469,7 @@ WuberLabDB = {
 			["sid"] = "6afca83b37",
 			["ver"] = "2.2.1",
 			["w"] = "Anita Lift",
-			["why"] = "it says 'Summon Wuber' (docked on top (FULLSCREEN_DIALOG over HIGH))",
+			["why"] = "it says 'Summon Soulcab' (docked on top (FULLSCREEN_DIALOG over HIGH))",
 		},
 		["raid_cast"] = {
 			["at"] = 1794943086.6,
@@ -1589,7 +1589,7 @@ WuberLabDB = {
 			["sid"] = "6afca83b37",
 			["ver"] = "2.2.1",
 			["w"] = "Anita Lift",
-			["why"] = "it says 'Summon Wuber' (floating, MEDIUM)",
+			["why"] = "it says 'Summon Soulcab' (floating, MEDIUM)",
 		},
 		["ride_cast"] = {
 			["at"] = 1794943048.1,
@@ -1771,7 +1771,7 @@ WuberLabDB = {
 				["r"] = "pass",
 				["took"] = 0,
 				["who"] = "Anita Lift",
-				["why"] = "it says 'Summon Wuber' (docked on top (FULLSCREEN_DIALOG over HIGH))",
+				["why"] = "it says 'Summon Soulcab' (docked on top (FULLSCREEN_DIALOG over HIGH))",
 			},
 			["raid_cast"] = {
 				["at"] = 1794943086.6,
@@ -1891,7 +1891,7 @@ WuberLabDB = {
 				["r"] = "pass",
 				["took"] = 0,
 				["who"] = "Anita Lift",
-				["why"] = "it says 'Summon Wuber' (floating, MEDIUM)",
+				["why"] = "it says 'Summon Soulcab' (floating, MEDIUM)",
 			},
 			["ride_cast"] = {
 				["at"] = 1794943048.1,
@@ -2088,7 +2088,7 @@ WuberLabDB = {
 				"ride_request|Wuber Rocks|pass|booked; whispered 'WTB summon to Undercity for 50s'|1794943046.500|3.5|Wuber Rocks|Request", -- [5]
 				"ride_taken|Anita Lift|pass|Wuber Rocks is in Anita's queue (joined)|1794943046.700|0.0|Anita Lift|Request reaches Anita", -- [6]
 				"ride_invited|Wuber Rocks|pass|joined Anita's group with no click|1794943046.700|0.0|Wuber Rocks|Invite taken", -- [7]
-				"ride_button|Anita Lift|pass|it says 'Summon Wuber' (floating, MEDIUM)|1794943047.200|0.0|Anita Lift|Big button: Summon", -- [8]
+				"ride_button|Anita Lift|pass|it says 'Summon Soulcab' (floating, MEDIUM)|1794943047.200|0.0|Anita Lift|Big button: Summon", -- [8]
 				"ride_cast|Anita Lift|pass|the ritual started on Wuber Rocks (pretend)|1794943048.100|0.9|Anita Lift|The summon starts", -- [9]
 				"ride_portal1|Farra Way|skip|test mode: the pretend ritual needs no portal clicks|1794943048.200|0.0|Farra Way|Farra clicks", -- [10]
 				"ride_portal2|Hayley Cab|skip|test mode: the pretend ritual needs no portal clicks|1794943048.300|0.0|Hayley Cab|Hayley clicks", -- [11]
@@ -2110,7 +2110,7 @@ WuberLabDB = {
 				"raid_tap|Wuber Rocks|pass|queued from the app (Request a summon)|1794943085.100|0.5|Anita Lift|Request from the app", -- [27]
 				"raid_nvm|Wuber Rocks|pass|dropped from the list|1794943085.600|0.5|Anita Lift|nvm drops", -- [28]
 				"raid_ask|Wuber Rocks|pass|Wuber Rocks queued (queued)|1794943086.100|0.5|Anita Lift|123 in raid chat", -- [29]
-				"raid_button|Anita Lift|pass|it says 'Summon Wuber' (docked on top (FULLSCREEN_DIALOG over HIGH))|1794943086.100|0.0|Anita Lift|Big button: Summon", -- [30]
+				"raid_button|Anita Lift|pass|it says 'Summon Soulcab' (docked on top (FULLSCREEN_DIALOG over HIGH))|1794943086.100|0.0|Anita Lift|Big button: Summon", -- [30]
 				"raid_cast|Anita Lift|pass|Anita's ritual started on Wuber Rocks (pretend)|1794943086.600|0.5|Anita Lift|Anita summons the raider", -- [31]
 				"raid_portal1|Farra Way|skip|test mode: the pretend ritual needs no portal clicks|1794943086.700|0.0|Farra Way|Farra clicks", -- [32]
 				"raid_portal2|Hayley Cab|skip|test mode: the pretend ritual needs no portal clicks|1794943086.800|0.0|Hayley Cab|Hayley clicks", -- [33]

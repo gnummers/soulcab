@@ -7,7 +7,7 @@ local DRIVER = "Ana Smith"
 local function world(locale)
 	local w = T.newWorld()
 	local d = w:addClient(DRIVER, { spot = "Undercity", class = "WARLOCK", shards = 10,
-		saved = locale and { Wuber = { languageTest = true } } or nil,
+		saved = locale and { Soulcab = { languageTest = true } } or nil,
 		prepare = locale and function(env)
 			env.GetLocale = function() return locale end
 			local real = env.C_Map.GetMapInfo

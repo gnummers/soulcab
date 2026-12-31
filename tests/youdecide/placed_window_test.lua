@@ -270,7 +270,7 @@ local function readsCustomers(w, d, W, b)
 	ok(same(windowBoxOf(d, W), at), "the main window did not move while it was in use")
 	return env
 end
-test("placed driver window: closed when Wuber opens, open later: the customers page is not under it", function()
+test("placed driver window: closed when Soulcab opens, open later: the customers page is not under it", function()
 	for _, daylight in ipairs({ true, false }) do
 		local w, d, W, b = placedMiddle({ daylight = daylight })
 		local before = box(d.env, b)
@@ -296,7 +296,7 @@ test("placed driver window: switched off, nothing will come up there: the main w
 end)
 -- (3.0.0) shut on the Drive page, the window opens on it again and takes the button into its slot while it opens
 for _, driving in ipairs({ true, false }) do
-	test("placed driver window: Wuber opened again on the Drive page, " .. (driving and "driving" or "closed") .. ": the customers page is not under it", function()
+	test("placed driver window: Soulcab opened again on the Drive page, " .. (driving and "driving" or "closed") .. ": the customers page is not under it", function()
 		local w, d, W, b = placedMiddle()
 		local env = d.env
 		local before = box(env, b)

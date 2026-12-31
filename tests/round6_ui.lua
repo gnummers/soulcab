@@ -72,7 +72,7 @@ test("r6 ui: tradecheck - no ride, no warning (strangers may trade you any time)
 	w:openTrade(w:player(SLY), r.player)
 	w:advance(1)
 	ok(not anyFind(seen, "isn't your driver"), "no warning without a ride: " .. list(seen))
-	ok(#r:findText("^Wuber: ") == 0, "no strip")
+	ok(#r:findText("^Soulcab: ") == 0, "no strip")
 	clean(w)
 end)
 
@@ -309,7 +309,7 @@ test("r6 ui: rrmentions - the retire card says 'Your old summoning addon is stil
 		for _, f in ipairs(src) do files[#files + 1] = f end
 	end
 	for _, f in ipairs(files) do
-		local t = T.readFile(H.ADDONS.Wuber .. "/" .. f) or ""
+		local t = T.readFile(H.ADDONS.Soulcab .. "/" .. f) or ""
 		-- (anchors) only the strings a player could see: the words "Ritual Rides" in a comment or a code name are no mention
 		local at = {}
 		for _, p in ipairs(SRC.pieces(t)) do
@@ -361,7 +361,7 @@ test("r6 ui: wuberhint - bare 'wuber' in Trade is asked, never a buyer, shown on
 	eq(r.W.net.advertsHeard, 0, "a hint is not a tagged advert")
 	ok(not (r.W.queue and r.W.queue["some body"]), "never a buyer")
 	-- the driver typed wuber himself: a Q goes out, he is listed only after his own D
-	w:chatFrom("Bob Stone", "WTS summons, Wuber ok", "CHANNEL", "Trade")
+	w:chatFrom("Bob Stone", "WTS summons, Soulcab ok", "CHANNEL", "Trade")
 	w:advance(1)
 	eq(r.W.fallback.unconfirmed["bob stone"], nil, "a mention is not an unconfirmed advert name")
 	w:advance(25)
@@ -375,13 +375,13 @@ test("r6 ui: wuberhint - bare 'wuber' in Trade is asked, never a buyer, shown on
 	d2.W.Driver.SetOnline(false)
 	T.goOnline(d2)
 	local n = 0
-	for _, t in ipairs(seen) do if t:find("put the word Wuber in any advert", 1, true) then n = n + 1 end end
+	for _, t in ipairs(seen) do if t:find("put the word Soulcab in any advert", 1, true) then n = n + 1 end end
 	eq(n, 1, "the tip toast shows once: " .. list(seen))
 	ok(d2.W.Char().advertTipShown, "flag stored")
 	-- the editor line
 	openTab(d, "Drive")
 	d.W.UI.ShowDrive("messages", "advert")
 	w:advance(1)
-	ok(has(d, "Put Wuber in them", true), "editor line: " .. texts(d))
+	ok(has(d, "Put Soulcab in them", true), "editor line: " .. texts(d))
 	clean(w)
 end)

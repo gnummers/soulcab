@@ -13,7 +13,7 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function setup()
 	local w = H.NewWorld({})
 	w.helperEvents = false -- (recorded in the game: a click on a portal sends no spell event to anybody)
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Soulcab = { chars = { [key(ANA)] = {
 		crew = { { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false } }, captain = "", wizard = true } } } } })
 	for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	for _, n in ipairs({ DAN, EVE }) do w:addBot(n, { spot = FAR, class = "ROGUE", acceptsSummon = false }) end
@@ -108,7 +108,7 @@ test("cast over my own portal: a summon that was done, then the next cast at onc
 	T.clean(w)
 end)
 
-test("cast over my own portal: a crew whose driver has an older Wuber with the setting off: nothing is counted", function()
+test("cast over my own portal: a crew whose driver has an older Soulcab with the setting off: nothing is counted", function()
 	local w, ana, DR = setup()
 	DR.TakesNext = function() return false end -- stub: that driver's word
 	castOver(w, ana, {})

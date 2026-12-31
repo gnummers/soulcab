@@ -197,7 +197,7 @@ test("helper nudge: the copy box closes on hide/page/MAYOPEN_CLOSED/Escape, and 
 		ok(H.visible(box), "copy box shown a third time")
 		W.UI.Toggle(false)
 		w:advance(0.5)
-		ok(not H.visible(box), "copy box closes when Wuber window hides")
+		ok(not H.visible(box), "copy box closes when Soulcab window hides")
 		T.clean(w)
 	end
 end)

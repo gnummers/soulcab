@@ -5,7 +5,7 @@
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
 local H = T.H
-local RESTART = "Restart the game to finish updating Wuber."
+local RESTART = "Restart the game to finish updating Soulcab."
 
 -- the options of a game that knows only 2.3.2's files (tests/r51/l_toc232.txt): every other one is an empty chunk
 local function old(opts)
@@ -15,7 +15,7 @@ local function old(opts)
 	end
 	opts = opts or {}
 	opts.prepare = function(_, c)
-		c.rewrite = function(addon, file, text) return addon == "Wuber" and file:match("%.lua$") and not set[file] and "" or text end
+		c.rewrite = function(addon, file, text) return addon == "Soulcab" and file:match("%.lua$") and not set[file] and "" or text end
 	end
 	return opts
 end
@@ -56,7 +56,7 @@ test("r51 L REL-4: updated from 2.3.2 with /reload, a rider reads that the game 
 	asks(w, r, "the minimap button", function() r:clickOn(UI.state.minimap) end)
 	asks(w, r, "its right click", function() r:clickOn(UI.state.minimap, "RightButton") end)
 	eq(#r:findText("Driving isn't available here", nil, true), 0, "and not that they cannot drive here")
-	for _, line in ipairs({ "/wuber", "/wuber drive", "/wuber trips", "/wuber settings", "/wuber help", "/wuber Orgrimmar", "/wuber bug" }) do
+	for _, line in ipairs({ "/soulcab", "/soulcab drive", "/soulcab trips", "/soulcab settings", "/soulcab help", "/soulcab Orgrimmar", "/soulcab bug" }) do
 		asks(w, r, line, function() r:slash(line) end)
 	end
 	asks(w, r, "a driver's page", function() eq(UI.Show("confirm", "anita lift"), false, "it says no") end)

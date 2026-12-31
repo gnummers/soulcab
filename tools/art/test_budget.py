@@ -21,8 +21,8 @@ class Budget(unittest.TestCase):
         r = cls.repo = cls.tmp.name
         git = ["git", "-C", r, "-c", "user.name=t", "-c", "user.email=test"]
         subprocess.run(["git", "init", "-q", r], check=True)
-        os.makedirs(os.path.join(r, "Wuber", "Media"))
-        with open(os.path.join(r, "Wuber", "Media", "noise.bin"), "wb") as f:
+        os.makedirs(os.path.join(r, "Soulcab", "Media"))
+        with open(os.path.join(r, "Soulcab", "Media", "noise.bin"), "wb") as f:
             f.write(os.urandom(200000))  # does not compress: the zip is a little over 200,000 bytes
         with open(os.path.join(r, "outside.bin"), "wb") as f:
             f.write(os.urandom(500000))  # not in Wuber/, so not counted

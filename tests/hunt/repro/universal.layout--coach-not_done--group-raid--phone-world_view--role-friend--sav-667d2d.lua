@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "universal.layout--coach-not_done--group-raid--phone-world_view--role-friend--sav-667d2d",
 	promise = "universal.layout",
 	seed = 1,
-	seen = "A layout problem (offscreen): WuberDriveMini \"+5 more in Wuber's D~\".",
+	seen = "A layout problem (offscreen): WuberDriveMini \"+5 more in Soulcab's D~\".",
 	situation = {
 		coach = "not_done",
 		group = "raid",
@@ -22,5 +22,5 @@ os.exit(Hunt.repro({
 		saved = "acct3_rider",
 		size = "1920x1080@2.2",
 	},
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Soulcab is off the screen, cut off or on top of something else.",
 }))

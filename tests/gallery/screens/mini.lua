@@ -99,7 +99,7 @@ return {
 		{ id = "by_hand", title = "open, one the driver invited by hand, one who is here already, one who came with a rider", data = { riders = { { source = "group" }, { state = "arrived", walked = true, source = "group" }, { state = "lead", helperOf = "Zep Ash", source = "group" } } }, shows = { "Pause", "Stop driving", "Main window" } },
 		{ id = "underway", title = "the only rider has landed and owes", data = { riders = { { state = "arrived" } } }, shows = { "Pause", "Stop driving", "Main window" } },
 		{ id = "gifted", title = "the rider in front has a gift already: Gift ride is off", data = { riders = { { state = "joined", gifted = true, price = 0 } } }, shows = { "Pause", "Stop driving", "Main window" } },
-		{ id = "more", title = "more riders than it lists, a goal, a run of fares", data = { riders = SIX, goal = 50000, earned = 21500, run = 4 }, shows = { "Pause", "Stop driving", "+%d more in Wuber's Drive tab" } },
+		{ id = "more", title = "more riders than it lists, a goal, a run of fares", data = { riders = SIX, goal = 50000, earned = 21500, run = 4 }, shows = { "Pause", "Stop driving", "+%d more in Soulcab's Drive tab" } },
 		{ id = "glow", title = "GLOW UP and the first time: Drag to move", data = { riders = ONE, glow = true, drag = true }, shows = { "Pause", "Stop driving", "Drag to move" } },
 		{ id = "full", title = "the group is full: riders can't get in", data = { riders = TWO, full = true }, shows = { "Pause", "Stop driving", 'Riders see "Group full"' } },
 		{ id = "lost", title = "not on the riders' channel", data = { lost = true }, shows = { "Pause", "Stop driving", "You're not on the riders' channel" } },

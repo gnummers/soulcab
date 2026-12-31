@@ -24,12 +24,12 @@ return function(Hunt)
 	local function openSettings(ctx, section)
 		closeBug(ctx)
 		if not settingsUp(ctx) then
-			ctx.me:slash("/wuber help")
-			ctx:note("/wuber help")
+			ctx.me:slash("/soulcab help")
+			ctx:note("/soulcab help")
 			ctx:advance(2.4)
 		end
 		local st = settingsUp(ctx)
-		if not st then ctx:cannot("/wuber help did not open Settings") end
+		if not st then ctx:cannot("/soulcab help did not open Settings") end
 		ctx.W.UI.OpenSettings(section)
 		ctx:advance(1)
 		ctx:note("open Settings" .. (section and (" " .. section) or ""))

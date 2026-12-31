@@ -45,7 +45,7 @@ t('running it again changes nothing', () => {
 });
 t('the opt-out wins when it is the newest record, and only then', () => {
   const f = path.join(tmp, 'Opt.lua');
-  fs.writeFileSync(f, 'WuberDB = { ["seenDrivers"] = { ["x y"] = { ["name"] = "X Y", ["at"] = ' + (NOW - 10) + ', ["ruleset"] = "EU-PvE", ["unlisted"] = true } },'
+  fs.writeFileSync(f, 'SoulcabDB = { ["seenDrivers"] = { ["x y"] = { ["name"] = "X Y", ["at"] = ' + (NOW - 10) + ', ["ruleset"] = "EU-PvE", ["unlisted"] = true } },'
     + ' ["directory"] = { ["x y"] = { ["name"] = "X Y", ["lastSeen"] = ' + (NOW - 100) + ', ["ruleset"] = "EU-PvE" }, ["z q"] = { ["name"] = "Z Q", ["lastSeen"] = ' + (NOW - 5) + ', ["ruleset"] = "EU-PvE" } } }');
   assert.deepStrictEqual(B.collect([f], { now: NOW }), { 'EU-PvE': ['Z Q'] });
 });
@@ -149,8 +149,8 @@ t('WUBER_SEEDS_NEVER and WUBER_SEEDS_ASK env vars apply when flags are omitted a
 t('an entry carrying hours, hoursAt, and hoursFade gives the same output as without', () => {
   const withoutFile = path.join(tmp, 'no-hours.lua');
   const withFile = path.join(tmp, 'with-hours.lua');
-  fs.writeFileSync(withoutFile, 'WuberDB = { ["seenDrivers"] = { ["h d"] = { ["name"] = "H D", ["at"] = ' + (NOW - 10) + ', ["ruleset"] = "EU-PvE" } } }');
-  fs.writeFileSync(withFile, 'WuberDB = { ["seenDrivers"] = { ["h d"] = { ["name"] = "H D", ["at"] = ' + (NOW - 10) + ', ["ruleset"] = "EU-PvE", ["hours"] = "000000000000000000005000", ["hoursAt"] = "2025111720", ["hoursFade"] = 20400 } } }');
+  fs.writeFileSync(withoutFile, 'SoulcabDB = { ["seenDrivers"] = { ["h d"] = { ["name"] = "H D", ["at"] = ' + (NOW - 10) + ', ["ruleset"] = "EU-PvE" } } }');
+  fs.writeFileSync(withFile, 'SoulcabDB = { ["seenDrivers"] = { ["h d"] = { ["name"] = "H D", ["at"] = ' + (NOW - 10) + ', ["ruleset"] = "EU-PvE", ["hours"] = "000000000000000000005000", ["hoursAt"] = "2025111720", ["hoursFade"] = 20400 } } }');
   assert.deepStrictEqual(B.collect([withFile], { now: NOW }), B.collect([withoutFile], { now: NOW }));
 });
 console.log(`\n${n} passed, 0 failed`);

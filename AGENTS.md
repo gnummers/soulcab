@@ -36,9 +36,9 @@ Wuber is a World of Warcraft addon for WoW Forever (Interface 16001, Lua 5.1) th
 ## Where things are
 | What | Where |
 |---|---|
-| The addon | `Wuber/{Core,Net,Theme,FX,UI,Drive}/` (`Wuber/Wuber.toc` is the load order) |
+| The addon | `Soulcab/{Core,Net,Theme,FX,UI,Drive}/` (`Soulcab/Soulcab.toc` is the load order) |
 | Module map (generated) | `ARCHITECTURE.md`; hand-written intro `tools/architecture-intro.md` |
-| Adding a feature (one folder, `Wuber/Features/<Name>/`) | `docs/FEATURES.md` |
+| Adding a feature (one folder, `Soulcab/Features/<Name>/`) | `docs/FEATURES.md` |
 | Tests and fake game | `tests/`, `tests/run.lua`, `tests/harness.lua`; the fake game: `tests/README.md` (when to run what: only "Testing gate" below) |
 | Every limit on what Wuber sends to other players (checked by a test) | `docs/POLITE-SENDING.md` |
 | Every helper script and its options | `tools/README.md` |
@@ -65,7 +65,7 @@ Use Lua 5.1, not LuaJIT (it changes table order and random numbers, so tests dif
 ## Testing gate
 The heavy work runs on GitHub, not on your PC. This holds for every contributor and tool.
 - **Before a pull request** run `bash tools/pr-checks.sh .` in your worktree (`--private <patterns file>` adds the private scrub list). It picks the gate itself and says which on its first line. Never pass `--mode`.
-- **LIGHT gate**, for every ordinary pull request, a change under `Wuber/` too: check.lua, only the tests the changed files reach, and the scrub check with both lists. It must PASS. Aim: under 2 minutes.
+- **LIGHT gate**, for every ordinary pull request, a change under `Soulcab/` too: check.lua, only the tests the changed files reach, and the scrub check with both lists. It must PASS. Aim: under 2 minutes.
 - **SMALL change** (docs, release text, `lab/`, a new test file in an existing `tests/` folder, tools that are not gate or CI machinery; `tools/pr-scope.lua` decides): the scrub check only, plus the click ratchet when it adds a test. This file, `CLAUDE.md`, `GEMINI.md` and `CONTRIBUTING.md` are not small.
 - **One local gate at a time** on one PC.
 - **Never run the full suite (`--suite`, `--wide`, `tools/suite-par.sh`), the whole layout check or the languages pass locally unless the maintainer asks.**

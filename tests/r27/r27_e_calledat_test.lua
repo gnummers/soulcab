@@ -26,7 +26,7 @@ end
 test("r27 AUD-07: after a plain Warlock's summon fails, the runner's button does not ask her again at once", function()
 	local w = T.newWorld()
 	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE",
-		saved = { Wuber = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }, { [BEA] = false }) } })
+		saved = { Soulcab = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }, { [BEA] = false }) } })
 	w:addBot(BEA, { spot = SPOT, class = "WARLOCK", shards = 10 })
 	w:addBot(PAT, { spot = SPOT, class = "PRIEST" })
 	w:group({ MIA, BEA, PAT })

@@ -26,7 +26,7 @@ local function setupWorld()
 	return w, a, b, c, d, e, h1, h2, a.W.Drive
 end
 
-test("takeNextRider: a driver with an older Wuber who has it off: busy on the 1st rider, no D field 28, and the rider reads it so", function()
+test("takeNextRider: a driver with an older Soulcab who has it off: busy on the 1st rider, no D field 28, and the rider reads it so", function()
 	local w, a, b, _, _, _, _, _, DR = setupWorld()
 	Old.switch(a, false)
 

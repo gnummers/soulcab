@@ -5,7 +5,7 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local clean = T.clean
 
-test("r28 REC-01: /wuber why says the driver's bounties are off in Settings; a rider who is not open never hears it", function()
+test("r28 REC-01: /soulcab why says the driver's bounties are off in Settings; a rider who is not open never hears it", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)

@@ -271,7 +271,7 @@ return function(Hunt)
 		check = function(ctx)
 			local helped, tok = ritualRide(ctx)
 			holds(ctx, tok, 15407)
-			if credited(helped) then ctx:fail("A group mate channels Mind Flay for 3 seconds and Wuber credits him as a portal helper.") end
+			if credited(helped) then ctx:fail("A group mate channels Mind Flay for 3 seconds and Soulcab credits him as a portal helper.") end
 		end,
 	}
 	Hunt.promise{
@@ -293,7 +293,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.misc.add_anyway_full_crew",
 		area = "Crew",
-		text = "Your crew is full (eight beside you) and you click Add anyway on a ninth person: Wuber says the crew is full, and never that he was added.",
+		text = "Your crew is full (eight beside you) and you click Add anyway on a ninth person: Soulcab says the crew is full, and never that he was added.",
 		source = "AU24-21 (UI/Driver/Crew.lua)",
 		kind = "scenario",
 		needs = SOLO,
@@ -338,7 +338,7 @@ return function(Hunt)
 				if t:lower():find("full", 1, true) then full = true end
 				if t:find("added as a clicker", 1, true) then added = t end
 			end
-			if added then ctx:fail("You click Add anyway on a full crew and Wuber says '" .. added .. "', but he was not added.") end
+			if added then ctx:fail("You click Add anyway on a full crew and Soulcab says '" .. added .. "', but he was not added.") end
 			if not full then ctx:fail("You click Add anyway on a full crew and nothing says the crew is full (" .. (#seen == 0 and "no message" or table.concat(seen, " | ")) .. ").") end
 		end,
 	}

@@ -70,7 +70,7 @@ test("ui.settings.find: folded home - search box and a card per section with its
 	eq(st.view, "home", "the home")
 	ok(H.visible(st.find.box) and H.visible(st.find.home), "the search box and the list")
 	ok(not H.visible(st.clip), "no long scroll of every row")
-	for _, label in ipairs({ "Riding", "Driving", "Map", "Sound and effects", "Look and size", "Help: how Wuber finds drivers" }) do
+	for _, label in ipairs({ "Riding", "Driving", "Map", "Sound and effects", "Look and size", "Help: how Soulcab finds drivers" }) do
 		ok(has(c, label), "card " .. label .. ": " .. texts(c))
 	end
 	-- each card: an icon and a line of what it is set to, and a tooltip
@@ -146,7 +146,7 @@ test("ui.settings.find: search finds by label, tooltip and hidden word; matches 
 	ok(found(st, "Sounds"), "volume finds Sounds: " .. T.list(shown(st), ", "))
 	c:type(box.edit, "price", false)
 	w:advance(0.5)
-	ok(found(st, "WUBER HOUR"), "price finds WUBER HOUR: " .. T.list(shown(st), ", "))
+	ok(found(st, "SOULCAB HOUR"), "price finds SOULCAB HOUR: " .. T.list(shown(st), ", "))
 	ok(not found(st, "My time is worth"), "(3.0.0) no price for the player's own time")
 	ok(not found(st, "Your message templates"), "the templates row left Settings: " .. T.list(shown(st), ", "))
 	-- by the tooltip only ("shift-drag" is only in Lock the big button's tooltip)
@@ -293,7 +293,7 @@ test("ui.settings.find: I30 - a match says why it matched (grey 'matches: price'
 		local box = st.find.box
 		c:type(box.edit, "price", false)
 		w:advance(0.5)
-		local b = found(st, "WUBER HOUR")
+		local b = found(st, "SOULCAB HOUR")
 		ok(b, "found: " .. T.list(shown(st), ", "))
 		ok(H.visible(b.why), "the why line shows")
 		eq(b.why:GetText(), "matches: price", "the word it matched")

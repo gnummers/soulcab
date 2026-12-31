@@ -19,7 +19,7 @@ local QUIET = 1
 -- yesterday's crew, as both characters saved it: Ana the captain (open, both summon), Bea hers
 local function savedCrew(me)
 	local captain = me == ANA
-	return { Wuber = {
+	return { Soulcab = {
 		chars = { [key(me)] = {
 			crew = {
 				{ name = captain and BEA or ANA, role = "lock", app = true },
@@ -119,7 +119,7 @@ test("crew settings: the captain disconnects and comes back; she has what the ca
 	w:advance(20)
 	local saved = w:logout(ana)
 	w:advance(40)
-	saved.Wuber.chars[key(ANA)].price = 70000
+	saved.Soulcab.chars[key(ANA)].price = 70000
 	local before = heard.CFG
 	ana = login(w, ANA, saved)
 	w:advance(20)

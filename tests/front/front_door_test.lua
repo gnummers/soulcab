@@ -3,7 +3,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local MINIMAP_LINE = "Right-click: sell summons with Wuber"
+local MINIMAP_LINE = "Right-click: sell summons with Soulcab"
 
 -- the window opened for the first time, for a while: no card comes with it
 local function openFresh(w, r)
@@ -78,7 +78,7 @@ test("front door: a Priest in Simple mode gets no card; the Drive tab is there f
 
 	W.UI.HomeView("list")
 	w:advance(1)
-	eq(#r:findText("Drive with Wuber"), 0, "no button beside it that only opens the tab")
+	eq(#r:findText("Drive with Soulcab"), 0, "no button beside it that only opens the tab")
 	for _, tab in ipairs(W.UI.state.tabs) do if tab.name == "Drive" then r:clickOn(tab.button) end end
 	w:advance(0.5)
 	eq(W.UI.state.tab, "Drive", "a click opens it")

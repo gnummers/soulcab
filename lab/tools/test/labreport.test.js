@@ -188,9 +188,9 @@ function zip(entries) {
 
 test('release check: fails on Wuber Lab in a folder or a zip, passes clean ones', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'relcheck-'));
-  const clean = path.join(dir, 'clean', 'Wuber');
+  const clean = path.join(dir, 'clean', 'Soulcab');
   fs.mkdirSync(clean, { recursive: true });
-  fs.writeFileSync(path.join(clean, 'Wuber.toc'), '## Interface: 16001\nCore.lua\n');
+  fs.writeFileSync(path.join(clean, 'Soulcab.toc'), '## Interface: 16001\nCore.lua\n');
   fs.writeFileSync(path.join(clean, 'Core.lua'), 'local _, W = ...\n-- a label for the window\n');
   assert.deepStrictEqual(C.check(path.join(dir, 'clean')), []);
   // the addon folder itself
@@ -199,20 +199,20 @@ test('release check: fails on Wuber Lab in a folder or a zip, passes clean ones'
   fs.writeFileSync(path.join(withLab, 'WuberLab', 'Log.lua'), 'x');
   assert.ok(C.check(withLab).some((p) => /Wuber Lab file or folder/.test(p)));
   // a mention inside a shipped file
-  const ref = path.join(dir, 'ref', 'Wuber');
+  const ref = path.join(dir, 'ref', 'Soulcab');
   fs.mkdirSync(ref, { recursive: true });
-  fs.writeFileSync(path.join(ref, 'Wuber.toc'), '## Interface: 16001\n## OptionalDeps: WuberLab\nCore.lua\n');
+  fs.writeFileSync(path.join(ref, 'Soulcab.toc'), '## Interface: 16001\n## OptionalDeps: WuberLab\nCore.lua\n');
   const refProblems = C.check(path.join(dir, 'ref'));
-  assert.ok(refProblems.some((p) => /Wuber.toc: mentions Wuber Lab \(line 2\)/.test(p)), refProblems.join('; '));
+  assert.ok(refProblems.some((p) => /Soulcab.toc: mentions Wuber Lab \(line 2\)/.test(p)), refProblems.join('; '));
   // zips: clean, a lab folder, a deflated mention
   const zClean = path.join(dir, 'clean.zip');
-  fs.writeFileSync(zClean, zip([['Wuber/', ''], ['Wuber/Wuber.toc', '## Interface: 16001\n', true], ['Wuber/Core.lua', 'print(1)', false]]));
+  fs.writeFileSync(zClean, zip([['Soulcab/', ''], ['Soulcab/Soulcab.toc', '## Interface: 16001\n', true], ['Soulcab/Core.lua', 'print(1)', false]]));
   assert.deepStrictEqual(C.check(zClean), []);
   const zLab = path.join(dir, 'lab.zip');
-  fs.writeFileSync(zLab, zip([['Wuber/Core.lua', 'x', false], ['WuberLab/WuberLab.toc', '## Title: lab', true]]));
+  fs.writeFileSync(zLab, zip([['Soulcab/Core.lua', 'x', false], ['WuberLab/WuberLab.toc', '## Title: lab', true]]));
   assert.ok(C.check(zLab).length >= 1);
   const zRef = path.join(dir, 'ref.zip');
-  fs.writeFileSync(zRef, zip([['Wuber/Core.lua', 'if WuberLab then end', true]]));
+  fs.writeFileSync(zRef, zip([['Soulcab/Core.lua', 'if WuberLab then end', true]]));
   assert.ok(C.check(zRef).some((p) => /Core.lua: mentions Wuber Lab/.test(p)));
   // the real addons are clean, the lab is not
   assert.deepStrictEqual(C.check('wuber/Wuber').length === 0 || !fs.existsSync('wuber/Wuber'), true);
@@ -418,14 +418,14 @@ test('blocked actions come from the game taint.log, listed by file and line', ()
   fs.writeFileSync(log, [
     '11/19 10:12:03.957  An action was blocked because of taint from Wuber - ',
     '11/19 10:12:03.957      pcall()',
-    '11/19 10:12:03.957      Interface/AddOns/Wuber/Drive/Danger.lua:165 listen()',
-    '11/19 10:12:03.957      Interface/AddOns/Wuber/Core/Runtime.lua:75',
+    '11/19 10:12:03.957      Interface/AddOns/Soulcab/Drive/Danger.lua:165 listen()',
+    '11/19 10:12:03.957      Interface/AddOns/Soulcab/Core/Runtime.lua:75',
     '11/19 10:13:03.957  An action was blocked because of taint from Wuber - ',
-    '11/19 10:13:03.957      Interface/AddOns/Wuber/Drive/Danger.lua:165 listen()',
+    '11/19 10:13:03.957      Interface/AddOns/Soulcab/Drive/Danger.lua:165 listen()',
   ].join('\n'));
   const txt = R.blockedText({ taintLog: R.readTaintLog(log) }).join('\n');
   assert.match(txt, /2 blocked actions logged/);
-  assert.match(txt, /Wuber Wuber\/Drive\/Danger\.lua:165 listen\(\): 2x, last 11\/19 10:13:03\.957/);
+  assert.match(txt, /Wuber Soulcab\/Drive\/Danger\.lua:165 listen\(\): 2x, last 11\/19 10:13:03\.957/);
   assert.match(R.blockedText({ taintLog: R.readTaintLog(path.join(dir, 'none.log')) }).join('\n'), /\/console taintLog 1/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
@@ -479,7 +479,7 @@ test('auto check: the saved run reads as passed / need a look, by manual step, w
   const ntxt = R.autoText(named).join('\n');
   assert.match(ntxt, /done by the game \(passed\): .*GL-02 \(the back arrow in Settings goes back to the page before/);
   assert.match(ntxt, /NEED A LOOK: .*GL-03 \(the Ride page's portal turns smoothly/);
-  assert.match(ntxt, /do these by hand\): .*GL-01 \(Options > AddOns > Wuber/);
+  assert.match(ntxt, /do these by hand\): .*GL-01 \(Options > AddOns > Soulcab/);
   assert.match(R.htmlReport(named, [], files, new Date()), /GL-04 \(the Key Bindings entry/);
   assert.strictEqual(R.stepLabel('HUNT-72'), 'HUNT-72', 'an id with no name stays as it is');
   // nothing saved; a run stopped early; a step that needs a look and one skipped

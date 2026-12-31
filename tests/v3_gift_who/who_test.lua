@@ -470,7 +470,7 @@ test("gift who: no side has room for all the names: fewer of them, whole, and th
 	local f, names = d.env.WuberNames, 0
 	for _, x in ipairs(f.rows) do if x:IsShown() then names = names + 1 end end
 	ok(names >= 2 and names < 8, "fewer names: " .. names)
-	eq(f.more:GetText(), d.W.Lf("+%d more in Wuber's Drive tab", 10 - names), "the rest is counted")
+	eq(f.more:GetText(), d.W.Lf("+%d more in Soulcab's Drive tab", 10 - names), "the rest is counted")
 	local l, bt, r, t = rect(f)
 	local e = d.env.UIParent:GetEffectiveScale()
 	ok(l >= -0.6 and bt >= -0.6 and r <= wide * e + 0.6 and t <= high * e + 0.6, "on the screen")
@@ -628,7 +628,7 @@ test("gift who: a crew with two Warlocks, each with a rider under way: both wind
 		ok(not x or x.gifted, c.player.name .. ": Dan's ride is the gift")
 		ok(y and not y.gifted and c.W.Drive.Due(y) > 0, c.player.name .. ": Eve pays")
 	end
-	ok(dan.W.ride and dan.W.ride.gifted, "Dan's Wuber heard it")
+	ok(dan.W.ride and dan.W.ride.gifted, "Dan's Soulcab heard it")
 	ok(not (eve.W.ride and eve.W.ride.gifted), "Eve's did not")
 	T.clean(w)
 end)

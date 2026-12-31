@@ -2,19 +2,19 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-test("ui.rider.scroll_hop_card: DecideCard gates on Wuber, Mage, opt-in, resting, and scroll ready", function()
+test("ui.rider.scroll_hop_card: DecideCard gates on Soulcab, Mage, opt-in, resting, and scroll ready", function()
 	local w = T.newWorld()
 	local m = T.rider(w, T.ALICE)
 	T.settle(w)
 	m.W.SCROLL_HOP_ON = true
-	local chunk = assert(loadfile("Wuber/UI/Rider/ScrollHop.lua"))
+	local chunk = assert(loadfile("Soulcab/UI/Rider/ScrollHop.lua"))
 	setfenv(chunk, m.env)
-	chunk("Wuber", m.W)
+	chunk("Soulcab", m.W)
 	local sh = m.W.Mod("UI.Rider.ScrollHop")
 	ok(sh and type(sh.DecideCard) == "function", "UI.Rider.ScrollHop.DecideCard loaded")
 
 	eq(sh.DecideCard({ enabled = false, wuberOn = true, allowScrollHop = true, isMage = true }), nil, "hidden when disabled")
-	eq(sh.DecideCard({ enabled = true, wuberOn = false, allowScrollHop = true, isMage = true }), nil, "hidden without Wuber")
+	eq(sh.DecideCard({ enabled = true, wuberOn = false, allowScrollHop = true, isMage = true }), nil, "hidden without Soulcab")
 	eq(sh.DecideCard({ enabled = true, wuberOn = true, allowScrollHop = false, isMage = true }), nil, "hidden without driver opt-in")
 	eq(sh.DecideCard({ enabled = true, wuberOn = true, allowScrollHop = true, isMage = false }), nil, "hidden for non-Mages")
 
@@ -48,9 +48,9 @@ test("ui.rider.scroll_hop_card: HomeSlot renders card and Target arms item 21354
 	local m = T.rider(w, T.ALICE)
 	T.settle(w)
 	m.W.SCROLL_HOP_ON = true
-	local chunk = assert(loadfile("Wuber/UI/Rider/ScrollHop.lua"))
+	local chunk = assert(loadfile("Soulcab/UI/Rider/ScrollHop.lua"))
 	setfenv(chunk, m.env)
-	chunk("Wuber", m.W)
+	chunk("Soulcab", m.W)
 	m.W.scrollHop = { driver = "Bob", driverKey = "bob", fee = 5000, state = "accepted", rideId = "hopAAA" }
 	m.env.UnitClass = function() return "Mage", "MAGE" end
 	m.env.IsResting = function() return true end
@@ -75,9 +75,9 @@ test("ui.rider.scroll_hop_card: currentOffer discovers unbooked hop drivers and 
 	local m = T.rider(w, T.ALICE)
 	T.settle(w)
 	m.W.SCROLL_HOP_ON = true
-	local chunk = assert(loadfile("Wuber/UI/Rider/ScrollHop.lua"))
+	local chunk = assert(loadfile("Soulcab/UI/Rider/ScrollHop.lua"))
 	setfenv(chunk, m.env)
-	chunk("Wuber", m.W)
+	chunk("Soulcab", m.W)
 	m.env.UnitClass = function() return "Mage", "MAGE" end
 	m.env.IsResting = function() return true end
 	m.env.GetItemCount = function(id) return id == 213548 and 1 or 0 end
@@ -135,9 +135,9 @@ test("ui.rider.scroll_hop_card: Home scroll re-syncs WuberScrollHopButton and hi
 	local w = T.newWorld()
 	local m = T.rider(w, T.ALICE)
 	m.W.SCROLL_HOP_ON = true
-	local chunk = assert(loadfile("Wuber/UI/Rider/ScrollHop.lua"))
+	local chunk = assert(loadfile("Soulcab/UI/Rider/ScrollHop.lua"))
 	setfenv(chunk, m.env)
-	chunk("Wuber", m.W)
+	chunk("Soulcab", m.W)
 	T.settle(w)
 	m.env.UnitClass = function() return "Mage", "MAGE" end
 	m.env.IsResting = function() return true end

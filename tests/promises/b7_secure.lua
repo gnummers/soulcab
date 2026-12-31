@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Secure (Wuber/UI/Secure.lua).
+-- Bug hunt wave 4 promises for UI.Secure (Soulcab/UI/Secure.lua).
 -- Prefix: b7secure.
 return function(Hunt)
 	local function sec(ctx)
@@ -11,7 +11,7 @@ return function(Hunt)
 		id = "b7secure.buttons_created_and_idle_empty",
 		area = "Secure",
 		text = "After login, all five secure buttons exist and carry an empty macrotext when idle.",
-		source = "Wuber/UI/Secure.lua:306-409",
+		source = "Soulcab/UI/Secure.lua:306-409",
 		kind = "scenario",
 		check = function(ctx)
 			local env = ctx.me.env
@@ -33,7 +33,7 @@ return function(Hunt)
 		id = "b7secure.request_block_gone_for_unknown_driver",
 		area = "Secure",
 		text = "requestBlock returns 'gone' for an unknown driver key.",
-		source = "Wuber/UI/Secure.lua:41-43",
+		source = "Soulcab/UI/Secure.lua:41-43",
 		kind = "scenario",
 		check = function(ctx)
 			local S = sec(ctx)
@@ -49,7 +49,7 @@ return function(Hunt)
 		id = "b7secure.request_block_self_for_own_key",
 		area = "Secure",
 		text = "requestBlock returns 'self' when the driver key is the player's own key.",
-		source = "Wuber/UI/Secure.lua:44",
+		source = "Soulcab/UI/Secure.lua:44",
 		kind = "scenario",
 		check = function(ctx)
 			local S = sec(ctx)
@@ -69,7 +69,7 @@ return function(Hunt)
 		id = "b7secure.request_block_paused_driver",
 		area = "Secure",
 		text = "requestBlock returns 'paused' when the target driver is paused.",
-		source = "Wuber/UI/Secure.lua:45",
+		source = "Soulcab/UI/Secure.lua:45",
 		kind = "scenario",
 		check = function(ctx)
 			local S = sec(ctx)
@@ -94,7 +94,7 @@ return function(Hunt)
 		id = "b7secure.request_block_active_during_ride",
 		area = "Secure",
 		text = "requestBlock returns 'active' when the player already has a ride under way.",
-		source = "Wuber/UI/Secure.lua:46",
+		source = "Soulcab/UI/Secure.lua:46",
 		kind = "scenario",
 		when = function(sit) return sit.ride == "requested" or sit.ride == "summoning" or sit.ride == "arrived" end,
 		check = function(ctx)
@@ -120,7 +120,7 @@ return function(Hunt)
 		id = "b7secure.request_macro_valid_whisper",
 		area = "Secure",
 		text = "requestMacro produces a single-line /w whisper macro within 255 bytes.",
-		source = "Wuber/UI/Secure.lua:64-86",
+		source = "Soulcab/UI/Secure.lua:64-86",
 		kind = "scenario",
 		check = function(ctx)
 			local S = sec(ctx)
@@ -142,7 +142,7 @@ return function(Hunt)
 		id = "b7secure.block_text_has_all_reasons",
 		area = "Secure",
 		text = "UI.Secure BLOCK_TEXT provides a player-readable message for every block reason.",
-		source = "Wuber/UI/Secure.lua:53-61",
+		source = "Soulcab/UI/Secure.lua:53-61",
 		kind = "scenario",
 		check = function(ctx)
 			local S = sec(ctx)
@@ -159,7 +159,7 @@ return function(Hunt)
 		id = "b7secure.hide_overlays_clears_macrotext",
 		area = "Secure",
 		text = "Calling UI.Secure.hideOverlays out of combat hides all secure overlay buttons and clears their macrotext.",
-		source = "Wuber/UI/Secure.lua:415",
+		source = "Soulcab/UI/Secure.lua:415",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "before" end,
 		check = function(ctx)
@@ -181,7 +181,7 @@ return function(Hunt)
 		id = "b7secure.request_button_clears_macro_after_click",
 		area = "Secure",
 		text = "After clicking WuberRequestButton out of combat, its macrotext is cleared back to empty.",
-		source = "Wuber/UI/Secure.lua:290-297",
+		source = "Soulcab/UI/Secure.lua:290-297",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "before" end,
 		check = function(ctx)
@@ -204,7 +204,7 @@ return function(Hunt)
 		id = "b7secure.combat_hides_open_overlays",
 		area = "Secure",
 		text = "Entering combat hides any shown secure overlay button and clears its macrotext.",
-		source = "Wuber/UI/Secure.lua:200-230,415",
+		source = "Soulcab/UI/Secure.lua:200-230,415",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "before" end,
 		check = function(ctx)

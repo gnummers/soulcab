@@ -253,7 +253,7 @@ local function openBlockedDriver(w, name, opts)
 		class = "WARLOCK",
 		money = 100000,
 		shards = 12,
-		saved = { Wuber = { coach = true, chars = { ["anita lift"] = { wizard = true } } } },
+		saved = { Soulcab = { coach = true, chars = { ["anita lift"] = { wizard = true } } } },
 		screenW = opts.screenW,
 		screenH = opts.screenH,
 		physW = opts.physW,

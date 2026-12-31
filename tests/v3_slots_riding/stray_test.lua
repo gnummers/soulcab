@@ -68,7 +68,7 @@ local function openedByItself(button, after)
 	return table.concat(did, ", ")
 end
 for _, b in ipairs(COSTS) do
-	test("v3 riding stray click: Wuber opens by itself at the landing, the mouse lay where \"" .. b[1] .. "\" comes up", function()
+	test("v3 riding stray click: Soulcab opens by itself at the landing, the mouse lay where \"" .. b[1] .. "\" comes up", function()
 		local did = openedByItself(b[1], 0.3)
 		ok(did == "", "a click 0.3 s after the window came up did \"" .. did .. "\"")
 	end)

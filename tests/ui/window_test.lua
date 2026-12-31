@@ -519,7 +519,7 @@ end)
 
 test("ui.tall.settings: saved Tall choice restores on login", function()
 	local w = T.newWorld({ screenW = 1920, screenH = 1080 })
-	local a = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wuber = { winHeight = "tall", coach = true } } })
+	local a = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Soulcab = { winHeight = "tall", coach = true } } })
 	w:advance(15)
 	local W = a.W
 	local K = W.Mod("UI.Kit")
@@ -529,7 +529,7 @@ test("ui.tall.settings: saved Tall choice restores on login", function()
 	T.clean(w)
 end)
 
-test("ui.window: the minimap button and /wuber while the window is closing open it again", function()
+test("ui.window: the minimap button and /soulcab while the window is closing open it again", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	w:advance(15)
@@ -537,7 +537,7 @@ test("ui.window: the minimap button and /wuber while the window is closing open 
 	local ui = UI.state
 	for _, way in ipairs({ "minimap", "slash" }) do
 		local function again()
-			if way == "minimap" then r:clickOn(ui.minimap) else r:slash("/wuber") end
+			if way == "minimap" then r:clickOn(ui.minimap) else r:slash("/soulcab") end
 		end
 		if not UI.IsShown() then UI.Toggle(true) end
 		w:advance(2)
@@ -617,7 +617,7 @@ test("ui.window: login keeps secure frames and minimap active while deferring wi
 	T.clean(w)
 end)
 
-test("ui.window: first open via minimap click, /wuber slash, or OpenSettings builds the window interior cleanly", function()
+test("ui.window: first open via minimap click, /soulcab slash, or OpenSettings builds the window interior cleanly", function()
 	for _, way in ipairs({ "minimap", "slash", "settings" }) do
 		local w = T.newWorld({ screenW = 1920, screenH = 1080 })
 		local r = T.rider(w, T.TESTCHAR)
@@ -629,7 +629,7 @@ test("ui.window: first open via minimap click, /wuber slash, or OpenSettings bui
 		eq(UI.IsShown(), false, way .. ": not shown at login")
 		eq(#w.errors, 0, way .. ": no Lua error at login")
 		if way == "minimap" then r:clickOn(ui.minimap)
-		elseif way == "slash" then r:slash("/wuber")
+		elseif way == "slash" then r:slash("/soulcab")
 		else ok(UI.OpenSettings("window"), "settings: OpenSettings opens before first open") end
 		w:advance(2)
 		ok(ui.winBuilt and ui.win ~= nil and r.env.WuberFrame == ui.win, way .. ": first open builds window interior")

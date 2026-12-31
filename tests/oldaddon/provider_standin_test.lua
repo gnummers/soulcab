@@ -28,16 +28,16 @@ local function senders(w, kind, since)
 	return s, n
 end
 
-test("old driver addon: it is the driver, Wuber's own driving stays off, only the leader's window beacons", function()
+test("old driver addon: it is the driver, Soulcab's own driving stays off, only the leader's window beacons", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r = T.rider(w)
 	T.settle(w)
 	for _, c in ipairs(cs) do
-		eq(c.W.Drive.Lock(), "rr", c.player.name .. " Wuber's engine is locked while the old addon is loaded")
+		eq(c.W.Drive.Lock(), "rr", c.player.name .. " Soulcab's engine is locked while the old addon is loaded")
 		eq(c.W.Provider(), "Ritual Rides", c.player.name .. " provider set")
 		eq(c.env.WuberAPI.Driving(), "provider")
-		eq(c.W.Driver and c.W.Driver.SetOnline(true), false, "Wuber's own driver mode stays off with a provider")
+		eq(c.W.Driver and c.W.Driver.SetOnline(true), false, "Soulcab's own driver mode stays off with a provider")
 	end
 	w:advance(10)
 	local s, n = senders(w, "D")
@@ -64,7 +64,7 @@ test("old driver addon: a beacon that is nil (closed window) sends nothing and t
 	T.clean(w)
 end)
 
-test("old driver addon: a request reaches onRequest once, is accepted through WuberAPI, and a Wuber cancel reaches onCancel", function()
+test("old driver addon: a request reaches onRequest once, is accepted through WuberAPI, and a Soulcab cancel reaches onCancel", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r = T.rider(w)
@@ -113,7 +113,7 @@ test("old driver addon: a decline travels as N with its reason: closed, price, b
 	T.clean(w)
 end)
 
-test("old driver addon: a queued Wuber rider is told their place (P through WuberAPI.Queue)", function()
+test("old driver addon: a queued Soulcab rider is told their place (P through WuberAPI.Queue)", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r1 = T.rider(w)

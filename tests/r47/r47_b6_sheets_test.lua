@@ -91,7 +91,7 @@ local function setup(crewN)
 	w:addBot(LEA, { spot = "Blackrock Mountain", class = "WARRIOR" })
 	w:addBot(WAR, { spot = "Blackrock Mountain", class = "WARLOCK" }) -- a Warlock with no Wuber
 	local dru = w:addClient(DRU, { spot = "Blackrock Mountain", class = "DRUID",
-		saved = { Wuber = { chars = { [key(DRU)] = { crew = crew, captain = "", wizard = true } } } } })
+		saved = { Soulcab = { chars = { [key(DRU)] = { crew = crew, captain = "", wizard = true } } } } })
 	local names = { LEA, DRU, WAR }
 	for i = 1, 5 do
 		local n = "Raider R" .. string.char(96 + i)
@@ -107,11 +107,11 @@ local function setup(crewN)
 	local s = dru.W.UI.drive.screens.raidpick
 	local row
 	for _, r in ipairs(s.rows.list) do if r:IsShown() and r.p and r.p.key == key(WAR) then row = r end end
-	ok(row, "control: the Warlock without Wuber is listed")
+	ok(row, "control: the Warlock without Soulcab is listed")
 	return w, dru, row
 end
 
-test("r47 b6: C59r-6: control: ticking a Warlock without Wuber with room in the crew adds him and says so", function()
+test("r47 b6: C59r-6: control: ticking a Warlock without Soulcab with room in the crew adds him and says so", function()
 	local w, dru, row = setup(0)
 	dru:clickOn(row.toggle) w:advance(1)
 	ok(dru.W.Drive.CrewEntry(key(WAR)), "control: he is in the crew")
@@ -119,7 +119,7 @@ test("r47 b6: C59r-6: control: ticking a Warlock without Wuber with room in the 
 	T.clean(w)
 end)
 
-test("r47 b6: C59r-6: the crew is full (8): ticking a Warlock without Wuber toasts that he summons but he is not added", function()
+test("r47 b6: C59r-6: the crew is full (8): ticking a Warlock without Soulcab toasts that he summons but he is not added", function()
 	local w, dru, row = setup(8)
 	eq(#dru.W.Char().crew, 8, "control: the crew is full")
 	dru:clickOn(row.toggle) w:advance(1)

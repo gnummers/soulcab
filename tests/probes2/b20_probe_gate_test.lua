@@ -340,7 +340,7 @@ test("probes2 b20 gate self-check: synthetic unprobed button and Settings row ca
 	synBtn:SetText("Synthetic Unprobed Action")
 	synBtn:EnableMouse(true)
 	synBtn:Show()
-	S[synBtn].lcTag = "Wuber"
+	S[synBtn].lcTag = "Soulcab"
 	S[synBtn].lcSrc = "Synthetic.lua:1"
 
 	local foundSynthetic = {}

@@ -15,11 +15,11 @@ end
 -- the stack of a Wuber call that is no longer on the stack when the block event arrives
 local function stackAt(file, line)
 	return "[string \"=[C]\"]: in function 'x'\n" ..
-		"Interface\\AddOns\\Wuber\\Core\\Runtime.lua:99: in function 'Crumb'\n" ..
-		"Interface\\AddOns\\Wuber\\" .. file .. ":" .. line .. ": in function 'go'\n" ..
+		"Interface\\AddOns\\Soulcab\\Core\\Runtime.lua:99: in function 'Crumb'\n" ..
+		"Interface\\AddOns\\Soulcab\\" .. file .. ":" .. line .. ": in function 'go'\n" ..
 		"Interface\\AddOns\\Other\\Thing.lua:9: in main chunk"
 end
-local EVENT_STACK = "[string \"=[C]\"]: in function 'x'\nInterface\\AddOns\\Wuber\\Core\\Runtime.lua:480: in function <Interface\\AddOns\\Wuber\\Core\\Runtime.lua:470>"
+local EVENT_STACK = "[string \"=[C]\"]: in function 'x'\nInterface\\AddOns\\Soulcab\\Core\\Runtime.lua:480: in function <Interface\\AddOns\\Soulcab\\Core\\Runtime.lua:470>"
 
 local function client()
 	local w = T.newWorld()
@@ -29,15 +29,15 @@ local function client()
 	return w, r
 end
 
-test("blocked origin: an UNKNOWN() block right after a Wuber call names that call's file:line in the report", function()
+test("blocked origin: an UNKNOWN() block right after a Soulcab call names that call's file:line in the report", function()
 	local w, r = client()
 	r.env.debugstack = function() return stackAt("Drive/Invite.lua", 212) end
 	r.W.Crumb("invite")
 	r.env.debugstack = function() return EVENT_STACK end -- the event itself carries no Wuber frame
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	r:fire("ADDON_ACTION_BLOCKED", "Soulcab", "UNKNOWN()")
 	eq(#w.errors, 0, table.concat(w.errors, "\n"))
 	local text = r.W.UI.Bug.Report("x")
-	ok(text:find("UNKNOWN() from Drive/Invite.lua:212", 1, true), "the block names the Wuber line: " .. text)
+	ok(text:find("UNKNOWN() from Drive/Invite.lua:212", 1, true), "the block names the Soulcab line: " .. text)
 	ok(text:find("invite from Drive/Invite.lua:212", 1, true), "the breadcrumb list shows the call")
 	-- the frame is "Interface\AddOns\Other\Thing.lua:9"; the word "Other" alone is also in #78's "Other addons:" line
 	ok(not text:find("Thing.lua", 1, true) and not text:find("AddOns\\Other", 1, true), "no other addon's frame")
@@ -50,13 +50,13 @@ test("blocked origin: with no recent breadcrumb the report says unknown", functi
 	r.W.Crumb("invite")
 	w:advance(10) -- long ago: not the call that was blocked
 	r.env.debugstack = function() return EVENT_STACK end
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	r:fire("ADDON_ACTION_BLOCKED", "Soulcab", "UNKNOWN()")
 	local text = r.W.UI.Bug.Report("x")
 	ok(text:find("UNKNOWN() from unknown", 1, true), "honest: " .. text)
 	ok(not text:find("UNKNOWN() from Drive", 1, true), "an old call is not blamed")
 	local w2, r2 = client()
 	r2.env.debugstack = function() return EVENT_STACK end
-	r2:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	r2:fire("ADDON_ACTION_BLOCKED", "Soulcab", "UNKNOWN()")
 	ok(r2.W.UI.Bug.Report("x"):find("UNKNOWN() from unknown", 1, true), "no breadcrumb at all")
 end)
 
@@ -99,7 +99,7 @@ test("blocked origin: a click on the secure Request button leaves a crumb with i
 		if c.tag == "click WuberRequestButton" then found = c end
 	end
 	ok(found, "a crumb for the click")
-	ok(found and found.where and found.where:find("^UI/Secure%.lua:%d+$"), "its Wuber file:line: " .. tostring(found and found.where) .. "\nlast stack:\n" .. tostring(lastStack))
+	ok(found and found.where and found.where:find("^UI/Secure%.lua:%d+$"), "its Soulcab file:line: " .. tostring(found and found.where) .. "\nlast stack:\n" .. tostring(lastStack))
 end)
 
 test("blocked origin: changing the driver button's secure attribute leaves a crumb with its Button.lua line, an unchanged plan none", function()
@@ -132,30 +132,30 @@ test("blocked origin: the report lists the crumbs and tags a guessed origin; wit
 	r.env.debugstack = function() return stackAt("Drive/Invite.lua", 212) end
 	r.W.Crumb("invite")
 	r.env.debugstack = function() return EVENT_STACK end
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	r:fire("ADDON_ACTION_BLOCKED", "Soulcab", "UNKNOWN()")
 	local text = r.W.UI.Bug.Report("x")
 	ok(text:find("\nWuber's calls it may refuse: invite from ", 1, true), "the section: " .. text)
-	ok(text:find("(a guess: the last Wuber call before it)", 1, true), "the guess is tagged")
+	ok(text:find("(a guess: the last Soulcab call before it)", 1, true), "the guess is tagged")
 	local w2, r2 = client()
 	r2.env.debugstack = function() return EVENT_STACK end
-	r2:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	r2:fire("ADDON_ACTION_BLOCKED", "Soulcab", "UNKNOWN()")
 	local t2 = r2.W.UI.Bug.Report("x")
 	ok(t2:find("\nWuber's calls it may refuse: none recorded", 1, true), "none recorded: " .. t2)
-	ok(not t2:find("the last Wuber call before it", 1, true), "no guess without a crumb")
+	ok(not t2:find("the last Soulcab call before it", 1, true), "no guess without a crumb")
 end)
 
 -- every shape a stack line takes: the suite's relative chunk names, absolute, the live client's own, nested folders
 local SHAPES = {
-	{ "relative (the suite)", "stack traceback:\n\tWuber/Core/Runtime.lua:493: in function 'Crumb'\n\tWuber/UI/Secure.lua:279: in function <Wuber/UI/Secure.lua:278>", "UI/Secure.lua:279" },
-	{ "relative, no tab", "Wuber/Drive/Button.lua:651: in function 'apply'", "Drive/Button.lua:651" },
-	{ "absolute with /", "x\n\tF:/work/Wuber-tree/Wuber/Drive/Invite.lua:12: in function 'go'", "Drive/Invite.lua:12" },
-	{ "game, backslashes", "Interface\\AddOns\\Wuber\\Drive\\Invite.lua:212: in function 'go'", "Drive/Invite.lua:212" },
-	{ "game, forward slashes", "Interface/AddOns/Wuber/Net/Beacons.lua:30: in function 'x'", "Net/Beacons.lua:30" },
-	{ "[string] form", "[string \"@Wuber/UI/Secure.lua\"]:279: in function 'x'", "UI/Secure.lua:279" },
-	{ "nested Wuber folders", "x\n\tF:\\copy\\Wuber\\Wuber\\Drive\\Invite.lua:12: in function 'go'", "Drive/Invite.lua:12" },
-	{ "another addon is not Wuber's", "Interface\\AddOns\\MyWuber\\Thing.lua:9: in main chunk", nil },
+	{ "relative (the suite)", "stack traceback:\n\tSoulcab/Core/Runtime.lua:493: in function 'Crumb'\n\tSoulcab/UI/Secure.lua:279: in function <Soulcab/UI/Secure.lua:278>", "UI/Secure.lua:279" },
+	{ "relative, no tab", "Soulcab/Drive/Button.lua:651: in function 'apply'", "Drive/Button.lua:651" },
+	{ "absolute with /", "x\n\tF:/work/Wuber-tree/Soulcab/Drive/Invite.lua:12: in function 'go'", "Drive/Invite.lua:12" },
+	{ "game, backslashes", "Interface\\AddOns\\Soulcab\\Drive\\Invite.lua:212: in function 'go'", "Drive/Invite.lua:212" },
+	{ "game, forward slashes", "Interface/AddOns/Soulcab/Net/Beacons.lua:30: in function 'x'", "Net/Beacons.lua:30" },
+	{ "[string] form", "[string \"@Soulcab/UI/Secure.lua\"]:279: in function 'x'", "UI/Secure.lua:279" },
+	{ "nested Soulcab folders", "x\n\tF:\\copy\\Soulcab\\Soulcab\\Drive\\Invite.lua:12: in function 'go'", "Drive/Invite.lua:12" },
+	{ "another addon is not Soulcab's", "Interface\\AddOns\\MyWuber\\Thing.lua:9: in main chunk", nil },
 }
-test("blocked origin: the Wuber file:line is found in every shape of a stack line", function()
+test("blocked origin: the Soulcab file:line is found in every shape of a stack line", function()
 	local w, r = client()
 	for _, s in ipairs(SHAPES) do
 		r.W.crumbs = {}

@@ -16,7 +16,7 @@ local function setup(bots)
 	for _, me in ipairs(LOCKS) do
 		local crew = {}
 		for i, n in ipairs(names) do if n ~= me then crew[#crew + 1] = { name = n, role = i <= 3 and "lock" or "helper", app = i <= 3 } end end
-		cs[#cs + 1] = w:addClient(me, { spot = "Ratchet", class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [key(me)] = {
+		cs[#cs + 1] = w:addClient(me, { spot = "Ratchet", class = "WARLOCK", shards = 20, saved = { Soulcab = { chars = { [key(me)] = {
 			captain = me == ANA and "" or ANA, wizard = true, price = 10000, crew = crew, caster = me == ANA and "-" or nil } } } } })
 	end
 	for i = 4, #names do w:addBot(names[i], { spot = "Ratchet", class = "MAGE" }) end

@@ -28,7 +28,7 @@ local LIST = {
 	{ kind = "layer", key = "^Wuber[BCF][ule][gae]%a*$", reason = "the report, the claim and the feedback: a sheet that was asked for, over the page it was asked from" },
 	{ kind = "layer", key = "^Phone%.lua:%d+ Button$", reason = "Wide, lifted over an open sheet's dim so that it still works" },
 	{ kind = "layer", key = "^Window%.lua:%d+%(Widgets%.lua%) Button$", reason = "the cog and the x, lifted over an open sheet's dim so that they still work" },
-	{ kind = "edge", key = "^Pay%.lua:", reason = "Wuber's strip hangs under the game's trade window, which it belongs to" },
+	{ kind = "edge", key = "^Pay%.lua:", reason = "Soulcab's strip hangs under the game's trade window, which it belongs to" },
 	{ kind = "layer", key = "^Pay%.lua:%d+ Frame$", reason = "the same strip, in a layer over the trade window's" },
 	{ kind = "layer", key = "^WuberFlightPins$", reason = "the prices on the game's flight map lie on that map" },
 	{ kind = "layer", key = "^WuberHelperCopyBox$", reason = "asked for with a click, over the window it was asked from" },

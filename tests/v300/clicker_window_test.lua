@@ -13,7 +13,7 @@ local function crew(o)
 		for _, c in ipairs({ { LOCK, "lock" }, { AXE, o.class == "WARLOCK" and "lock" or "helper" }, { OAK, "helper" } }) do
 			if c[1] ~= me then list[#list + 1] = { name = c[1], role = c[2], app = c[1] ~= OAK } end
 		end
-		return { Wuber = { chars = { [key(me)] = { crew = list, captain = me ~= LOCK and LOCK or "", wizard = true, welcomed = true } } } }
+		return { Soulcab = { chars = { [key(me)] = { crew = list, captain = me ~= LOCK and LOCK or "", wizard = true, welcomed = true } } } }
 	end
 	local d = w:addClient(LOCK, { spot = "Ratchet", class = "WARLOCK", shards = 5, simple = true, saved = saved(LOCK) })
 	local a = w:addClient(AXE, { spot = "Ratchet", class = o.class or "WARRIOR", simple = o.simple ~= false, saved = saved(AXE) })

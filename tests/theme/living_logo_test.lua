@@ -1,7 +1,7 @@
 -- Living themes: the real Wuber crest is never tinted or swapped by a skin, the colourblind palette or an effect.
 -- Covers the Quick Setup card and the 20 s showcase (the two places the skins draw the crest), in every skin,
 -- colourblind off and on, sampled through the whole showcase. The Media files themselves are checked by git:
--- the branch adds files only under Wuber/Media/skins/.
+-- the branch adds files only under Soulcab/Media/skins/.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -23,7 +23,7 @@ for _, cb in ipairs({ false, true }) do
 	test("living logo: the crest stays untinted in every look (colourblind " .. (cb and "on" or "off") .. ")", function()
 		local w = T.newWorld()
 		local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000, allowMissing = true,
-			saved = { Wuber = { quickSetupDone = true, colorblind = cb } }, simple = true })
+			saved = { Soulcab = { quickSetupDone = true, colorblind = cb } }, simple = true })
 		T.settle(w)
 		local W = c.W
 		local crest = W.Theme.MEDIA .. "crest"

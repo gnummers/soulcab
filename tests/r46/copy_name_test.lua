@@ -100,7 +100,7 @@ test("17f copy name: accented letters and realm part arrive byte for byte", func
 	T.clean(w)
 end)
 
-test("17f copy name: Esc, Enter, focus loss, close button hide box; Wuber stays open; typing changes nothing; second Shift-click switches name", function()
+test("17f copy name: Esc, Enter, focus loss, close button hide box; Soulcab stays open; typing changes nothing; second Shift-click switches name", function()
 	local w, a, W, DR, D = setupDriver()
 	local NAME1, NAME2 = "Dan Miller", "Eve Stone"
 	DR.Lead(NAME1, "summon uc", "public")
@@ -111,7 +111,7 @@ test("17f copy name: Esc, Enter, focus loss, close button hide box; Wuber stays 
 	local row2 = findRow(consoleRows(D), NAME2)
 	ok(row1 and row2, "both lead rows shown")
 	local win = W.UI.state and W.UI.state.win
-	ok(win and win:IsShown(), "Wuber window is open")
+	ok(win and win:IsShown(), "Soulcab window is open")
 
 	-- Open on row 1
 	a.mods.shift = true
@@ -131,7 +131,7 @@ test("17f copy name: Esc, Enter, focus loss, close button hide box; Wuber stays 
 	ok(type(onEsc) == "function", "edit box has OnEscapePressed handler")
 	onEsc(box.edit)
 	ok(not box:IsShown(), "Esc hides WuberCopyName")
-	ok(win:IsShown(), "Wuber window stays open after Esc")
+	ok(win:IsShown(), "Soulcab window stays open after Esc")
 
 	-- Reopen, Enter hides it
 	a.mods.shift = true

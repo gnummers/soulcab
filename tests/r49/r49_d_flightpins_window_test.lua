@@ -26,20 +26,20 @@ local function pinsClear(Mod, winRect, what)
 	for _, p in ipairs(Mod.Pins()) do
 		if p.marker and H.visible(p.marker) then
 			seen = seen + 1
-			ok(not overlaps(H.rect(p.marker), winRect), what .. ": the marker ring is not over Wuber's window")
+			ok(not overlaps(H.rect(p.marker), winRect), what .. ": the marker ring is not over Soulcab's window")
 		end
 		if p.tag and H.visible(p.tag) then
 			seen = seen + 1
-			ok(not overlaps(H.rect(p.tag), winRect), what .. ": the price tag is not over Wuber's window")
+			ok(not overlaps(H.rect(p.tag), winRect), what .. ": the price tag is not over Soulcab's window")
 		end
 	end
 	return seen
 end
 
-test("r49 d: marker rings and tags step aside from Wuber's window at every offset over the flight point", function()
+test("r49 d: marker rings and tags step aside from Soulcab's window at every offset over the flight point", function()
 	local w, r, Mod = setup()
 	local pin = Mod.Pins()[1]
-	ok(pin and pin.marker and H.visible(pin.marker), "the marker shows with Wuber closed")
+	ok(pin and pin.marker and H.visible(pin.marker), "the marker shows with Soulcab closed")
 	local mr = H.rect(pin.marker)
 	local mcx, mcy = mr.l + mr.w / 2, mr.b + mr.h / 2
 	r.W.UI.Toggle(true)
@@ -82,7 +82,7 @@ end)
 
 -- Promise: no pin ring or tag meets ANY shown Wuber frame (the drive mini card, the drive button, the news card...),
 -- not only the window; at 1 s and 5 s steps, when it appears, moves and goes.
-test("r49 d: pins step aside from the drive mini card and every other shown Wuber frame, at 1 s and 5 s steps", function()
+test("r49 d: pins step aside from the drive mini card and every other shown Soulcab frame, at 1 s and 5 s steps", function()
 	for _, name in ipairs({ "WuberDriveMini", "WuberDriveButton", "WuberCrewOffer" }) do
 		for _, step in ipairs({ 1, 5 }) do
 			local w, r, Mod = setup()
@@ -114,7 +114,7 @@ test("r49 d: pins step aside from the drive mini card and every other shown Wube
 end)
 
 -- guard: with Wuber closed the marker ring and the tag place as before (this also passes on the base)
-test("r49 d: with Wuber closed the marker sits on the flight point and the tag shows beside it", function()
+test("r49 d: with Soulcab closed the marker sits on the flight point and the tag shows beside it", function()
 	local w, r, Mod = setup()
 	local pin = Mod.Pins()[1]
 	ok(pin.tag and H.visible(pin.tag), "the tag shows")
@@ -124,7 +124,7 @@ test("r49 d: with Wuber closed the marker sits on the flight point and the tag s
 	r.W.UI.Toggle(false)
 	w:advance(1.1)
 	pin = Mod.Pins()[1]
-	ok(pin.tag and H.visible(pin.tag), "the tag returns when Wuber closes")
-	ok(pin.marker and H.visible(pin.marker), "the marker returns when Wuber closes")
+	ok(pin.tag and H.visible(pin.tag), "the tag returns when Soulcab closes")
+	ok(pin.marker and H.visible(pin.marker), "the marker returns when Soulcab closes")
 	T.clean(w)
 end)

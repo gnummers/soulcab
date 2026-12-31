@@ -100,7 +100,7 @@ test("heard list: one row per sender, newest first, at most 8, gone after 300 se
 	T.clean(w)
 end)
 
-test("heard list: a Wuber driver, the player and a hidden seller never get a row", function()
+test("heard list: a Soulcab driver, the player and a hidden seller never get a row", function()
 	local w, d, r = world(true)
 	d.W.Drive.SetOpen(true)
 	w:advance(5)
@@ -157,7 +157,7 @@ test("heard whisper: the macro is built from the sender, the table's place and t
 	local W = r.W
 	local macro, to = W.Heard.Whisper(W.Key("Dan Seller"))
 	eq(to, "Dan-Seller", "the sender")
-	eq(macro, "WTB summon to Undercity for 2g", "the place and money are Wuber's own words")
+	eq(macro, "WTB summon to Undercity for 2g", "the place and money are Soulcab's own words")
 	local m2 = W.Heard.Whisper(W.Key("Bea Seller"))
 	eq(m2, "WTB summon to Stratholme", "no price read: no 'for'")
 	eq(W.Heard.Whisper("nobody here"), nil, "gone")

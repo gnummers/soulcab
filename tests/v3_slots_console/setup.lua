@@ -22,7 +22,7 @@ return function(T)
 
 	local FILES = { ["UI.Driver.State"] = "UI/Driver/State.lua", ["UI.Driver.Console"] = "UI/Driver/Console.lua", ["UI.Driver.Raid"] = "UI/Driver/Raid.lua" }
 	function X.hasData(mod)
-		local text = T.readFile(H.ADDONS.Wuber .. "/" .. FILES[mod]) or error("no file for " .. mod)
+		local text = T.readFile(H.ADDONS.Soulcab .. "/" .. FILES[mod]) or error("no file for " .. mod)
 		return text:find("\nfunction Mod.Data", 1, true) ~= nil
 	end
 	function X.view(mod, name, body)

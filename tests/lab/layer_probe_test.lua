@@ -32,7 +32,7 @@ local function setup(extra)
 	local savedShot = H.KNOWN_EVENTS.SCREENSHOT_FAILED
 	H.KNOWN_EVENTS.UNIT_PHASE = true
 	H.KNOWN_EVENTS.SCREENSHOT_FAILED = true
-	local addons = extra.withBar and { "Wuber", "WuberLab", "WuberLabBar" } or { "Wuber", "WuberLab" }
+	local addons = extra.withBar and { "Soulcab", "WuberLab", "WuberLabBar" } or { "Soulcab", "WuberLab" }
 	local a = w:addClient(NAMES[1], {
 		spot = "Orgrimmar",
 		class = "WARLOCK",
@@ -48,7 +48,7 @@ local function setup(extra)
 		class = "MAGE",
 		level = 60,
 		money = 10000,
-		addons = { "Wuber" },
+		addons = { "Soulcab" },
 	}) or nil
 	settle(w)
 	return w, a, b, function()

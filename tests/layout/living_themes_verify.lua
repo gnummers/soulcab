@@ -21,7 +21,7 @@ local Fit = dofile(root .. "/tests/lib/fit.lua")
 local TL = dofile(root .. "/tools/preview/textlayout.lua")
 local TYPE = dofile(root .. "/tests/layout/type.lua")
 
-E.tag({ Wuber = H.ADDONS.Wuber, WuberLab = H.ADDONS.WuberLab })
+E.tag({ Soulcab = H.ADDONS.Soulcab, WuberLab = H.ADDONS.WuberLab })
 
 local ALL_SKINS = {
 	"arcane_plasma", "fel_fire", "liquid_gold", "molten",
@@ -61,7 +61,7 @@ local function makeClient(locale, scale)
 	local c = w:addClient("Rider Test", {
 		spot = "Undercity", class = "WARLOCK", money = 100000,
 		locale = useLoc, languageOn = useLoc ~= nil,
-		addons = { "Wuber" },
+		addons = { "Soulcab" },
 		screenW = unitW, screenH = unitH, physW = cfg.w, physH = cfg.h,
 	})
 	if c.W and c.W.db then

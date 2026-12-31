@@ -22,7 +22,7 @@ end
 
 local function rider(w, opts)
 	opts = opts or {}
-	local saved = opts.saved or { Wuber = { coach = false, advanced = opts.advanced ~= false } }
+	local saved = opts.saved or { Soulcab = { coach = false, advanced = opts.advanced ~= false } }
 	local r = T.rider(w, TESTCHAR, { screenW = 1365, screenH = 768, saved = saved })
 	w:advance(15)
 	if opts.advanced ~= false then r.W.SetAdvanced(true) end
@@ -227,7 +227,7 @@ test("12t empty ride: Watch again button fits without truncation in all nine loc
 		local w = T.newWorld()
 		local r = T.rider(w, TESTCHAR, {
 			screenW = 1365, screenH = 768, locale = loc, languageOn = true,
-			saved = { Wuber = { coach = false, advanced = true } },
+			saved = { Soulcab = { coach = false, advanced = true } },
 		})
 		w:advance(15)
 		r.W.SetAdvanced(true)

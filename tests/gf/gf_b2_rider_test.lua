@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local gfOn = dofile(T.dir .. "/lib/group_finder_on.lua")
 
-local NOTE = "Wuber summons to Ashenvale"
+local NOTE = "Soulcab summons to Ashenvale"
 local W_SEARCH = "Search the Group Finder"
 
 local function world(on)
@@ -77,7 +77,7 @@ test("gf b2-2: setting on: the button shows; a real click finds the driver and h
 	T.clean(w)
 end)
 
-test("gf b2-3: an unknown leader with a Wuber note: the count line says 1, no extra card, no name", function()
+test("gf b2-3: an unknown leader with a Soulcab note: the count line says 1, no extra card, no name", function()
 	local w, d, r = world(true)
 	local bob = T.rider(w, T.BOB)
 	T.settle(w)
@@ -86,7 +86,7 @@ test("gf b2-3: an unknown leader with a Wuber note: the count line says 1, no ex
 	local before = cardCount(r)
 	r:clickText(W_SEARCH)
 	w:advance(1.5)
-	ok(has(r, "1 more listings mention Wuber: open the Group Finder"), "the count line (" .. table.concat(r:visibleTexts(), " | ") .. ")")
+	ok(has(r, "1 more listings mention Soulcab: open the Group Finder"), "the count line (" .. table.concat(r:visibleTexts(), " | ") .. ")")
 	eq(cardCount(r), before, "no extra card")
 	eq(has(r, "Duskwood"), nil, "no zone of the stranger")
 	eq(has(r, T.BOB), nil, "no name of the stranger")
@@ -195,7 +195,7 @@ test("gf b2-10: hovering Search the Group Finder shows a plain one-line tooltip 
 	if card then
 		eq(card.title:GetText(), W_SEARCH, "tooltip title")
 		ok(card.lines[1] and card.lines[1]:IsShown(), "tooltip body line shows")
-		eq(card.lines[1]:GetText(), "Checks the game's Group Finder for Wuber summon listings.", "tooltip body line")
+		eq(card.lines[1]:GetText(), "Checks the game's Group Finder for Soulcab summon listings.", "tooltip body line")
 		ok(not (card.lines[2] and card.lines[2]:IsShown()), "tooltip is one line")
 	end
 	local onLeave = b:GetScript("OnLeave")

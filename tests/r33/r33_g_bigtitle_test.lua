@@ -31,7 +31,7 @@ test("r33 g: a three-job title on the big Drive button is whole, on two lines, n
 		end
 		DR.Button.Refresh()
 	end
-	local long = "Thank Elm, Wuber tip for Birch, Remove Elm"
+	local long = "Thank Elm, Soulcab tip for Birch, Remove Elm"
 	show(long)
 	eq(b.title:GetText(), long, "the whole title is set")
 	local tr = H.truncation(b.title)

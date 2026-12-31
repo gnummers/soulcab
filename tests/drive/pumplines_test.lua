@@ -1,4 +1,4 @@
--- Tests for DR.PumpLines in Wuber/Drive/AutoLines.lua.
+-- Tests for DR.PumpLines in Soulcab/Drive/AutoLines.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

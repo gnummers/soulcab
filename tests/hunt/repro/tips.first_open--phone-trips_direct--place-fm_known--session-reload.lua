@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "tips.first_open--phone-trips_direct--place-fm_known--session-reload",
 	promise = "tips.first_open",
 	seed = 1947583023,
-	seen = "You log in and /reload, open Wuber for the first time (it opens on the Trips tab) and no tip card shows.",
+	seen = "You log in and /reload, open Soulcab for the first time (it opens on the Trips tab) and no tip card shows.",
 	situation = { phone = "trips_direct", place = "fm_known", session = "reload" },
-	text = "The first time you open Wuber after logging in, you see one tip card, whatever tab the phone opens on — except when opened directly on Drive (/wuber drive or minimap Drive click), where it stays on Drive and shows the tip at the next open (HR-1).",
+	text = "The first time you open Soulcab after logging in, you see one tip card, whatever tab the phone opens on — except when opened directly on Drive (/soulcab drive or minimap Drive click), where it stays on Drive and shows the tip at the next open (HR-1).",
 }))

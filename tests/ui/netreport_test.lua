@@ -59,7 +59,7 @@ local function noNamesInAll(text, words)
 	end
 end
 
-test("ui.netreport: /wuber netreport opens the one report, the figures in it; nothing is sent", function()
+test("ui.netreport: /soulcab netreport opens the one report, the figures in it; nothing is sent", function()
 	local w, r = session()
 	local W, UI = r.W, r.W.UI
 	local before = sent(w)

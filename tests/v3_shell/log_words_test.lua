@@ -7,7 +7,7 @@ local M = dofile(T.dir .. "/v3_shell/log_words.lua")
 
 local function files()
 	local root, out = T.dir .. "/../Wuber", {}
-	for line in io.lines(root .. "/Wuber.toc") do
+	for line in io.lines(root .. "/Soulcab.toc") do
 		local rel = line:gsub("\r", ""):match("^%s*([^#%s].-%.lua)%s*$")
 		if rel then rel = rel:gsub("\\", "/") out[#out + 1] = { rel, root .. "/" .. rel } end
 	end

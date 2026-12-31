@@ -68,7 +68,7 @@ local function texel(path, u, v, wrapH, wrapV)
 	local p = path:gsub("\\", "/")
 	local i = p:lower():find("addons/wuber/", 1, true)
 	if not i then return nil end
-	local rel = "Wuber/" .. p:sub(i + 13)
+	local rel = "Soulcab/" .. p:sub(i + 13)
 	local img = readTga(rel) or readTga(rel .. ".tga")
 	if not img then return nil end
 	if wrapH == true or wrapH == "REPEAT" then u = u % 1 end
@@ -88,7 +88,7 @@ local function worstTexel(path, blend)
 	if worstCache[key] ~= nil then return unpack(worstCache[key]) end
 	local p = path:gsub("\\", "/")
 	local i = p:lower():find("addons/wuber/", 1, true)
-	local img = i and (readTga("Wuber/" .. p:sub(i + 13)) or readTga("Wuber/" .. p:sub(i + 13) .. ".tga"))
+	local img = i and (readTga("Soulcab/" .. p:sub(i + 13)) or readTga("Soulcab/" .. p:sub(i + 13) .. ".tga"))
 	if not img then worstCache[key] = { nil } return nil end
 	local dark = blend == "MOD"
 	local best, br, bg, bb, ba
@@ -422,7 +422,7 @@ test("vig row: Ride tab list gives VIG row its gold card and gold name; normal r
 	T.clean(w)
 end)
 
-test("vig row: search results keep the gold card; VIG + WUBER HOUR + Favourite coexist cleanly", function()
+test("vig row: search results keep the gold card; VIG + SOULCAB HOUR + Favourite coexist cleanly", function()
 	local w, c, W = setupHome()
 	local CM = W.Mod("UI.Rider.Cards")
 	for _, search in ipairs({ "", "Booty Bay" }) do
@@ -430,10 +430,10 @@ test("vig row: search results keep the gold card; VIG + WUBER HOUR + Favourite c
 		if W.UI.RefreshNow then W.UI.RefreshNow() end
 		w:advance(0.5)
 		local row = W.UI.state.cards["vig rush"]
-		ok(row ~= nil and shown(row), "VIG + WUBER HOUR row is shown")
+		ok(row ~= nil and shown(row), "VIG + SOULCAB HOUR row is shown")
 		ok(onVig(row), "on the gold card")
 		ok(isWarmGold(row.title:GetTextColor()), "its name is gold")
-		ok(row.subText:find("WUBER HOUR", 1, true), "WUBER HOUR is said: " .. row.subText)
+		ok(row.subText:find("SOULCAB HOUR", 1, true), "SOULCAB HOUR is said: " .. row.subText)
 		ok(shown(row.tag) and shown(row.heart.fill), "the VIG word and the heart")
 		ok(not boxesOverlap(H.rect(row.tag), H.rect(row.heart)), "VIG and the heart do not overlap")
 	end
@@ -442,7 +442,7 @@ test("vig row: search results keep the gold card; VIG + WUBER HOUR + Favourite c
 	T.clean(w)
 end)
 
-test("vig row: Confirm card header gets gold frame, fill, and gold text, coexists with WUBER HOUR banner + Favourite, and resets for normal drivers", function()
+test("vig row: Confirm card header gets gold frame, fill, and gold text, coexists with SOULCAB HOUR banner + Favourite, and resets for normal drivers", function()
 	local w, c, W = setupHome()
 	W.UI.Show("confirm", "vig rush")
 	if W.UI.RefreshNow then W.UI.RefreshNow() end
@@ -458,8 +458,8 @@ test("vig row: Confirm card header gets gold frame, fill, and gold text, coexist
 	local dr, dg, db = card.service:GetTextColor()
 	ok(isWarmGold(sr, sg, sb), ("Confirm VIG driver name is gold (%.2f, %.2f, %.2f)"):format(sr, sg, sb))
 	ok(isWarmGold(dr, dg, db), ("Confirm VIG service line is gold (%.2f, %.2f, %.2f)"):format(dr, dg, db))
-	ok(shown(s.hour), "Confirm WUBER HOUR banner is shown")
-	ok(not boxesOverlap(H.rect(s.hour), H.rect(card)), "WUBER HOUR banner does not overlap VIG Confirm header")
+	ok(shown(s.hour), "Confirm SOULCAB HOUR banner is shown")
+	ok(not boxesOverlap(H.rect(s.hour), H.rect(card)), "SOULCAB HOUR banner does not overlap VIG Confirm header")
 	ok(shown(s.fav.heart.fill) and not boxesOverlap(H.rect(s.fav), H.rect(card)), "Favourite heart is shown, clear of the header")
 
 	-- Switch Confirm to normal driver: the gold ground goes away, text returns to neutral

@@ -24,12 +24,12 @@ local function setup(o)
 	o = o or {}
 	local w = T.newWorld()
 	local char = { captain = "", wizard = true, frontDoor = true }
-	local opts = { spot = "Undercity", class = "WARLOCK", youDecide = true, saved = { Wuber = { chars = { [key(ANA)] = char } } } }
+	local opts = { spot = "Undercity", class = "WARLOCK", youDecide = true, saved = { Soulcab = { chars = { [key(ANA)] = char } } } }
 	if o.screen then opts.screenW, opts.screenH = o.screen[1], o.screen[2] end
 	if o.locale then
 		w:setLocale(o.locale)
 		opts.locale = o.locale
-		opts.saved.Wuber.languageTest = true
+		opts.saved.Soulcab.languageTest = true
 		opts.prepare = function(env) env.GetLocale = function() return o.locale end end
 	end
 	local a = w:addClient(ANA, opts)
@@ -112,7 +112,7 @@ end
 
 test("setup over the drive tab: nothing of the open Drive tab is drawn over the card; its background is opaque; not across the phone's edge", function()
 	local w, a, card = setup()
-	ok(a.env.WuberFrame:IsShown(), "the Wuber window is open behind it")
+	ok(a.env.WuberFrame:IsShown(), "the Soulcab window is open behind it")
 	local btn = rawget(a.env, "WuberDriveButton")
 	ok(btn ~= nil and H.visible(btn), "the big button is docked in the Drive tab, as in the game")
 	judge(a, card, "after Open")

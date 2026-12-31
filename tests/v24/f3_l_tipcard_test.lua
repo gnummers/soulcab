@@ -19,7 +19,7 @@ local function rectOf(f) return { l = f:GetLeft(), r = f:GetRight(), t = f:GetTo
 
 local function open(text)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Soulcab = { coach = true } } })
 	w:advance(2)
 	local W = c.W
 	W.Mod("UI.TipTexts").list = { { id = "long_one", text = text, driver = false, screen = "home" } }

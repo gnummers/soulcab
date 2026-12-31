@@ -118,7 +118,7 @@ local function luaString(s, i) -- s:sub(i, i) is the opening quote; returns the 
 end
 
 local function planKeys()
-	local f = assert(io.open(H.root .. "/Wuber/Drive/Plan.lua", "rb"))
+	local f = assert(io.open(H.root .. "/Soulcab/Drive/Plan.lua", "rb"))
 	local src = f:read("*a")
 	f:close()
 	local out, seen, ln = {}, {}, 0
@@ -494,7 +494,7 @@ for _, loc in ipairs(LOCALES) do
 			if box.name:find("^share") then
 				r = box.client
 				local W = r.W
-				W.UI.Share.Register(box.pill, function() return "Summoned to Undercity with Wuber - 9 min saved." end, { label = W.L["Share"] })
+				W.UI.Share.Register(box.pill, function() return "Summoned to Undercity with Soulcab - 9 min saved." end, { label = W.L["Share"] })
 			end
 		end
 		w:addBot("Sly Fox", { spot = "Orgrimmar" })

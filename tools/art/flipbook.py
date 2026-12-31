@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import greenkey  # noqa: E402  (the shared green-screen key, tools/art/greenkey.py)
 
 MAX_SHEET = 2048
-ADDON_FPS = 20       # Wuber/FX/Effects.lua FPS: the one shared driver steps flipbooks 20 times a second
+ADDON_FPS = 20       # Soulcab/FX/Effects.lua FPS: the one shared driver steps flipbooks 20 times a second
 ADDON_MAX_LIVE = 12  # Effects.lua MAX_LIVE: flipbooks animating at once; the rest are shown still
 
 

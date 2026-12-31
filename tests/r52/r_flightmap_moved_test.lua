@@ -4,7 +4,7 @@ local T = ...
 local test, ok, H = T.test, T.ok, T.H
 
 -- guard: FlightPins already steps a tag aside within one look (0.25 s) of a Wuber frame (a crew invitation) landing on it
-test("r52 r: a price tag steps aside within 0.5 s of a Wuber frame moving over it (guard for F012)", function()
+test("r52 r: a price tag steps aside within 0.5 s of a Soulcab frame moving over it (guard for F012)", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
 	T.settle(w)

@@ -93,7 +93,7 @@ local function blocker(r, name)
 	return f, pill
 end
 
-test("2.9.1 request first click: /wuber status names the frame on top of the Request button", function()
+test("2.9.1 request first click: /soulcab status names the frame on top of the Request button", function()
 	local w, r = setup()
 	local f, pill = blocker(r, "SomeAddonCoverFrame")
 	r:hoverOn(pill)

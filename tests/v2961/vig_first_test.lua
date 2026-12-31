@@ -225,7 +225,7 @@ test("298 vig first: with riders waiting or ahead, no seat, or free: a VIG goes 
 		eq(W.UI.Drivers()[4].name, VIG, what .. ": last in the driver list")
 		eq(W.UI.Drivers(nil, "price")[4].name, VIG, what .. ": and in the list by the price")
 		-- (3.0.0: "best" is whom Wuber picks by itself, no longer the list)
-		eq(W.UI.Drivers(nil, "best")[1].name, "Plain Aa", what .. ": Wuber itself picks who is asked first")
+		eq(W.UI.Drivers(nil, "best")[1].name, "Plain Aa", what .. ": Soulcab itself picks who is asked first")
 		eq(W.DriverList.Sorted("ready")[4].name, VIG, what .. ": and in Ready now")
 		vig(w, r, VIG, 18000, { f = { [9] = "" } })
 		eq(names(W.DriverList.OpenFor(SPOT)), "Plain Aa,Plain Bb,Plain Cc," .. VIG, what .. ": free again: still by the price")
@@ -314,7 +314,7 @@ test("298 vig first: a VIG above 10 gold is not asked and not named", function()
 	T.clean(w)
 end)
 
-test("298 vig first: WUBER HOUR: the hour's drivers come first, a VIG goes by the price", function()
+test("298 vig first: SOULCAB HOUR: the hour's drivers come first, a VIG goes by the price", function()
 	local w, r = rider(9)
 	local clock = { 16, 30 }
 	r.env.GetGameTime = function() return clock[1], clock[2] end

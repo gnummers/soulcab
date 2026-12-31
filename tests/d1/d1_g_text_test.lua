@@ -23,7 +23,7 @@ end
 
 local function inter(fs, what)
 	local path = fs:GetFont()
-	ok(type(path) == "string" and path:find("Wuber\\Media\\fonts\\Inter-", 1, true), what .. " uses Wuber's font file, got " .. tostring(path))
+	ok(type(path) == "string" and path:find("Soulcab\\Media\\fonts\\Inter-", 1, true), what .. " uses Soulcab's font file, got " .. tostring(path))
 end
 local function shadowed(fs)
 	local x, y = fs:GetShadowOffset()
@@ -89,7 +89,7 @@ test("d1 g: the fake game's wrapped label is lines x size + (lines - 1) x spacin
 end)
 
 test("d1 g: T.Para's height counts the line spacing, and holds its text", function()
-	local words = "Wuber only says what to type. The trade needs your own steps, and the driver sees the same words."
+	local words = "Soulcab only says what to type. The trade needs your own steps, and the driver sees the same words."
 	local w, r, Th = rider()
 	local p = Th.Para(r.env.UIParent, 11, "muted", 150)
 	local one = p:SetPara("Short")
@@ -111,7 +111,7 @@ test("d1 g: T.Para's height counts the line spacing, and holds its text", functi
 	end)
 end)
 
-test("d1 g: the sea arrow's label uses Wuber's font, with no shadow", function()
+test("d1 g: the sea arrow's label uses Soulcab's font, with no shadow", function()
 	local w, r = rider()
 	local M = r.W.Mod("UI.Rider.SeaRoute")
 	local f = r.env.CreateFrame("Frame", nil, r.env.UIParent)
@@ -124,7 +124,7 @@ test("d1 g: the sea arrow's label uses Wuber's font, with no shadow", function()
 	T.clean(w)
 end)
 
-test("d1 g: the alert banner and its counter use Wuber's font, with the world shadow; the banner grows by the text's step", function()
+test("d1 g: the alert banner and its counter use Soulcab's font, with the world shadow; the banner grows by the text's step", function()
 	local w = T.newWorld()
 	local c = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
 	w:advance(5)
@@ -152,7 +152,7 @@ test("d1 g: the alert banner and its counter use Wuber's font, with the world sh
 	T.clean(w)
 end)
 
-test("d1 g: the big button's words use Wuber's font and keep the world shadow", function()
+test("d1 g: the big button's words use Soulcab's font and keep the world shadow", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)

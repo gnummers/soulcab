@@ -14,7 +14,7 @@ H.ADDONS.WuberLab = LAB_DIR
 local function undo(file, find, repl)
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
+		if addon ~= "Soulcab" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
 		text = text:gsub("\r\n", "\n")
 		local s, e = text:find(find, 1, true)
 		if not s then error("the broken copy's text is not in " .. file .. ": " .. find) end
@@ -26,7 +26,7 @@ end
 
 local function setup(rewrite)
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Soulcab", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	local W = c.W
@@ -67,7 +67,7 @@ test("lab auto7 paused: a fight on the Drive tab: the label on the button on its
 	clean(w)
 end)
 
-test("lab auto7 paused: the window moved over the left-behind button in a fight: pass on the current Wuber", function()
+test("lab auto7 paused: the window moved over the left-behind button in a fight: pass on the current Soulcab", function()
 	local w, c, W, L = setup()
 	w:enterCombat(c) w:advance(0.5)
 	moveCogOverButton(c, W) w:advance(8)
