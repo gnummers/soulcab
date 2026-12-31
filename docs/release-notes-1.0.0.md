@@ -31,6 +31,6 @@ The first release of Soulcab, a community fork of Wuber 4.2.0 by Anita Lift.
 - Type `/soulcab` to open the window. It replaces the old `/wuber` command.
 
 ### Coming from Wuber
-- Your rides, favourites and settings are copied once. Wuber's own data is left alone, so you can go back.
+- Leave Wuber on for the first start. Soulcab's card copies your rides, favourites and settings: click Use Soulcab, then type `/reload`. Wuber's own data is left alone, so you can go back.
 - Soulcab works with players who still use Wuber 4.2.0. Run only one of the two at a time: with Wuber, or another addon made from it, switched on too, Soulcab waits and offers to switch that one off.
 - Close the game completely and start it again after installing. `/reload` is not enough.

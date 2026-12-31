@@ -15,6 +15,8 @@ Soulcab is a community fork of [Wuber](https://www.curseforge.com/wow/addons/wub
 ## What is different from Wuber
 
 - **Equal treatment:** founder priority, VIG marks and the starter driver list are gone.
+- **Every fare is shown,** free rides too. Drivers may ask any fare.
+- **Adverts in chat:** Soulcab also lists the ride adverts of other addons, and those players type themselves. You whisper those sellers yourself; they can't be booked in Soulcab.
 - **Clicker button:** move a friend who came to click your portal from your rider list to your crew with one click, and undo it if you picked the wrong player.
 - **Clearer gifts:** a rider who whispered you is told that a gifted ride costs nothing, and the row on your screen turns gold.
 - **Clearer destination:** the place you picked is the largest line on the summon button.
@@ -25,9 +27,13 @@ Soulcab is a community fork of [Wuber](https://www.curseforge.com/wow/addons/wub
 
 ## Works with Wuber
 
-Your friends don't have to switch. Soulcab and Wuber 4.2.0 players see each other, and can book, pay and rate each other. Your adverts in chat still start with [Wuber], because that is what Wuber looks for.
+Your friends don't have to switch. Soulcab and Wuber 4.2.0 players see each other, and can book, pay and rate each other. Your adverts in chat start with [Soulcab] and end with "(works with [Wuber])", because Wuber looks for its own name there.
 
-Run one of the two at a time. If both are switched on, Soulcab stays off and tells you.
+One difference: Wuber hides fares under 1g. If you ask less, Soulcab tells you that riders with Wuber won't see you.
+
+Many other addons made from Wuber share its network too, so their drivers and riders can turn up as well.
+
+Run one of them at a time. If Wuber or another addon made from it is switched on too, Soulcab waits, tells you which one it is, and offers to switch it off.
 
 ## For riders
 
@@ -39,7 +45,7 @@ Run one of the two at a time. If both are switched on, Soulcab stays off and tel
 ## For Warlocks
 
 - One main button takes you from invite to summon to payment, and says what the next click does.
-- Set your fare, your places and your messages. The lowest fare is 1g, apart from the hourly special at 67 silver.
+- Set your fare, your places and your messages. You can ask any fare, or give free rides.
 - Run a crew of clickers, with one Yes for each of them.
 - See your rides, earnings and best hours.
 
@@ -56,9 +62,10 @@ Run one of the two at a time. If both are switched on, Soulcab stays off and tel
 
 ## Getting started
 
-1. Install Soulcab, and switch off Wuber if you have it.
+1. Install Soulcab. If you use Wuber, leave it on for the first start.
 2. Close the game completely and start it again.
-3. Type `/soulcab` to open the window.
+3. If you use Wuber, a card appears. Click **Use Soulcab** and type `/reload`, and your Wuber rides and settings come along.
+4. Type `/soulcab` to open the window.
 
 Soulcab follows your game's language in nine languages besides English. The translations were made by machine, so corrections are welcome.
 
