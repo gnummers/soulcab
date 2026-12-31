@@ -3151,7 +3151,7 @@ L["You summon raiders who ask: your big button casts on the next one. Leave any 
 L["You'll get a call to click their portal, and their group invites are accepted for you. Leave any time from Crew."] = "Du bekommst einen Ruf, ihr Portal zu klicken, und ihre Gruppeneinladungen werden für dich angenommen. Verlasse jederzeit über Crew."
 L["Says no. Nothing changes for you."] = "Sagt Nein. Für dich ändert sich nichts."
 L["Says no and hides this player in Soulcab: no more offers from them."] = "Sagt Nein und blendet diesen Spieler in Soulcab aus: keine Angebote mehr von ihm."
-L["Soulcab · raid summons"] = "Soulcab · Schlachtzugs-Beschwörungen"
+L["Soulcab · raid summons"] = "Soulcab · Schlachtzug"
 L["Summon for %s's raid?"] = "Für den Schlachtzug von %s beschwören?"
 L["You'll get a big button that summons the next raider. No charge, for your own raid; stop any time."] = "Du bekommst einen großen Knopf, der den nächsten Schlachtzügler beschwört. Ohne Gebühr, für deinen eigenen Schlachtzug; jederzeit stoppbar."
 L["Join %s's summoning crew?"] = "Der Beschwörungs-Crew von %s beitreten?"

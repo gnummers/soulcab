@@ -72,7 +72,7 @@ not the folder.
 | `Soulcab/Core/` | 16 | 9193 |
 | `Soulcab/Locales/` | 9 | 49010 |
 | `Soulcab/Net/` | 42 | 34329 |
-| `Soulcab/Theme/` | 7 | 13236 |
+| `Soulcab/Theme/` | 7 | 13238 |
 | `Soulcab/Theme/Skins/` | 10 | 1145 |
 | `Soulcab/FX/` | 4 | 7437 |
 | `Soulcab/FX/Living/` | 2 | 5600 |
@@ -87,7 +87,7 @@ not the folder.
 | `Soulcab/Stow/` | 6 | 1005 |
 | `Soulcab/UI/Stow/` | 3 | 1827 |
 | `Soulcab/Features/BagMarks/` | 2 | 78 |
-| total | 218 | 233551 |
+| total | 218 | 233553 |
 
 ### Features
 
@@ -756,7 +756,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/theme/forms_test.lua`; standalone: no
 
 #### 83. Theme.Flow
-`Soulcab/Theme/Flow.lua`, 803 lines. rows that flow (text fit, group 4): the parts of a row are placed from each other's edges, never at a typed offset; a row too narrow for its parts goes on to a second line and tells its parent its new height, or shares its width by what each part needs. Widths are the words' own (T.FitWidth: the game's measure with the kit's margin), so a longer language, or the client's own font (Russian, Korean, Chinese), moves the parts instead of cutting the words. Three plans that only compute (T.FlowPlan, T.FlowShare, T.FlowSpread) and a frame that lays its parts out (T.Flow). (3.0.0) The one measuring rule, part:Fit(width) -> height, for words and any other part (T.FitPart), and the rows and grids of T.Column (Theme.Stack), which follow it.
+`Soulcab/Theme/Flow.lua`, 805 lines. rows that flow (text fit, group 4): the parts of a row are placed from each other's edges, never at a typed offset; a row too narrow for its parts goes on to a second line and tells its parent its new height, or shares its width by what each part needs. Widths are the words' own (T.FitWidth: the game's measure with the kit's margin), so a longer language, or the client's own font (Russian, Korean, Chinese), moves the parts instead of cutting the words. Three plans that only compute (T.FlowPlan, T.FlowShare, T.FlowSpread) and a frame that lays its parts out (T.Flow). (3.0.0) The one measuring rule, part:Fit(width) -> height, for words and any other part (T.FitPart), and the rows and grids of T.Column (Theme.Stack), which follow it.
 
 - API: T.FLOW, T.FlowNeed, T.FlowPlan, T.FlowShare, T.FlowSpread, T.FitPart, T.Flow, Flow:Add, Flow:Clear, Flow:Layout
 - Uses: Theme.Tokens, Theme.Forms; Later: (none)

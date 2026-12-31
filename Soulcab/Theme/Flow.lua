@@ -245,14 +245,15 @@ local function memo(fs)
 	return m
 end
 
--- the longest word and its width (Inter's by the width table; the game's own answer in any other font)
-local function longestWord(fs, text)
+-- the longest word and its width (Inter's by the width table; the game's own answer in any other font); latin: only words with no Chinese
+-- in them, as the others break anywhere (an address in a Chinese line is one word all the same)
+local function longestWord(fs, text, latin)
 	local word, far = "", 0
 	if text:find("|", 1, true) then -- (a picture is no word, and its path may hold spaces)
 		text = text:gsub("|T.-|t", "WW"):gsub("|A.-|a", "WW"):gsub("|n", "\n")
 	end
 	for w in text:gmatch("%S+") do
-		local n = T.MeasureText(w, fs.wuberBase or "body", fs.wuberWeight)
+		local n = latin and w:find(CJK) and 0 or T.MeasureText(w, fs.wuberBase or "body", fs.wuberWeight)
 		if n > far then word, far = w, n end
 	end
 	if T.poppins == false or fs.wuberFace or not fs.wuberBase then far = T.GameWidth(fs, word) end
@@ -262,8 +263,9 @@ end
 -- a word wider than the room: the game would end it in "...", however many lines there are. The game is only believed for
 -- a word that is at least close: right after a change its answer can still be the old one.
 local function wordTooWide(fs, text, width)
-	if text:find(CJK) then return false end
-	local _, far = longestWord(fs, text)
+	local latin = text:find(CJK) ~= nil
+	local word, far = longestWord(fs, text, latin)
+	if latin then return word ~= "" and far > width end
 	return far > width or (far * 1.1 > width and Try(fs, "IsTruncated") == true)
 end
 

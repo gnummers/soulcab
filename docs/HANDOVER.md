@@ -71,9 +71,9 @@ The CurseForge project exists (id 1923603), is hidden, holds the 10 screenshots,
 
 ## 5. What to do next, in order
 
-### Step 1. The full test run on `claude/soulcab`
+### Step 1. Done: the full test run on `claude/soulcab`
 
-The full run (3,086 test files, on commit `615a59ed`) is past 2,990. 18 files failed, 17 because they still expected the 1g floor and one because of a comment. All 18 are fixed in later commits and pass when rerun there. Only the slowest files are left, and then `lua5.1 tools/layout-check.lua --languages-only`.
+Done. All 3,086 test files ran on commit `615a59ed`: 3,066 passed and 20 failed, 19 because they still expected the 1g floor and one because of a comment. All 20 are fixed and pass on `43c72e0b`. The screens were checked too: 3,944 pictures in English and 6,459 in the other nine languages. That led to three small fixes after the full run: a shorter German title, a long web address that didn't fit in a Chinese line (`Soulcab/Theme/Flow.lua`), and that comment. The tests of those files pass; the whole suite was not run again.
 
 ### Step 2. Bring the branches together
 
@@ -135,4 +135,5 @@ An entry says: date and time with time zone, who, branch and last commit, what i
 
 ### Log
 
+- **31 December 2026, evening (New York), Claude.** `claude/soulcab`: the full test run and the screen check are done, `claude/soulcab-release` is merged and the release texts are corrected. Next: the CurseForge thread rebuilds the package. Half done: `claude/local-ci` has two commits that aren't merged here yet. Waiting for Moose: the play-test, and the yes to merge.
 - **31 December 2026, Claude.** `claude/soulcab` at `61af3b1e`. Everything is pushed. State as in sections 4 and 5.
