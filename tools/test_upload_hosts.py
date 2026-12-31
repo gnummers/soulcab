@@ -8,6 +8,7 @@ import tempfile
 import unittest
 import zipfile
 from contextlib import redirect_stdout
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("upload_hosts", os.path.join(HERE, "upload-hosts.py"))
@@ -168,6 +169,17 @@ class UploadHosts(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("CurseForge: FAILED, HTTP 403", out)
         self.assertIn("Wago Addons: uploaded", out)
+
+    def test_no_answer_is_told_apart_from_a_refusal(self):
+        for lost, code in ((TimeoutError("timed out"), 3), (None, 0)):
+            real = UH.request
+
+            def request(method, *a, **k):
+                if method == "POST" and lost:
+                    raise lost
+                return real(method, *a, **k)
+            with mock.patch.object(UH, "request", request):
+                self.assertEqual(self.run_main("--hosts", "curseforge", env={"CF_API_KEY": "k"})[0], code)
 
     def test_unknown_version_falls_back_to_newest_of_same_game(self):
         self.sites.data["cf"] = [{"id": 1, "gameVersionTypeID": 88568, "name": "1.60.0"},

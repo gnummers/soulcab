@@ -205,14 +205,16 @@ if [ "$ship" = 0 ]; then
     gpid=$!
     say "local wide gate started (pid $gpid, log $out/gate.txt)"
   fi
-  ( bash -c "${RELEASE_CI:-\"$PY\" tools/local-ci.py check --event pull_request --remote \"$remote\" --base main --status --stop-file \"$out/local-ci.stop\"}" > "$out/local-ci.txt" 2>&1
+  ( bash -c "${RELEASE_CI:-\"$PY\" tools/local-ci.py check --event pull_request --remote \"$remote\" --base main --status --trust --stop-file \"$out/local-ci.stop\"}" > "$out/local-ci.txt" 2>&1
     lcode=$?
+    # 2: it could not run or could not put its result on GitHub, which says nothing about the code (the CI-outage rule)
+    if [ "$lcode" = 2 ]; then echo "tools/local-ci.py gave no result: $(tail -n 1 "$out/local-ci.txt" | tr -d '\r')" > "$out/hosted.txt"; echo 3 > "$out/hosted.code"; exit 0; fi
     if [ "$lcode" != 0 ]; then echo "tools/local-ci.py: exit $lcode (log: $out/local-ci.txt)" > "$out/hosted.txt"; echo 1 > "$out/hosted.code"; exit 0; fi
     waited=0
     while :; do
       c=$("$GH" pr checks "$n" --json name -q length 2>/dev/null | tr -d '\r')
       [[ "$c" =~ ^[0-9]+$ ]] && [ "$c" -gt 0 ] && break
-      [ "$waited" -ge "$START_WAIT" ] && { echo "no hosted checks $waited s after the push" > "$out/hosted.txt"; echo 3 > "$out/hosted.code"; exit 0; }
+      [ "$waited" -ge "$START_WAIT" ] && { echo "the hosted checks of #$n had not started $START_WAIT s after the push" > "$out/hosted.txt"; echo 3 > "$out/hosted.code"; exit 0; }
       sleep "$POLL"; waited=$((waited + POLL))
     done
     # the watch ends when no listed check is pending; it only counts once all-checks (the job that needs every other) says pass
@@ -244,7 +246,7 @@ if [ "$ship" = 0 ]; then
     if [ "$hdone" = 0 ] && [ -f "$out/hosted.code" ]; then
       hdone=1; hcode=$(cat "$out/hosted.code")
       if [ "$hcode" = 3 ] && [ "$localwide" = 0 ]; then
-        die "the hosted checks of #$n had not started $START_WAIT s after the push: run this again once GitHub is back, or with --local-wide (the CI-outage rule in docs/RELEASING.md)"
+        die "$(cat "$out/hosted.txt"): run this again once GitHub is back, or with --local-wide (the CI-outage rule in docs/RELEASING.md)"
       fi
       if [ "$hcode" = 4 ]; then
         [ -n "$gpid" ] && kill "$gpid" 2>/dev/null
@@ -253,7 +255,7 @@ if [ "$ship" = 0 ]; then
       if [ "$hcode" = 3 ]; then
         wait "$gpid"; gcode=$(cat "$out/gate.code" 2>/dev/null)
         gsum=$(grep -E '^pr-checks: mode=' "$out/gate.txt" | tail -n 1 | tr -d '\r')
-        die "the hosted checks of #$n had not started $START_WAIT s after the push (local wide gate on $sha: ${gsum:-exit $gcode}); the CI-outage rule in docs/RELEASING.md decides"
+        die "$(cat "$out/hosted.txt") (local wide gate on $sha: ${gsum:-exit $gcode}); the CI-outage rule in docs/RELEASING.md decides"
       fi
       if [ "$hcode" != 0 ]; then
         failed=$("$GH" pr checks "$n" --json name,bucket -q '.[] | select(.bucket == "fail" or .bucket == "cancel") | .name' 2>/dev/null | tr -d '\r' | paste -sd, -)

@@ -11,10 +11,11 @@
   python tools/local-ci.py discord-fix <tag> [--yes]  edit a Discord release post that went out wrong, in place
 
 "release", "discord-fix" send nothing without --yes: they show what they would do. They and --publish run main's own scripts, never
-those of your checkout. A part that "release" already sent is not sent again (--again sends it anyway).
+those of your checkout. A part that "release" already sent, or that got no answer, is not sent again (--again sends it anyway).
 
 SOMEBODY ELSE'S CODE: "check" runs the scripts and tests of the commit it checks AS YOU. They could read every file you can read, your
-tokens and your gh login too. A pull request from another repository is refused until you have read it and say --trust.
+tokens and your gh login too. A pull request from another repository, and a branch with commits of anybody but you or Claude, is
+refused until you have read it and say --trust. (The names of the authors are what the commits say: a reminder, not a proof.)
 
 check:
   --commit REV      the commit to check (default HEAD). Only committed work is checked, in a clean worktree of its own, so you can go
@@ -28,7 +29,7 @@ check:
   --status          also put the result on the commit on GitHub, as the status "all-checks" (needs gh; tools/release.sh uses it).
                     It needs the commit's open pull request, or a commit that is on the base already
   --remote NAME     the remote to compare with and report to (default origin)
-  --trust           check a pull request from another repository: you have read its changes
+  --trust           check what somebody else wrote: you have read its changes
   --stop-file FILE  stop, and end all it started, as soon as this file is there (tools/release.sh)
   --no-fetch        do not ask origin for the newest base first
   --keep            leave the worktree in place afterwards
@@ -39,6 +40,7 @@ Logs: tests/out/local-ci/<commit>/<job>.txt. Tokens for site, release and discor
 import argparse
 import contextlib
 import datetime
+import http.client
 import io
 import json
 import os
@@ -223,7 +225,8 @@ def quick_job(plan, lua):
     steps += [
         Step("Syntax, globals and bytecode check", [lua, "tools/check.lua"]),
         Step("Gate-line checker's own tests", py("tools/test_pr_gate_check.py")),
-        Step("Local CI's own tests", py("tools/test_local_ci.py")),
+        # (a long branch from before this script has not got them)
+        *([Step("Local CI's own tests", py("tools/test_local_ci.py"))] if os.path.isfile(os.path.join(plan.tree, "tools", "test_local_ci.py")) else []),
         Step("CI scope's own tests", py("tools/test_ci_scope.py")),
         Step("Safety list check's own tests", py("tools/test_safety_list_check.py")),
         Step("Merge drivers' own tests", py("tests/tools/merge_drivers_test.py")),
@@ -531,30 +534,54 @@ def results_dir():
     return os.path.join(git("rev-parse", "--path-format=absolute", "--git-common-dir"), "local-ci")
 
 
-def remember(sha, base_sha, event, seconds):
+def remember(sha, base_sha, event, seconds, diet=False):
     os.makedirs(results_dir(), exist_ok=True)
     with open(os.path.join(results_dir(), "%s.json" % sha), "w", encoding="utf-8") as fh:
-        json.dump({"commit": sha, "base": base_sha, "event": event, "seconds": int(seconds),
+        json.dump({"commit": sha, "base": base_sha, "event": event, "diet": diet, "seconds": int(seconds),
                    "time": datetime.datetime.now().isoformat(timespec="seconds")}, fh)
+
+
+def remembered(sha):
+    """What remember() wrote about this commit, or {}."""
+    try:
+        with open(os.path.join(results_dir(), "%s.json" % sha), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
 
 
 def passed_whole(sha):
     """Did the whole of the checks (event push) pass on exactly this commit?"""
-    try:
-        with open(os.path.join(results_dir(), "%s.json" % sha), encoding="utf-8") as fh:
-            return json.load(fh).get("event") == "push"
-    except (OSError, ValueError):
-        return False
+    return remembered(sha).get("event") == "push"
 
 
-def set_status(sha, state, text):
-    gh("api", "-X", "POST", "repos/%s/statuses/%s" % (repo_name(), sha), "-f", "state=" + state, "-f", "context=" + STATUS,
-       "-f", "description=" + text[:140])
+def set_status(sha, state, text, tries=5):
+    for i in range(tries):
+        if gh("api", "-X", "POST", "repos/%s/statuses/%s" % (repo_name(), sha), "-f", "state=" + state, "-f", "context=" + STATUS,
+              "-f", "description=" + text[:140], check=False) is not None:
+            return
+        if i < tries - 1:
+            time.sleep(5 * (i + 1))
+    raise Stop("GitHub did not take the status %s of %s" % (STATUS, sha[:9]))
+
+
+def strangers(base_sha, sha):
+    """The authors, other than you and Claude, of what this commit adds to the base."""
+    mine = (git("config", "user.email", check=False) or "").lower()
+    login = (gh("api", "user", "-q", ".login", check=False) or "").strip().lower()
+    found = {}
+    for line in (git("log", "--format=%ae%x09%an", "%s..%s" % (base_sha, sha)) or "").splitlines():
+        mail, _, name = line.partition("\t")
+        mail = mail.lower()
+        if not (mail == mine or mail.endswith("@anthropic.com") or
+                (login and re.match(r"^(\d+\+)?%s@users\.noreply\.github\.com$" % re.escape(login), mail))):
+            found[name] = True
+    return list(found)
 
 
 def pull_request_facts(branch, sha, base=None):
-    """The open pull request of this commit, else the branch's: title, text, labels, author, base, head, and whether it comes from
-    another repository. None: no gh, no GitHub remote, or none open."""
+    """The open pull request of this commit, else the branch's: title, text, labels, author, base, head, whether it comes from
+    another repository, and "other": only somebody else's pull request, for another base or a newer commit, holds this commit. None: no gh, no GitHub remote, or none open."""
     try:
         repo = repo_name()
     except Stop:
@@ -562,17 +589,25 @@ def pull_request_facts(branch, sha, base=None):
     asked = [["repos/%s/commits/%s/pulls" % (repo, sha)]]
     if branch:
         asked.append(["-X", "GET", "repos/%s/pulls" % repo, "-f", "state=open", "-f", "head=%s:%s" % (repo.split("/")[0], branch)])
+    theirs_too = None  # one from another repository that holds this commit, whatever its base and newest commit are
+    best = None
     for i, args in enumerate(asked):
         said = gh("api", *args, check=False)
         for pr in json.loads(said) if said else []:
-            # (the first list also names pull requests that only contain the commit, and closed ones)
-            if pr["state"] != "open" or (i == 0 and pr["head"]["sha"] != sha) or (base and pr["base"]["ref"] != base):
+            if pr["state"] != "open":
                 continue
             theirs = (pr["head"].get("repo") or {}).get("full_name") or "a deleted repository"
-            return {"title": pr["title"], "body": pr.get("body") or "", "labels": [l["name"] for l in pr["labels"]],
+            fact = {"title": pr["title"], "body": pr.get("body") or "", "labels": [l["name"] for l in pr["labels"]],
                     "actor": pr["user"]["login"], "base": pr["base"]["ref"], "head": pr["head"]["ref"], "number": pr["number"],
-                    "repo": theirs, "fork": theirs.lower() != repo.lower()}
-    return None
+                    "repo": theirs, "fork": theirs.lower() != repo.lower(), "other": False}
+            if fact["fork"]:
+                theirs_too = theirs_too or fact
+            # (the first list also names pull requests that only contain the commit)
+            if best is None and not (i == 0 and pr["head"]["sha"] != sha) and not (base and pr["base"]["ref"] != base):
+                best = fact
+    if theirs_too and best is not theirs_too:
+        return dict(best, fork=True, repo=theirs_too["repo"], number=theirs_too["number"]) if best else dict(theirs_too, other=True)
+    return best
 
 
 def need_tools():
@@ -637,10 +672,10 @@ def check(rev="HEAD", base=None, event=None, only=None, slots=None, listing=Fals
     if base:
         base = re.sub(r"^(refs/remotes/)?%s/" % re.escape(REMOTE), "", base)
     facts = pull_request_facts(branch, sha, base)
+    fork = facts if facts and facts["fork"] else None
+    if facts and facts["other"]:
+        facts = None
     if facts:
-        if facts["fork"] and not trust:
-            raise Stop("pull request #%d comes from another repository (%s). Its code would run as you and could read your files, tokens "
-                       "and gh login. Read its changes first, then add --trust" % (facts["number"], facts["repo"]))
         # (never let the pull request's name for it hide that this is a release)
         branch = branch if branch.startswith("release/") else facts["head"]
     base = base or (facts["base"] if facts else base_of(branch, sha))
@@ -649,6 +684,13 @@ def check(rev="HEAD", base=None, event=None, only=None, slots=None, listing=Fals
     released_versions()
     base_sha = git("rev-parse", "--verify", "%s/%s^{commit}" % (REMOTE, base))
     on_base = git("merge-base", "--is-ancestor", sha, base_sha, check=False) is not None
+    if fork and not trust and not on_base:
+        raise Stop("pull request #%d comes from another repository (%s). Its code would run as you and could read your files, tokens "
+                   "and gh login. Read its changes first, then add --trust" % (fork["number"], fork["repo"]))
+    others = [] if trust else strangers(base_sha, sha)
+    if others:
+        raise Stop("%s holds commits of %s. This code would run as you and could read your files, tokens and gh login. Read the changes "
+                   "first, then add --trust" % (sha[:9], ", ".join(others[:5]) + (" and others" if len(others) > 5 else "")))
     event = event or ("push" if on_base else "pull_request")
     if status and not listing:
         # green must mean that every check of a pull request ran
@@ -668,6 +710,7 @@ def check(rev="HEAD", base=None, event=None, only=None, slots=None, listing=Fals
     os.makedirs(logs, exist_ok=True)
     began = time.time()
     good = False
+    reported = True
     if status and not listing:
         set_status(sha, "pending", "running on the maintainer's PC (tools/local-ci.py)")
     try:
@@ -685,6 +728,10 @@ def check(rev="HEAD", base=None, event=None, only=None, slots=None, listing=Fals
                 third = (language_jobs(plan, lua, slots) if languages else []) + (layout_jobs(plan, lua) if layout else []) + suite_jobs(plan, bash)
             if record:
                 third += record_jobs(bash)
+            old = remembered(sha) if status and event == "pull_request" and not only and not listing else {}
+            if (old.get("event"), old.get("base"), old.get("diet")) == (event, base_sha, plan.diet):
+                say("all of it passed here on %s; only the quick checks run again" % old["time"])
+                second = third = []
             chosen = choose(first + second + third, only)
             if listing:
                 for j in chosen:
@@ -711,13 +758,20 @@ def check(rev="HEAD", base=None, event=None, only=None, slots=None, listing=Fals
             for j in red:
                 say("not passed: %s%s" % (j.name, " (%s)" % j.log if j.log else " (did not run)"))
             if good and not only:
-                remember(sha, base_sha, event, time.time() - began)
+                remember(sha, base_sha, event, time.time() - began, plan.diet)
     finally:
         text = "%s in %s" % ("passed" if good else "failed", clock(time.time() - began))
         if status and not listing:
             # part of the checks is never called all of them
-            set_status(sha, "success" if good and not only else "failure", text + (" (only %s)" % only if only else ""))
+            try:
+                set_status(sha, "success" if good and not only else "failure", text + (" (only %s)" % only if only else ""))
+            except Stop as e:  # hours of checks are not lost over one call
+                say("local-ci: %s" % e)
+                reported = False
     say("local-ci: %s%s, %s" % ("PASS" if good else "FAIL", " (only %s)" % only if only else "", clock(time.time() - began)))
+    if not reported:
+        say("local-ci: the result is not on GitHub. %s" % ("Run the same command again: only the quick checks are repeated." if good and not only else ""))
+        return 2
     return 0 if good else 1
 
 
@@ -774,9 +828,15 @@ def nightly(slots=None, status=False):
         tip = git("rev-parse", "%s/%s" % (REMOTE, b))
         if passed_whole(tip):
             say("%s: %s already passed everything" % (b, tip[:9]))
+            if status:
+                set_status(tip, "success", "passed on %s" % remembered(tip).get("time"))
             continue
         say("%s:" % b)
-        code = check(tip, base=b, event="push", slots=slots, status=status, branch=b, record=b != "main") or code
+        try:
+            code = check(tip, base=b, event="push", slots=slots, status=status, branch=b, record=b != "main") or code
+        except Stop as e:  # the other branches still get their run
+            say("local-ci: %s: %s" % (b, e))
+            code = 2
     return code
 
 
@@ -878,6 +938,9 @@ def project_ids(toc, env):
     return ids
 
 
+LOST = 3  # an exit code: sent, but no answer came, so it may or may not have arrived (tools/upload-hosts.py uses it too)
+
+
 def post_to_discord(message, webhook, tries=3):
     url = webhook + ("&" if "?" in webhook else "?") + "wait=true"
     for i in range(tries):
@@ -892,9 +955,9 @@ def post_to_discord(message, webhook, tries=3):
             if e.code not in (429, 502, 503) or i == tries - 1:
                 say("Discord refused the post: HTTP %d" % e.code)
                 return 1
-        except (urllib.error.URLError, OSError):
-            say("Discord did not answer; look in the channel before you try again")
-            return 1
+        except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException):
+            say("Discord gave no answer that can be read; look in the channel whether the post is there")
+            return LOST
         time.sleep(5 * (i + 1))
     return 1
 
@@ -918,21 +981,26 @@ class Sent:
 
     def __init__(self, tag, again):
         self.path = os.path.join(results_dir(), "release-%s.json" % tag)
-        self.parts = []
-        if not again and os.path.isfile(self.path):
+        self.parts, self.again = [], again
+        if os.path.isfile(self.path):
             with open(self.path, encoding="utf-8") as fh:
                 self.parts = json.load(fh)
 
-    def add(self, part):
-        self.parts.append(part)
+    def add(self, part, lost=False):
+        self.parts = [p for p in self.parts if p not in (part, part + "?")] + [part + "?" if lost else part]
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
         with open(self.path, "w", encoding="utf-8") as fh:
             json.dump(self.parts, fh)
 
     def has(self, part):
+        if self.again:
+            return False
         if part in self.parts:
             say("%s: already sent from this clone, left out (--again sends it once more)" % part)
-        return part in self.parts
+        if part + "?" in self.parts:
+            say("%s: left out. It was sent before but no answer came: look there, and only when it is missing send it with --again "
+                "and --only or --hosts" % part)
+        return part in self.parts or part + "?" in self.parts
 
 
 HOST_TOKEN = {"curseforge": "CF_API_KEY", "wago": "WAGO_API_TOKEN", "wowi": "WOWI_API_TOKEN"}
@@ -954,13 +1022,16 @@ def send_hosts(tag, rel, folder, env, yes, hosts, sent, tree):
             say("%s: REFUSED, project %s belongs to the original author. Set this addon's own project id." % (h, ids[h]))
             code = 1
             continue
+        if h == "wowi" and rel["isPrerelease"]:
+            say("wowi: skipped (a pre-release: WoWInterface has no beta channel)")
+            continue
         if yes and sent.has(h):
             continue
         # one site at a time, so that each one's result is known
         failed = run(PY, "tools/upload-hosts.py", "--zip", zip_path, "--version", ver, "--changelog", changelog, "--hosts", h,
                      *(["--beta"] if rel["isPrerelease"] else []), *([] if yes else ["--dry-run"]), env=env, cwd=tree)
-        if yes and not failed and env.get(HOST_TOKEN[h]) and ids.get(h):
-            sent.add(h)
+        if yes and failed in (0, LOST) and env.get(HOST_TOKEN[h]) and ids.get(h):
+            sent.add(h, lost=failed == LOST)
         code = failed or code
     if env.get("RELEASE_JSON") == "on":
         # WowUp reads release.json to match the zip to the game (attaching it twice does no harm: it replaces the old one)
@@ -987,8 +1058,8 @@ def send_discord(rel_path, folder, env, yes, sent, tree):
         say(json.loads(data.decode("utf-8")).get("content", ""))
         return 0
     failed = post_to_discord(data, env["DISCORD_RELEASES_WEBHOOK"])
-    if not failed:
-        sent.add("discord")
+    if failed in (0, LOST):
+        sent.add("discord", lost=failed == LOST)
     return failed
 
 
@@ -1024,7 +1095,7 @@ def release(tag, only, hosts, yes, again=False):
                 failed = 1
             if failed:
                 red.append(part)
-    say("\nlocal-ci: release %s: %s" % (tag, "FAIL: %s (run it again: what was sent is not sent twice)" % ", ".join(red) if red
+    say("\nlocal-ci: release %s: %s" % (tag, "FAIL: %s. When the reason above is gone, run it again: it leaves out what arrived and what got no answer" % ", ".join(red) if red
                                         else "done" if yes else "dry run done"))
     return 1 if red else 0
 

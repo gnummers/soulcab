@@ -282,15 +282,58 @@ class Tree(unittest.TestCase):
     def checked(self, facts, *args, **kw):
         """check() up to where the worktree would be made."""
         self.origin()
+        self.g("config", "user.email", self.mail)
         with mock.patch.object(C, "need_tools", lambda: ("lua", "bash")), mock.patch.object(C, "pull_request_facts", lambda *a: facts), \
                 mock.patch.object(C, "released_versions", lambda: None), mock.patch.object(C, "long_branches", list), \
-                mock.patch.object(C, "set_status") as said, \
+                mock.patch.object(C, "set_status") as said, mock.patch.object(C, "gh", lambda *a, **k: None), \
                 mock.patch.object(C, "tested_tree", side_effect=C.Stop("reached the tree")):
             with self.assertRaises(C.Stop) as stop:
                 quiet(C.check, *args, **kw)
         return str(stop.exception), said.call_count
 
-    FACTS = {"title": "", "body": "", "labels": [], "actor": "a", "base": "main", "head": "work", "number": 5, "repo": "o/r", "fork": False}
+    mail = "t"
+
+    def test_a_branch_with_somebody_elses_commits_needs_trust_too(self):
+        self.mail = "me"
+        self.assertIn("commits of t", self.checked(self.FACTS, self.work)[0])
+
+    def test_your_own_and_claudes_commits_need_none(self):
+        login = lambda *a, **k: "Me\n"
+        for mail, own in (("7+me" + chr(64) + "users.noreply.github.com", True), ("noreply" + chr(64) + "anthropic.com", True),
+                          ("7+you" + chr(64) + "users.noreply.github.com", False)):
+            self.g("commit", "-q", "--allow-empty", "--author", "A <%s>" % mail, "-m", "x")
+            with mock.patch.object(C, "gh", login):
+                self.assertEqual(C.strangers("HEAD~1", "HEAD"), [] if own else ["A"])
+
+    def test_a_pass_is_not_lost_when_github_does_not_take_it(self):
+        self.origin()
+        self.g("config", "user.email", "t")
+        ran = []
+
+        def run_all(jobs, *a):
+            ran.append([j.name for j in jobs])
+            for j in jobs:
+                j.code = 0
+            return True
+        job = lambda name: C.Job(name, [C.Step(name, ["x"])])
+        with mock.patch.object(C, "need_tools", lambda: ("lua", "bash")), mock.patch.object(C, "pull_request_facts", lambda *a: dict(self.FACTS)), \
+                mock.patch.object(C, "released_versions", lambda: None), mock.patch.object(C, "gh", lambda *a, **k: None), \
+                mock.patch.object(C, "scope", lambda *a: (True, False, False, "")), mock.patch.object(C, "quick_job", lambda *a: job("quick")), \
+                mock.patch.object(C, "changed_job", lambda *a: job("changed")), mock.patch.object(C, "suite_jobs", lambda *a: [job("suite-1")]), \
+                mock.patch.object(C, "site_job", lambda *a: None), mock.patch.object(C, "run_all", run_all), \
+                mock.patch.object(C, "set_status", side_effect=[None, C.Stop("down"), None, None]):
+            self.assertEqual(quiet(C.check, self.work, status=True)[0], 2)
+            self.assertEqual(ran, [["quick"], ["changed"], ["suite-1"]])
+            del ran[:]
+            self.assertEqual(quiet(C.check, self.work, status=True)[0], 0)
+            self.assertEqual(ran, [["quick"]])
+
+    def test_a_long_branch_from_before_this_script(self):
+        names = lambda tree: [s.name for s in C.quick_job(C.Plan("push", tree), "lua").steps]
+        self.assertNotIn("Local CI's own tests", names(self.d))
+        self.assertIn("Local CI's own tests", names(os.path.dirname(HERE)))
+
+    FACTS = {"title": "", "body": "", "labels": [], "actor": "a", "base": "main", "head": "work", "number": 5, "repo": "o/r", "fork": False, "other": False}
 
     def test_somebody_elses_pull_request_needs_trust(self):
         theirs = dict(self.FACTS, repo="stranger/r", fork=True)
@@ -311,20 +354,33 @@ class Tree(unittest.TestCase):
 
 
 class Facts(unittest.TestCase):
-    def pr(self, sha="abc", state="open", repo="me/wuber"):
-        return {"title": "t", "body": None, "labels": [], "user": {"login": "u"}, "number": 5, "state": state, "base": {"ref": "main"},
+    def pr(self, sha="abc", state="open", repo="me/wuber", base="main"):
+        return {"title": "t", "body": None, "labels": [], "user": {"login": "u"}, "number": 5, "state": state, "base": {"ref": base},
                 "head": {"ref": "release/3.0.0", "sha": sha, "repo": repo and {"full_name": repo}}}
 
-    def facts(self, by_commit, by_branch=()):
+    def facts(self, by_commit, by_branch=(), base=None):
         def gh(*a, **k):
             return json.dumps(list(by_commit if a[1].endswith("/pulls") and "/commits/" in a[1] else by_branch))
         with mock.patch.object(C, "gh", gh), mock.patch.object(C, "repo_name", lambda: "me/wuber"):
-            return C.pull_request_facts("x", "abc")
+            return C.pull_request_facts("x", "abc", base)
 
     def test_found_by_its_commit_also_from_a_fork(self):
         self.assertEqual((self.facts([self.pr()])["head"], self.facts([self.pr()])["fork"]), ("release/3.0.0", False))
         self.assertTrue(self.facts([self.pr(repo="stranger/wuber")])["fork"])
         self.assertTrue(self.facts([self.pr(repo=None)])["fork"], "its repository was deleted")
+
+    def test_somebody_elses_is_seen_whatever_its_base_and_newest_commit(self):
+        for theirs in (self.pr(repo="stranger/wuber", base="long"), self.pr(repo="stranger/wuber", sha="def")):
+            got = self.facts([theirs], base="main") if theirs["base"]["ref"] == "long" else self.facts([theirs])
+            self.assertEqual((got["fork"], got["other"]), (True, True))
+        got = self.facts([self.pr(repo="stranger/wuber", base="long"), self.pr()], base="main")
+        self.assertEqual((got["fork"], got["other"], got["base"]), (True, False, "main"))
+
+    def test_the_status_is_tried_again(self):
+        with mock.patch.object(C, "gh", side_effect=[None, None, "{}"]) as gh, mock.patch.object(C, "repo_name", lambda: "o/r"), \
+                mock.patch.object(C.time, "sleep"):
+            C.set_status("abc", "success", "x")
+        self.assertEqual(gh.call_count, 3)
 
     def test_not_a_closed_one_or_one_that_only_contains_it(self):
         self.assertIsNone(self.facts([self.pr(state="closed"), self.pr(sha="def")]))
@@ -339,7 +395,7 @@ class Release(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.kept = tmp.name
 
-    def release(self, yes, toc, env=None, parts="hosts,discord,info", fail=None, again=False):
+    def release(self, yes, toc, env=None, parts="hosts,discord,info", fail=None, again=False, answer=0):
         """What would have been started, and what was said."""
         ran, posted = [], []
 
@@ -351,7 +407,7 @@ class Release(unittest.TestCase):
                     json.dump({"content": "out now"}, fh)
             if "--release-json" in argv:
                 open(argv[-1], "w").close()
-            return 0
+            return answer if "--hosts" in argv else 0
 
         def gh(*a, **k):
             if fail and a[:2] == ("release", "upload"):
@@ -364,7 +420,7 @@ class Release(unittest.TestCase):
                 mock.patch.object(C, "gh", gh), mock.patch.object(C, "repo_name", lambda *a: "o/r"), \
                 mock.patch.object(C, "addon_name", lambda tag: "New"), mock.patch.object(C, "results_dir", lambda: self.kept), \
                 mock.patch.object(C, "main_tree", lambda: nullcontext(("main-tree", "abc"))), \
-                mock.patch.object(C, "post_to_discord", lambda data, hook: posted.append(hook) or 0):
+                mock.patch.object(C, "post_to_discord", lambda data, hook: posted.append(hook) or answer):
             code, said = quiet(C.release, "v1.2.3", parts, "curseforge,wago,wowi", yes, again)
         return code, ran, posted, said
 
@@ -404,6 +460,25 @@ class Release(unittest.TestCase):
         code, ran, posted, _ = self.release(True, toc, env, again=True)
         self.assertEqual((code, len(uploads(ran)), posted), (0, 1, ["hook"]))
 
+    def test_what_got_no_answer_is_only_sent_again_on_request(self):
+        toc = "## X-Curse-Project-ID: 7\n"
+        env = dict(self.TOKENS, CF_API_KEY="k")
+        code, ran, posted, _ = self.release(True, toc, env, answer=C.LOST)
+        self.assertEqual((code, posted), (1, ["hook"]))
+        code, ran, posted, said = self.release(True, toc, env)
+        self.assertEqual((code, [a for a in ran if "curseforge" in a], posted), (0, [], []))
+        self.assertIn("no answer came", said)
+        self.assertEqual(self.release(True, toc, env, "discord", again=True)[2], ["hook"])
+        code, ran, _, said = self.release(True, toc, env)
+        self.assertEqual([a for a in ran if "curseforge" in a], [], "--again for one part forgets no other")
+        self.assertIn("discord: already sent", said)
+
+    def test_a_pre_release_is_not_called_sent_to_wowinterface(self):
+        env = {"WOWI_API_TOKEN": "k", "WOWI_ADDON_ID": "7"}
+        with mock.patch.dict(self.REL, isPrerelease=True):
+            self.assertFalse([a for a in self.release(True, "", env, "hosts")[1] if "wowi" in a])
+        self.assertTrue([a for a in self.release(True, "", env, "hosts")[1] if "wowi" in a])
+
     def test_a_site_without_its_token_is_not_called_sent(self):
         toc = "## X-Curse-Project-ID: 7\n"
         self.release(True, toc, {}, "hosts")
@@ -417,10 +492,11 @@ class Release(unittest.TestCase):
             self.release(True, "")
 
     def test_a_lost_answer_is_never_posted_twice(self):
-        for error, tries in ((C.urllib.error.URLError("reset"), 1), (C.urllib.error.HTTPError("secret", 503, "", {}, None), 3)):
+        for error, tries in ((C.urllib.error.URLError("reset"), 1), (C.http.client.IncompleteRead(b""), 1),
+                             (C.urllib.error.HTTPError("secret", 503, "", {}, None), 3)):
             with mock.patch.object(C.urllib.request, "urlopen", side_effect=error) as sent, mock.patch.object(C.time, "sleep"):
                 code, said = quiet(C.post_to_discord, b"{}", "https://example.invalid/secret")
-            self.assertEqual((code, sent.call_count), (1, tries))
+            self.assertEqual((code, sent.call_count), (C.LOST if tries == 1 else 1, tries))
             self.assertNotIn("secret", said)
 
     def test_origin_not_the_fork_parent(self):

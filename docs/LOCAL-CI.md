@@ -3,7 +3,7 @@
 There are no GitHub Actions in this repository. Everything they did is one script, `tools/local-ci.py`. It needs Python 3.8+, git (on Windows: Git for Windows, which brings Git Bash) and Lua 5.1; publishing also needs `gh`, signed in. `python tools/local-ci.py doctor` says what is missing. Where older texts say "the hosted checks" or `all-checks`, they mean this script's `check`.
 
     python tools/local-ci.py check                  before a merge: everything this branch needs
-    python tools/local-ci.py check --only quick     a first look, under a minute
+    python tools/local-ci.py check --only quick     a first look, two or three minutes
     python tools/local-ci.py check --list           what would run
     python tools/local-ci.py check --only suite-7   one job again, after a failure
     python tools/local-ci.py site                   build and check the website into _site/
@@ -25,7 +25,7 @@ From PowerShell the commands are the same. `--jobs N` sets how many processes ru
 
 ## Somebody else's code
 
-`check` runs the scripts and tests of the commit it checks **as you**. GitHub's runners were thrown away after each run; your PC is not. That code could read every file you can read, `.wuber-ci.env` and your `gh` login too. So `check` refuses a pull request from another repository until you have read its changes and add `--trust`. It can only tell when `gh` is there: before you check any branch that somebody else wrote, read it first, above all what it changes in `tools/` and `tests/`. The tokens are not handed to the checks, but that alone does not keep them safe.
+`check` runs the scripts and tests of the commit it checks **as you**. GitHub's runners were thrown away after each run; your PC is not. That code could read every file you can read, `.wuber-ci.env` and your `gh` login too. So `check` refuses a pull request from another repository until you have read its changes and add `--trust`. It does the same for a branch with commits of anybody but you or Claude. That goes by the author names in the commits, which anybody can write: it reminds you, it does not protect you. Read what the branch changes, above all in `tools/` and `tests/`. The tokens are not handed to the checks, but that alone does not keep them safe.
 
 ## How `check` works
 
@@ -49,7 +49,7 @@ A commit that already passed everything is left alone.
 
 ## Publishing
 
-`release` and `discord-fix` are dry runs until you add `--yes`. Publish the GitHub release first; `release` then uploads its zip to the addon sites, posts it to Discord, updates the Discord info posts and publishes the website. `--only hosts,discord,info,site` and `--hosts curseforge,wago,wowi` choose parts. They run the scripts of `main` as it is on GitHub, whatever you have checked out. When one part fails the others still go out; run the same command again and only what is missing is sent (this clone remembers it; `--again` sends everything once more).
+`release` and `discord-fix` are dry runs until you add `--yes`. Publish the GitHub release first; `release` then uploads its zip to the addon sites, posts it to Discord, updates the Discord info posts and publishes the website. `--only hosts,discord,info,site` and `--hosts curseforge,wago,wowi` choose parts. They run the scripts of `main` as it is on GitHub, whatever you have checked out. When one part fails the others still go out; run the same command again and only what is missing is sent (this clone remembers it). A part that was sent but got no answer is left out too: look there first, and send it with `--again` and `--only` or `--hosts` when it is not there.
 
 Tokens come from the environment or from `.wuber-ci.env` in your home folder, one `NAME=value` a line. Never put that file in the repository. A part without its token is skipped.
 
