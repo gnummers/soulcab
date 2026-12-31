@@ -467,6 +467,10 @@ READERS["Net/Discovery.lua"] = READERS["Net/Discovery.lua"] + 1
 -- A told row is left out in both: only what a driver said themselves counts. Nothing is sent, picked or booked by it.)
 READERS["Net/DriverList.lua"] = READERS["Net/DriverList.lua"] + 2
 
+-- (Soulcab 1.0.0, Net/Beacons.lua: three readers went with the 1g floor, which took cheap rows off the list. None came. UI/Rider/HeardRows.lua
+-- no longer asks whether a driver is open, as its rows show either way.)
+READERS["Net/Beacons.lua"] = READERS["Net/Beacons.lua"] - 3
+
 test("rings rider: the readers of the driver table are the ones decided on: a new reader must be judged against a told row", function()
 	local files, root = R.wuberFiles()
 	local found = {}
