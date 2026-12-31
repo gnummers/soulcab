@@ -1,6 +1,6 @@
 #!/bin/bash
 # tools/text-scope.sh <diff base>: does this change add or change words players see? (text fit gate; one list for
-# tools/pr-checks.sh and the hosted layout-languages job in .github/workflows/ci.yml, so the two cannot drift apart)
+# tools/pr-checks.sh and the languages jobs of tools/local-ci.py, so the two cannot drift apart)
 # Reads, from the repository it is run in, the files changed against <diff base> (committed and uncommitted) plus untracked files.
 # The languages pass (lua5.1 tools/layout-check.lua --languages-only) is needed when:
 #   - anything under Soulcab/Locales/, Soulcab/UI/ or Soulcab/Theme/ changed (the words, the screens, the fonts and sizes), or a feature's

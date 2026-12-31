@@ -149,7 +149,7 @@ test("gold moments: genuine founder summon plays gold; anything else violet; fx 
 	local FX, W = r.W.FX, r.W
 	local seen = spy(FX)
 	local function ride(id, genuine)
-		W.FounderSummon = function() return genuine end
+		W.GoldSummon = function() return genuine end
 		FX.OnRide({ id = id, state = "portal" })
 		FX.OnRide({ id = id, state = "arrived" })
 		w:advance(0.5)
@@ -160,19 +160,19 @@ test("gold moments: genuine founder summon plays gold; anything else violet; fx 
 	ride("v1", false)
 	eq(table.concat(seen, ","), "portal_open,arrival", "non-founder ride: violet names")
 	seen[1], seen[2] = nil, nil
-	W.FounderSummon = nil
+	W.GoldSummon = nil
 	FX.OnRide({ id = "n1", state = "portal" })
 	eq(seen[1], "portal_open", "no check available: violet")
-	W.FounderSummon = function() return "yes" end
+	W.GoldSummon = function() return "yes" end
 	FX.OnRide({ id = "t1", state = "portal" })
 	eq(seen[2], "portal_open", "only exactly true counts as genuine")
-	W.FounderSummon = function() error("boom") end
+	W.GoldSummon = function() error("boom") end
 	FX.OnRide({ id = "e1", state = "portal" })
 	eq(seen[3], "portal_open", "a failing check: violet")
 	-- fx off: nothing is drawn, gold or violet
 	W.db.fx = "off"
 	W.Fire("SETTINGS", "fx")
-	W.FounderSummon = function() return true end
+	W.GoldSummon = function() return true end
 	local before = textures(r, "_gold")
 	FX.OnRide({ id = "o1", state = "portal" })
 	w:advance(0.3)
@@ -191,7 +191,7 @@ test("gold moments: hooks on FX.Fullscreen see the moment's own name; gold costs
 		names[#names + 1] = name .. (h and "+" or "-")
 		return h
 	end
-	W.FounderSummon = function() return true end
+	W.GoldSummon = function() return true end
 	FX.OnRide({ id = "h1", state = "portal" })
 	FX.OnRide({ id = "h1", state = "arrived" })
 	w:advance(0.5)
@@ -211,7 +211,7 @@ test("gold moments: hooks on FX.Fullscreen see the moment's own name; gold costs
 		eq(g, v, n .. ": gold draws as many randoms as violet")
 	end
 	-- the founder's own cast is new in 2.3.0: it plays, but leaves math.random alone
-	W.FounderSummon = function() return true end
+	W.GoldSummon = function() return true end
 	local h
 	eq(randoms(function() h = FX.OnDriveRitual("Zed", "c", { caster = "me" }) end), 0, "own cast: no shared randoms")
 	ok(h, "own cast: the gold portal plays")
@@ -220,7 +220,7 @@ test("gold moments: hooks on FX.Fullscreen see the moment's own name; gold costs
 end)
 
 ---------------------------------------------------------------------------
--- End to end: a real ride on the harness, Net.Portal's check (W.FounderSummon), the rider's
+-- End to end: a real ride on the harness, Net.Portal's check (W.GoldSummon), the rider's
 -- Found screen ring (UI.Rider.Ride) and the driver's own cast (Drive.Queue's DRIVE_RITUAL "c")
 ---------------------------------------------------------------------------
 

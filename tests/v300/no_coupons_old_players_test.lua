@@ -2,7 +2,7 @@
 -- game (tests/lib/twin.lua), each as it was built: what an old window asks, gives or tells about them is not read, the ride has the
 -- driver's fare, the rider is told that fare as anybody is, and nobody is shown as owing or blocked because of it.
 local T = ...
-local X = dofile(T.dir .. "/lib/twin.lua")(T)
+local X = dofile(T.dir .. "/lib/twin.lua")(T, { sha = "a1b3587b44090f3b7825f683deebe15678ef25da" }) -- (Wuber 2.9.33: the last with coupons)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local test, ok, eq = T.test, T.ok, T.eq
 local ID, DAY = "rcmix001", 86400

@@ -128,7 +128,7 @@ local function drawn(c, f)
 				if g:GetObjectType() == "FontString" then if (g:GetText() or "") ~= "" then return true end
 				elseif g:GetObjectType() == "Texture" then
 					local path = H.state[g].texture
-					local name = type(path) == "string" and path:gsub("\\", "/"):lower():match("^interface/addons/wuber/(.+)$")
+					local name = type(path) == "string" and path:gsub("\\", "/"):lower():match("^interface/addons/soulcab/(.+)$")
 					if name and c.unseen and c.unseen[name] then lost[#lost + 1] = name
 					elseif path ~= nil or H.state[g].atlas or H.state[g].color then pictures = pictures + 1 end
 				end

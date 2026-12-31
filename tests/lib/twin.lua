@@ -31,10 +31,10 @@
 -- Simple mode (opts.advanced: Advanced), Open needs a crew of three, channel names are walked and slotted. Still the harness's
 -- own: the window stays folded (opts.wide: the room to unfold), and the questions before a character's first Open are not asked
 -- (tests/youdecide/ is about them).
-return function(T)
+return function(T, opts) -- opts.sha: another commit of Wuber than the last one of main
 	local X = {}
 	local H, eq, ok = T.H, T.eq, T.ok
-	local Base = dofile(T.dir .. "/lib/baseline.lua")(T)
+	local Base = dofile(T.dir .. "/lib/baseline.lua")(T, opts)
 	X.Base = Base
 	X.allowed = dofile(T.dir .. "/oldnew/allowed.lua")
 

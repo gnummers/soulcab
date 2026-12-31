@@ -81,7 +81,7 @@ end)
 
 test("openmap button: a right-click opens Soulcab, a left-click is still the drivers' switch", function()
 	local w, c = world()
-	local W, t = c.W, c.openMap.toggles["Wuber.drivers"]
+	local W, t = c.W, c.openMap.toggles["Soulcab.drivers"]
 	eq(type(t.onRightClick), "function", "a right-click of its own")
 	eq(t.rightClickTip, W.L["open Soulcab"], "and its words")
 	ok(not W.UI.IsShown(), "shut")
@@ -103,7 +103,7 @@ test("openmap card: an OpenMap without dungeon sections, or one that raises, cha
 			env.OpenMapAPI.RegisterDungeonSection = f == "raises" and function() error("changed") end or nil
 		end })
 		T.settle(w)
-		ok(c.openMap.toggles["Wuber.drivers"], f .. ": the button is still there")
+		ok(c.openMap.toggles["Soulcab.drivers"], f .. ": the button is still there")
 		ok(#c.openMap.callbacks >= 2, f .. ": and the map is still followed")
 		if f == "gone" then T.clean(w) end
 	end

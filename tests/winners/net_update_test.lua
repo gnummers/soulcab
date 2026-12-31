@@ -8,6 +8,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 test("breakit Net.Update: our own version report never helps trigger a newer-version notice", function()
     local w = T.newWorld()
     local r = T.rider(w, T.TESTCHAR, { version = "2.3.0" })
+    r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
     T.settle(w)
     eq(r.W.HeardVersion(r.W.myKey, "2.3.1"), false, "our own report is ignored")
     w:inject(T.BOB, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.1", "CHANNEL")
@@ -25,6 +26,7 @@ test("breakit Net.Update: a saved update notice without a heard time is not repo
 		saved = { Soulcab = { coach = true, updateNotes = false, newer = { ver = "2.3.1", at = T.H.EPOCH } } },
 		version = "2.3.0",
 	})
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	T.settle(w)
 	ok(r.env.SoulcabDB and r.env.SoulcabDB.newer, "saved update notice is loaded")
 	r.env.SoulcabDB.newer.at = nil
@@ -38,6 +40,7 @@ end)
 test('breakit Net.Update: a damaged saved value still lets the update check finish', function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { version = '2.3.0' })
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	T.settle(w)
 	r.W.db = 5
 	r.W.After(0.1, function()
@@ -53,6 +56,7 @@ end)
 test("breakit Net.Update: a newer-version notice does not jump ahead of its scheduled time while I am in combat", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { version = "2.3.0" })
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	T.settle(w)
 	r.W.HeardVersion("bob stone", "2.3.1")
 	r.W.HeardVersion("bea moon", "2.3.1")
@@ -73,6 +77,7 @@ end)
 test("breakit Net.Update: two players' reports made exactly 24 h apart still make a newer version trusted", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { version = "2.3.0" })
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	T.settle(w)
 	local W = r.W
 	local realNow = W.Now
@@ -89,6 +94,7 @@ end)
 test("breakit Net.Update: a lone high version is not trusted just because the oldest report was forgotten", function()
     local w = T.newWorld()
     local r = T.rider(w, T.TESTCHAR, { version = "2.3.0" })
+    r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
     T.settle(w)
     eq(r.W.HeardVersion("a", "3.9.9"), true, "the older high report is remembered")
     eq(r.W.HeardVersion("b", "2.3.1"), true, "the older low report is remembered")
@@ -113,6 +119,7 @@ test("breakit Net.Update: an expired update notice is forgotten when asking why 
 		saved = { Soulcab = { coach = true, updateNotes = false, newer = { ver = "2.3.1", at = T.H.EPOCH } } },
 		version = "2.3.0",
 	})
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	T.settle(w)
 	ok(r.env.SoulcabDB and r.env.SoulcabDB.newer, "saved update notice is loaded")
 	r.env.time = function() return T.H.EPOCH end
@@ -129,6 +136,7 @@ test("breakit Net.Update: a held update notice is still reported when the clock 
 		saved = { Soulcab = { coach = true, updateNotes = false, newer = { ver = "2.3.1", at = T.H.EPOCH } } },
 		version = "2.3.0",
 	})
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	T.settle(w)
 	ok(r.env.SoulcabDB and r.env.SoulcabDB.newer, "saved update notice is loaded")
 	r.env.SoulcabDB.newer.at = -20 * 86400
@@ -142,6 +150,7 @@ end)
 test("breakit Net.Update: a saved update notice survives when the game clock is unavailable", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { version = "2.3.0" })
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	T.settle(w)
 	r.W.db.newer = { ver = "2.3.1", at = -99999999 }
 	r.env.time = function() return 0 end
@@ -154,13 +163,16 @@ end)
 test("breakit Net.Update: a newer-version notice already waiting is not shown early by a second newer beacon", function()
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local r = T.rider(w, T.TESTCHAR, { version = "2.3.0" })
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	T.settle(w)
 	w:addBot(T.ANITA)
 	w:enterCombat(r)
 	w:inject(T.ANITA, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.1", "CHANNEL")
+	w:inject(T.BEA, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.1", "CHANNEL")
 	w:advance(5.5)
 	w:leaveCombat(r)
 	w:inject(T.ANITA, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.2", "CHANNEL")
+	w:inject(T.BEA, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.2", "CHANNEL")
 	w:advance(7)
 	eq(r.W.NewerVersion(), "2.3.2", "the newer one is trusted")
 	eq(#r:findText("Soulcab 2.3.2 is out", false, true), 0, "nothing on screen")
@@ -174,6 +186,7 @@ end)
 test("breakit Net.Update: a version the game hides as a secret never gets an update notice on screen", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { version = '2.3.0' })
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	T.settle(w)
 	local real = r.env.issecretvalue
 	r.env.issecretvalue = function(v)

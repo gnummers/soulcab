@@ -58,7 +58,7 @@ Keep the whole round short: about 20 to 45 minutes, not hours.
 - A release needs: the whole suite green (the hosted checks), check.lua with 0 failures, the map regenerated, a changelog that covers everything since the last version players got, a security read of the diff, and a test of that exact build in game.
 - On every release, check every page of `site/` so its screenshots use the most recent in-game test screenshots for that release, styled to match the current site phone style (`site/README.md`, transparent rounded outline, `tools/site-images.py --check`, zero personal names).
 - The branch, `tools/release.sh` and `--ship`: AGENTS.md, "Releases". Each step in detail: `docs/RELEASING.md`.
-- The maintainer makes the GitHub release, and publishing it triggers `addon-hosts` to upload the zip to CurseForge automatically (never hand-upload a duplicate). Contributors and tools never publish, upload or push to main.
+- The maintainer makes the GitHub release, and then runs `python tools/local-ci.py release v<x.y.z> --yes`, which uploads the zip to the addon sites (never hand-upload a duplicate). Contributors and tools never publish, upload or push to main.
 - CurseForge page HTML is a whitelist (div/section/img/iframe, limited inline styles); images go in the project's Media tab.
 - Any text players will read, Discord and the website included: AGENTS.md, "Everything public is for players only".
 

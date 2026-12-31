@@ -33,7 +33,7 @@ test("ui.bug: the report has every field, the last errors and events, and what h
 	for i = 1, 25 do W.Fire("BUG_TEST_" .. i) end
 	W.Fire("BUG_TEST_25")
 	local text = W.UI.Bug.Report()
-	for _, part in ipairs({ "Soulcab " .. W.VERSION, "\nGame: ", "UI scale ", "Soulcab closed and folded",
+	for _, part in ipairs({ "Soulcab " .. W.SOULCAB_VERSION, "\nGame: ", "UI scale ", "Soulcab closed and folded",
 		"\nRole: rider", "\nMe: ", "\nError ", "\nInner events: ", "\nLog (" }) do
 		ok(has(text, part), "the report has " .. part .. "\n" .. text)
 	end
@@ -148,17 +148,17 @@ test("ui.bug: /soulcab bug opens it, the box holds the report, it says where to 
 	w:advance(3) -- the sheet rises before the player can reach its buttons
 	local f = UI.Bug.frame
 	ok(f and H.visible(f), "the window shows")
-	ok(#r:findText("2. Paste it at " .. UI.Bug.PAGE, true, true) > 0, "it says where to paste it")
-	eq(UI.Bug.PAGE, "wuber.io/bug", "the one place")
+	ok(#r:findText("2. Paste it at \n" .. UI.Bug.PAGE, true, true) > 0, "it says where to paste it")
+	eq(UI.Bug.PAGE, "github.com/gnummers/wuber", "the one place")
 	ok(#r:findText("iscord", true, true) == 0, "and no other")
-	ok(has(f.copy:Text(), "Soulcab " .. W.VERSION), "the copy box holds the report")
+	ok(has(f.copy:Text(), "Soulcab " .. W.SOULCAB_VERSION), "the copy box holds the report")
 	ok(f.copy.edit:HasFocus(), "the copy box has the focus (Ctrl+C)")
 	local all
 	local real = f.copy.edit.HighlightText
 	f.copy.edit.HighlightText = function(self, ...) all = select("#", ...) == 0 return real(self, ...) end
 	-- the copy box is read-only: typing puts the report back, selected again
 	r:type(f.copy.edit, "rubbish", false)
-	ok(has(f.copy:Text(), "Soulcab " .. W.VERSION) and not has(f.copy:Text(), "rubbish"), "read-only")
+	ok(has(f.copy:Text(), "Soulcab " .. W.SOULCAB_VERSION) and not has(f.copy:Text(), "rubbish"), "read-only")
 	ok(all, "all of it is selected again")
 	eq(sent(w), before, "nothing sent (no addon message, whisper or chat)")
 	for _, c in ipairs({ f.copy.edit, f.close }) do

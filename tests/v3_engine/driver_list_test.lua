@@ -149,7 +149,7 @@ test("v3 engine: an entry that is no driver is passed over: the others keep thei
 	T.clean(w)
 end)
 
--- The order W.DriversSorted has always had, written out here ((3.0.0) without VIG, which moves nobody): an open driver in WUBER HOUR, the fare, WUBER HOUR, the founder,
+-- The order W.DriversSorted has always had, written out here ((3.0.0) without VIG, which moves nobody): an open driver in WUBER HOUR, the fare, WUBER HOUR,
 -- then (2.9.6) this player's own steady number for each driver, where the name stood before.
 local function reference(number)
 	return function(a, b)
@@ -158,8 +158,6 @@ local function reference(number)
 		if a.price ~= b.price then return a.price < b.price end
 		local wa, wb = a.wuberHour == true, b.wuberHour == true
 		if wa ~= wb then return wa end
-		local ca, cb = a.creator == true, b.creator == true
-		if ca ~= cb then return ca end
 		if number(a.key) ~= number(b.key) then return number(a.key) < number(b.key) end
 		return a.key < b.key
 	end

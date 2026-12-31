@@ -10,6 +10,7 @@ local function scene(flagFirst)
 	local w = ringsOff(T.newWorld({ realm = H.FOUNDER_REALM })) -- the driver is heard on a world that names a realm
 	local d = T.driver(w, ANITA)
 	local r = T.rider(w)
+	r.W.db.favs["anita lift"] = true -- (a driver he knows: he asks him by whisper)
 	w:splitChannel(r, "B") -- another copy of the channel: only whispers reach him
 	T.settle(w)
 	T.goOnline(d) w:advance(5)

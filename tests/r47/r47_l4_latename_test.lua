@@ -26,21 +26,6 @@ local function hasText(c, s)
 end
 
 for _, late in ipairs({ false, true }) do
-  test("r47 l4: the founder's badge picker offers the Founder crown (" .. (late and "name late" or "name ready") .. ")", function()
-    local w, c = world(late, "WARLOCK", T.ANITA)
-    local W = c.W
-    W.UI.Toggle(true) w:advance(2.5)
-    if late then
-      eq(W.myKey, "?", "name not ready at login")
-      c.env.__hideName = false
-      c:fire("PLAYER_ENTERING_WORLD") w:advance(1)
-    end
-    ok(W.IsFounder(W.myKey) == true, "founder key " .. tostring(W.myKey))
-    W.UI.OpenSettings() w:advance(2)
-    ok(hasText(c, "Founder (automatic)"), "Founder (automatic) tile is offered")
-    T.clean(w)
-  end)
-
   test("r47 l4: a Pioneer finds 'Show my Pioneer emblem' (" .. (late and "name late" or "name ready") .. ")", function()
     local w, c = world(late, "MAGE", T.TESTCHAR)
     local W = c.W

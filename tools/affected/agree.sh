@@ -1,5 +1,5 @@
 #!/bin/bash
-# tools/affected/agree.sh <folder>: did every shard of this run choose the same tests? (ci.yml, all-checks)
+# tools/affected/agree.sh <folder>: did every shard of this run choose the same tests? (tools/local-ci.py asks at the end)
 # Each shard that looked for its change's tests leaves an empty file failed-pick.<sum>.K-of-N.txt (tools/ci-shard.sh). A run without
 # any (into main or a release branch) has nothing to compare. Two different sums: the shards shared different lists, so a test may have run
 # nowhere. A shard on two lists, or a missing one, is told too: the lists come as artifacts, and one that did not arrive proves nothing.

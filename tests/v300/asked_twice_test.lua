@@ -108,7 +108,7 @@ local function whole(o, lost, mean)
 	-- (a released version draws its own pictures, which its pack names and this tree may not have any more)
 	local old = o.driver or o.rider
 	for path in pairs(old and w.missingFiles or {}) do
-		local file = path:lower():gsub("\\", "/"):match("^interface/addons/wuber/(.*)$")
+		local file = path:lower():gsub("\\", "/"):match("^interface/addons/soulcab/(.*)$")
 		for known in pairs(Old.get(old).known) do
 			if file and known:gsub("%.%w+$", "") == file:gsub("%.%w+$", "") then w.missingFiles[path] = nil break end
 		end

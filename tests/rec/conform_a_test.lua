@@ -52,11 +52,11 @@ test("rec: conform a: the player's own name: UnitName and UnitFullName are the s
 	local r = T.rider(w, T.TESTCHAR)
 	local e = r.env
 	local n1, n2 = e.UnitName("player")
-	eq(n1, "Soulcab", "UnitName's first return is the first name only (measured: len 5)")
+	eq(n1, "Wuber", "UnitName's first return is the first name only (measured: len 5)")
 	-- assumption: the second return is the surname, as for other units; not measured (Lab L12.self logs only lengths)
 	eq(n2, "TestCharacter", "UnitName's second return")
 	local f1, f2 = e.UnitFullName("player")
-	eq(f1, "Soulcab", "UnitFullName's first return (measured: len 5)")
+	eq(f1, "Wuber", "UnitFullName's first return (measured: len 5)")
 	-- assumption: the second return is the surname, as for other units; not measured (Lab L12.self logs only lengths)
 	eq(f2, "TestCharacter", "UnitFullName's second return")
 	eq(e.GetUnitName("player", true), "Wuber TestCharacter", "GetUnitName(,true): the long form, with a space")

@@ -145,7 +145,7 @@ local function loadSaved(path)
 	local env = {}
 	setfenv(fn, env)
 	local ret = fn()
-	return ret or env.SoulcabDB or env.Wuber, text
+	return ret or env.WuberDB or env.SoulcabDB or env.Wuber, text
 end
 
 for _, f in ipairs(FILES) do

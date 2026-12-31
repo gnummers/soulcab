@@ -164,6 +164,7 @@ test("old driver addon: with a provider, a whispered Q is answered by the leader
 	w:advance(1)
 	for i = 2, 3 do cs[i].env.RitualRides.cfg.lead = false end
 	local r = T.rider(w, "Wuber Rocks", { copy = "other" })
+	r.W.db.favs["anita lift"], r.W.db.favs["farra way"] = true, true -- (drivers he knows: he asks them by whisper)
 	w:splitChannel(r, "other")
 	T.settle(w, 20)
 	r.W.Ping()

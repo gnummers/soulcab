@@ -66,23 +66,3 @@ local function founderRide(realm)
 	local ride = { id = "AbCdEf", driverKey = T.ANITA:lower(), driver = T.ANITA, state = "portal" }
 	return w, d, r, ride
 end
-
-pending("rec: real: realm unknown: a founder's summon still shows the gold portal and the crown (REC bug)",
-	"REC-02: Soulcab/Core/Base.lua:90 W.Ruleset is nil when GetRealmName gives nothing (build 71037); the 2.4.1 Lab census: GetRealmName.len=0, GetNormalizedRealmName.len=0, no other call names the realm (lab-latest.txt 228, 410, 423); left pending on purpose", function()
-	local w, _, r, ride = founderRide(false)
-	eq(r.W.IsFounder(T.ANITA), true, "the founder is crowned")
-	eq(r.W.FounderSummon(ride), true, "the founder's summon is gold")
-	T.clean(w)
-end)
-
--- REC bug: the founders stop being seed drivers. A rider with no contacts whispers W.SeedList() at login; with no
--- ruleset the list is empty and the founders are never asked (nor announced to, nor is the community offered).
-pending("rec: real: realm unknown: a new rider still has the founders as seed drivers (REC bug)",
-	"REC-03: Soulcab/Core/Base.lua:135 W.SeedList is {} when W.Ruleset is nil (build 71037); the 2.4.1 Lab census: GetRealmName.len=0, GetNormalizedRealmName.len=0, no other call names the realm (lab-latest.txt 228, 410, 423); left pending on purpose", function()
-	local w = T.newWorld()
-	local r = make(w, T.TESTCHAR, { realm = false })
-	T.settle(w)
-	local list = r.W.SeedList()
-	eq(list[1], T.ANITA, "the founders first")
-	T.clean(w)
-end)

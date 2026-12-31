@@ -25,11 +25,11 @@ local function sheet(dest)
 	return w, d, sh
 end
 
-test("gf typed note 1: the note is big letters of 'Soulcab summons to <destination>', not a box", function()
+test("gf typed note 1: the note is big letters of 'Wuber summons to <destination>', not a box", function()
 	local w, d, sh = sheet("Orgrimmar")
-	eq(sh.note:GetText(), "Soulcab summons to Orgrimmar", "the note names the destination")
+	eq(sh.note:GetText(), "Wuber summons to Orgrimmar", "the note names the destination")
 	ok(sh.note.GetText and not sh.note.edit, "a label, not an edit box (nothing to select or copy)")
-	ok(#d:findText("Soulcab summons to Orgrimmar", true, true) > 0, "it is on screen")
+	ok(#d:findText("Wuber summons to Orgrimmar", true, true) > 0, "it is on screen")
 	T.clean(w)
 end)
 

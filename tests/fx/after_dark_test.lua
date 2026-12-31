@@ -178,8 +178,8 @@ local function rideTints(driverVig, riderVig)
 	return one(portal) .. " " .. one(arrival) .. " " .. one(thanks)
 end
 
-test("fx.after_dark gold: a VIG driver gives gold, an ordinary driver violet", function()
-	eq(rideTints(true, false), "gold gold none", "portal, arrival, and no thanks")
+test("fx.after_dark gold: every driver gives violet (Soulcab: no status is told of others)", function()
+	eq(rideTints(true, false), "violet violet none", "a driver who claims a mark")
 	eq(rideTints(false, false), "violet violet none", "an ordinary rider with an ordinary driver: violet everywhere")
 end)
 
@@ -187,8 +187,8 @@ test("fx.after_dark gold: a VIG rider with an ordinary driver: gold arrival, vio
 	eq(rideTints(false, true), "violet gold none", "portal follows the driver")
 end)
 
-test("fx.after_dark gold: the warlock's portal follows the driver, not the rider", function()
-	for _, case in ipairs({ { driver = true, rider = false, want = "gold" }, { driver = false, rider = true, want = "violet" } }) do
+test("fx.after_dark gold: the warlock's portal is violet for everybody", function()
+	for _, case in ipairs({ { driver = true, rider = false, want = "violet" }, { driver = false, rider = true, want = "violet" } }) do
 		local w = T.newWorld()
 		local r = T.rider(w, TESTCHAR)
 		w:addBot(CAL, { spot = "Orgrimmar", class = "WARLOCK" })

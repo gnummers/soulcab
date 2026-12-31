@@ -11,7 +11,7 @@ local EU5 = "CAMWOW EU5 Realm 5 PvE" -- the founders' ruleset
 local function world(opts)
 	opts = opts or {}
 	local w = T.newWorld({ clubs = true })
-	w:addClub({ id = 77, name = "Soulcab", members = opts.members or { [BOB] = 4 }, streams = opts.streams })
+	w:addClub({ id = 77, name = "Wuber", members = opts.members or { [BOB] = 4 }, streams = opts.streams })
 	local c = w:addClient(BOB, { spot = "Ratchet", class = "WARLOCK", realm = EU5, allowMissing = not T.HAVE_UI })
 	T.settle(w, 25)
 	return w, c

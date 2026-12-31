@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """tools/discord-info-update.py: after a release, bring the Wuber Discord's info posts up to date (used by
-.github/workflows/discord-info.yml, which .github/workflows/discord-release.yml calls after the release post).
+python tools/local-ci.py release <tag>, after the release post).
 
     python tools/discord-info-update.py <release.json> [--dry-run] [--token-file <file>] [--guild <id>]
         release.json: the output of gh release view <tag> --json name,tagName,body,url,isPrerelease,isDraft

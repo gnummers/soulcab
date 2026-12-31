@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Which hosted checks does this pull request need? (the maintainer's gate change of 14 Dec 2026.) Standard library only.
+"""Which checks of tools/local-ci.py does this pull request need? (the maintainer's gate change of 14 Dec 2026.) Standard library only.
 
   python3 tools/ci-scope.py --event pull_request|push|schedule|workflow_dispatch [--head-ref BRANCH]
 
 Prints (and writes to GITHUB_OUTPUT):
-  heavy=yes|no   no: a docs-only pull request. Only the quick checks run (ci.yml: quick and quick-changed).
-  layout=yes|no  no: no screen, word or layout-check input changed. The layout and layout-extra jobs of checks-heavy.yml
-                 pass at once, like the languages pass (tools/text-scope.sh).
+  heavy=yes|no   no: a docs-only pull request. Only the quick checks run (tools/local-ci.py: quick and changed).
+  layout=yes|no  no: no screen, word or layout-check input changed. The layout and layout-extra jobs of tools/local-ci.py
+                 are left out, like the languages pass (tools/text-scope.sh).
 Read from the tested merge commit: the files that differ from its first parent (checkout with fetch-depth 2 or more).
 Anything but a pull request (push to main, nightly, by hand), a release pull request (head release/...; also read from
 the environment's HEAD_REF), a commit that is no merge, and every doubt answer yes.
@@ -30,7 +30,7 @@ LAYOUT = [re.compile(p) for p in (
     r"^Soulcab/(UI|Theme|Locales|Media|FX)/", r"^Soulcab/Features/[^/]+/[^/]+$", r"^Soulcab/[^/]+$", r"\.toc$", r"^Soulcab/Core/(Words|Locale|Places)\.lua$", r"^lab/",
     r"^tests/(layout|preview|lib)/", r"^tests/fixtures/(?!test-times\.txt$)", r"^tests/harness", r"^tests/locale/fit_",
     r"^tools/layout", r"^tools/preview/", r"^tools/(text-scope\.sh|forbidden\.lua|ci-scope\.py)$",
-    r"^\.github/(actions/|workflows/checks-heavy\.yml$)",
+    r"^tools/local-ci\.py$",
 )]
 # any other addon file needs it when it draws or holds player text (before or after the change) ...
 DRAWS = re.compile(r"CreateFrame|CreateFontString|CreateTexture|CreateAnimationGroup|SetPoint|SetSize|SetWidth|SetHeight"

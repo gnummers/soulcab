@@ -92,7 +92,7 @@ test("d4 a: a founder's summon is the same portal in gold", function()
 	local file = s.portal.swirl:GetTextureFilePath()
 	local v = { s.portal.swirl:GetVertexColor() }
 	T.clean(w)
-	local w2, r2, s2 = stateOf({ setup = function(rr) rr.W.FounderSummon = function() return true end end })
+	local w2, r2, s2 = stateOf({ setup = function(rr) rr.W.GoldSummon = function() return true end end })
 	eq(s2.portal.swirl:GetTextureFilePath(), file, "founder: the same picture")
 	eq(s2.portal.role, "founder", "founder: in gold")
 	local c = { s2.portal.swirl:GetVertexColor() }

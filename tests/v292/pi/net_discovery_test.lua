@@ -8,11 +8,6 @@ test("pitrickle helper status stays ok when ruleset is picked in settings after 
 	local W = c.W
 	local t0 = c.env.time()
 	local rs = W.Ruleset()
-	if not (rs and type(W.SEEDS[rs]) == "table") then
-		for k, v in pairs(W.SEEDS or {}) do
-			if type(k) == "string" and type(v) == "table" then rs = k break end
-		end
-	end
 	local fac = W.Faction()
 	c.env.WuberHelperData = {
 		v = 1,

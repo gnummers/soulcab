@@ -447,7 +447,7 @@ function W.HeardRealmClaim(key, tag, addr)
 	if not (rs and id and mine and id == mine) then return false end
 	local from = W.RulesetSource()
 	local picked = from == "chosen"
-	if from == "named" or from == "founders" or from == "servers" or from == "memory" then return false end -- (known here already: nothing to learn)
+	if from == "named" or from == "servers" or from == "memory" then return false end -- (known here already: nothing to learn)
 	if claims.server ~= mine then W.ResetRealmClaims() claims.server = mine end
 	if claims.by[key] == nil then
 		if claims.n >= CLAIM_MAX then return false end
@@ -869,7 +869,7 @@ function Reach.needs(key, d)
 	local from = W.RulesetSource()
 	if from == "named" then return nil end
 	local id = tonumber(tostring(tag or ""):match("^%u(%d+)$"))
-	if (from == "founders" or from == "servers") and (not id or W.SERVER_TYPES[id] == mine) then return nil end
+	if from == "servers" and (not id or W.SERVER_TYPES[id] == mine) then return nil end
 	return 2
 end
 function Reach.check(key, d)

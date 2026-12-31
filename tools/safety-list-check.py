@@ -12,7 +12,7 @@ More lines and higher numbers are always fine. A base without the list has nothi
 
 Taking a safety test away is the maintainer's decision: the label "fewer-safety-tests" on the pull request (PR_LABELS, comma separated)
 lets the change through, and what went is printed all the same. The hosted checks run the base's own copy of this file
-(.github/workflows/ci.yml, "No safety test may go"). Standard library only, no file beside it.
+(tools/local-ci.py, "No safety test may go"). Standard library only, no file beside it.
 Exit 0: fine. 1: safety tests went. 2: could not find out.
 """
 import argparse

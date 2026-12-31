@@ -28,9 +28,9 @@ local UI = W.UI
 local Bug = {}
 UI.Bug = Bug
 
--- Where a report goes, each in one place: another address needs no new translation.
-Bug.PAGE = "github.com/gnummers/wuber/issues"
-Bug.CLAIM_PAGE = "github.com/gnummers/wuber/issues"
+-- Where a report goes, each in one place: another address needs no new translation. (The repository: its Issues are one click on, and a longer address does not fit in the steps' large letters.)
+Bug.PAGE = "github.com/gnummers/wuber"
+Bug.CLAIM_PAGE = "github.com/gnummers/wuber"
 
 -- Names leave a text by the engine's rule (W.NameScrubber, Core.Words); these two names of it stay for whoever uses them.
 function Bug.MakeNameScrubber(extra, extraSet) return W.NameScrubber(extra, extraSet) end
@@ -142,14 +142,14 @@ local SAY = {}
 function SAY.bug(out, arg)
 	out.title = W.L["Bug report"]
 	out.step1 = onMac() and W.L["1. Press Cmd+C"] or W.L["1. Press Ctrl+C"]
-	out.step2 = W.Lf("2. Paste it at %s", Bug.PAGE)
+	out.step2 = W.Lf("2. Paste it at %s", "\n" .. Bug.PAGE) -- (a line of its own: the address is long)
 	out.copied, out.report = arg.copied == true, arg.report
 end
 
 function SAY.claim(out, arg)
 	out.title = W.L["Pioneer Driver"]
 	out.step1 = onMac() and W.L["1. Press Cmd+C"] or W.L["1. Press Ctrl+C"]
-	out.step2 = W.Lf("2. Paste it at %s", Bug.CLAIM_PAGE)
+	out.step2 = W.Lf("2. Paste it at %s", "\n" .. Bug.CLAIM_PAGE)
 	out.copied, out.report = arg.copied == true, arg.report
 	out.main = out.main or {}
 	out.main.label, out.main.act = W.L["Done"], "claimed"

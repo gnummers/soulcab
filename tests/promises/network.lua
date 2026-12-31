@@ -694,7 +694,7 @@ return function(Hunt)
 			if ctx.me.player.combat then ctx:na("in combat") end
 			-- the inviter must not be the player's own character (saved=acct4_main logs in as Anita Lift: she would already be a member)
 			local inviter = (key(ctx.name) == "wuber rocks") and "Wuber TestCharacter" or "Wuber Rocks"
-			local club = w:addClub({ id = 77, name = "Soulcab", members = { [inviter] = 1 }, streams = {
+			local club = w:addClub({ id = 77, name = "Wuber", members = { [inviter] = 1 }, streams = {
 				{ streamId = 2, name = "Soulcab", streamType = 3, leadersAndModeratorsOnly = true }, { streamId = 1, name = "General", streamType = 0 } } })
 			w:clubInvite(club, inviter, ctx.name)
 			ctx:advance(2)

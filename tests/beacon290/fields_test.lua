@@ -350,7 +350,6 @@ local function fullDriver(Swarm, w, name, o)
 	W.RealmHere = function() return W.CleanRealm(o.realm) end
 	W.EmblemFlag = function() return "0" end
 	W.VigFlag = function() return "1" end
-	W.VigProof = function() return "a proof" end
 	if o.version then W.WireVersion = function() return o.version end end
 	B.scaleWire = function() return "400" end
 	eq(W.SetRuleset("EU-RPPvP"), true)

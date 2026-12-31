@@ -242,8 +242,6 @@ test("v3 drivers data: a VIG mark, proven or claimed, moves nobody: not in the l
 		W.db.listButtons = true
 		local was = {}
 		for _, order in ipairs({ "price", "ready", "best" }) do List.SetOrder(order) was[order] = keys(List.Data().items) end
-		W.VigHeard("Mia Runner", "1")
-		eq(keys(List.Data().items), "Bob Nia Mia", what .. ": a mark nobody has proven moves nobody")
 		V.mark(W, "Mia Runner")
 		local d = List.Data()
 		eq(keys(d.items), "Bob Nia Mia", what .. ": last in the list")

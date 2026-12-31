@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""tools/discord-release-edit.py: edit a release post that discord-release.yml already sent, in place (used by
-.github/workflows/discord-release-fix.yml).
+"""tools/discord-release-edit.py: edit a release post that tools/local-ci.py release already sent, in place (used by
+python tools/local-ci.py discord-fix <tag>).
 
     python tools/discord-release-edit.py <release.json> [--dry-run]
         release.json: the output of gh release view <tag> --json name,tagName,body,url

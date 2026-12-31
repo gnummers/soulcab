@@ -60,7 +60,7 @@ test("v3 commands: price, ping, status, mem, test and why", function()
 		{ "/soulcab price 1g 60s", "Your price is now " .. W.Money(16000) .. "." },
 		{ "/soulcab ping", "Drivers have been asked to check in." },
 		{ "/soulcab ping", " s before asking again.", part = true },
-		{ "/soulcab status", "version " .. W.VERSION .. ".", part = true }, { "/soulcab status", "Driving: offline.", part = true },
+		{ "/soulcab status", "version " .. W.SOULCAB_VERSION .. ".", part = true }, { "/soulcab status", "Driving: offline.", part = true },
 		{ "/soulcab status", "Messages: ", part = true },
 		{ "/soulcab mem", "emory", part = true },
 		{ "/soulcab test", "checks", part = true },

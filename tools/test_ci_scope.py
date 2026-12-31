@@ -41,7 +41,7 @@ class Layout(unittest.TestCase):
                   "lab/WuberLab/AutoLayout.lua", "lab/WuberLab/Photo.lua", "tests/layout/run.lua", "tests/lib/fakes8.lua",
                   "tests/harness.lua", "tests/fixtures/probe/game-a.lua", "tests/locale/fit_known.lua",
                   "tools/layout-check.lua", "tools/preview/fontmetrics.lua", "tools/ci-scope.py",
-                  ".github/workflows/checks-heavy.yml", ".github/actions/merge-check/action.yml"):
+                  "tools/local-ci.py"):
             self.assertTrue(layout([p]), p)
 
     def test_paths_that_do_not(self):

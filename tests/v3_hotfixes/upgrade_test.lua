@@ -219,7 +219,7 @@ for _, from in ipairs(FROM) do
 				local before = reads(c)
 				ok(before.trips >= 3 and (name ~= DRIVER or before.customers >= 5 and before.blocked >= 1), tag .. ": setup: something to lose: " .. before.trips .. ", " .. before.customers .. ", " .. before.blocked)
 				c:fire("PLAYER_LOGOUT")
-				local file = Old.throughDisk(c.env.SoulcabDB)
+				local file = Old.throughDisk(c.env.SoulcabDB or c.env.WuberDB)
 				c = update(w, c, how)
 				w:advance(20)
 				same(before, reads(c), tag)

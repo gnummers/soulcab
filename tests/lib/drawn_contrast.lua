@@ -64,9 +64,9 @@ end
 -- else a point outside 0..1 takes the edge texel (clamped)
 local function texel(path, u, v, wrapH, wrapV)
 	local p = path:gsub("\\", "/")
-	local i = p:lower():find("addons/wuber/", 1, true)
+	local i = p:lower():find("addons/soulcab/", 1, true)
 	if not i then return nil end
-	local rel = "Soulcab/" .. p:sub(i + 13)
+	local rel = "Soulcab/" .. p:sub(i + 15)
 	local img = readTga(rel) or readTga(rel .. ".tga")
 	if not img then return nil end
 	if wrapH == true or wrapH == "REPEAT" then u = u % 1 end
@@ -88,8 +88,8 @@ local function worstTexel(path, blend)
 	local key = path .. "|" .. tostring(blend)
 	if worstCache[key] ~= nil then return unpack(worstCache[key]) end
 	local p = path:gsub("\\", "/")
-	local i = p:lower():find("addons/wuber/", 1, true)
-	local img = i and (readTga("Soulcab/" .. p:sub(i + 13)) or readTga("Soulcab/" .. p:sub(i + 13) .. ".tga"))
+	local i = p:lower():find("addons/soulcab/", 1, true)
+	local img = i and (readTga("Soulcab/" .. p:sub(i + 15)) or readTga("Soulcab/" .. p:sub(i + 15) .. ".tga"))
 	if not img then worstCache[key] = { nil } return nil end
 	local dark = blend == "MOD"
 	local best, br, bg, bb, ba

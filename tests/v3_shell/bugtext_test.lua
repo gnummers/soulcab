@@ -31,7 +31,7 @@ local function page(text)
 	local lines = {}
 	for line in (text .. "\n"):gmatch("([^\n]*)\n") do lines[#lines + 1] = line end
 	if lines[1] ~= "Soulcab bug report" then return nil, "title: " .. tostring(lines[1]) end
-	local version = lines[2]:match("^Soulcab v?(%d+%.%d+[%w%.%-]*)$")
+	local version = lines[2]:gsub(" %(speaks as Wuber %d+%.%d+%.%d+%)$", ""):match("^Soulcab v?(%d+%.%d+[%w%.%-]*)$")
 	if not version then return nil, "version: " .. lines[2] end
 	if lines[3] ~= "Verdict:" then return nil, "verdict: " .. lines[3] end
 	local out = {}
@@ -44,7 +44,7 @@ end
 local function headIs(W, text, what)
 	local version, v = page(text)
 	ok(version, what .. ": " .. tostring(v))
-	eq(version, W.VERSION, what)
+	eq(version, W.SOULCAB_VERSION, what)
 	ok(#v >= 1 and #v <= 13, what .. ": verdict lines: " .. #v)
 	-- one main cause, at most one thing to do right under it, the further ones after "Also:"
 	local also
@@ -396,7 +396,7 @@ test("bug text: the row and the sheet in all nine languages: the row first and w
 		local f = UI.Bug.frame
 		ok(UI.Bug.Shown(), loc .. ": it opens")
 		ok(f.step1:GetText():find("^1%.") and f.step1:GetText():find("C", 1, true), loc .. ": " .. f.step1:GetText())
-		ok(f.step2:GetText():find("^2%.") and f.step2:GetText():find("wuber.io/bug", 1, true), loc .. ": " .. f.step2:GetText())
+		ok(f.step2:GetText():find("^2%.") and f.step2:GetText():find("github.com/gnummers/wuber", 1, true), loc .. ": " .. f.step2:GetText())
 		for _, k in ipairs({ "title", "step1", "step2" }) do ok(H.truncation(f[k], true) == nil, loc .. ": " .. k .. " is whole") end
 		headIs(W, f.copy:Text(), loc .. " (fixed English)")
 		T.clean(w)

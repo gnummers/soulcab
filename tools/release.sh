@@ -20,9 +20,9 @@
 #      version" (none when they already say it). That commit is the release commit; nothing is committed after it.
 #   3. ONE push of the branch and ONE release pull request into main (opened, or its text updated). Its text carries the line
 #      "release-gate: running on <commit>", which tools/pr-gate-check.py accepts for a release/<x.y.z> branch.
-#   4. THE PROOF: the hosted checks on that commit (the whole suite, the layout check at three screen sizes, the nine languages), all of
-#      them green and "all-checks" among them (the maintainer, 9 Dec 2026: the heavy work runs on GitHub, not on this PC). No local
-#      suite runs by default. --local-wide ALSO runs the local full gate AT THE SAME TIME, always wide: WUBER_SUITE_LOCK=<lock> bash
+#   4. THE PROOF: the checks of tools/local-ci.py on that commit (the whole suite, the layout check at three screen sizes, the nine
+#      languages), run on this PC (docs/LOCAL-CI.md). It puts the result on the commit as the status "all-checks", and only a green one
+#      counts. ("Hosted checks" below and in the messages: that status.) No second local suite runs by default. --local-wide ALSO runs the local full gate AT THE SAME TIME, always wide: WUBER_SUITE_LOCK=<lock> bash
 #      tools/pr-checks.sh . --wide (16 shards, holding the suite lock; never --shards 4), and the script waits for both.
 #      Hosted checks that have not started 15 minutes after the push (RELEASE_START_WAIT seconds) stop the script (with --local-wide
 #      after the local gate ends, with its result: the CI-outage rule of docs/RELEASING.md then decides).
@@ -43,13 +43,14 @@
 #   4. tags v<x.y.z> on that merged main commit (an annotated tag) and pushes the tag.
 #   5. builds the zip FROM THE TAG (so from main: never ship a zip built from a commit that is not on main), with its sha256, in
 #      <out>/ship/, and checks that every file in it is byte for byte the file in the tested zip.
-#   Creating the GitHub release stays the maintainer's (publishing it triggers addon-hosts to upload the zip to CurseForge automatically; never hand-upload a duplicate); the release body is <out>/github-release-<x.y.z>.md
+#   Creating the GitHub release stays the maintainer's (then python tools/local-ci.py release v<x.y.z> --yes uploads the zip to the addon sites; never hand-upload a duplicate); the release body is <out>/github-release-<x.y.z>.md
 #   (gh release create v<x.y.z> <zip> --notes-file <out>/github-release-<x.y.z>.md), never docs/release-notes-<x.y.z>.md itself.
 #
 # --plan prints the steps with the names filled in and runs nothing. --private FILE: the private scrub list for the gate and the text
 # check (default WUBER_PRIVATE_PATTERNS). The suite lock: WUBER_SUITE_LOCK, else a shared folder in the system temp folder.
 # For tests: RELEASE_GH (the gh command), RELEASE_PIONEERS (a command run instead of python tools/pioneer-list.py), RELEASE_GATE (a shell command run instead of the --local-wide gate), RELEASE_ZIP (a command run instead
-# of python tools/make_release_zip.py, same arguments), RELEASE_POLL (seconds between looks, default 15), RELEASE_START_WAIT (900).
+# of python tools/make_release_zip.py, same arguments), RELEASE_POLL (seconds between looks, default 15), RELEASE_START_WAIT (900),
+# RELEASE_CI (a shell command run instead of python tools/local-ci.py check ...).
 # Exit 0: done (prepare: READY line; ship: SHIPPED line). Exit 1: stopped (the STOP line says why). Exit 2: bad usage.
 if [ "$1" = "--help" ] || [ -z "$1" ]; then awk 'NR > 1 && /^#/ { print; next } NR > 1 { exit }' "$0"; exit 0; fi
 ver=""; ship=0; plan=0; localwide=0; remote=origin; out=""; private="${WUBER_PRIVATE_PATTERNS:-}"
@@ -199,7 +200,10 @@ if [ "$ship" = 0 ]; then
     gpid=$!
     say "local wide gate started (pid $gpid, log $out/gate.txt)"
   fi
-  ( waited=0
+  ( bash -c "${RELEASE_CI:-\"$PY\" tools/local-ci.py check --event pull_request --base \"$remote/main\" --status}" > "$out/local-ci.txt" 2>&1
+    lcode=$?
+    if [ "$lcode" != 0 ]; then echo "tools/local-ci.py: exit $lcode (log: $out/local-ci.txt)" > "$out/hosted.txt"; echo 1 > "$out/hosted.code"; exit 0; fi
+    waited=0
     while :; do
       c=$("$GH" pr checks "$n" --json name -q length 2>/dev/null | tr -d '\r')
       [[ "$c" =~ ^[0-9]+$ ]] && [ "$c" -gt 0 ] && break
@@ -222,7 +226,7 @@ if [ "$ship" = 0 ]; then
   if [ "$localwide" = 1 ]; then
     say "waiting for the hosted checks of #$n and the local gate"
   else
-    say "waiting for the hosted checks of #$n (the proof; no local suite)"
+    say "running tools/local-ci.py on $sha and waiting for its result on #$n (the proof; log $out/local-ci.txt)"
     gdone=1
   fi
   while [ "$gdone" = 0 ] || [ "$hdone" = 0 ]; do
@@ -249,7 +253,7 @@ if [ "$ship" = 0 ]; then
       if [ "$hcode" != 0 ]; then
         failed=$("$GH" pr checks "$n" --json name,bucket -q '.[] | select(.bucket == "fail" or .bucket == "cancel") | .name' 2>/dev/null | tr -d '\r' | paste -sd, -)
         [ -n "$gpid" ] && kill "$gpid" 2>/dev/null
-        die "hosted checks failed on #$n ($sha): ${failed:-see gh pr checks $n}"
+        die "hosted checks failed on #$n ($sha): ${failed:-see gh pr checks $n} (log: $out/local-ci.txt)"
       fi
       say "hosted checks passed on #$n"
     fi
@@ -332,5 +336,5 @@ fb = {i.filename: b.read(i) for i in b.infolist()}
 sys.exit(0 if fa == fb else 1)
 EOF
 fi
-say "SHIPPED $ver: v$ver is on main at $merged; the zip from main is $zip ($(cut -d' ' -f1 "$zip.sha256")). Creating the GitHub release is the maintainer's (addon-hosts uploads the zip to CurseForge automatically; release body: $out/github-release-$ver.md, never docs/release-notes-$ver.md)"
+say "SHIPPED $ver: v$ver is on main at $merged; the zip from main is $zip ($(cut -d' ' -f1 "$zip.sha256")). Creating the GitHub release is the maintainer's (then python tools/local-ci.py release v$ver --yes uploads it to the addon sites; release body: $out/github-release-$ver.md, never docs/release-notes-$ver.md)"
 exit 0

@@ -30,7 +30,7 @@ end
 test("v3 sheets data: the bug report: two steps, the text; a tick once it was copied; the Mac has its own key", function()
 	local w, c, _, UI, Mod = start()
 	local d = Mod.Data({ mode = "bug", report = "the text" })
-	eq(d.title, "Bug report") eq(d.step1, "1. Press Ctrl+C") eq(d.step2, "2. Paste it at wuber.io/bug")
+	eq(d.title, "Bug report") eq(d.step1, "1. Press Ctrl+C") eq(d.step2, "2. Paste it at \ngithub.com/gnummers/wuber")
 	eq(d.report, "the text") eq(d.copied, false)
 	for _, k in ipairs({ "other", "ask", "askTitle", "askTip", "under", "sent", "main" }) do eq(d[k], nil, "nothing else is said: " .. k) end
 	d = Mod.Data({ mode = "bug", report = "the text", copied = true }, d)
@@ -60,7 +60,7 @@ test("v3 sheets data: unsure requests and the network report have no sheet of th
 	has(UI.Bug.Report(), "\nNetwork figures:\nnone yet")
 	W.net = real
 	W.NetCount("s", "D")
-	has(UI.Bug.Report(), "\nNetwork figures:\nWNR1 v=" .. W.VERSION)
+	has(UI.Bug.Report(), "\nNetwork figures:\nWNR1 v=" .. W.SOULCAB_VERSION)
 	T.clean(w)
 end)
 
@@ -276,7 +276,7 @@ test("v3 sheets: title, label and words are three sizes, the boxes are no black 
 	ok(size(f.title) > size(f.noteLbl) and size(f.noteLbl) > size(f.info), "three steps: " .. size(f.title) .. " " .. size(f.noteLbl) .. " " .. size(f.info))
 	eq(f.note.well, "raised")
 	f = UI.Bug.frame
-	eq(size(f.step1), size(f.step2), "the two steps are the same size")
+	ok(size(f.step2) >= 17 and size(f.step2) <= size(f.step1), "the second step may be a little smaller, for its address: " .. size(f.step2))
 	ok(size(f.step1) >= size(f.title) and size(f.step1) > size(f.copy.edit), "the steps are large, the report is small: " .. size(f.title) .. " " .. size(f.step1) .. " " .. size(f.copy.edit))
 	eq(f.copy.well, "raised")
 	for id in pairs(Th.THEMES) do

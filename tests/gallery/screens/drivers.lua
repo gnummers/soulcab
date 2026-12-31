@@ -34,7 +34,7 @@ local function data(g)
 		if v.own then v.service = name end
 		if v.ago then v.heard = now - v.ago end
 		if v.gold then -- (2.9.6: the word alone is no mark; here it is one that was checked)
-			W.VigHeard(name, "1")
+			if W.VigHeard then W.VigHeard(name, "1") end
 			local mark = W.Mod("Net.Vig").marks()[key]
 			mark.serial, mark.by = 1, name
 		end

@@ -7,7 +7,7 @@
 -- --times ("seconds<tab>name"); a test with no time there counts as slow (SLOW seconds), so does a part with no listed test.
 -- Every part given by --parts is planned; every listed test lands in exactly one chunk. Whole parts are packed together; a
 -- part that alone is over --target is split by test into chunks of its own (names in <dir>/pnames-<i>.txt, for --names=).
--- WUBER_QUICK_PART=<k>/<n> (the hosted quick-changed job of a release pull request, .github/workflows/ci.yml): the same plan in
+-- WUBER_QUICK_PART=<k>/<n> (the hosted quick-changed job of a release pull request, tools/local-ci.py runs it whole, 1/1): the same plan in
 -- smaller chunks, dealt onto n runners, and only runner k's chunks are printed. Every runner makes the same plan from the same
 -- tree, so each test is in exactly one share. Unset or 1/1: one runner, the whole plan. A share with no chunk prints nothing,
 -- and quick-check.sh then runs every part there (too much, never too little). The share's size goes to stderr, into the log.

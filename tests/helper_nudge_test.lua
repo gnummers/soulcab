@@ -61,14 +61,7 @@ test("helper nudge: HelperStatus and signal bar colour + tip for none, stale, ok
 		local ph = W.UI.state.phone
 		rgbEq({ ph.signal.lit:GetVertexColor() }, { W.Theme.RGB("helperRed") }, "none -> helperRed")
 		local tip = signalTipText(r)
-		ok(tip:find("Wuber Helper: not installed.", 1, true), "none tip has not installed")
-		ok(tip:find("It finds open drivers on every layer in seconds. Free for Windows.", 1, true), "none tip has free for Windows")
-		ok(tip:find("Get it at wuber.io/helper", 1, true), "none tip has URL")
-		-- click opens copy box with wuber.io/helper
-		ph.signal:GetScript("OnMouseUp")(ph.signal)
-		local box = W.UI.HelperCopyBox and W.UI.HelperCopyBox()
-		ok(box and H.visible(box), "clicking signal bars on none opens copy box")
-		eq(box.edit:GetText(), "wuber.io/helper", "copy box has exact URL")
+		ok(not tip:find("Wuber Helper", 1, true), "none: the Helper is not offered (it is its author's own program)")
 		T.clean(w)
 	end
 

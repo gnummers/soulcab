@@ -37,7 +37,6 @@ local function plain(W)
 		if stand(a) ~= stand(b) then return stand(a) < stand(b) end
 		if W.OrderPrice(a) ~= W.OrderPrice(b) then return W.OrderPrice(a) < W.OrderPrice(b) end
 		if (a.wuberHour == true) ~= (b.wuberHour == true) then return a.wuberHour == true end
-		if (a.creator == true) ~= (b.creator == true) then return a.creator == true end
 		if W.TieRank(a.key) ~= W.TieRank(b.key) then return W.TieRank(a.key) < W.TieRank(b.key) end
 		return a.key < b.key
 	end)
