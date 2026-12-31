@@ -2,7 +2,7 @@
 
 ## Summary
 
-- **Locale file reviewed:** `Wuber/Locales/ptBR.lua` (2,348 keys total; 2,336 translated, 12 intentionally untranslated channel-matching literals)
+- **Locale file reviewed:** `Soulcab/Locales/ptBR.lua` (2,348 keys total; 2,336 translated, 12 intentionally untranslated channel-matching literals)
 - **Keys changed:** 108 (values only; 0 keys added, removed, or renamed)
 - **Main categories of fixes:**
   - **WoW Classic `ptBR` client terminology:** Player-to-player Trade UI (`Negociar` / `negociação` / `janela de negociação` / `Negociação concluída.` instead of `Trocar` / `troca`), `Localizador de Grupos` (plural), `Vila Catraca` (*Ratchet*), `Retorno Astral` (*Astral Recall*), `Drenar Alma` (*Drain Soul*), and Warcraft creatures (`Fogo-fátuo`, `Luniscante`, `Arvoroso`, `Pernalta`, `Dragonete`, `Sabre-da-noite`, `Serpe Alada`).
@@ -126,7 +126,7 @@
 ## Untranslated / Missing Keys Log
 
 - **Missing keys:** 0 (`tools/i18n/i18n.lua check ptBR` reports all 2,348 keys present).
-- **Intentionally untranslated entries (12 keys in `Net/Outreach.lua`, lines 131–142):** `Allgemein`, `Generale`, `Geral`, `Comercio`, `Commerce`, `Commercio`, `Handel`, `Comercio (Servicios)`, `Commerce (Services)`, `Commercio (Servizi)`, `Comércio (Serviços)`, `Handel (Dienstleistungen)`. Per `Wuber/Net/Outreach.lua:81-86`, these are local client channel names matched internally against Blizzard channel names and never drawn in UI, so leaving them commented (`-- L[...]`) is intentional.
+- **Intentionally untranslated entries (12 keys in `Net/Outreach.lua`, lines 131–142):** `Allgemein`, `Generale`, `Geral`, `Comercio`, `Commerce`, `Commercio`, `Handel`, `Comercio (Servicios)`, `Commerce (Services)`, `Commercio (Servizi)`, `Comércio (Serviços)`, `Handel (Dienstleistungen)`. Per `Soulcab/Net/Outreach.lua:81-86`, these are local client channel names matched internally against Blizzard channel names and never drawn in UI, so leaving them commented (`-- L[...]`) is intentional.
 
 ## Strings Unsure About for a Native Speaker
 

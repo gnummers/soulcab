@@ -2,7 +2,7 @@
 
 ## Summary
 
-- **Locale file:** `Wuber/Locales/esES.lua`
+- **Locale file:** `Soulcab/Locales/esES.lua`
 - **Total keys in file:** 2,348 (2,336 translated, 12 intentionally commented out)
 - **Changed keys in this review:** 44
 - **Validation:** `tools/i18n/i18n.lua check` -> 0 failures; all `%s`/`%d`/`%.1f`/`%%`, `{...}` templates, `|c...|r` colours, `\n` breaks, and leading/trailing spaces preserved.

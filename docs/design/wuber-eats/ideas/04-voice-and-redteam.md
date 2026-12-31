@@ -162,20 +162,20 @@
 
 ### 8. Five Short Animations / FX Ideas (Using Existing Shipped Sheets)
 
-Every effect below reuses a TGA sheet already shipped in `Wuber/Media/fx/` (see `docs/FX-REPORT.md`), adding zero bytes to the addon:
+Every effect below reuses a TGA sheet already shipped in `Soulcab/Media/fx/` (see `docs/FX-REPORT.md`), adding zero bytes to the addon:
 
-1. **Order Accepted Sparkle** — `Wuber/Media/fx/wisp_swarm.tga` (`512x256`, 16 frames, `ADD`). Play a brief 1-second burst behind the order card when a Mage accepts, giving a "freshly conjured" feel.
-2. **Conjuring / En-Route Timer** — `Wuber/Media/fx/hourglass.tga` (`512x256`, 24 frames, `BLEND`). Show the spinning star-sand hourglass next to the ETA while the Mage is jogging over.
-3. **Courier-to-Customer Route Glow** — `Wuber/Media/fx/arcane_tether.tga` (`256x512`, `gold` or `arcane` strip, `ADD`). Draw a soft scrolling ribbon between the Mage's pin and the customer's shared pin on the map.
-4. **Delivery Arrived / Trade Ready** — `Wuber/Media/fx/arrival_gold.tga` (existing pre-arcane sheet in `Wuber/Media/fx/`). Flash once on the courier-arrived banner when the Mage enters trade range.
-5. **Chef Title Promotion** — `Wuber/Media/fx/title_emblems.tga` (`512x512`, 6 ranks × 10 frames, `BLEND`) or `Wuber/Media/fx/milestone.tga`. Play on the unlock toast when a Mage hits a new Chef tier.
+1. **Order Accepted Sparkle** — `Soulcab/Media/fx/wisp_swarm.tga` (`512x256`, 16 frames, `ADD`). Play a brief 1-second burst behind the order card when a Mage accepts, giving a "freshly conjured" feel.
+2. **Conjuring / En-Route Timer** — `Soulcab/Media/fx/hourglass.tga` (`512x256`, 24 frames, `BLEND`). Show the spinning star-sand hourglass next to the ETA while the Mage is jogging over.
+3. **Courier-to-Customer Route Glow** — `Soulcab/Media/fx/arcane_tether.tga` (`256x512`, `gold` or `arcane` strip, `ADD`). Draw a soft scrolling ribbon between the Mage's pin and the customer's shared pin on the map.
+4. **Delivery Arrived / Trade Ready** — `Soulcab/Media/fx/arrival_gold.tga` (existing pre-arcane sheet in `Soulcab/Media/fx/`). Flash once on the courier-arrived banner when the Mage enters trade range.
+5. **Chef Title Promotion** — `Soulcab/Media/fx/title_emblems.tga` (`512x512`, 6 ranks × 10 frames, `BLEND`) or `Soulcab/Media/fx/milestone.tga`. Play on the unlock toast when a Mage hits a new Chef tier.
 
 ---
 
 ### 9. Three In-Game Sound Ideas
 
-1. **New Order Ping** — `W.SOUND.ping` (ID `3175`, verified in `Wuber/Core/Runtime.lua`). Crisp, unmistakable, already wired into `W.Sound("ping")` and respects `W.db.sound`.
-2. **Courier Arrived / Ready to Trade** — `W.SOUND.found` (ID `8960`, ready-check chime, verified in `Wuber/Core/Runtime.lua`). Distinct from the raid-warning summon alert (`8959`) so players immediately tell a snack delivery from a summon.
+1. **New Order Ping** — `W.SOUND.ping` (ID `3175`, verified in `Soulcab/Core/Runtime.lua`). Crisp, unmistakable, already wired into `W.Sound("ping")` and respects `W.db.sound`.
+2. **Courier Arrived / Ready to Trade** — `W.SOUND.found` (ID `8960`, ready-check chime, verified in `Soulcab/Core/Runtime.lua`). Distinct from the raid-warning summon alert (`8959`) so players immediately tell a snack delivery from a summon.
 3. **Delivery Complete / Tip Clink** — `SOUNDKIT.LOOT_WINDOW_COIN_SOUND` (ID `120`, coin clink — **UNVERIFIED** in WoW Forever Interface 16001; fallback to `W.SOUND.open` ID `850` bag sound if `120` is silent in-client).
 
 ---

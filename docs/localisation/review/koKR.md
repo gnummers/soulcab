@@ -1,6 +1,6 @@
 # Korean (`koKR`) Localisation Review
 
-- **Locale file:** `Wuber/Locales/koKR.lua`
+- **Locale file:** `Soulcab/Locales/koKR.lua`
 - **Changed keys:** 88
 - **Keys added / removed / renamed:** 0
 

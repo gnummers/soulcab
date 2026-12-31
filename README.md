@@ -36,7 +36,7 @@ You need Lua 5.1 (not LuaJIT; the tests rely on 5.1's table order), Python 3, an
     python test_scrub_check.py                   # tests for the scrub checker itself
 
 ## Layout
-- `Wuber/`: the addon (Core, Net, Drive, UI, FX, Theme, Media).
+- `Soulcab/`: the addon (Core, Net, Drive, UI, FX, Theme, Media).
 - `tests/`: the fake game (tests/harness.lua) and the tests.
 - `tools/`: checks and the scripts that draw the textures.
 - `lab/`: an in-game test addon for what only the real game can show (the addon itself never mentions it).

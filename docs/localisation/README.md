@@ -44,7 +44,7 @@ player of that language: see "Translations" in CONTRIBUTING.md.
 
 ## The files
 
-`Wuber/Locales/<locale>.lua`, written by `lua5.1 tools/i18n/i18n.lua sync` (Polestar's layout):
+`Soulcab/Locales/<locale>.lua`, written by `lua5.1 tools/i18n/i18n.lua sync` (Polestar's layout):
 
     local _, W = ...
     local Mod = W.Module("Locales.deDE", {})

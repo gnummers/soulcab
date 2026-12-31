@@ -1,6 +1,6 @@
 # CODE-RULES.md: code and test rules for Wuber
 
-Read AGENTS.md first. Its "Hard rules" (personal data, player text, secure clicks, addon messages, forbidden calls, payment, drivers, founders, Mages, public names) come before everything here and are not repeated.
+Read AGENTS.md first. Its "Hard rules" (personal data, player text, secure clicks, addon messages, forbidden calls, payment, drivers, equal treatment, Mages, public names) come before everything here and are not repeated.
 
 ## Find the module for a task
 
@@ -55,7 +55,7 @@ One folder, `Soulcab/Features/<Name>/`, that declares itself once: `docs/FEATURE
 - The fake game is a guess: a UI fix is not proven until it has been seen in the real game (the workflow skill, section 3).
 - Tests that cover shared helpers or the fake game go in first, before the tests that depend on them.
 - `lua5.1 tools/map.lua --check` fails if `ARCHITECTURE.md` is stale.
-- The generated seed and flight blocks in `Core/Base.lua`, `Core/Flights.lua` and `Core/FlightPaths.lua` are never edited by hand between their markers. `tools/build-seeds.js` writes the seeds (test: `node tests/build-seeds.test.js`); the flight tool is not in this repository.
+- The generated flight blocks in `Core/Flights.lua` and `Core/FlightPaths.lua` are never edited by hand between their markers. The flight tool is not in this repository.
 - The behaviour transcript (`tests/lib/transcript.lua`, `--compare-transcript`) is optional: the baseline file is not stored in this repository, so a comparison only runs where one has been made locally. A restructure must leave a transcript byte-identical.
 
 ## Commands and git

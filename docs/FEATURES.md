@@ -1,15 +1,15 @@
 # Adding a feature
 
-A new feature is one folder, `Wuber/Features/<Name>/`. It declares itself once, in `Feature.lua`; the load order, the settings rows and their search, the on/off switch, the card, the words, the test list and the documentation follow from that. You edit no other file.
+A new feature is one folder, `Soulcab/Features/<Name>/`. It declares itself once, in `Feature.lua`; the load order, the settings rows and their search, the on/off switch, the card, the words, the test list and the documentation follow from that. You edit no other file.
 
 ```
-Wuber/Features/TeaTime/
+Soulcab/Features/TeaTime/
   Feature.lua            the declaration: data only, no code
   Tea.lua                the code
   tests/tea_test.lua     its tests (never shipped to players)
 ```
 
-When the folder is there, or its `files` changed, run `lua5.1 tools/features.lua --write`. It writes two generated lists, the end of `Wuber/Wuber.toc` and `W.FEATURE_PARTS` in `Wuber/Core/Registry.lua`; commit them with the folder. If two branches that each add a feature clash there, run it again on the merged tree and the clash is gone. `lua5.1 tools/check.lua` fails while the lists are behind.
+When the folder is there, or its `files` changed, run `lua5.1 tools/features.lua --write`. It writes two generated lists, the end of `Soulcab/Soulcab.toc` and `W.FEATURE_PARTS` in `Soulcab/Core/Registry.lua`; commit them with the folder. If two branches that each add a feature clash there, run it again on the merged tree and the clash is gone. `lua5.1 tools/check.lua` fails while the lists are behind.
 
 ## The declaration
 

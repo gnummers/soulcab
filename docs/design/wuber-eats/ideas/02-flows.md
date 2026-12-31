@@ -6,7 +6,7 @@
 > - Protected actions (casting, `/target`, `/w`, `/click TradeFrameTradeButton`) happen **only** from a `SecureActionButtonTemplate` button created at `PLAYER_LOGIN`, on a real hardware click, and never shown/hidden/moved/edited in combat (`CODE-RULES.md`, `UI.Secure`, `Drive.Button`).
 > - `C_TradeInfo.SetTradeMoney` is **forbidden** (`CODE-RULES.md`, `tests/harness.lua`). Wuber never puts gold in a trade; the customer types the gold by hand.
 > - No `SendChatMessage` from addon code; no forbidden calls (`tools/forbidden.lua`).
-> - Every addon message is `<= 250` bytes (`NETK.MAX_BYTES` is 255; Wuber stays at 250), sent through the single throttled outbox in `Wuber/Net/Transport.lua` (`NETK.BURST = 4`, `NETK.RATE = 1/s`, `NETK.MAX_QUEUE = 40`).
+> - Every addon message is `<= 250` bytes (`NETK.MAX_BYTES` is 255; Wuber stays at 250), sent through the single throttled outbox in `Soulcab/Net/Transport.lua` (`NETK.BURST = 4`, `NETK.RATE = 1/s`, `NETK.MAX_QUEUE = 40`).
 > - **Trust only the event sender** (`CHAT_MSG_ADDON` sender), never a player name carried inside a payload (`Net.Base`).
 > - Items marked **`UNVERIFIED`** require a real-client check by the maintainer on WoW Forever 1.60.1 before shipping.
 
@@ -48,18 +48,18 @@
 
 | step | who | click type | allowed? | source |
 |---|---|---|---|---|
-| 1. Toggle Eats driver online | Mage | Normal UI button click | Yes (sends `E` beacon via `W.SendChannel` outbox) | `Wuber/Net/Beacons.lua`, `Wuber/Net/Transport.lua` |
-| 2. Pick menu, opt-in map pin, click Order | Customer | Secure button overlay (`UI.Secure`) on real hardware click | Yes (`W.SendTo` sends `O`; secure macro sends fallback `/w` only if needed) | `Wuber/UI/Secure.lua`, `CODE-RULES.md` |
-| 3. Click Accept on order card | Mage | Normal UI button click | Yes (updates `Drive.Queue`, sends `A` via `W.SendTo`) | `Wuber/UI/Driver/Mini.lua`, `Wuber/Net/Requests.lua` |
-| 4. Cast Conjure Water / Food / Refreshment | Mage | Real hardware click on `WuberDriveButton` (`SecureActionButtonTemplate`) | Yes (protected cast; macro set out of combat only) | `CODE-RULES.md`, `Wuber/Drive/Button.lua` |
-| 5. Read bag counts to check if stacks are ready | Addon (Mage) | Automatic (`BAG_UPDATE_DELAYED`) | Yes (read-only `GetItemCount` / `C_Container`; exact 1.60.1 bag API `UNVERIFIED`) | `Wuber/Core/Runtime.lua` (`pcall` guard), `UNVERIFIED` |
-| 6. Share customer map pin (`mapID, x, y`) | Customer | Opt-in checkbox + Order click | Yes (`C_Map.GetBestMapForUnit` + `GetPlayerMapPosition`, guarded with `W.Num`/`W.Plain`; sent only to accepted/chosen mage) | `Wuber/UI/Map/Base.lua`, `CODE-RULES.md` |
-| 7. Target customer on arrival | Mage | Real hardware click on `WuberDriveButton` (`/targetexact`) | Yes (protected `/target`; set out of combat) | `CODE-RULES.md`, `Wuber/Drive/Button.lua` |
+| 1. Toggle Eats driver online | Mage | Normal UI button click | Yes (sends `E` beacon via `W.SendChannel` outbox) | `Soulcab/Net/Beacons.lua`, `Soulcab/Net/Transport.lua` |
+| 2. Pick menu, opt-in map pin, click Order | Customer | Secure button overlay (`UI.Secure`) on real hardware click | Yes (`W.SendTo` sends `O`; secure macro sends fallback `/w` only if needed) | `Soulcab/UI/Secure.lua`, `CODE-RULES.md` |
+| 3. Click Accept on order card | Mage | Normal UI button click | Yes (updates `Drive.Queue`, sends `A` via `W.SendTo`) | `Soulcab/UI/Driver/Mini.lua`, `Soulcab/Net/Requests.lua` |
+| 4. Cast Conjure Water / Food / Refreshment | Mage | Real hardware click on `WuberDriveButton` (`SecureActionButtonTemplate`) | Yes (protected cast; macro set out of combat only) | `CODE-RULES.md`, `Soulcab/Drive/Button.lua` |
+| 5. Read bag counts to check if stacks are ready | Addon (Mage) | Automatic (`BAG_UPDATE_DELAYED`) | Yes (read-only `GetItemCount` / `C_Container`; exact 1.60.1 bag API `UNVERIFIED`) | `Soulcab/Core/Runtime.lua` (`pcall` guard), `UNVERIFIED` |
+| 6. Share customer map pin (`mapID, x, y`) | Customer | Opt-in checkbox + Order click | Yes (`C_Map.GetBestMapForUnit` + `GetPlayerMapPosition`, guarded with `W.Num`/`W.Plain`; sent only to accepted/chosen mage) | `Soulcab/UI/Map/Base.lua`, `CODE-RULES.md` |
+| 7. Target customer on arrival | Mage | Real hardware click on `WuberDriveButton` (`/targetexact`) | Yes (protected `/target`; set out of combat) | `CODE-RULES.md`, `Soulcab/Drive/Button.lua` |
 | 8. Open trade window (`InitiateTrade` / `/trade`) | Mage or Customer | Real hardware click (Blizzard UI or macro) | `UNVERIFIED` whether `InitiateTrade("target")` works from non-secure click on 1.60.1; safe path is player clicking Blizzard Trade or secure `/trade` macro | `UNVERIFIED` (needs real-client check) |
 | 9. Place conjured stacks in trade slots | Mage | Real hardware click (player right-clicks/drags from bags) | Automated `PickupContainerItem`+`ClickTradeButton` is `UNVERIFIED` / likely hardware-gated; player places items by hand | `UNVERIFIED` (safe default: manual) |
 | 10. Enter gold + tip in trade window | Customer | Manual typing in Blizzard `TradePlayerInputMoneyFrame` | **Addon automation FORBIDDEN** (`C_TradeInfo.SetTradeMoney` is banned); player types gold | `CODE-RULES.md`, `tests/harness.lua` |
-| 11. Accept trade | Mage & Customer | Real hardware click (`TradeFrameTradeButton` or `WuberDriveButton` `/click TradeFrameTradeButton`) | Yes (protected; hardware click required) | `Wuber/Drive/Trade.lua`, `Wuber/Drive/Button.lua` |
-| 12. Submit 1-5 star rating | Customer | Normal UI button click on Done screen | Yes (sends `T` via `W.SendTo`, trusted only from order's customer) | `Wuber/Net/Rides.lua`, `Wuber/UI/Rider/Done.lua` |
+| 11. Accept trade | Mage & Customer | Real hardware click (`TradeFrameTradeButton` or `WuberDriveButton` `/click TradeFrameTradeButton`) | Yes (protected; hardware click required) | `Soulcab/Drive/Trade.lua`, `Soulcab/Drive/Button.lua` |
+| 12. Submit 1-5 star rating | Customer | Normal UI button click on Done screen | Yes (sends `T` via `W.SendTo`, trusted only from order's customer) | `Soulcab/Net/Rides.lua`, `Soulcab/UI/Rider/Done.lua` |
 
 ### Where Flow A Works
 - **Cities (Stormwind, Orgrimmar, Ironforge, Dalaran, etc.):** Best case. `C_Map` coords work, no combat, short travel, easy trade.
@@ -81,7 +81,7 @@
 - **Mage:** Eats Console tab (`UI.Driver.Console` with Open/Pause toggle, fee, menu), Floating Mini Console (`UI.Driver.Mini` with queue rows + `UI.CrewOffer` incoming card), `WuberDriveButton` (Conjure -> Target -> Accept Trade).
 
 ### Addon Message Bytes Table (Flow A)
-All messages use `W.Encode` (`1|<KIND>|...`), sent via `Wuber/Net/Transport.lua` (`NETK.BURST = 4`, `NETK.RATE = 1/s`), hard cap `<= 250` bytes. Event sender is always authoritative; no player names are trusted from payloads.
+All messages use `W.Encode` (`1|<KIND>|...`), sent via `Soulcab/Net/Transport.lua` (`NETK.BURST = 4`, `NETK.RATE = 1/s`), hard cap `<= 250` bytes. Event sender is always authoritative; no player names are trusted from payloads.
 
 | Kind | Direction & Channel | Wire Format (`|`-delimited) | Max Bytes | Worst-Case Example | Throttle / Budget Rule |
 |---|---|---|---|---|---|
@@ -110,16 +110,16 @@ All messages use `W.Encode` (`1|<KIND>|...`), sent via `Wuber/Net/Transport.lua`
 
 | step | who | click type | allowed? | source |
 |---|---|---|---|---|
-| 1. Pre-conjure stacks ("Restock" button) | Mage | Real hardware click on `WuberDriveButton` (`SecureActionButtonTemplate`) | Yes (protected spell cast; macro set out of combat) | `CODE-RULES.md`, `Wuber/Drive/Button.lua` |
-| 2. Scan bags for live stock count | Addon (Mage) | Automatic (`BAG_UPDATE_DELAYED`) | Yes (read-only bag scan; exact 1.60.1 `C_Container` vs legacy API `UNVERIFIED`) | `Wuber/Core/Runtime.lua`, `UNVERIFIED` |
-| 3. Broadcast live stock in `E` beacon | Addon (Mage) | Automatic on timer / stock change | Yes (via `W.SendChannel`, capped by `NETK.BEACON_GAP = 5 s`) | `docs/POLITE-SENDING.md`, `Wuber/Net/Beacons.lua` |
-| 4. Select stack counts & click Reserve | Customer | Secure button overlay (`UI.Secure`) on real hardware click | Yes (`W.SendTo` sends `O` with `mode=stock`; fallback `/w` if needed) | `Wuber/UI/Secure.lua` |
-| 5. Reserve stock & click Accept | Mage | Normal UI button click | Yes (in-memory reservation in `Drive.Queue`, sends `A` via `W.SendTo`) | `Wuber/Drive/Queue.lua`, `Wuber/Net/Requests.lua` |
-| 6. Target customer on arrival | Mage | Real hardware click on `WuberDriveButton` (`/targetexact`) | Yes (protected `/target`; set out of combat) | `CODE-RULES.md`, `Wuber/Drive/Button.lua` |
+| 1. Pre-conjure stacks ("Restock" button) | Mage | Real hardware click on `WuberDriveButton` (`SecureActionButtonTemplate`) | Yes (protected spell cast; macro set out of combat) | `CODE-RULES.md`, `Soulcab/Drive/Button.lua` |
+| 2. Scan bags for live stock count | Addon (Mage) | Automatic (`BAG_UPDATE_DELAYED`) | Yes (read-only bag scan; exact 1.60.1 `C_Container` vs legacy API `UNVERIFIED`) | `Soulcab/Core/Runtime.lua`, `UNVERIFIED` |
+| 3. Broadcast live stock in `E` beacon | Addon (Mage) | Automatic on timer / stock change | Yes (via `W.SendChannel`, capped by `NETK.BEACON_GAP = 5 s`) | `docs/POLITE-SENDING.md`, `Soulcab/Net/Beacons.lua` |
+| 4. Select stack counts & click Reserve | Customer | Secure button overlay (`UI.Secure`) on real hardware click | Yes (`W.SendTo` sends `O` with `mode=stock`; fallback `/w` if needed) | `Soulcab/UI/Secure.lua` |
+| 5. Reserve stock & click Accept | Mage | Normal UI button click | Yes (in-memory reservation in `Drive.Queue`, sends `A` via `W.SendTo`) | `Soulcab/Drive/Queue.lua`, `Soulcab/Net/Requests.lua` |
+| 6. Target customer on arrival | Mage | Real hardware click on `WuberDriveButton` (`/targetexact`) | Yes (protected `/target`; set out of combat) | `CODE-RULES.md`, `Soulcab/Drive/Button.lua` |
 | 7. Open trade & place stacks | Mage | Real hardware click (Blizzard Trade + manual bag click/drag) | Opening via `InitiateTrade` & auto-slotting via `PickupContainerItem` are `UNVERIFIED`; manual trade + drag is 100% safe | `UNVERIFIED` (safe default: manual) |
-| 8. Type gold & accept trade | Customer | Manual typing + real hardware click on Trade | **Addon gold-setting FORBIDDEN** (`C_TradeInfo.SetTradeMoney`); Trade accept is hardware-gated | `CODE-RULES.md`, `Wuber/Drive/Trade.lua` |
-| 9. Accept trade & verify delivery | Mage | Real hardware click on `WuberDriveButton` (`/click TradeFrameTradeButton`) | Yes (protected; hardware click required) | `Wuber/Drive/Trade.lua`, `Wuber/Drive/Button.lua` |
-| 10. Rate delivery & update served count | Customer | Normal UI button click on Done screen | Yes (sends `T` via `W.SendTo`; trusted only from order's customer) | `Wuber/Net/Rides.lua` |
+| 8. Type gold & accept trade | Customer | Manual typing + real hardware click on Trade | **Addon gold-setting FORBIDDEN** (`C_TradeInfo.SetTradeMoney`); Trade accept is hardware-gated | `CODE-RULES.md`, `Soulcab/Drive/Trade.lua` |
+| 9. Accept trade & verify delivery | Mage | Real hardware click on `WuberDriveButton` (`/click TradeFrameTradeButton`) | Yes (protected; hardware click required) | `Soulcab/Drive/Trade.lua`, `Soulcab/Drive/Button.lua` |
+| 10. Rate delivery & update served count | Customer | Normal UI button click on Done screen | Yes (sends `T` via `W.SendTo`; trusted only from order's customer) | `Soulcab/Net/Rides.lua` |
 
 ### Where Flow B Works
 - **Cities & Hub towns (Ironforge bridge, Orgrimmar bank roof, Dalaran fountain):** Ideal. High turnover, zero conjuring downtime, customers can even choose "I'll come to you" for a 10-second pickup.
@@ -176,15 +176,15 @@ Individual 50s water deliveries are great comedy, but the **biggest real pain po
 
 | step | who | click type | allowed? | source |
 |---|---|---|---|---|
-| 1. Request Catering Table + share pin | Host (Customer) | Secure button overlay (`UI.Secure`) on real hardware click | Yes (`W.SendTo` sends `O` with `table=1`; fallback `/w` if needed) | `Wuber/UI/Secure.lua`, `Wuber/Net/Transport.lua` |
-| 2. Accept Catering Order | Mage | Normal UI button click on `UI.CrewOffer`-style card | Yes (updates `Drive.Queue`, sends `A` via `W.SendTo`) | `Wuber/UI/Driver/Mini.lua`, `Wuber/Net/Requests.lua` |
-| 3. Invite Mage / Accept group invite | Host & Mage | Normal UI button click (`W.Invite` / `W.AcceptInvite`) | Yes (already used in `Wuber/Net/Transport.lua`) | `Wuber/Net/Transport.lua` |
-| 4. Cast `Ritual of Refreshment` | Mage | Real hardware click on `WuberDriveButton` (`SecureActionButtonTemplate`) | Yes (protected cast; macro set out of combat only) | `CODE-RULES.md`, `Wuber/Drive/Button.lua` |
+| 1. Request Catering Table + share pin | Host (Customer) | Secure button overlay (`UI.Secure`) on real hardware click | Yes (`W.SendTo` sends `O` with `table=1`; fallback `/w` if needed) | `Soulcab/UI/Secure.lua`, `Soulcab/Net/Transport.lua` |
+| 2. Accept Catering Order | Mage | Normal UI button click on `UI.CrewOffer`-style card | Yes (updates `Drive.Queue`, sends `A` via `W.SendTo`) | `Soulcab/UI/Driver/Mini.lua`, `Soulcab/Net/Requests.lua` |
+| 3. Invite Mage / Accept group invite | Host & Mage | Normal UI button click (`W.Invite` / `W.AcceptInvite`) | Yes (already used in `Soulcab/Net/Transport.lua`) | `Soulcab/Net/Transport.lua` |
+| 4. Cast `Ritual of Refreshment` | Mage | Real hardware click on `WuberDriveButton` (`SecureActionButtonTemplate`) | Yes (protected cast; macro set out of combat only) | `CODE-RULES.md`, `Soulcab/Drive/Button.lua` |
 | 5. Click ritual portal & loot Refreshment Table | Group members | Real hardware click in 3D world | Yes (native Blizzard world interaction; addon never automates) | Game client |
-| 6. Detect Table (and optional Warlock Soulwell) cast | Addon (Mage / Group) | Automatic (`UNIT_SPELLCAST_SUCCEEDED` on `"player"` / `"partyN"` / `"raidN"`) | Yes (`UNIT_SPELLCAST_SUCCEEDED` is allowed; `COMBAT_LOG_EVENT_UNFILTERED` is **never** used) | `tools/forbidden.lua`, `Wuber/Drive/Cast.lua` |
+| 6. Detect Table (and optional Warlock Soulwell) cast | Addon (Mage / Group) | Automatic (`UNIT_SPELLCAST_SUCCEEDED` on `"player"` / `"partyN"` / `"raidN"`) | Yes (`UNIT_SPELLCAST_SUCCEEDED` is allowed; `COMBAT_LOG_EVENT_UNFILTERED` is **never** used) | `tools/forbidden.lua`, `Soulcab/Drive/Cast.lua` |
 | 7. Open trade & type flat fee (or group chip-in) | Host (or Group) | Real hardware click + manual gold typing | **Addon gold-setting FORBIDDEN** (`C_TradeInfo.SetTradeMoney`); player types gold | `CODE-RULES.md`, `tests/harness.lua` |
-| 8. Accept trade | Mage & Host | Real hardware click (`TradeFrameTradeButton` or `WuberDriveButton` `/click TradeFrameTradeButton`) | Yes (protected; hardware click required) | `Wuber/Drive/Trade.lua`, `Wuber/Drive/Button.lua` |
-| 9. Leave group & rate | Mage & Host | Normal UI button clicks (`W.LeaveGroup`, `W.Rate`) | Yes (`W.LeaveGroup` in `Net.Transport`; `T` message via `W.SendTo`) | `Wuber/Net/Transport.lua`, `Wuber/Net/Rides.lua` |
+| 8. Accept trade | Mage & Host | Real hardware click (`TradeFrameTradeButton` or `WuberDriveButton` `/click TradeFrameTradeButton`) | Yes (protected; hardware click required) | `Soulcab/Drive/Trade.lua`, `Soulcab/Drive/Button.lua` |
+| 9. Leave group & rate | Mage & Host | Normal UI button clicks (`W.LeaveGroup`, `W.Rate`) | Yes (`W.LeaveGroup` in `Net.Transport`; `T` message via `W.SendTo`) | `Soulcab/Net/Transport.lua`, `Soulcab/Net/Rides.lua` |
 
 ### Where Flow C Works
 - **Cities & Raid/Dungeon Entrances:** Best case. Easy to invite the Mage temporarily, drop the table, pay, and part ways.
@@ -206,7 +206,7 @@ Individual 50s water deliveries are great comedy, but the **biggest real pain po
 - **Mage:** Eats Console with "Catering" toggle + table fee, Mini Console with group size & pin, `WuberDriveButton` (`Cast Table` -> `Accept Trade`).
 
 ### Addon Message Bytes Table (Flow C)
-Extends Flow A/B with `table` flag on `E`/`O` and reuses `S` for table phases (`casting_table`, `table_up`). All messages `<= 250` bytes, sent through `Wuber/Net/Transport.lua`, trusting only the event sender.
+Extends Flow A/B with `table` flag on `E`/`O` and reuses `S` for table phases (`casting_table`, `table_up`). All messages `<= 250` bytes, sent through `Soulcab/Net/Transport.lua`, trusting only the event sender.
 
 | Kind | Direction & Channel | Wire Format (`|`-delimited) | Max Bytes | Worst-Case Example | Throttle / Budget Rule |
 |---|---|---|---|---|---|
