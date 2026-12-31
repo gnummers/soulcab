@@ -30,6 +30,7 @@ Net/Inbox.lua	4	read it before 3.0
 Net/Outreach.lua	7	read it before 3.0
 Net/Provider.lua	1	read it before 3.0
 Net/Rides.lua	17	read it before 3.0; the quiet flag on a plan's entry; the fare against the rider's own purse: it only stops a request; the row a bounce takes off the list (2.9.14): a told one is remembered as not reached and says nothing about the others; the yes to a booking on the house (3.0.0): whether that driver still gives guild rides; it only refuses a fare, and a booking asks no told row; and the log's word for a whisper that came back: was it to a listed driver; how far a driver is for a rider of the same zone: for a place told rows are passed over, a driver's own card reads the row it shows; and the spot of the driver of my own ride
+Net/Vig.lua	1	moves the row of a driver left out by their own D between W.drivers and W.hiddenDrivers: a told row is only moved, nothing is shown, sent or counted
 UI/BugText.lua	6	the bug report: how many drivers are listed (told ones among them, by count), whose name in an error is a driver's, whether one who could not be reached or asked was heard since (told rows are left out) or is open now, and whether the driver of my ride closed: a text the player copies, nothing is done with a row
 UI/Commands.lua	1	read it before 3.0
 UI/Driver/Demand.lua	2	read it before 3.0
