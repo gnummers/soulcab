@@ -71,9 +71,9 @@ The CurseForge project exists (id 1923603), is hidden, holds the 10 screenshots,
 
 ## 5. What to do next, in order
 
-### Step 1. Done: the full test run on `claude/soulcab`
+### Step 1. The full test run on `claude/soulcab`
 
-@@RUN@@
+The full run (3,086 test files, on commit `615a59ed`) is past 2,990. 18 files failed, 17 because they still expected the 1g floor and one because of a comment. All 18 are fixed in later commits and pass when rerun there. Only the slowest files are left, and then `lua5.1 tools/layout-check.lua --languages-only`.
 
 ### Step 2. Bring the branches together
 
