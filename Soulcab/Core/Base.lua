@@ -108,7 +108,7 @@ W.MIN_PRICE_HEARD = 0    -- the lowest fare that counts in a message, a request 
 W.USUAL_PRICE = 10000    -- 1g: a driver's fare until they set one
 W.MIN_OFFER = 10000      -- 1g: the least a rider can offer for a place nobody serves
 W.WUBER_SHOWS = 10000    -- 1g: under this the original Wuber leaves a driver out, so who asks less is warned
-W.WUBER_READS = 5000     -- 50s: under this it takes a driver table for a malformed one, so such a row goes in none (Net.RingList)
+W.WUBER_READS = 5000     -- 50s: under this it takes a driver table for a malformed one, so such a row goes in none
 W.QUIET_UNDER = 0         -- off: no fare puts a driver behind the others (the original Wuber: 1g). A developer switch (Net.DriverList, Quiet)
 W.USUAL_MOST = 100000   -- 10g: the most a place's button comes to while somebody there asks less (UI.Secure placeMaxCopper, W.DriverList.PlaceFirst)
 W.TIMEGOLD_ON = true     -- 2.7.0: "time is gold" (W.OwnWay): fly-or-summon from the flight paths this character has; false = the old lines

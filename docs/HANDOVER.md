@@ -63,7 +63,7 @@ If your sandbox has no network, run fetch, push and `gh` outside it through its 
 | --- | --- | --- | --- |
 | `claude/soulcab` | [83](https://github.com/gnummers/wuber/pull/83) | The addon, 1.0.0 | Built and play-tested once by Moose with good results. The adverts, fares and chat reading came after that and have only run in the simulated game |
 | `claude/local-ci` | [82](https://github.com/gnummers/wuber/pull/82) | The local checks | Reviewed twice and fixed. A full check was running on Moose's PC at `2b7836bd`; a last review waits for it |
-| `claude/soulcab-release` | none | CurseForge page text and 10 screenshots | Two commits that `claude/soulcab` doesn't have |
+| `claude/soulcab-release` | none | CurseForge page text and 10 screenshots | Merged into `claude/soulcab`, where the texts now follow the fares and adverts |
 | `claude/soulcab-site` | none | [soulcab.muthur.us.in](https://soulcab.muthur.us.in/) | Live. Changes on release day |
 | `claude/local-ci` in `wuber-helper` | [6](https://github.com/gnummers/wuber-helper/pull/6) | The Helper's local checks | Reviewed, ready for Moose to merge |
 
@@ -71,18 +71,15 @@ The CurseForge project exists (id 1923603), is hidden, holds the 10 screenshots,
 
 ## 5. What to do next, in order
 
-### Step 1. Finish the test run on `claude/soulcab`
+### Step 1. Done: the full test run on `claude/soulcab`
 
-The full run (3,086 test files, on commit `615a59ed`) is past 2,300. Eight files failed, all because they still expected the 1g floor, and all eight are fixed in later commits: `attacks/list_test`, `affected/shard_test`, `v302/hover_fare_test`, `lessons/lang_a_languages_pass_test`, `upgrade/upgrade_saved_vars`, `v3_shell/log_words_test`, `oldaddon/provider_standin_test`, `winners/net_update_test`. The slow files are left.
-
-Then run the files the first run didn't reach, or simply the whole check (section 6), and `lua5.1 tools/layout-check.lua --languages-only`.
+@@RUN@@
 
 ### Step 2. Bring the branches together
 
-1. Merge `claude/local-ci` into `claude/soulcab` (`2ac344d2` and `a4cac061` are missing there). A trial merge had one conflict, in `docs/RELEASING.md`: keep the new text, but leave out that this addon still needs its own CurseForge id, because Soulcab has one. Look over `tools/upload-hosts.py` too; both sides changed it.
-2. Merge `claude/soulcab-release` into `claude/soulcab` (the screenshots and the corrected install steps). A trial merge had one conflict, in `docs/release-notes-1.0.0.md`: keep the newer text of `claude/soulcab`, with the install steps of the other side.
-3. Correct the release texts. `docs/curseforge-page.md` still says that adverts start with `[Wuber]`, and it doesn't mention the fares or the chat adverts. `release/CHANGELOG-1.0.0.md` lacks what `docs/release-notes-1.0.0.md` says under "One big pool of drivers". Rebuild the page with `python3 brand/soulcab/make_page_html.py`.
-4. Update the text of pull request 83: its test and "not proven" parts are older than the adverts and fares work.
+Merge `claude/local-ci` into `claude/soulcab` once its last review is settled (`2ac344d2` and `a4cac061` are missing there). A trial merge had one conflict, in `docs/RELEASING.md`: keep the new text, but leave out that this addon still needs its own CurseForge id, because Soulcab has one. Look over `tools/upload-hosts.py` too; both sides changed it.
+
+The release branch is merged, the release texts are corrected, and the text of pull request 83 is up to date.
 
 ### Step 3. Get the pull requests merged
 
@@ -118,7 +115,7 @@ PR_LABELS=fewer-safety-tests bash tools/pr-checks.sh .  # the gate before a push
 python3 tools/local-ci.py check                         # everything; hours, see docs/LOCAL-CI.md
 ```
 
-- `AGENTS.md` says not to run the whole check unless the maintainer asks. Moose has asked for it on `claude/local-ci`, and step 1 needs one on `claude/soulcab`. After that, rerun only what failed.
+- `AGENTS.md` says not to run the whole check unless the maintainer asks. Moose has asked for it on `claude/local-ci`, and `claude/soulcab` has had its own (step 1). Rerun only what your change touches.
 - The whole suite takes 8 to 12 hours of processor time, divided by `--jobs`. Run it in something that outlives your session, with the output in a file.
 - `check` tests committed work only. Once `2ac344d2` is merged in, it also stops at commits by anyone but Moose or Claude. **That includes yours.** Read what the branch changes, then add `--trust`.
 
