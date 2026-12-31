@@ -28,6 +28,7 @@ KEEP = re.compile(r"^(guides/.+|faq/)$")          # pages taken from Wuber's web
 ASSETS = ["site.css", "site.js", "js-boot.js", "fonts"]   # and the files they need
 NOTE = ('<div class="callout"><p>This %s was written for Wuber %s, the addon Soulcab is based on. '
         'Names and commands may change in Soulcab.</p></div>')
+COMMAND = re.compile(r"(?<![\w.}/-])/wuber(?![\w/-]|\.\w)")   # the chat command, not a web address
 # nothing from Wuber's logo or artwork, and nothing that talks to the author's service, may reach the built site
 BANNED = re.compile(r"helper\.wuber\.io|assets/img/(?!soulcab)|youtube-nocookie\.com/embed/[A-Za-z0-9_-]{11}")
 
@@ -47,6 +48,11 @@ def adapt(meta, cfg):
     body = re.sub(r"<figure.*?</figure>", "", meta["body"], flags=re.S)
     body = re.sub(r"<img[^>]*>", "", body)
     body = re.sub(r'\{\{root\}\}((?:helper|bug|privacy)/)', UPSTREAM + r"\1", body)
+    if cfg["released"] and meta["path"] != "changelog/":   # before that, readers are sent to Wuber, where only /wuber works
+        body = COMMAND.sub("/soulcab", body)
+        for key in ("title", "description", "h1"):
+            if key in meta:
+                meta[key] = COMMAND.sub("/soulcab", meta[key])
     note = NOTE % ("changelog" if meta["path"] == "changelog/" else "page", cfg["version"])
     body, n = re.subn(r"(</header>\s*<div class=\"wrap[^\"]*\">)", lambda m: m.group(1) + "\n" + note, body, count=1)
     if not n:

@@ -7,6 +7,12 @@ https://soulcab.muthur.us.in/, built from this folder plus the guides in `site/`
 `tools/build-soulcab-site.py` says what is taken from Wuber's site and what is left out, and why.
 The logo files in `assets/img` are cut from the art drawn by `brand/soulcab/make_soulcab_art.py` (branch `claude/soulcab-release`).
 
+## When Soulcab is released
+
+Set `released` to `true` in `site.json`: the guides and FAQ then say `/soulcab` instead of `/wuber` (`/ride` works in
+both; the changelog keeps its history). The download, home and guides pages and `templates/install.html` are written by
+hand and need their "not out yet" text, their `/wuber` mentions and the CurseForge link changed at the same time.
+
 ## Deploying
 
 The site is static files on the EC2 box that also serves muthur.us.in. SSH access is described in
