@@ -1447,7 +1447,7 @@ L["Each page remembers whether you opened or closed it with the button at the to
 L["Driving: riders and notes"] = "Вождение: пассажиры и заметки"
 L["Two words you and the rider both see."] = "Два слова, которые видите вы и пассажир."
 L["Typed commands: /soulcab drive help"] = "Команды в чате: /soulcab drive help"
-L["Soulcab %s · summons on demand · wuber.io\n/soulcab opens this app."] = "Soulcab %s · призывы по запросу · wuber.io\n/soulcab открывает это приложение."
+L["Soulcab %s · summons on demand · github.com/gnummers/wuber\n/soulcab opens this app."] = "Soulcab %s · призывы по запросу · github.com/gnummers/wuber\n/soulcab открывает это приложение."
 L["Look of the Soulcab window."] = "Внешний вид окна Soulcab."
 L["Changes the colours of the Soulcab window at once."] = "Сразу меняет цвета окна Soulcab."
 

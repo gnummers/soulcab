@@ -22,7 +22,6 @@ local dir = (arg and arg[0] or "tests/run.lua"):gsub("\\", "/"):match("^(.*)/[^/
 package.path = dir .. "/?.lua;" .. package.path
 local H = require("harness")
 local S = H.state
-local FOUNDER_LOOK = dofile(dir .. "/lib/founder_look.lua")
 local LOW_FARES = dofile(dir .. "/lib/low_fares.lua")
 local DANGER_ON = dofile(dir .. "/lib/danger_on.lua")
 
@@ -209,7 +208,6 @@ function test(name, fn)
 		if mf then mf:write(name, "\n") mf:close() end
 	end
 	Safe.start(CUR_PART)
-	H.founderLook = FOUNDER_LOOK[name] == true -- (3.0.0: tests/lib/founder_look.lua)
 	H.lowFares = LOW_FARES[name] == true -- (3.0.1: tests/lib/low_fares.lua)
 	H.dangerOn = DANGER_ON[name] == true -- (3.0.2: tests/lib/danger_on.lua)
 	local ok, err = Safe.judge(runOne(fn))
@@ -2248,12 +2246,6 @@ do
 		openDrive = openDrive, HAVE_UI = HAVE_UI })
 end
 
--- Starter list ranking and caps (tests/starter_list_test.lua)
-do
-	local chunk = assert(loadfile(dir .. "/starter_list_test.lua"))
-	chunk({ H = H, test = test, eq = eq, ok = ok, newWorld = newWorld, clean = clean, TESTCHAR = TESTCHAR })
-end
-
 -- Round three (tests/round3.lua): the phone
 do
 	local chunk = assert(loadfile(dir .. "/round3.lua"))
@@ -2334,11 +2326,11 @@ end
 -- (tests/lib/contract.lua: registered, deps = header Uses, public names and their types).
 local contract = dofile(dir .. "/lib/contract.lua")({ newWorld = newWorld, rider = rider, eq = eq, ok = ok, list = list,
 	readFile = readFile, dir = dir })
-for _, part in ipairs(H.live({ "core/registry_test", "core/base_test", "core/vig_codes_test", "core/proof_test", "core/runtime_cache_test", "core/places_dest_test", "core/place_words_test",
+for _, part in ipairs(H.live({ "core/registry_test", "core/stand_aside_test", "core/base_test", "core/runtime_cache_test", "core/places_dest_test", "core/place_words_test",
 	"net/many_clients_test",
 	"core/flightpaths_test", "core/flighttimes_test", "core/flightknown_test", "net/explore_test", "ui/rider/flightmap_test", "ui/rider/explore_join_test", "ui/rider/timegold_test", "core/wrapped_test", "core/flight_places_test",
-	"net/portal_test", "net/test_build_quiet_test", "net/raincheck_test", "net/offers_missing_test", "net/bounty_test", "net/vig_test", "net/marks_reach_test", "net/update_test", "net/counts_296_test", "net/own_word_first_296_test", "net/close_prices_test", "net/place_eyes_299_test", "net/version_two_digit_test", "net/grouproute_test", "net/scroll_hop_wire_test", "net/find_without_channel_test", "net/find_log_test", "net/booking_test", "net/for_you_test", "net/heading_layer_test", "net/heading_polestar_test", "net/heading_spf_test", "net/heading_rxp_test", "net/heading_tomtom_test", "net/heading_pin_test", "net/usual_hours_test", "net/hotfix_flight_spread_test", "net/hotfix_beacon_first_test", "net/hotfix_tell_askers_test", "net/hotfix_ask_when_looking_test", "net/hotfix_keep_seat_test", "net/channel_join_265_test", "net/channels_keep_general_trade_test", "net/faction_channel_reload_273_test", "net/helper_channels_265_test", "net/reload_rides_test", "net/paid_reload_scene_test", "net/baller_mode_test", "net/review_fixes_281_test",
-	"net/price_floor_test", "net/quiet_price_test", "net/price_offer_test", "net/call_test", "net/map_look_test", -- (3.0.0) prices: 1g to set, 50s still heard; very low fares are quiet
+	"net/portal_test", "net/test_build_quiet_test", "net/raincheck_test", "net/offers_missing_test", "net/bounty_test", "net/update_test", "net/counts_296_test", "net/own_word_first_296_test", "net/close_prices_test", "net/place_eyes_299_test", "net/version_two_digit_test", "net/grouproute_test", "net/scroll_hop_wire_test", "net/find_without_channel_test", "net/find_log_test", "net/booking_test", "net/for_you_test", "net/heading_layer_test", "net/heading_polestar_test", "net/heading_spf_test", "net/heading_rxp_test", "net/heading_tomtom_test", "net/heading_pin_test", "net/usual_hours_test", "net/hotfix_flight_spread_test", "net/hotfix_beacon_first_test", "net/hotfix_tell_askers_test", "net/hotfix_ask_when_looking_test", "net/hotfix_keep_seat_test", "net/channel_join_265_test", "net/channels_keep_general_trade_test", "net/faction_channel_reload_273_test", "net/helper_channels_265_test", "net/reload_rides_test", "net/paid_reload_scene_test", "net/baller_mode_test", "net/review_fixes_281_test",
+	"net/price_floor_test", "net/quiet_price_test", "net/no_favourites_test", "net/price_offer_test", "net/call_test", "net/map_look_test", -- (3.0.0) prices: 1g to set, 50s still heard; very low fares are quiet
 	"net/rings_switch_test", -- rings build: the switch, the hook guard, off = unchanged
 	"net/rings_outbox_test", -- rings build: placeholder, filled by its part
 	"net/rings_inbox_test", -- rings build: placeholder, filled by its part
@@ -2439,7 +2431,7 @@ for _, part in ipairs(H.live({ "core/registry_test", "core/base_test", "core/vig
 	"upgrade/upgrade_saved_vars", -- F2: saved data of older versions upgrades cleanly
 	"upgrade/upgrade_truncated_totals", -- saved totals cut short (no drivers or places table) are counted again
 	-- missing-test notes for the 2.8.2 release: one small test file per helper (first-ever tests of each)
-	"drive/apply_binding_test", "core/lab_stranger_test", "ui/stow_settings_open_test", "drive/button_clicked_test", "drive/caster_busy_test", "ui/flight_quote_test", "ui/credits_info_test", "drive/pumplines_test", "ui/copy_name_test", "net/cold_ask_test", "ui/count_flight_saved_test", "core/place_wire_text_test", "net/group_keys_test", "theme/refresh_shown_test", "theme/pioneer_label_test", "drive/oops_migrate_test", "fx/play_thanks_test", "core/is_seed_test", "fx/rider_gold_test", "net/channel_test_d_test", "net/ring_rider_sync_field_test", "theme/outline_test", "net/ring_sync_note_test", "fx/set_still_test", "theme/roomy_test", "net/may_leave_again_test", "drive/settle_short_test",
+	"drive/apply_binding_test", "core/lab_stranger_test", "ui/stow_settings_open_test", "drive/button_clicked_test", "drive/caster_busy_test", "ui/flight_quote_test", "ui/credits_info_test", "drive/pumplines_test", "ui/copy_name_test", "net/cold_ask_test", "ui/count_flight_saved_test", "core/place_wire_text_test", "net/group_keys_test", "theme/refresh_shown_test", "theme/pioneer_label_test", "drive/oops_migrate_test", "fx/play_thanks_test", "fx/rider_gold_test", "net/channel_test_d_test", "net/ring_rider_sync_field_test", "theme/outline_test", "net/ring_sync_note_test", "fx/set_still_test", "theme/roomy_test", "net/may_leave_again_test", "drive/settle_short_test",
 	"r24_d_hold", -- BRIEF24 F1 (group D): the alpha hold covers a texture's SetAlpha
 	"r24_e_proof", -- BRIEF24 F2 (group E): SetAlpha held during A.SlideIn / A.ZoomIn
 	"round8_d",

@@ -216,10 +216,8 @@ local function shareCloseFares(list)
 	end
 end
 
--- Two drivers alike: the founder, then this player's own steady number (W.TieRank; 3.0.4: one number for the drivers of one group).
+-- Two drivers alike: this player's own steady number (W.TieRank; 3.0.4: one number for the drivers of one group).
 local function tieBefore(a, b)
-	local ca, cb = a.creator == true and not even[a], b.creator == true and not even[b]
-	if ca ~= cb then return ca end
 	local ta, tb = tie[a], tie[b]
 	if ta ~= tb then return ta < tb end
 	if a.key ~= b.key then ta, tb = W.TieRank(a.key), W.TieRank(b.key) end -- (3.0.4: of one group: each rider has another of them first)

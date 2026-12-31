@@ -9058,33 +9058,6 @@ function World:addClient(name, opts)
 	client.W = client.ns.Soulcab or client.ns.Soulcab
 	client.RR = client.ns.RitualRides
 	if H.LOG_WORDS then H.noteLogWords(client.W) end
-	-- Tests start with an empty starter list (W.SEEDS) unless opts.seeds is set;
-	-- founders on W.FOUNDER_RULESET remain so founder-discovery tests still have them.
-	if client.W and type(client.W.SEEDS) == "table" and (not opts.seeds or type(opts.seeds) == "table") then
-		for _, list in pairs(client.W.SEEDS) do
-			if type(list) == "table" then
-				for i = #list, 1, -1 do list[i] = nil end
-			end
-		end
-		local fr = client.W.FOUNDER_RULESET
-		if fr and type(client.W.SEED_FOUNDERS) == "table" then
-			client.W.SEEDS[fr] = { unpack(client.W.SEED_FOUNDERS) }
-		end
-		if type(opts.seeds) == "table" then
-			for rs, list in pairs(opts.seeds) do
-				if type(list) == "table" then
-					local copy = {}
-					for i, n in ipairs(list) do copy[i] = n end
-					if rs == fr and type(client.W.SEED_FOUNDERS) == "table" then
-						for i = #client.W.SEED_FOUNDERS, 1, -1 do
-							table.insert(copy, 1, client.W.SEED_FOUNDERS[i])
-						end
-					end
-					client.W.SEEDS[rs] = copy
-				end
-			end
-		end
-	end
 	-- (2.9.10) Wuber's own cards no longer come up by themselves (W.NO_POPUPS). The older tests prove the cards themselves (they can
 	-- still be switched on or asked for), so they keep the behaviour from before; opts.noPopups: as in the game.
 	-- (2.9.10 also has no What's new card: for the older tests it carries the words of 2.9.9, the last version with one.)
@@ -9116,9 +9089,6 @@ function World:addClient(name, opts)
 			return false, "small"
 		end
 	end
-	-- (3.0.0) the founder has no look of their own any more; the tests of the drawing that is left ask for the old one by name
-	-- (tests/lib/founder_look.lua)
-	if H.founderLook and client.W then client.W.IsCreator = client.W.IsFounder end
 	-- (3.0.1) a driver who asks under 1g is offered to nobody; the older tests in tests/lib/low_fares.lua have such drivers, and see them
 	-- (3.0.2) the danger mark is off until switched on; the older tests in tests/lib/danger_on.lua look at it, and have it on
 	if H.dangerOn and client.W and client.W.UI then client.W.UI.DangerOn = function() return true end end

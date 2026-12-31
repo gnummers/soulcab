@@ -148,7 +148,7 @@ local AFTER_ARRIVED = { arrived = true, paying = true, done = true }
 
 -- founder's or VIG's gold summon (Net.Portal decides; any doubt or a missing check: violet)
 local function isGold(r, what)
-	local f = W.GoldSummon or W.FounderSummon
+	local f = W.GoldSummon
 	if type(f) ~= "function" then return false end
 	local ok, res = pcall(f, r, what)
 	return ok and res == true
@@ -241,7 +241,7 @@ end
 local castSeen = {}
 function FX.OnDriveRitual(name, phase, data)
 	if phase ~= "c" then return nil end
-	local f = W.GoldSummon or W.FounderSummon
+	local f = W.GoldSummon
 	if type(f) ~= "function" then return nil end
 	local who = type(data) == "table" and data.caster or nil
 	if who == true or who == "me" then who = nil end

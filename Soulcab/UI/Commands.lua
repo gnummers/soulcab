@@ -381,7 +381,7 @@ local function status()
 	local count = 0
 	for _ in pairs(W.drivers) do count = count + 1 end
 	local idx = W.ChannelIndex()
-	say(W.Lf("version %s.", tostring(W.VERSION)))
+	say(W.Lf("version %s.", tostring(W.SOULCAB_VERSION)))
 	if type(W.NetStatusLines) == "function" then
 		for _, line in ipairs(W.NetStatusLines()) do say(line) end -- network; drivers with their realms
 	else
@@ -829,13 +829,6 @@ local function run(msg)
 		W.Safe("eats", W.Eats.Command, rest) -- (2.6.0) /wuber eats on | off: Wuber Eats' saved switch (Eats/Switch.lua)
 	elseif cmd == "feature" and type(W.FeatureCommand) == "function" and W.FeatureCommand(rest) then
 		return -- (a word that names no feature goes on as a place, below)
-	elseif cmd == "vig" then
-		local _, taken = W.Safe("vig", W.UnlockVig, rest)
-		-- (3.0.0) while the game and the player have not said what kind of server this is, no code can be checked
-		if not taken and (rest or ""):find("%S") and W.RulesetKnown() == nil then
-			local function open() return W.UI.OpenSettings("realm") end
-			W.UI.Toast(W.L["Pick your server type first"], "info", open, true, { label = W.L["Settings"], tip = W.L["Server type"], fn = open })
-		end
 	elseif cmd == "xmas" then
 		xmasCommand(rest)
 	elseif cmd == "help" or cmd == "settings" or cmd == "options" or cmd == "perf" or cmd == "emblem"
@@ -890,7 +883,6 @@ function W.MissingParts()
 	end
 	if type(W.Words) ~= "table" then out[#out + 1] = "Core_Words" end -- Core/Words.lua (2.4.2): the spam check reads it
 	if type(W.CountBelieved) ~= "function" then out[#out + 1] = "Net_Counts" end
-	if type(W.ProofCheck) ~= "function" then out[#out + 1] = "Core_Proof" end -- (2.9.6: without it nobody has a mark and nobody is left out)
 	if type(W.FindLog) ~= "table" then out[#out + 1] = "Net_FindLog" end
 	if not W.modules["Core.Log"] then out[#out + 1] = "Core_Log" end
 	if not W.modules["UI.BugText"] then out[#out + 1] = "UI_BugText" end

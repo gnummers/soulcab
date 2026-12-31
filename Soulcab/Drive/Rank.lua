@@ -295,7 +295,7 @@ function DR.ClaimText()
 		"First driving day: " .. (so.first or "?"),
 		"Days driven: " .. (so.days or 0),
 		"Paid rides: " .. (so.rides or 0),
-		"Soulcab: " .. tostring(W.VERSION),
+		"Soulcab: " .. tostring(W.SOULCAB_VERSION),
 	}, "\n")
 end
 

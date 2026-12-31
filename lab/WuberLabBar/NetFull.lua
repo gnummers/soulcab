@@ -241,29 +241,21 @@ local function copy(v)
 	for k, x in pairs(v) do out[k] = copy(x) end
 	return out
 end
--- the built-in names a cold rider whispers, emptied for this session only (a reload brings them back by itself)
+-- the names a cold rider whispers, emptied for this session only (a reload brings them back by itself)
 local seeded
 local function unseed()
 	local w = W()
 	if seeded or not w then return end
-	seeded = { founders = w.SEED_FOUNDERS, lists = {}, club = w.CommunitySeeds, hint = w.HelperChannelHint }
-	-- what a rider whispers on a cold start: W.SeedList (founders and starter names; every ruleset's when hers is
-	-- unknown), W.SEED_FOUNDERS, the Wuber community's online members, and what she saved or the Helper gave her
+	seeded = { club = w.CommunitySeeds, hint = w.HelperChannelHint }
+	-- what a rider whispers on a cold start: the community's online members, and what she saved or the Helper gave her
 	-- (FORGET and WuberHelperData)
-	local ruleset = w.Ruleset and w.Ruleset()
-	for rs, list in pairs(w.SEEDS or {}) do
-		if not ruleset or rs == ruleset then seeded.lists[rs] = list end
-	end
-	for rs in pairs(seeded.lists) do w.SEEDS[rs] = {} end
-	w.SEED_FOUNDERS = {}
 	w.CommunitySeeds = function() return {} end
 	w.HelperChannelHint = nil
 end
 local function reseed()
 	local w = W()
 	if not (seeded and w) then return end
-	for rs, list in pairs(seeded.lists) do w.SEEDS[rs] = list end
-	w.SEED_FOUNDERS, w.CommunitySeeds, w.HelperChannelHint = seeded.founders, seeded.club, seeded.hint
+	w.CommunitySeeds, w.HelperChannelHint = seeded.club, seeded.hint
 	seeded = nil
 end
 

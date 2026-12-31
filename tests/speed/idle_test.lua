@@ -45,20 +45,6 @@ test("speed: with the window shut and nothing animating no Soulcab OnUpdate runs
 	T.clean(w)
 end)
 
-test("speed: with the window shut the founder's own crown is the only OnUpdate, and it still turns", function()
-	local w, c, sess = upTo("idle_closed")
-	local m = sess:measure(function() end, { settle = 1 })
-	eq(m.idleUpdates, 1, "OnUpdate scripts running: " .. table.concat(m.idleSrc, " "))
-	ok(m.idleSrc[1]:find("FX/Effects.lua", 1, true), "it is the FX driver: " .. tostring(m.idleSrc[1]))
-	local book = crownBook(c)
-	ok(book, "the crown over the player's head is on screen")
-	local m2 = sess:measure(function() end, { settle = 2 })
-	sess:close()
-	-- its glint and motes are placed again each step: the crown is alive, not frozen
-	ok((m2.calls.setPoint or 0) >= 20, "the crown's motes still move: SetPoint calls in 2 s: " .. tostring(m2.calls.setPoint))
-	T.clean(w)
-end)
-
 test("speed: effects off and the window shut: nothing ticks even for the founder", function()
 	local w, c, sess = upTo("idle_closed")
 	c.W.db.fx = "off"

@@ -33,17 +33,6 @@ local function founderRide(realm, saved)
 	return w, d, r, ride
 end
 
-test("r28 REC-02: realm unknown after an earlier named login: a founder's summon is gold and the founder crowned", function()
-	local saved = earlierLogin({ T.ANITA, T.TESTCHAR })
-	eq(saved[T.TESTCHAR].chars[T.TESTCHAR:lower()].ruleset, "EU-PvE", "the rider's character remembered the ruleset the game named")
-	local w, _, r, ride = founderRide(false, saved)
-	eq(r.env.GetRealmName(), nil, "the game names no realm now")
-	eq(r.W.Ruleset(), "EU-PvE", "the remembered ruleset")
-	eq(r.W.IsFounder(T.ANITA), true, "the founder is crowned")
-	eq(r.W.FounderSummon(ride), true, "the founder's summon is gold")
-	T.clean(w)
-end)
-
 test("r28 REC-03: realm unknown after an earlier named login: the rider still has the founders as seed drivers", function()
 	local saved = earlierLogin({ T.TESTCHAR })
 	local w = T.newWorld()

@@ -1,17 +1,18 @@
 -- Module: Net.Update
 -- Purpose: "A newer Wuber is out" (round 11). Learns other players' Wuber versions from
 --   messages that already arrive (driver beacons D field 11, ride requests R field 6, crew HI field
---   3: no new traffic), trusts a newer one when the founder says it (W.IsFounder on the message's
---   real sender key, never a name in a payload) or when a third of the players who said a newer one in the last 24 h (2 at
+--   3: no new traffic), trusts a newer one when a third of the players who said a newer one in the last 24 h (2 at
 --   least) said it or higher (2.9.6: that may lower a saved one too; never one more than U.AHEAD above ours in its first
---   number; the founder's word goes before others'), keeps it in SoulcabDB.newer = { ver, at, sure, told }, and says so in one
+--   number), keeps it in SoulcabDB.newer = { ver, at, sure, told }, and says so in one
 --   line in the player's own chat window once the player is idle (2.9.19: no toast): once per session, and at most once a day
 --   per account (told = { ver, at }, the last line; a still newer version may be told the same day). /wuber updates off
 --   (SoulcabDB.updateNotes, nil = on) turns the line off. A saved version not heard again for 14 days is forgotten.
 --   And the one line in the player's own chat window at Christmas (SoulcabDB.xmasSaid: when it was last said).
+--   (Soulcab) Switched off (U.ON): the version players say is the Wuber they speak as, which Soulcab does not follow. A newer Soulcab is
+--   told by the addon site alone.
 -- API: W.ParseVersion, W.CompareVersions, W.HeardVersion, W.NewerVersion, W.UPDATE_URL, Mod.Why, Mod.Christmas
 --   Why(): nil, or the line /wuber why prints while a known newer version's notice is held back; read-only.
--- Internals: U, parse, parseCompare, splitChunks, comparePre, mine, news, saved, trust, agreed, prune, forgetAbove, busy, noticeOn, toldToday, tryNotice, schedule; for
+-- Internals: U, parse, parseCompare, splitChunks, comparePre, mine, news, saved, trust, agreed, prune, busy, noticeOn, toldToday, tryNotice, schedule; for
 --   tests: Mod.count, Mod.shown, Mod.tryNotice, Mod.U
 -- Uses: (none)
 -- Later: UI.Toasts (UI.ToastShowing), Net.Rides (W.RideActive), Drive.Queue (DR.Busy)
@@ -24,24 +25,23 @@
 -- game's own sender field). A version newer than ours from one ordinary player is only remembered
 -- (at most U.MAX players, each for U.KEEP seconds); a second player saying it (or higher) makes it
 -- trusted. With more than six such players a third of them must say it or higher (2.9.6), and what they say now stands in
--- for what is saved, higher or lower. What the founder said (sure = when) others never lower, nor raise for U.KEEP
--- seconds. Nothing is sent, nothing plays a sound, and the saved part is one small table.
+-- for what is saved, higher or lower. (sure: from a save by an older version.) Nothing is sent, nothing plays a sound, and the saved part is one small table.
 -- Crew windows are usually one person's own characters: two of them count as two players (the brief
--- allows it; the founder's word or two senders is the rule).
--- Release rule: the founder's characters announce their own W.VERSION to every EU-PvE player, so bump
--- W.VERSION to a plain number only in the build that goes up on CurseForge; a test build says
+-- allows it; two senders is the rule).
+-- A test build says
 -- "a.b.c-dev", which parse() rejects: nothing here runs for it, and a peer's "-dev" is never heard.
 -- Test installs: the build the maintainer looks at in the game keeps the plain number (Leylines reads it), so it is
 -- marked instead (W.IsTestBuild, Core.Base): such a build sends W.WireVersion ("a.b.c-dev", ignored above by older
--- copies) and, while marked, does not take the founder's word alone: two different players are needed.
+-- copies).
 
 local _, W = ... if W.OFF then return end
 local Mod = W.Module("Net.Update", {})
 
 local U = {
+	ON = false,    -- (Soulcab) no notice: see the top of this file
 	KEEP = 86400,  -- a player's report counts for 24 h
 	MAX = 50,      -- at most 50 players remembered (a new one pushes out the oldest report)
-	NEED = 2,      -- different players needed (the founder alone is enough) ...
+	NEED = 2,      -- different players needed ...
 	SHARE = 1 / 3, -- ... and this share of those who said a newer version than ours
 	FIRST = 20,    -- seconds after login before a saved notice may show
 	SOON = 5,      -- seconds after a newer version is first trusted
@@ -49,7 +49,7 @@ local U = {
 	DAY = 86400,   -- the line comes at most once in this long, on all of the account's characters
 	RETRY = 15,    -- while in combat, on a ride or summoning: look again this often
 	AHEAD = 1,     -- a version is believed up to this many above ours in its first number
-	URL = "curseforge.com/wow/addons/wuber",
+	URL = "github.com/gnummers/wuber",
 }
 Mod.U = U
 W.UPDATE_URL = U.URL
@@ -268,33 +268,15 @@ local function agreed()
 	return e.v, e.n
 end
 
--- The founder's version is the newest there is: reports of a higher one are forgotten (they count again when said again).
-local function forgetAbove(n)
-	for k, e in pairs(heard) do
-		if e.n > n then
-			heard[k] = nil
-			count = count - 1
-		end
-	end
-end
-
 -- W.HeardVersion(key, ver): a message from the player with this key (the game's sender) said this
 -- version. true when it was newer than ours and counted.
 function W.HeardVersion(key, ver)
+	if not U.ON then return false end
 	local v, n = parse(ver)
 	local my = mine()
 	if not (v and my) or n < my or not (n == my or news(n, my)) then return false end
 	key = W.Str(key)
 	if not key or key == "" or key == W.myKey then return false end
-	if W.IsFounder(key) and not W.IsTestBuild() then
-		forgetAbove(n)
-		if n == my then -- (the founder has what I have: a newer one saved from others is none)
-			if saved() then W.db.newer = nil end
-			return false
-		end
-		trust(v, n, true)
-		return true
-	end
 	if n == my then return false end
 	prune()
 	if not heard[key] then

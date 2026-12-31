@@ -200,7 +200,6 @@ W.On("CHAT_MSG_ADDON", function(prefix, text, chan, sender, _, _, localID, chanN
 	if W.RINGS_ON and W.Mod("Net.RingGuard").drop(key, kind, chan) then W.Log("msg.dropped", "not-shown-here") return end -- rings
 	local spread = chan == "CHANNEL" and not viaComm and spreadMod() or nil
 	if spread and spread.heard(kind, addr, key, f, chanName, localID) then return end
-	if (kind == "D" or kind == "X") and W.VigOther and W.VigOther(key, addr) then return end -- (2.9.6 Net.Vig: a second sender under a proven name)
 	if chan == "CHANNEL" and kind == "D" and BeaconsMod.namesake(key, f) then return end -- (3.0.0: another server's player of that name)
 	local before = heardOrder[key]
 	if (chan == "WHISPER" or (chan == "CHANNEL" and not viaComm)) and (kind == "D" or kind == "X")
@@ -241,7 +240,6 @@ W.On("CHAT_MSG_ADDON", function(prefix, text, chan, sender, _, _, localID, chanN
 		if fb.direct then fb.direct[key] = nil end -- she closed: her name is in no K of ours until her next D
 		if fb.unreached[key] then fb.unreached[key].word = nil end -- ... and what she said before counts no more
 		BeaconsMod.takenBack(key) -- ... nor what others said of her
-		if DiscoveryMod.directoryGone then DiscoveryMod.directoryGone(key) end -- ... nor in a founder's
 		if W.RINGS_ON then W.Mod("Net.RingList").saidX(key) end -- rings
 	elseif kind == "Q" then
 		-- (UI.Driver.Reach: a rider asked, by whisper or on a faction channel; heard on WuberNet or the community's channel it is no
@@ -256,7 +254,6 @@ W.On("CHAT_MSG_ADDON", function(prefix, text, chan, sender, _, _, localID, chanN
 		-- 2.3.2: field 2 "0" hides a listed Pioneer's emblem (FX.Emblem; it can never give one)
 		if W.EmblemHeard then W.Safe("emblem", W.EmblemHeard, key, f[2]) end
 		-- 2.6.3: field 3 "1" claims the VIG mark; 2.9.6: field 11 "1" asks for my proof of it (Net.Vig)
-		if W.VigHeard and not viaComm then W.Safe("vig", W.VigHeard, addr, f[3]) end
 		-- 2.6.0: a rider asking for a driver (Net.BusyZones: the Drive page's busy-zone line; a Q names no place)
 		if W.BusyZones then W.Safe("busy zones", W.BusyZones.Heard, key) end
 		if W.HourLog then W.Safe("hour log", W.HourLog.HeardAsk) end
@@ -478,7 +475,7 @@ W.OnLogin(function()
 	end
 	addFilters()
 	round.loginAt = now()
-	db().ruleset = W.RulesetSure() -- for tools/build-seeds.js and the Wuber Helper (2.8.2: never a guess)
+	db().ruleset = W.RulesetSure() -- for the Wuber Helper (2.8.2: never a guess)
 	W.Safe("restore finished", W.RestoreFinished)
 	W.Safe("restore reach", BeaconsMod.restoreReach)
 	local fxm = W.Mod("FX.Moments") -- (it loads later: its moments for the saved ride are marked seen first)

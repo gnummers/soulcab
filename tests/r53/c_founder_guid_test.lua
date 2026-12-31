@@ -18,17 +18,6 @@ local function client(w, name, opts)
 end
 
 -- Promise: a client whose game names no realm, on a founders' server, is on EU-PvE.
-test("r53 c: no realm named, GUID on a founders' server (6947): EU-PvE, founders crowned, remembered", function()
-	local w = T.newWorld()
-	local d = client(w, T.ANITA, { driver = true, realm = false, server = 6947 })
-	local r = client(w, T.TESTCHAR, { realm = false, server = 6947 })
-	T.settle(w)
-	eq(r.W.Ruleset(), "EU-PvE", "ruleset from the GUID")
-	eq(r.W.OnFounderRuleset(), true, "on the founders' ruleset")
-	eq(r.W.IsFounder(T.ANITA), true, "the other founder is crowned")
-	eq(r.W.db.chars[r.W.myKey].ruleset, "EU-PvE", "remembered")
-	T.clean(w)
-end)
 
 test("r53 c: every listed server id gives EU-PvE; unlisted ids, odd GUIDs and no UnitGUID give nothing", function()
 	local w = T.newWorld()
@@ -68,27 +57,5 @@ test("r53 c: unknown server id: no ruleset, no founder crown on the other founde
 	T.settle(w)
 	eq(r.W.Ruleset(), nil, "nothing assumed")
 	eq(r.W.IsFounder(T.ANITA), false, "not crowned")
-	T.clean(w)
-end)
-
-test("r53 c: end to end, the driver card shows the Founder badge for Anita Lift when the rider's GUID is on 6947", function()
-	local w = T.newWorld()
-	local d = client(w, T.ANITA, { driver = true, realm = false, server = 6947 })
-	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", realm = false })
-	local old = r.env.UnitGUID
-	r.env.UnitGUID = function(u) if u == "player" then return ("Player-%d-%s"):format(6947, "0A1B2C3D") end return old(u) end
-	T.settle(w)
-	T.goOnline(d)
-	w:advance(10)
-	local UI = r.W.UI
-	UI.Toggle(true)
-	w:advance(3)
-	UI.Refresh(true)
-	w:advance(2)
-	local dr = UI.Driver(T.ANITA:lower())
-	ok(dr, "the driver is listed")
-	eq(dr and dr.creator, true, "d.creator")
-	local card = UI.state.cards[T.ANITA:lower()]
-	ok(card and card.tag and card.tag:IsShown() and card.tag:GetText() == "Founder", "the Founder badge shows on the card")
 	T.clean(w)
 end)

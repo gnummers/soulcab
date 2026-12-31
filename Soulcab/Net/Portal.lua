@@ -1,7 +1,7 @@
 -- Module: Net.Portal
 -- Purpose: the live portal tracker's wire (kind G, driver -> rider), the two-word passphrase, and
 --   the founder's genuine gold portal check (W.FounderSummon; W.ride.summonedBy at CONFIRM_SUMMON).
--- API: W.SendRitual, W.Passphrase, W.PASS_WORDS, W.FounderSummon, W.VigSummon, W.GoldSummon
+-- API: W.SendRitual, W.Passphrase, W.PASS_WORDS, W.GoldSummon
 -- Internals: ADJ, NOUN, PHASES, PK, out, heardCount, groupMember, foreignRealm, trustedCaster,
 --   casterOf, sendNow, prune; hook slot heard (kind G, called by Net.Base's W.NetKind handler)
 -- Uses: Net.Base, Net.Transport, Net.Requests
@@ -244,51 +244,7 @@ local function trustedCaster(r)
 	return g or p or (r.driverKey and W.Key(str(r.driverKey))) or nil
 end
 
--- Shared trust check for a summon's caster (used by W.FounderSummon and W.VigSummon).
-local function summonCaster(r, what)
-	local me = myKey()
-	if r.own then
-		local c = r.caster and W.Key(str(r.caster)) or me
-		if c ~= me then return nil end
-		return me
-	end
-	local caster = trustedCaster(r)
-	if not caster or caster == me then return nil end
-	if not groupMember(caster) then return nil end
-	local by = r.summonedBy and W.Key(str(r.summonedBy)) or nil
-	if what == "arrival" and not by then return nil end
-	if by and by ~= caster then return nil end
-	return caster
-end
-
--- true only when the ride's summoner is a genuine founder: a W.CREATOR name (W.IsCreator: on
--- the founders' ruleset) taken from the ride's trusted messages, in my group under a name of my
--- realm, and (once the game's summon box named its caster, W.ride.summonedBy, and always for
--- what = "arrival") the same person the game named. r.own (the founder's own screen): the
--- caster is me, a founder character on the founders' ruleset. Any doubt: false (violet).
-function W.FounderSummon(r, what)
-	if type(r) ~= "table" then return false end
-	if not W.OnFounderRuleset() then return false end
-	local caster = summonCaster(r, what)
-	return caster ~= nil and W.IsCreator(caster) == true
-end
-
--- true when the same trust checks pass and the caster is a non-founder VIG (any ruleset).
-function W.VigSummon(r, what)
-	if type(r) ~= "table" then return false end
-	local caster = summonCaster(r, what)
-	return caster ~= nil and type(W.VigGold) == "function" and W.VigGold(caster) == true
-end
-
--- true when either W.FounderSummon or W.VigSummon answers exactly true (looked up at call time).
-function W.GoldSummon(r, what)
-	if type(W.FounderSummon) == "function" then
-		local ok, res = pcall(W.FounderSummon, r, what)
-		if ok and res == true then return true end
-	end
-	if type(W.VigSummon) == "function" then
-		local ok, res = pcall(W.VigSummon, r, what)
-		if ok and res == true then return true end
-	end
+-- (Soulcab) Whether a summon is drawn in gold: never, everybody's portal is the same.
+function W.GoldSummon()
 	return false
 end

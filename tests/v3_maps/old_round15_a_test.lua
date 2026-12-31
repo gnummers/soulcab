@@ -63,27 +63,3 @@ test("r15 a: the world map pin's card has no Pioneer line (3.0.0: four lines at 
 	restore()
 	T.clean(w)
 end)
-
-test("r15 a: the founder's look wins - a founder on the lists gets the crown and no Pioneer badge or line", function()
-	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
-	local d = T.driver(w, ANITA, { netOnly = true })
-	local r = T.rider(w)
-	local restore = fake(r, { ANITA }, { ANITA })
-	T.settle(w)
-	T.goOnline(d)
-	r.W.db.coach = true
-	r.W.UI.Toggle(true)
-	w:advance(3)
-	local card = r.W.UI.state.cards["anita lift"]
-	ok(card, "Anita's card")
-	ok(not (card.pioneer and card.pioneer:IsShown()), "no Pioneer badge on a founder's card")
-	-- (design 2) the crown after the name is gone: the Founder badge and the tooltip say it
-	ok(not (card.crown and card.crown:IsShown()), "no crown after the name")
-	ok(card.tag and card.tag:IsShown() and card.tag:GetText() == "Founder", "the Founder badge")
-	ok(tipOf(r, card):find("A Soulcab founder. Soulcab was made by this driver's team.", 1, true), "the crown's words are in the tooltip")
-	ok(not tipOf(r, card):find("Pioneer", 1, true), "no Pioneer line")
-	local t = pinTip(r, "anita lift", true)
-	ok(#t > 0 and not t:find("Pioneer", 1, true), "map pin: no Pioneer line: " .. t)
-	restore()
-	T.clean(w)
-end)

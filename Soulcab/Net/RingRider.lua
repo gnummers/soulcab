@@ -186,7 +186,6 @@ function Mod.tier(today, t)
 	local key = {}
 	return function(e)
 		if e.fav then return 1 end
-		if e.founder then return 8 end
 		if e.club or e.rode then return 2 end
 		local a = fb.answeredAt[e.key]
 		if a and t - a < K.ANSWERED_FOR then return 2 end
@@ -497,7 +496,6 @@ local function buildRow(r, place, from, t)
 	d.team = nil -- (unknown: hearsay never says the crew; 1 would read as "Bring 2 clickers". Her own D fills it)
 	d.seats = nil -- (unknown: hearsay never says the seats left; 0 would read as "Group full". Her own D fills it)
 	d.badge = W.ValidBadge("")
-	d.creator = W.IsCreator(r.key)
 	d.proto = W.PROTO
 	d.heard = t - r.age -- (hearsay is as old as the home says it is)
 	d.via = "WHISPER" -- (as a driver heard by whisper is)
@@ -669,7 +667,7 @@ function Mod.facts(d)
 	local crew = e.crew and e.crew < 3 and fresh(e, t, K.CREW_KEEP) and e.crew or nil
 	-- (a title that is by now the name of somebody else who counts is not shown: Net.Beacons posesAs)
 	local titled = W.Key(e.service)
-	local poses = titled and titled ~= d.key and (W.drivers[titled] ~= nil or W.IsFounder(titled) or W.IsVig(titled))
+	local poses = titled and titled ~= d.key and W.drivers[titled] ~= nil
 	return e.rank, crew, e.badge, not poses and e.service or nil
 end
 
@@ -836,7 +834,7 @@ local function pickCandidate(place, t, except)
 		local best, bestRank = {}, 99
 		for _, e in ipairs(W.Mod("Net.Discovery") and W.KnownDrivers() or {}) do
 			if not have[e.key] and e.key ~= except and e.addr and usable(e.key, t) then
-				local rank = (e.fav and 1) or (e.founder and 6) or (e.seed and 5) or (e.helper and 4) or (e.unconfirmed or e.contact) and 3 or 2
+				local rank = (e.fav and 1) or (e.helper and 4) or (e.unconfirmed or e.contact) and 3 or 2
 				if rank < bestRank then best, bestRank = {}, rank end
 				if rank == bestRank then best[#best + 1] = { key = e.key, name = e.name, addr = e.addr } end
 			end
@@ -1642,9 +1640,6 @@ function Mod.skip(e, scope, force, round)
 			-- (3.0.0: but no turn asks a paused driver, and a rider in no channel never hears them open again: the round asks, at its own pace)
 			if known then return d.state ~= "paused" or W.OnNetwork() == true end
 			if scope == "confirm" then return false end -- (a name passed on in a K: asked at once, as before; no table has her)
-			-- (a starter name nobody has heard from: the round's own cap walks them, all while she lists nobody and 2 a round once
-			-- she lists anybody, so a driver only a starter name leads to is still found; pre-mortem T2)
-			if e.seed and not (e.founder or e.fav or e.club or e.seen or e.trip or e.helper) then return false end
 			if next(L.old) == nil and not opening then return true end
 		end
 		local t, at, named = now(), L.oldAsked[e.key], tt().named[e.key]

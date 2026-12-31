@@ -984,7 +984,7 @@ local function onRitual(rit, r)
 	if type(rit) ~= "table" or type(r) ~= "table" or r ~= W.ride then return end
 	if rit.phase == "c" and rit.casterKey then
 		local gold = false
-		local f = W.GoldSummon or W.FounderSummon
+		local f = W.GoldSummon
 		if type(f) == "function" then
 			local okG, res = pcall(f, r)
 			gold = okG and res == true

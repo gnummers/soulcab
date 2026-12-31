@@ -1,7 +1,6 @@
 -- Loader for T4-Pi-CoreStowEatsFX proof tests under tests/v292/pi/
 local T = ...
 local files = {
-	"core_base_seedlist_test.lua",
 	"stow_games_swap_resume_test.lua",
 	"core_flights_reopen_test.lua",
 	"core_perf_session_test.lua",

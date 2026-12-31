@@ -670,13 +670,11 @@ end
 local function posesAs(title, key)
 	local titled = W.Key(title)
 	if not titled or titled == key then return false end
-	if W.HeardDriver(titled) or W.IsFounder(titled) or W.IsVig(titled) then return true end
+	if W.HeardDriver(titled) then return true end
 	for _, all in ipairs({ W.drivers, W.hiddenDrivers }) do
 		for k in pairs(all) do if k ~= key and W.SameLook(title, k) then return true end end
 	end
-	for k in pairs(W.CREATOR) do if k ~= key and W.SameLook(title, k) and W.IsFounder(k) then return true end end
-	if W.myKey and W.myKey ~= key and W.SameLook(title, W.myKey) and W.IsVig(W.myKey) then return true end
-	return W.VigLooks ~= nil and W.VigLooks(title, key)
+	return false
 end
 
 ---------------------------------------------------------------------------
@@ -1177,7 +1175,6 @@ function heardBeacon(addr, name, key, f, proto, via, viaComm)
 	d.faction = (faction == "H" or faction == "A") and faction or nil
 	if W.HeardVersion then W.Safe("version", W.HeardVersion, key, f[11]) end -- round 11: "a newer Wuber is out" (Net.Update)
 	d.badge = W.ValidBadge(f[12])
-	d.creator = W.IsCreator(key)
 	d.proto = proto
 	d.heard = now()
 	local realm = W.CleanRealm(f[15])
@@ -1198,8 +1195,6 @@ function heardBeacon(addr, name, key, f, proto, via, viaComm)
 	local saidName = W.SaidName
 	local summoner = f[17] and type(saidName) == "function" and saidName(f[17]) or nil
 	d.summoner = (summoner and summoner ~= "" and W.Key(summoner)) and summoner or nil
-	-- (2.9.6: a driver with a proven mark is named by themselves alone, never in somebody else's beacon)
-	if d.summoner and W.Key(d.summoner) ~= key and (W.IsFounder(W.Key(d.summoner)) or W.IsVig(W.Key(d.summoner))) then d.summoner = nil end
 	-- 2.3.0: field 18 "level:seconds" (PvP near the summon spot: 1 enemy players seen, 2 a
 	-- fight); absent or garbled: 0
 	local lvl, secs = (f[18] or ""):match("^(%d):(%d+)$")
@@ -1229,7 +1224,6 @@ function heardBeacon(addr, name, key, f, proto, via, viaComm)
 	-- 2.6.2: field 24 "1" = this driver is open with their crew on call (absent, an older driver: off)
 	d.onCall = f[24] == "1" or nil
 	-- 2.6.3: field 25 "1" claims the VIG mark; 2.9.6: field 34 "1" says the driver holds the proof (Net.Vig)
-	if W.VigHeard then W.Safe("vig", W.VigHeard, key, f[25], d, f[34]) end
 	if since then d.heard, d.via, d.viaComm = since.heard, since.via, since.viaComm end
 	-- 2.9.0: field 30 = GLOW UP, one character ("1".."9" bars, "X" SUPERNOVA, "0" switched off); absent (an older driver,
 	-- nothing lit) or anything else: nil. The tier is worked out once here, not per repaint.
@@ -1253,7 +1247,6 @@ function heardBeacon(addr, name, key, f, proto, via, viaComm)
 		fb.direct[key] = { name = name, at = d.heard, ruleset = d.ruleset, said = theirs ~= nil or nil }
 		rememberSeen(key, name, addr, d.ruleset, d.unlisted, d.destOk and d.dest or nil, theirs ~= nil)
 		if d.state == "open" and W.HourLog then W.HourLog.HeardDriver(key) end
-		if Mod.noteDirectory then Mod.noteDirectory(key, name, d) end
 	end
 	local adv = fb.advertHeard and fb.advertHeard[key]
 	if adv and not adv.confirmed and not (was and was.listed) then
@@ -1398,8 +1391,6 @@ local function sortedBefore(a, b)
 	if pa ~= pb then return pa < pb end
 	local wa, wb = a.wuberHour == true, b.wuberHour == true
 	if wa ~= wb then return wa end
-	local ca, cb = a.creator == true, b.creator == true
-	if ca ~= cb then return ca end
 	local ta, tb = tie[a], tie[b]
 	if ta ~= tb then return ta < tb end
 	return tostring(a.key) < tostring(b.key)
@@ -1453,17 +1444,15 @@ function W.DriversSorted(plain)
 	return list
 end
 
--- How strongly a driver's card and pin glow: glow 0..1, isCreator. Open drivers are ranked
+-- How strongly a driver's card and pin glow: glow 0..1. Open drivers are ranked
 -- by price as W.OrderPrice has it (the cheapest 0.7 down to 0.2 for the dearest; a lone open driver 0.7); busy and
--- paused drivers 0.15; the founder always 1.0, brighter than anyone. (2.9.6) A driver known only from others' tables: 0.15
+-- paused drivers 0.15. (2.9.6) A driver known only from others' tables: 0.15
 -- while an open driver I heard myself is listed, and never counted against one. (3.0.0) An open driver with a very low fare
 -- (W.DriverList.Quiet) glows as little as a busy one and takes no glow from the others.
 function W.Prominence(d)
-	if type(d) ~= "table" then return 0, false end
-	local founder = (d.creator or W.IsCreator(d.key)) and true or false
-	if founder and not d.told then return 1, true end
+	if type(d) ~= "table" then return 0 end
 	local DL = W.DriverList
-	if not founder and (d.state ~= "open" or (DL and DL.Quiet(d))) then return 0.15, false end
+	if d.state ~= "open" or (DL and DL.Quiet(d)) then return 0.15 end
 	local n, cheaper, toldN, toldCheaper = 0, 0, 0, 0
 	local price = orderPrice(d)
 	local anyHidden = maybeHidden()
@@ -1475,12 +1464,11 @@ function W.Prominence(d)
 		end
 	end
 	if d.told then
-		if n > 0 then return 0.15, founder end
-		if founder then return 1, true end
+		if n > 0 then return 0.15 end
 		n, cheaper = toldN, toldCheaper
 	end
-	if n <= 1 then return 0.7, false end
-	return clamp(0.2 + 0.5 * (1 - cheaper / (n - 1)), 0.2, 0.7), false
+	if n <= 1 then return 0.7 end
+	return clamp(0.2 + 0.5 * (1 - cheaper / (n - 1)), 0.2, 0.7)
 end
 
 local lastPing, lastQHeard = -1000, -1000
@@ -1933,7 +1921,6 @@ local function beaconArgs(b, to, on)
 	-- (2.9.1) field 33 (tail[17]) "1" = WUBER HOUR active (nil when off so non-WUBER-HOUR beacons stay 32 fields)
 	if b.wuberHour == true then tail[17] = "1" end
 	-- (2.9.6) field 34 (tail[18]) "1" = I hold the proof of the VIG mark (Net.Vig)
-	if W.VigProof and W.VigProof() then tail[18] = "1" end
 	local last = 16
 	for i = 1, 18 do if tail[i] ~= nil then last = 16 + i end end
 	Mod.noteFull = nil
@@ -2655,7 +2642,6 @@ local function runTickBeacon(raw)
 	if W.RINGS_ON then W.Mod("Net.RingRider").tick() end -- rings
 	tickPush(b)
 	tickPass(b)
-	if W.TickAnnounce then W.TickAnnounce(b) end
 	return b
 end
 

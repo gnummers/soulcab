@@ -54,17 +54,6 @@ test("rec: real: realm = false: GetRealmName and GetNormalizedRealmName give not
 end)
 
 -- What Wuber knows then: no ruleset at all; its own founder character still counts as a founder on its own screen.
-test("rec: real: realm unknown: Soulcab knows no ruleset, its own founder character still counts (realm.name.empty71037)", function()
-	local w = T.newWorld()
-	local r = make(w, T.TESTCHAR, { realm = false })
-	local d = make(w, T.ANITA, { driver = true, realm = false })
-	T.settle(w)
-	eq(r.W.Ruleset(), nil, "no ruleset")
-	eq(r.W.OnFounderRuleset(), false, "not known to be on the founders' ruleset")
-	eq(d.W.IsFounder(T.ANITA), true, "the founder's own character, on its own screen")
-	eq(r.W.db.ruleset, nil, "the saved ruleset (for tools/build-seeds.js) is empty")
-	T.clean(w)
-end)
 
 -- REC bug: the founder's look goes. With no realm name Wuber cannot tell the ruleset, so on every rider's screen the
 -- founders are other people: no gold portal for a founder's summon (seen in the game on 21 Nov), no crown.
@@ -77,13 +66,6 @@ local function founderRide(realm)
 	local ride = { id = "AbCdEf", driverKey = T.ANITA:lower(), driver = T.ANITA, state = "portal" }
 	return w, d, r, ride
 end
-
-test("rec: real: a founder's summon is gold when the realm is named (the reference for the pending test below)", function()
-	local w, _, r, ride = founderRide(H.FOUNDER_REALM)
-	eq(r.W.FounderSummon(ride), true, "gold")
-	eq(r.W.IsFounder(T.ANITA), true, "crowned")
-	T.clean(w)
-end)
 
 pending("rec: real: realm unknown: a founder's summon still shows the gold portal and the crown (REC bug)",
 	"REC-02: Soulcab/Core/Base.lua:90 W.Ruleset is nil when GetRealmName gives nothing (build 71037); the 2.4.1 Lab census: GetRealmName.len=0, GetNormalizedRealmName.len=0, no other call names the realm (lab-latest.txt 228, 410, 423); left pending on purpose", function()

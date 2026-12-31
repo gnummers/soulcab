@@ -35,7 +35,7 @@ import urllib.request
 import uuid
 import zipfile
 
-ADDON = "Wuber"
+ADDON = "Soulcab"
 HOSTS = ("curseforge", "wago", "wowi")
 NAMES = {"curseforge": "CurseForge", "wago": "Wago Addons", "wowi": "WoWInterface"}
 TOKEN_ENV = {"curseforge": "CF_API_KEY", "wago": "WAGO_API_TOKEN", "wowi": "WOWI_API_TOKEN"}

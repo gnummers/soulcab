@@ -302,7 +302,6 @@ local function sortDrivers(list)
 		if (a.wuberHour == true) ~= (b.wuberHour == true) then return a.wuberHour == true end
 		if a.orderPrice ~= b.orderPrice then return a.orderPrice < b.orderPrice end -- (2.9.6: a lowered price settles first)
 		-- the creator first among drivers of the same price
-		if a.creator ~= b.creator then return a.creator == true end
 		local ta, tb = W.TieRank(a.key), W.TieRank(b.key)
 		if ta ~= tb then return ta < tb end
 		return a.key < b.key

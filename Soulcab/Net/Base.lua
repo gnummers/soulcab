@@ -1009,7 +1009,7 @@ local function rememberSeen(key, name, addr, ruleset, unlisted, place, said)
 	if isNew then s = {} end
 	local stamp = num(call(time)) or 0
 	s.name, s.addr, s.at = name, addr, stamp
-	-- for tools/build-seeds.js: the driver's ruleset, and whether he opted out of the starter list
+	-- the driver's ruleset, and whether he opted out of the starter list
 	s.ruleset = ruleset or s.ruleset
 	s.heardOn = (not said or not W.RulesetSure()) and W.ServerId() or nil
 	s.unlisted = unlisted and true or nil

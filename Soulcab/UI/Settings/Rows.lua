@@ -566,8 +566,8 @@ end
 -- the footer under the window's section (UI.Settings.Panel's st.about)
 local function aboutText()
 	local v = type(W.NewerVersion) == "function" and S(call(W.NewerVersion)) or nil
-	if v then return W.Lf("Soulcab %s · Soulcab %s is out. Get it on CurseForge.\n/soulcab opens this app.", tostring(W.VERSION or ""), v) end
-	return W.Lf("Soulcab %s · summons on demand · wuber.io\n/soulcab opens this app.", tostring(W.VERSION or ""))
+	if v then return W.Lf("Soulcab %s · Soulcab %s is out. Get it on CurseForge.\n/soulcab opens this app.", tostring(W.SOULCAB_VERSION or ""), v) end
+	return W.Lf("Soulcab %s · summons on demand · github.com/gnummers/wuber\n/soulcab opens this app.", tostring(W.SOULCAB_VERSION or ""))
 end
 
 -- [acts]

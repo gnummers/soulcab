@@ -29,8 +29,8 @@ local Bug = {}
 UI.Bug = Bug
 
 -- Where a report goes, each in one place: another address needs no new translation.
-Bug.PAGE = "wuber.io/bug"
-Bug.CLAIM_PAGE = "wuber.io/pioneer"
+Bug.PAGE = "github.com/gnummers/wuber/issues"
+Bug.CLAIM_PAGE = "github.com/gnummers/wuber/issues"
 
 -- Names leave a text by the engine's rule (W.NameScrubber, Core.Words); these two names of it stay for whoever uses them.
 function Bug.MakeNameScrubber(extra, extraSet) return W.NameScrubber(extra, extraSet) end
@@ -40,7 +40,7 @@ function Bug.ScrubNames(text, extra, extraSet) return W.ScrubNames(text, extra, 
 local function textMod() return W.modules["UI.BugText"] and W.Mod("UI.BugText") or nil end
 function Bug.Report()
 	local M = textMod()
-	return M and M.text() or "Soulcab bug report\nWuber " .. tostring(W.VERSION or "?") .. "\nVerdict:\n- an update is only half there, the game must be restarted\nDo this: close the game fully and start it again; a /reload is not enough.\n"
+	return M and M.text() or "Soulcab bug report\nSoulcab " .. tostring(W.SOULCAB_VERSION or "?") .. "\nVerdict:\n- an update is only half there, the game must be restarted\nDo this: close the game fully and start it again; a /reload is not enough.\n"
 end
 function Bug.NetReport()
 	local M = textMod()
@@ -84,7 +84,7 @@ local function saveFeedback(raw)
 	if type(SoulcabDB.feedback) ~= "table" then SoulcabDB.feedback = {} end
 	local list = SoulcabDB.feedback
 	while #list >= FEEDBACK_KEEP do table.remove(list, 1) end
-	list[#list + 1] = { id = id, at = now, ver = W.VERSION, text = text }
+	list[#list + 1] = { id = id, at = now, ver = W.SOULCAB_VERSION, text = text }
 	return true
 end
 

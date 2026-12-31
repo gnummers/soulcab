@@ -114,44 +114,6 @@ test("r15 a: the shipped Pioneer lists are empty - no badge, line or credit anyw
 	T.clean(w2)
 end)
 
-test("r15 a: driver side - a Pioneer rider's queue row has the badge, its tooltip and menu header say so; raid rows too; a founder gets none", function()
-	local dan, eve, farra = rider(DAN), rider(EVE), rider(FARRA)
-	local restore
-	local w, a, W = console({ dan, eve, farra }, function(c) restore = fake(c, { DAN, FARRA }) end)
-	local D = W.Driver
-	local rd, re, rf = rowOf(W, DAN), rowOf(W, EVE), rowOf(W, FARRA)
-	ok(rd and re and rf, "three rows")
-	ok(shown(rd.pioneer), "Dan's row: the badge")
-	eq(rd.pioneer.kind, "rider", "the rider look")
-	eq(rd.pioneer.tipText, RIDER_TIP, "its tooltip")
-	ok(not (re.pioneer and re.pioneer:IsShown()), "Eve: none")
-	ok(not (rf.pioneer and rf.pioneer:IsShown()), "Farra (a founder) on the list: the founder look wins, no badge")
-	ok(not S[rd.pioneer].mouse, "the badge takes no clicks from the row")
-	ok(D.RowTip(dan):find(RIDER_TIP, 1, true), "the row tip: " .. D.RowTip(dan))
-	ok(tipOf(a, rd):find(RIDER_TIP, 1, true), "hovering the row")
-	ok(not D.RowTip(eve):find("Pioneer", 1, true), "not in Eve's")
-	ok(not D.RowTip(farra):find("Pioneer", 1, true), "not in a founder's")
-	-- the menu's header
-	ok(D.OpenMenu(dan), "menu")
-	w:advance(1)
-	local sh = D.ui.sheets.menu
-	ok(sh.frame.sub:GetText():find("^Pioneer"), "the menu header: " .. tostring(sh.frame.sub:GetText()))
-	D.OpenMenu(eve)
-	w:advance(1)
-	ok(not tostring(sh.frame.sub:GetText()):find("Pioneer", 1, true), "Eve's header: " .. tostring(sh.frame.sub:GetText()))
-	-- a raid row and its tip
-	local r = D.Row(a.env.UIParent, 320)
-	D.PaintRaidRow(r, { name = DAN, state = "asked", asked = 0 })
-	ok(shown(r.pioneer), "the raid row's badge")
-	ok(D.RaidTip({ name = DAN, state = "asked" }):find(RIDER_TIP, 1, true), "the raid tip")
-	D.PaintRaidRow(r, { name = EVE, state = "asked", asked = 0 })
-	ok(not r.pioneer:IsShown(), "repainted for Eve: hidden")
-	restore()
-	D.PaintRow(rd, dan)
-	ok(not rd.pioneer:IsShown(), "the lists back to empty: hidden")
-	T.clean(w)
-end)
-
 -- a rider (Wuber) with Bob driving (Net-only), the app open on Home; lists set before the window opens
 local function riderWorld(riders, drivers, spot)
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })

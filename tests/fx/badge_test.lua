@@ -139,25 +139,3 @@ test("fx.badge: a driver card draws the badge as its real face-on icon, never a 
 		T.clean(w)
 	end
 end)
-
-test("fx.badge: the founder card keeps its crown and its badge side by side; with no effects module the badge is still the real icon", function()
-	local w, r, card = cardMark("skull")
-	-- (design 2) no crown after the name any more: the Founder badge says it, and the driver's badge is their picture
-	ok(not (card.crown and H.visible(card.crown)), "no crown after the name")
-	ok(card.tag and H.visible(card.tag) and card.tag:GetText() == "Founder", "the Founder badge")
-	ok(card.mark and H.visible(card.mark) and card.mark:GetParent() == card.avatar, "the badge, as the driver's picture")
-	-- FX gone: a plain frame with the same icon, not a star on a disc
-	local fx = r.W.FX
-	r.W.FX = nil
-	local f = r.W.Theme.DriverBadge(UIParent, "skull", 20)
-	ok(f and f.plain and f.icon, "plain badge")
-	eq(S[f.icon].texture, r.W.Theme.MEDIA .. "badge_skull", "the skull icon")
-	local g = r.W.Theme.DriverBadge(UIParent, "skull", 20, true)
-	eq(S[g.icon].texture, r.W.Theme.MEDIA .. "badge_skull", "still: the same")
-	r.W.FX = fx
-	local s = r.W.Theme.DriverBadge(UIParent, "skull", 20, true)
-	eq(S[s.icon].texture, r.W.Theme.MEDIA .. "badge_skull", "still: no effect sheet even with FX")
-	local m = r.W.Theme.DriverBadge(UIParent, "skull", 20)
-	ok(m.wuberFX, "not still: the FX frame (it spins on pins and plates)")
-	T.clean(w)
-end)

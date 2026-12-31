@@ -336,7 +336,7 @@ function Mod.netReport(short)
 	ruleset = word(ruleset, "^%u%u%-%a+$", "")
 	local lines = {
 		string.format("WNR1 v=%s type=%s min=%d sent=%d received=%d bounces=%.2f/min chan=%s first_driver=%s drivers=%d",
-			word(W.VERSION, "^[%w%.%-]+$", "unknown"), ruleset:match("%-(%a+)$") or "unknown", minutes, sent, heard,
+			word(W.SOULCAB_VERSION, "^[%w%.%-]+$", "unknown"), ruleset:match("%-(%a+)$") or "unknown", minutes, sent, heard,
 			bounced(net, first, minutes) / (minutes - first + 1), notice and (channel .. ":" .. notice) or channel,
 			net.firstDriverAt and (math.max(0, math.floor(net.firstDriverAt - since)) .. "s") or "-", drivers),
 		"sent/min median/peak: " .. sentLine,
@@ -1629,7 +1629,7 @@ local function build()
 	local near = nearRows(rows)
 
 	add("Soulcab bug report")
-	add("Soulcab " .. tostring(W.VERSION or "?"))
+	add("Soulcab " .. tostring(W.SOULCAB_VERSION or "?") .. " (speaks as Wuber " .. tostring(W.VERSION or "?") .. ")")
 	add("Verdict:")
 	for _, line in ipairs(verdicts(rows, L)) do add(line) end
 	add("")
@@ -1712,5 +1712,5 @@ function Mod.text()
 	if ok then return text end
 	W.Error("bug report", text)
 	local okS, why = pcall(function() return bare(W.ScrubNames(tostring(text))) end)
-	return "Soulcab bug report\nWuber " .. tostring(W.VERSION or "?") .. "\nVerdict:\n- the report itself could not be made (" .. (okS and why or "nor can the reason be shown") .. ")\n"
+	return "Soulcab bug report\nSoulcab " .. tostring(W.SOULCAB_VERSION or "?") .. "\nVerdict:\n- the report itself could not be made (" .. (okS and why or "nor can the reason be shown") .. ")\n"
 end

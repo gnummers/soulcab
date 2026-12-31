@@ -78,14 +78,6 @@ test("fga g: a surname is never read as a realm: an ordinary surname gives no ru
 end)
 
 -- guard: a world that names the founders' realm crowned the founders before this change too (the old default)
-test("fga g: a world naming the founders' EU PvE realm: the founder is crowned and her summon gold", function()
-	local w, _, r, ride = founderRide({ realm = H.FOUNDER_REALM })
-	eq(r.W.Ruleset(), "EU-PvE", "the founders' ruleset")
-	eq(r.W.IsFounder(T.ANITA), true, "crowned")
-	eq(r.W.FounderSummon(ride), true, "gold")
-	eq(r.W.SeedList()[1], T.ANITA, "the founders first among the seed drivers")
-	T.clean(w)
-end)
 
 -- guard: another ruleset was never the founders' and still is not
 test("fga g: a client on another ruleset (US PvP) never crowns a founder, whatever the world names", function()

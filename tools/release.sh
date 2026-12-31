@@ -13,8 +13,7 @@
 #      be the tree main gets), no tag v<x.y.z> yet, and the release texts are committed: release/CHANGELOG-<x.y.z>.md and
 #      docs/release-notes-<x.y.z>.md. And nothing open says hold (tools/release-holds.py: a review with "Verdict: hold" for this version
 #      without a "Hold lifted:" line, in WUBER_HOLD_DIR / git config wuber.holdDir or release/, or an open pull request into this
-#      branch). It is asked again just before READY and at the start of --ship. And Soulcab/Core/Proof.lua holds the maintainer's public
-#      number, not the test key (tools/vig-issue.py release-check).
+#      branch). It is asked again just before READY and at the start of --ship.
 #      Then the current Pioneer Drivers (tools/pioneer-list.py: Soulcab/Core/PioneerList.lua from the service, every name checked), one
 #      commit when the list changed. No answer, or an odd one: the list of the last release stays, it says so, and the release goes on.
 #   2. the version bump: ## Version in every Soulcab/*.toc and W.VERSION in Soulcab/Core/Base.lua, one commit "Release <x.y.z>: set the
@@ -137,7 +136,6 @@ if [ "$ship" = 0 ]; then
   for f in "release/CHANGELOG-$ver.md" "docs/release-notes-$ver.md"; do
     git ls-files --error-unmatch "$f" >/dev/null 2>&1 || die "$f is not committed on $branch: write and commit it first"
   done
-  h=$("$PY" tools/vig-issue.py release-check . 2>&1) || die "$ver may not go out: $(printf '%s\n' "$h" | tail -n 1 | tr -d '\r')"
   no_holds
   # the Pioneer Drivers of today; whatever goes wrong with them, the last release's list stays and the release goes on
   if [ -f Soulcab/Core/PioneerList.lua ]; then
@@ -152,10 +150,10 @@ if [ "$ship" = 0 ]; then
   # 2. the version bump
   shopt -s nullglob
   for t in Soulcab/*.toc; do sed -i -E "s/^(## Version:)[^\r]*/\1 $ver/" "$t"; done
-  sed -i -E "s/^(W\.VERSION = \")[^\"]*(\")/\1$ver\2/" Soulcab/Core/Base.lua
-  grep -q "^W\.VERSION = \"$ver\"" Soulcab/Core/Base.lua || die "Soulcab/Core/Base.lua has no line W.VERSION = \"...\" to set"
+  sed -i -E "s/^(W\.SOULCAB_VERSION = \")[^\"]*(\")/\1$ver\2/" Soulcab/Core/Base.lua
+  grep -q "^W\.SOULCAB_VERSION = \"$ver\"" Soulcab/Core/Base.lua || die "Soulcab/Core/Base.lua has no line W.SOULCAB_VERSION = \"...\" to set"
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-    git add -u Wuber && git commit -q -m "Release $ver: set the version" || die "the version commit failed"
+    git add -u Soulcab && git commit -q -m "Release $ver: set the version" || die "the version commit failed"
     say "version $ver set and committed"
   else
     say "version already $ver"

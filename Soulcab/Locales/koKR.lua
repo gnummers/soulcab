@@ -1444,7 +1444,7 @@ L["Each page remembers whether you opened or closed it with the button at the to
 L["Driving: riders and notes"] = "운행: 승객과 메모"
 L["Two words you and the rider both see."] = "나와 승객 모두에게 보이는 두 단어."
 L["Typed commands: /soulcab drive help"] = "입력 명령: /soulcab drive help"
-L["Soulcab %s · summons on demand · wuber.io\n/soulcab opens this app."] = "Soulcab %s · 필요할 때 소환 · wuber.io\n/soulcab로 이 앱을 엽니다."
+L["Soulcab %s · summons on demand · github.com/gnummers/wuber\n/soulcab opens this app."] = "Soulcab %s · 필요할 때 소환 · github.com/gnummers/wuber\n/soulcab로 이 앱을 엽니다."
 L["Look of the Soulcab window."] = "Soulcab 창의 모양."
 L["Changes the colours of the Soulcab window at once."] = "Soulcab 창의 색을 바로 바꿉니다."
 

@@ -2,7 +2,7 @@
 
     python tools/make_release_zip.py --version 2.3.2 [git ref, default HEAD] <out.zip>
         THE release build (BRIEF21 S1): from master, which says "2.3.2-dev", stamps 2.3.2 into the ZIP's copy
-        only (## Version in Soulcab/Soulcab.toc, W.VERSION in Soulcab/Core/Base.lua: see STAMPS). The checkout, the
+        only (## Version in Soulcab/Soulcab.toc, W.SOULCAB_VERSION in Soulcab/Core/Base.lua: see STAMPS). The checkout, the
         index and the branch are untouched (the stamped files go in as git objects through a temporary index).
         Refuses a number the ref doesn't say (master "2.3.3-dev" can't become 2.3.2). Every other entry is the
         bytes git archive makes from that commit, with its date, and the zip comment is its commit id.
@@ -12,8 +12,8 @@
     names one. Runs from anywhere in the repo: every git call runs at its root.
 
 Builds the zip with `git archive` (so only committed files, never a stray local file), then checks it:
-every entry is under Wuber/, nothing from lab, tests, tools or docs, Soulcab/Soulcab.toc says the expected
-## Version (and Core/Base.lua's W.VERSION says the same) and keeps ## X-Curse-Project-ID, and every
+every entry is under Soulcab/, nothing from lab, tests, tools or docs, Soulcab/Soulcab.toc says the expected
+## Version (and Core/Base.lua's W.SOULCAB_VERSION says the same) and names Soulcab's ## X-Curse-Project-ID, and every
 file the TOC lists is in the zip. It also requires Soulcab/LICENSE (the GNU GPL v3 text) in the zip and
 `## X-License: GPL-3.0-only` in the TOC, and prints the licence line when it has built the zip.
 
@@ -75,7 +75,7 @@ CF_FILES = ["wuber-curseforge-flat.html", "wuber-curseforge-now.html"]
 # (path in the repo, pattern whose group 2 is the version). Each must match exactly once.
 STAMPS = [
     ("Soulcab/Soulcab.toc", re.compile(r"^(## Version: *)(\S+)", re.M)),
-    ("Soulcab/Core/Base.lua", re.compile(r'^(W\.VERSION = ")([^"\r\n]*)(")', re.M)),
+    ("Soulcab/Core/Base.lua", re.compile(r'^(W\.SOULCAB_VERSION = ")([^"\r\n]*)(")', re.M)),
 ]
 _VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 
@@ -329,9 +329,10 @@ def main():
     base = source_version("Soulcab/Core/Base.lua", z.read("Soulcab/Core/Base.lua").decode("utf-8")) \
         if "Soulcab/Core/Base.lua" in names else None
     if base != ver:
-        fail("Soulcab/Core/Base.lua says W.VERSION %s, the TOC %s" % (base, ver))
-    if not re.search(r"^## X-Curse-Project-ID: *1813140\s*$", toc, re.M):
-        fail("X-Curse-Project-ID missing")
+        fail("Soulcab/Core/Base.lua says W.SOULCAB_VERSION %s, the TOC %s" % (base, ver))
+    # Soulcab's own project (1813140 is the original Wuber's)
+    if not re.search(r"^## X-Curse-Project-ID: *1923603\s*$", toc, re.M):
+        fail("X-Curse-Project-ID is missing or not Soulcab's (1923603)")
     # the one-line marker of a test install (tools/test-build.py) must never be published
     if re.search(r"^## *X-Soulcab-Test-Build:", toc, re.M):
         fail("Soulcab/Soulcab.toc carries the test-build marker (X-Soulcab-Test-Build): a published zip never has it")

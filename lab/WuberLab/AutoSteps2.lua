@@ -558,8 +558,6 @@ screen({ id = "a_plates", side = "rider", title = "Nameplates in view: who shoul
 				local key = name and fn(W, "Key") and W.Key(name) or nil
 				local okL, kind = pcall(Pl.LookFor, key)
 				kind = okL and str(kind) or nil
-				-- on the founder list but refused (another ruleset, or the check says no)
-				if not kind and key and type(W.CREATOR) == "table" and W.CREATOR[key] then listed[#listed + 1] = name end
 				if kind then
 					want = want + 1
 					local plate = fn(Pl, "GetPlate") and Pl.GetPlate(unit) or nil
