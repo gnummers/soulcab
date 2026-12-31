@@ -130,6 +130,8 @@ class Running(unittest.TestCase):
             try:
                 with self.assertRaises(KeyboardInterrupt):
                     quiet(C.run_all, [self.job("slow", "import time; time.sleep(60)")], d, dict(os.environ), d, 1, stop)
+                with open(os.path.join(d, "slow.txt")) as fh:
+                    self.assertIn("== exit", fh.read(), "the job had not finished with its log yet")
             finally:
                 C.STOPPING.clear()
             self.assertLess(time.time() - began, 30)

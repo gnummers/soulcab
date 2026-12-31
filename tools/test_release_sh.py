@@ -170,6 +170,10 @@ class Release(unittest.TestCase):
             self.env.pop(k, None)
 
     def tearDown(self):
+        for folder, _, files in os.walk(self.tmp):  # (git's objects are read-only, and Windows does not delete those)
+            for f in files:
+                if not os.path.islink(os.path.join(folder, f)):
+                    os.chmod(os.path.join(folder, f), 0o600)
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def run_release(self, *extra, **env):

@@ -452,6 +452,7 @@ def run_all(jobs, cwd, env, logs, slots, stop_file=None):
     """Runs the jobs, never more than `slots` processes at once; a job that uses several counts as several."""
     waiting, free, active, done = list(jobs), slots, [], []
     lock = threading.Condition()
+    threads = []
 
     def work(job, cores):
         nonlocal free
@@ -480,7 +481,8 @@ def run_all(jobs, cwd, env, logs, slots, stop_file=None):
                         free -= cores
                         waiting.remove(job)
                         active.append(job)
-                        threading.Thread(target=work, args=(job, cores), daemon=True).start()
+                        threads.append(threading.Thread(target=work, args=(job, cores), daemon=True))
+                        threads[-1].start()
                 lock.wait(0.5)
                 if stop_file and os.path.exists(stop_file):
                     raise KeyboardInterrupt
@@ -490,6 +492,10 @@ def run_all(jobs, cwd, env, logs, slots, stop_file=None):
             running = list(RUNNING)
         for proc in running:
             end_tree(proc)
+        # until every log is closed: Windows deletes no folder with an open file in it
+        until = time.time() + 20
+        for t in threads:
+            t.join(max(0, until - time.time()))
         raise
     return all(j.code == 0 for j in jobs)
 
