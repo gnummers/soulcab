@@ -23,7 +23,7 @@ local EVERY = { "2.6.4", "2.6.5", "2.7.0", "2.7.1", "2.7.2", "2.7.3", "2.7.4", "
 local OLDEST = { "2.4.3", "2.4.6", "2.4.7", "2.4.8", "2.4.9", "2.5.0", "2.5.1", "2.5.2", "2.5.3", "2.6.0", "2.6.1", "2.6.2", "2.6.3" }
 local FEW = { "2.6.4", "2.8.2", "2.9.0", "2.9.5", "2.9.6", NOW }
 -- the last field a D of a release has, read from the tags (beaconArgs): the states below must reach it
-local LAST = { ["2.6.4"] = 25, ["2.6.5"] = 27, ["2.7.0"] = 27, ["2.7.1"] = 27, ["2.8.2"] = 31, ["2.9.0"] = 32, ["2.9.6"] = 34, ["2.9.7"] = 34, [NOW] = 34 }
+local LAST = { ["2.6.4"] = 25, ["2.6.5"] = 27, ["2.7.0"] = 27, ["2.7.1"] = 27, ["2.8.2"] = 31, ["2.9.0"] = 32, ["2.9.6"] = 34, ["2.9.7"] = 34, [NOW] = 33 } -- (34 is the word that a proof can be had: Soulcab has none)
 for i, v in ipairs(OLDEST) do LAST[v] = i < 3 and 22 or i < 12 and 23 or i + 12 end
 for _, v in ipairs({ "2.7.2", "2.7.3", "2.7.4", "2.7.5", "2.7.6", "2.8.0", "2.8.1" }) do LAST[v] = 29 end
 for _, v in ipairs({ "2.9.1", "2.9.2", "2.9.3", "2.9.4", "2.9.5" }) do LAST[v] = 33 end
@@ -154,7 +154,7 @@ local function driver(w, v, saved, reload, class) -- (class: a Warlock by itself
 end
 local function mark(c)
 	local W = c.W
-	if not W.VigFlag then return end -- (before 2.6.3)
+	if not W.VigFlag or W.SOULCAB_VERSION then return end -- (before 2.6.3; Soulcab sends no mark)
 	if W.modules["Core.Proof"] then
 		ok(V.unlock(W), "the proof is taken")
 		-- (at a login the check ran before the test key was in place: with another text the last answer is not used again)
@@ -198,7 +198,7 @@ local function network(v)
 	eq(seen.bad, nil)
 	eq(seen.last, LAST[v.ver], v.ver .. ": the states reach the last field of its D")
 	ok(seen.n >= 26, "messages: " .. seen.n)
-	eq((seen.proof or 0) > 0, v.ver == NOW or v.ver >= "2.9.6", "field 34 is from 2.9.6 on")
+	eq((seen.proof or 0) > 0, v.ver ~= NOW and v.ver >= "2.9.6", "field 34 is from 2.9.6 on, and Soulcab sends none")
 	report("network " .. v.ver, seen)
 	T.clean(w)
 end
@@ -370,7 +370,7 @@ test("299 releases: the whole window of each release, driven as a player does: n
 			ok(opened >= 9, v.ver .. ": seen open at " .. opened .. " steps")
 			ok(seen.n >= 12, v.ver .. ": messages: " .. seen.n)
 			if v.ver == NOW or v.ver >= "2.9.1" then ok((seen.hour or 0) > 0, v.ver .. ": SOULCAB HOUR was told") end
-			if v.ver == NOW or v.ver >= "2.9.6" then ok((seen.proof or 0) > 0, v.ver .. ": the proof was told") end
+			if v.ver ~= NOW and v.ver >= "2.9.6" then ok((seen.proof or 0) > 0, v.ver .. ": the proof was told") end
 			report("window " .. v.ver, seen)
 		end
 	end

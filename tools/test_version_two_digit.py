@@ -99,10 +99,10 @@ class MakeReleaseZipVersions(unittest.TestCase):
 
     def test_stamp_text_two_digit_versions(self):
         toc = "## Interface: 16001\n## Version: 2.9.9-dev\nCore\\Base.lua\n"
-        base = 'W.VERSION = "2.9.9-dev"\n'
+        base = 'W.SOULCAB_VERSION = "2.9.9-dev"\n'
         for v in ("2.9.10", "2.10.0", "3.0.0"):
             self.assertIn("## Version: %s\n" % v, MRZ.stamp_text("Soulcab/Soulcab.toc", toc, v))
-            self.assertIn('W.VERSION = "%s"\n' % v, MRZ.stamp_text("Soulcab/Core/Base.lua", base, v))
+            self.assertIn('W.SOULCAB_VERSION = "%s"\n' % v, MRZ.stamp_text("Soulcab/Core/Base.lua", base, v))
 
 
 class UploadHostsVersions(unittest.TestCase):
@@ -125,7 +125,7 @@ class UploadHostsVersions(unittest.TestCase):
                 zp = os.path.join(d, "Wuber-%s.zip" % v)
                 with zipfile.ZipFile(zp, "w") as z:
                     z.writestr("Soulcab/Soulcab.toc", "## Interface: 16001\n## Version: %s\nCore\\Base.lua\n" % v)
-                    z.writestr("Soulcab/Core/Base.lua", 'W.VERSION = "%s"\n' % v)
+                    z.writestr("Soulcab/Core/Base.lua", 'W.SOULCAB_VERSION = "%s"\n' % v)
                     z.writestr("Soulcab/LICENSE", "GPL\n")
                 toc = UH.check_zip(zp, v)
                 rj = UH.release_json(toc, os.path.basename(zp))
@@ -291,7 +291,7 @@ class ZipSmokeVersions(unittest.TestCase):
                 with open(os.path.join(w, "Soulcab.toc"), "w", encoding="utf-8") as f:
                     f.write("## Interface: 16001\n## Version: %s\nCore\\Base.lua\n" % v)
                 with open(os.path.join(w, "Core", "Base.lua"), "w", encoding="utf-8") as f:
-                    f.write('W.VERSION = "%s"\n' % v)
+                    f.write('W.SOULCAB_VERSION = "%s"\n' % v)
                 with open(os.path.join(w, "Bindings.xml"), "w", encoding="utf-8") as f:
                     f.write("<Bindings/>\n")
                 r = subprocess.run([lua, os.path.join(HERE, "zip-smoke.lua"), d, v],

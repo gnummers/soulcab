@@ -94,9 +94,8 @@ local function mean(list)
 end
 
 for seed in (os.getenv("WUBER_BUSY_SEEDS") or "1"):gmatch("%d+") do
-	test("296 busy world: three real marks and three false ones cost no more than their limits, and no rider waits (world " .. seed .. ")", function()
+	test("296 busy world: three real marks and three false ones cost nothing, and no rider waits (world " .. seed .. ")", function()
 		local plain, marked = busy(tonumber(seed), false), busy(tonumber(seed), true)
-		local K = marked.drivers[1].W.Mod("Net.Base").NETK
 		if os.getenv("WUBER_BUSY_SAY") then
 			for i, o in ipairs({ plain, marked }) do
 				local list = {}
@@ -107,18 +106,11 @@ for seed in (os.getenv("WUBER_BUSY_SEEDS") or "1"):gmatch("%d+") do
 					table.concat(list, ", "), table.concat(o.late, ", ")))
 			end
 		end
-		-- what the marks send: their own limits, and nothing by whisper that nobody asked for
-		local asked = 0
-		for pair, n in pairs(marked.asks) do
-			asked = asked + n
-			ok(n <= K.VIG_ASKS, pair .. ": asked " .. n .. " times")
-		end
-		for from, n in pairs(marked.proofs) do ok(n <= math.floor(MINUTES * 60 / K.VIG_CHANNEL) + 1, from .. ": " .. n .. " proofs on the channel") end
-		ok(asked > 0 and next(marked.proofs) ~= nil, "the marks were asked for and proven")
-		ok((marked.kinds["VG WHISPER"] or 0) <= asked, "a proof by whisper only when asked")
-		eq(table.concat(marked.late, ", "), "", "nothing is asked or proven by whisper at the end: a false mark causes no lasting traffic")
-		-- (a question is answered with the driver's D, and with the proof by a driver who has one)
-		local own = { CHANNEL = marked.kinds["VG CHANNEL"] or 0, WHISPER = 2 * asked + (marked.kinds["VG WHISPER"] or 0) }
+		-- (Soulcab) nobody asks for a proof and nobody sends one, whatever a D claims
+		eq(next(marked.asks), nil, "no question for a proof")
+		eq(next(marked.proofs), nil, "no proof on the channel")
+		eq(marked.kinds["VG WHISPER"], nil, "nor by whisper")
+		local own = { CHANNEL = 0, WHISPER = 0 }
 		-- everything else is as busy as without them (a tenth: the two worlds draw other random numbers)
 		for _, chat in ipairs({ "CHANNEL", "WHISPER" }) do
 			ok(marked[chat] - own[chat] <= plain[chat] * 1.1, ("%s: %d without the marks' own, %d in the plain world"):format(chat, marked[chat] - own[chat], plain[chat]))
@@ -127,9 +119,9 @@ for seed in (os.getenv("WUBER_BUSY_SEEDS") or "1"):gmatch("%d+") do
 			ok(plain.first[i] and marked.first[i], "rider " .. i .. " lists a driver in both worlds")
 			ok(marked.first[i] <= plain.first[i], ("rider %d lists the first driver after %.1f s, %.1f s without marks"):format(i, marked.first[i], plain.first[i]))
 		end
-		-- and the marks did what they are for
+		-- and the marks change nothing about how a driver is shown
 		local r = marked.riders[RIDERS]
-		for _, name in ipairs(REAL) do eq(r.W.IsVig(name), true, name .. " in gold") end
+		for _, name in ipairs(REAL) do eq(r.W.IsVig(name), false, name .. " without gold") end
 		eq(r.W.IsHidden(FALSE[2]), false, "the wrong proof: listed like everybody else (3.0.1)")
 		for _, name in ipairs(FALSE) do eq(r.W.IsVig(name), false, name) end
 	end)

@@ -3,7 +3,7 @@
 --   question for one change nothing, and nothing of the kind is sent. What is left of the original file is one check that is the same for
 --   every driver (2.9.9): one whose own D does not fit the version it names, or names none, is left out of my lists.
 -- API: W.VigHides, NETK.{FIT_GAP,FIT_SAME,FIT_KEEP}
--- Internals: fit (every D that takes a row: Net.Beacons heardBeacon), unfit, heard (a VG: dropped), reset (tests)
+-- Internals: fit (every D that takes a row: Net.Beacons heardBeacon), tick, unfit, heard (a VG: dropped), reset (tests)
 -- Uses: Net.Base, Net.Beacons
 -- Later: (none)
 -- Events: listens (none); fires (none); sets Net.Beacons.anyMarked
@@ -84,6 +84,24 @@ function W.VigHides(key)
 	if not leftOut(key) then return false end
 	local r = W.ride
 	return not (type(r) == "table" and W.Key(r.driverKey) == key) -- (my ride goes on as it is until it is cleared)
+end
+
+-- Once a second (Net.Inbox): the row of somebody left out lies where W.IsHidden says, among the drivers (my ride with them goes on, or
+-- the last such D is long ago: asked like any other) or aside with the hidden ones.
+function Mod.tick()
+	for key, o in pairs(unfit) do
+		if o.out then
+			local from, to = W.hiddenDrivers, W.drivers
+			local hide = W.IsHidden(key)
+			if hide then from, to = to, from end
+			local d = from[key]
+			if d then
+				from[key] = nil
+				if hide then to[key] = to[key] or d elseif not to[key] then BeaconsMod.list(key, d) end
+				W.DriversChanged()
+			end
+		end
+	end
 end
 
 function Mod.unfit() return unfit end

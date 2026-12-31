@@ -641,7 +641,6 @@ G.settings1 = {
 	{ id = "Clear <Button> @Find.lua", action = "click", on = "settings_nomatch", expect = "changed" },
 }
 G.settings2 = {
-	{ id = "[circle] <Slider> @Rows.lua", action = "click", on = "settings_invite", expect = "changed", why = "the value stays as it is; what changes is the notice of the last Reset, which goes away by itself meanwhile" },
 	{ id = "[signal] <Frame> @Phone.lua", elsewhere = "rider1", why = "the same header, tab bar or minimap control on every screen: clicked on rider1's home" },
 	{ id = "Wide <Button> @Phone.lua", elsewhere = "rider1", why = "the same header, tab bar or minimap control on every screen: clicked on rider1's home" },
 	{ id = "(no label) Phone.lua <Button> @Phone.lua", elsewhere = "rider1", why = "the same header, tab bar or minimap control on every screen: clicked on rider1's home" },
@@ -668,8 +667,8 @@ G.settings2 = {
 	{ id = "Bug report <Button> @Find.lua", skip = "a sheet or dialog is drawn above it in this state: the real click goes to that sheet (the layout checker's covered kind watches it)" },
 	{ id = "Replay <Button> @Panel.lua", action = "click", on = "help_bug", expect = "changed" },
 	{ id = "Send feedback <Button> @Panel.lua", action = "click", on = "help_bug", expect = "changed" },
-	{ id = "curseforge.com/wow/addons/wuber <Frame> @Panel.lua", action = "click", on = "help_bug", expect = "same", why = "the box round the address: a click only gives its text the cursor, to copy it" },
-	{ id = "curseforge.com/wow/addons/wuber <EditBox> @Panel.lua", action = "click", on = "help_bug", expect = "same", why = "the address to copy: a click only gives it the cursor" },
+	{ id = "github.com/gnummers/wuber <Frame> @Panel.lua", action = "click", on = "help_bug", expect = "same", why = "the box round the address: a click only gives its text the cursor, to copy it" },
+	{ id = "github.com/gnummers/wuber <EditBox> @Panel.lua", action = "click", on = "help_bug", expect = "same", why = "the address to copy: a click only gives it the cursor" },
 	{ id = "(no label) Bug.lua <Frame> @Bug.lua", skip = "a sheet or dialog is drawn above it in this state: the real click goes to that sheet (the layout checker's covered kind watches it)" },
 	{ id = "[circle] <Button> @Bug.lua", action = "click", on = "bug_window", expect = "changed" },
 	{ id = "(long text) <Frame> @Bug.lua", action = "click", on = "bug_window", expect = "same", why = "edit field: a click only gives it the cursor, nothing else shows" },

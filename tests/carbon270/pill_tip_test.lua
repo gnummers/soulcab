@@ -9,13 +9,13 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 local SKIP = {
 	"Skip this rider",
-	"Takes Soulcab off your list.",
+	"Takes Wuber off your list.",
 	"No whisper, no charge. If they use Soulcab, they see you can't take the ride. They can ask again.",
 	"Shift-click: skip and block them.",
 }
 local GIFT = {
 	"Gift this ride",
-	"Soulcab pays no fare for this ride.",
+	"Wuber pays no fare for this ride.",
 	"No pay reminder, nobody is blocked. They're told you gifted it: in Soulcab if they booked there, or by whisper if they whispered you.",
 	"Adds no earnings. If they use Soulcab, it can still count toward your rank.",
 }

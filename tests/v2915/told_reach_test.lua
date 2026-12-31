@@ -495,12 +495,12 @@ test("told 2915: a word that fails when it is taken holds up nobody else, and th
 	T.clean(w)
 end)
 
--- (Whoever is left out because their D fits no version lies aside too, unasked, until their next message that fits.)
-test("told 2915: a driver left out by their version comes back into the list with their next message that fits", function()
+-- (Whoever is left out because their D fits no version lies aside too, unasked: Net/Vig.lua tick puts them back.)
+test("told 2915: a driver left out by their version who comes back into the list is asked like any other", function()
 	local w, r = rider({ wait = 70 })
 	ok(r.W.SetRuleset("EU-RPPvP"), "setup: my type")
 	w:advance(3)
-	local key = r.W.Key("Far Aax")
+	local key, V = r.W.Key("Far Aax"), r.W.Mod("Net.Vig")
 	local out, hides = {}, r.W.VigHides
 	for _, x in ipairs({ "Far Aax", "Near Aax" }) do out[r.W.Key(x)] = true end
 	r.W.VigHides = function(k) return out[k] or hides(k) end -- (what two D that fit no version do)
@@ -511,11 +511,15 @@ test("told 2915: a driver left out by their version comes back into the list wit
 	eq(row(r, "Far Aax"), nil, "setup: left out")
 	ok(r.W.hiddenDrivers[key], "setup: kept aside")
 	eq(questions(w, "Far Aax"), 0, "setup: not asked")
+	for k in pairs(out) do V.unfit()[k] = { n = 1, first = -math.huge, at = -math.huge, out = true } end -- (long ago: it counts no more)
 	out = {}
-	say(w, r, "Near Aax", nil, { price = 12000 }) -- (a D that fits: nothing speaks against them any more)
+	ok(r.W.SetRuleset("EU-PvE"), "setup: another type, so nothing vouches for them")
 	w:advance(1.2)
 	ok(row(r, "Near Aax"), "back in the list")
-	eq(row(r, "Far Aax"), nil, "the other one is still left aside until they speak")
+	w:advance(5)
+	eq(questions(w, "Far Aax"), 1, "asked")
+	eq(row(r, "Far Aax"), nil, "and gone: no whisper gets there")
+	ok(row(r, "Near Aax"), "the other one stays")
 	T.clean(w)
 end)
 

@@ -220,7 +220,7 @@ local function netReport(wantDrivers, who, done)
 			if bug.CloseFeedback then pcall(bug.CloseFeedback, true) end
 			if not text then return done(false, "the report is empty") end
 			local first = text:match("^[^\n]*")
-			local good = first:find("WNR1 v=" .. tostring(w.VERSION), 1, true) ~= nil and first:find("chan=joined", 1, true) ~= nil
+			local good = first:find("WNR1 v=" .. tostring(w.SOULCAB_VERSION), 1, true) ~= nil and first:find("chan=joined", 1, true) ~= nil
 			local drivers = tonumber(first:match("drivers=(%d+)")) or 0
 			if wantDrivers and drivers < 1 then good = false end
 			for _, name in ipairs(who) do

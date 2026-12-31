@@ -101,7 +101,7 @@ test("v249 e2e: a crew window on 2.4.8 joins and leaves the group mid-ride with 
 	ok(T.rideState(r) ~= nil, "the ride goes on while the crew joins: " .. tostring(T.rideState(r)))
 	local app = d.W.Drive.apps and d.W.Drive.apps[key(BEA)]
 	eq(app and app.version, "2.4.8", "the driver learned the crew window's version from its HI")
-	eq(crew.W.Mod("Net.Update").count(), 1, "the 2.4.8 crew window heard 2.4.9 from one player (remembered, not yet trusted)")
+	eq(crew.W.Mod("Net.Update").count(), 0, "the 2.4.8 crew window keeps no count of newer versions (Soulcab: no update notice)")
 	eq(prints, 1, "the driver's window says once that the crew window runs another version")
 	w:leave(BEA)
 	w:advance(3)
