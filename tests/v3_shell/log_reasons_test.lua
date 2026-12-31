@@ -190,7 +190,7 @@ end
 test("log reason: prices and places typed here or in another window", function()
 	local s = crew()
 	local c, D = s.cl[ANA], s.D[ANA]
-	D.SetPrice(100) has(c, "price.changed typed-here-raised-to-the-lowest")
+	D.SetPrice(-100) has(c, "price.changed typed-here-raised-to-the-lowest")
 	D.SetDest(FAR) D.SetDest("") has(c, "place.changed where-i-stand")
 	D.SetPrice(30000) s.w:advance(5)
 	eq(D.SetService("www.gold.com 123"), false) has(c, "setting.refused service-name")
@@ -443,7 +443,7 @@ test("log reason: a driver who is left out of the list, and why", function()
 	end
 	local at = {}
 	for i, v in ipairs(f) do if v == "H" and not at.faction then at.faction = i elseif v == "10000" and not at.price then at.price = i end end
-	hear({ [at.price] = "100" }) has(r, "driver.left-out price-below-the-lowest")
+	hear({ [at.price] = "" }) has(r, "driver.left-out no-fare")
 	hear({ [at.faction] = "A" }) has(r, "driver.left-out other-faction")
 	W.HideDriver(key(ANA), true) hear({}) has(r, "driver.left-out on-my-hidden-list")
 	eq(said(r, "driver.left-out on-my-hidden-list").who, key(ANA))

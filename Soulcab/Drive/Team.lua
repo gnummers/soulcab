@@ -1366,7 +1366,7 @@ function DR.RestoreOwnConfig()
 	local opts = DR.opts()
 	W.Log("settings.own", "put-back", nil, own.price)
 	local price = tonumber(own.price)
-	if price and price == price then ch.price = math.max(W.MIN_PRICE or 5000, math.min(99999999, math.floor(price))) end
+	if price and price == price then ch.price = math.max(W.MIN_PRICE, math.min(99999999, math.floor(price))) end
 	ch.dest = type(own.dest) == "string" and W.Clean(own.dest, 32) or ""
 	-- (a value that was not set comes back as not set: the setting's default)
 	local mg = tonumber(own.maxGroup)

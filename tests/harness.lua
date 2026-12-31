@@ -9121,7 +9121,7 @@ function World:addClient(name, opts)
 			return false, "small"
 		end
 	end
-	-- (3.0.1) a driver who asks under 1g is offered to nobody; the older tests in tests/lib/low_fares.lua have such drivers, and see them
+	-- (3.0.1) the original Wuber offers a driver under 1g to nobody; the older tests in tests/lib/low_fares.lua have such drivers, and see them
 	-- (3.0.2) the danger mark is off until switched on; the older tests in tests/lib/danger_on.lua look at it, and have it on
 	if H.dangerOn and client.W and client.W.UI then client.W.UI.DangerOn = function() return true end end
 	local beacons = H.lowFares and client.W and client.W.modules and client.W.modules["Net.Beacons"] and client.W.Mod("Net.Beacons")

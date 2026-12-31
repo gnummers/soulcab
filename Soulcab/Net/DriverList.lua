@@ -251,7 +251,7 @@ end
 
 -- (3.0.0) Very low fares are quiet: nobody has to race to the bottom to be seen. The fare itself is never changed or hidden, and
 -- the driver can be booked as ever; they only lead nothing (bestBefore) and the screens draw a plain row (DL.Quiet). Very low is
--- under W.MIN_PRICE, the lowest fare Wuber lets a driver set (an older Wuber lets them ask 50s). From there on a fare is like any
+-- under W.QUIET_UNDER: in Soulcab 0, so nobody is (every driver is treated alike, whatever they ask). From there on a fare is like any
 -- other, however much less it is than the fares around it (24 December: "under half of the usual one" was very low too until then).
 -- Never: a driver in WUBER HOUR, the rider's favourite, a guild ride on the house, a place where no other driver can take the rider now
 -- (DL.FreeOnly: beside one with a line of riders a free driver is no second choice).
@@ -291,7 +291,7 @@ end
 local function veryLow(key, d, place)
 	local price = num(d.price)
 	if not price or price <= 0 or d.wuberHour == true or not place then return false end
-	if price >= W.MIN_PRICE then return false end
+	if price >= W.QUIET_UNDER then return false end
 	local open, free = counts(d)
 	if place.open - open < 1 then return false end
 	if W.IsFav and W.IsFav(key) then return false end
@@ -1203,7 +1203,7 @@ function DL.PlaceGroups(list)
 			if d.wuberHour == true and d.state == "open" and not g.own then g.wuberHour = true end
 			if quietKeys[d.key] then
 				g.quietCount = g.quietCount + 1
-			elseif (num(d.price) or 0) > 0 and (d.state == "open" or g.openCount == 0) and W.LowerFare(d, least) then least = d end
+			elseif num(d.price) and (d.state == "open" or g.openCount == 0) and W.LowerFare(d, least) then least = d end
 		end
 		g.own = nil -- (somebody open there was heard first-hand: only for this)
 		g.minPrice = least and num(least.price)

@@ -1991,13 +1991,13 @@ local function requestToast(c)
 		if type(sp) == "table" then place = S(sp[1]) end
 	end
 	place = place and W.PlaceLabel(place)
-	local price = N(c.price) or 0
+	local price = N(c.price)
 	local text
-	if place and price > 0 then
+	if place and price then
 		text = W.Lf("%s asked for a summon to %s · %s", who, place, money(price))
 	elseif place then
 		text = W.Lf("%s asked for a summon to %s", who, place)
-	elseif price > 0 then
+	elseif price then
 		text = W.Lf("%s asked for a summon · %s", who, money(price))
 	else
 		text = W.Lf("%s asked for a summon", who)

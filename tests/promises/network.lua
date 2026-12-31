@@ -521,8 +521,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "net.min_fare",
 		area = "Network",
-		text = "No driver is listed for less than 50 silver, however low he sets his price.",
-		source = "Core.Base: the lowest fare is 50 silver (W.MIN_PRICE)",
+		text = "A driver is listed at the price he sets, however low it is.",
+		source = "Core.Base: every fare is shown (W.MIN_PRICE = 0)",
 		kind = "scenario",
 		needs = { role = "rider" },
 		check = function(ctx)
@@ -532,8 +532,8 @@ return function(Hunt)
 			ctx:note(name .. " tries /soulcab drive price 1s")
 			ctx:advance(12)
 			local e = ctx.W.drivers[key(name)]
-			if e and (e.price or 0) < 5000 then
-				ctx:fail(("%s sets his price to 1 silver and you see him listed at %s (the lowest fare is 50 silver)."):format(name, ctx.W.Money(e.price)))
+			if not e or e.price ~= 100 then
+				ctx:fail(("%s sets his price to 1 silver and you see him listed at %s."):format(name, e and ctx.W.Money(e.price) or "nothing"))
 			end
 		end,
 	}

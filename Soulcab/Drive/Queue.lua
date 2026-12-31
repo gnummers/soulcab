@@ -971,7 +971,7 @@ function DR.Request(name, source, msg)
 	c.crewOnly = not crew and DR.relayCrew or nil
 	if not c.crewRide and not c.guildHouse and (not DR.Mode or DR.Mode() ~= "raid") and DR.WuberHourActive and DR.WuberHourActive() then
 		c.wuberHour = true
-		local eff = DR.EffectivePrice and DR.EffectivePrice(c.price) or math.min(tonumber(c.price) or W.MIN_PRICE or 5000, W.WUBER_HOUR_PRICE or 6700)
+		local eff = DR.EffectivePrice and DR.EffectivePrice(c.price) or math.min(tonumber(c.price) or W.USUAL_PRICE, W.WUBER_HOUR_PRICE or 6700)
 		c.agreedPrice = eff
 		c.price = eff
 	elseif c.guildHouse then
@@ -2594,7 +2594,7 @@ end
 -- A crew window's locked fare for a rider (ASK / ST, ): every window bills the same fare, whatever the price is now.
 local function lockPrice(c, price)
 	price = W.Int(price)
-	if not c or c.guildHouse or not price or price < (W.MIN_PRICE_HEARD or 5000) then return end -- (a guild ride has no fare)
+	if not c or c.guildHouse or not price or price < 1 then return end -- (a guild ride has no fare; a window whose captain drives free has that price already)
 	price = math.min(99999999, price)
 	if c.price ~= price then
 		c.price = price
@@ -2607,7 +2607,7 @@ DR.LockPrice = lockPrice
 -- price): the deal is kept on my record too, so their ride stays at that price when it starts here.
 local function crewDeal(c, fare)
 	fare = W.Int(fare)
-	if not c or c.guildHouse or c.agreed or not fare or fare < (W.MIN_PRICE_HEARD or 5000) then return end
+	if not c or c.guildHouse or c.agreed or not fare or fare < 1 then return end
 	if fare >= (DR.PriceFor and DR.PriceFor(c.station) or tonumber(DR.char().price) or 0) then return end
 	c.agreed, c.agreedFor, c.agreedAt = fare, c.station, GetTime()
 	c.price = fare

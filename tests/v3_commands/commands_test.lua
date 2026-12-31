@@ -55,7 +55,7 @@ test("v3 commands: price, ping, status, mem, test and why", function()
 	answers(run, {
 		{ "/soulcab price", "Your price is " .. W.Money(10000) .. ". Change it with /soulcab price 2g." },
 		{ "/soulcab price abc", "That isn't a price. Try /soulcab price 1g or /soulcab price 1g 50s." },
-		{ "/soulcab price 1c", "The lowest fare on Soulcab is " .. W.Money(W.MIN_PRICE) .. ". A driver's time is worth it." },
+		{ "/soulcab price 1c", "Your price is now 1c. / " .. W.CheapWords() },
 		{ "/soulcab price 99999g", "The highest fare on Soulcab is " .. W.Money(99999999) .. "." },
 		{ "/soulcab price 1g 60s", "Your price is now " .. W.Money(16000) .. "." },
 		{ "/soulcab ping", "Drivers have been asked to check in." },

@@ -99,7 +99,7 @@ test("net.bounty: refused for zones, unknown places, places a driver serves, dur
 	okP, why = r.W.Bounty.Pin("Moonbase", 15000)
 	eq(why, "place", "unknown")
 	eq(r.W.Bounty.Pin("Gadgetzan", 1), true, "pinned")
-	eq(r.W.Bounty.Mine().copper, r.W.MIN_PRICE, "clamped up to the lowest fare")
+	eq(r.W.Bounty.Mine().copper, r.W.MIN_OFFER, "clamped up to the least that can be offered")
 	eq(r.W.Bounty.Pin("Everlook", 17500), true, "a newer one")
 	eq(r.W.Bounty.Mine().place, "Everlook", "replaces the older")
 	w:advance(1)

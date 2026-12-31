@@ -1,4 +1,5 @@
--- (3.0.0) Very low fares are quiet (W.DriverList.Quiet): who is, who never is, and that a quiet driver leads nothing: last in
+-- (3.0.0) A developer switch, off in Soulcab (W.QUIET_UNDER = 0: every fare is treated alike), on in these tests.
+-- Very low fares are quiet (W.DriverList.Quiet): who is, who never is, and that a quiet driver leads nothing: last in
 -- "Best" among the drivers who can take the rider, not in "For you", not the lowest fare of a place, no strong glow, not the
 -- first in a toast; and that the orders a player asks for stay honest. Loaded by tests/run.lua with its table T.
 local T = ...
@@ -27,6 +28,8 @@ end
 local function rider(opts, hour)
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, opts)
+	eq(r.W.QUIET_UNDER, 0, "off as shipped")
+	r.W.QUIET_UNDER = r.W.WUBER_SHOWS
 	r.env.GetGameTime = function() return hour and 16 or 12, 30 end
 	T.settle(w)
 	return w, r, r.W.DriverList

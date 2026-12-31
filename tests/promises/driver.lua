@@ -281,8 +281,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "driver.price_floor",
 		area = "Driver",
-		text = "Soulcab's lowest fare is 50s: a smaller price you type becomes 50s, and the sheet says so.",
-		source = "the Price and place sheet's own words (Wuber's lowest fare is 50s: it'll be 50s)",
+		text = "You may ask less than 1g: the sheet says that riders with the original Wuber won't see it, and Save keeps the price you typed.",
+		source = "the Price and place sheet's own words (Riders with the original Wuber don't see fares under 1g)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		when = canDrive,
@@ -291,11 +291,11 @@ return function(Hunt)
 			local box = openSheet(ctx)
 			ctx.me:type(box, "10s", false)
 			ctx:advance(0.5)
-			if not has(ctx, "lowest fare is 50s") then ctx:fail("You type 10s as your price and the sheet never mentions the 50s lowest fare.", allText(ctx)) end
+			if not has(ctx, "original Wuber don't see fares under 1g") then ctx:fail("You type 10s as your price and the sheet never says who will not see it.", allText(ctx)) end
 			press(ctx, "^Save$")
 			local p = DR(ctx).char().price
-			if p == nil or p < 5000 then
-				ctx:fail("You type 10s as your price, tap Save, and your price is " .. tostring(p) .. " copper, under the 50s lowest fare.", allText(ctx))
+			if p ~= 1000 then
+				ctx:fail("You type 10s as your price, tap Save, and your price is " .. tostring(p) .. " copper.", allText(ctx))
 			end
 		end,
 	}

@@ -242,7 +242,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b7commands.price_rejects_below_min",
 		area = "Commands",
-		text = "Typing /soulcab price below the minimum fare rejects the change and keeps the previous fare.",
+		text = "Typing /soulcab price with a fare under 1g sets it and says that riders with the original Wuber won't see it.",
 		source = "Soulcab/UI/Commands.lua:153-156,587-588",
 		kind = "scenario",
 		check = function(ctx)
@@ -253,11 +253,11 @@ return function(Hunt)
 			ctx.me:slash("/soulcab price 1s")
 			ctx:note("/soulcab price 1s")
 			ctx:advance(0.3)
-			if c.price ~= before then
-				ctx:fail("Typing /soulcab price 1s changed the fare below the minimum.", "after=" .. tostring(c.price))
+			if c.price ~= 100 then
+				ctx:fail("Typing /soulcab price 1s did not set the fare.", "after=" .. tostring(c.price))
 			end
-			if not chatHas(ctx, n, "The lowest fare on Soulcab is") then
-				ctx:fail("Typing /soulcab price 1s did not explain the minimum fare.", lastChat(ctx))
+			if not chatHas(ctx, n, "original Wuber don't see fares under") then
+				ctx:fail("Typing /soulcab price 1s did not say who will not see it.", lastChat(ctx))
 			end
 		end,
 	}

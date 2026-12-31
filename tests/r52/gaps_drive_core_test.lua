@@ -213,10 +213,10 @@ test("drive.core: a character's saved crew, price and mode are made sane (DR.cha
 	local W, w = T.contract("Drive.Core", "tests/drive/core_test.lua", {})
 	local DR = W.Drive
 	local c = W.Char()
-	c.price, c.mode, c.captain, c.summoners, c.stations = 100, "taxi", 7, "x", false
+	c.price, c.mode, c.captain, c.summoners, c.stations = -100, "taxi", 7, "x", false
 	c.crew = { "junk", { role = "lock" }, { name = BEA, role = "mage", app = "yes" }, { name = CAL, role = "lock", app = false } }
 	local ch = DR.char()
-	eq(ch.price, W.MIN_PRICE, "under the lowest fare: the lowest fare") -- Core.lua:381
+	eq(ch.price, W.USUAL_PRICE, "no fare at all: the usual one") -- Core.lua:381
 	eq(ch.mode, "sell", "an unknown mode: selling")
 	eq(ch.captain, "", "a number is no captain: I lead")
 	eq(type(ch.summoners), "table") eq(type(ch.stations), "table")

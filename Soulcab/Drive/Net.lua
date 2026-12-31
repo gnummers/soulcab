@@ -91,7 +91,7 @@ local function charDB() return W.Char() end
 
 local function myPrice()
 	if type(DR.EffectivePrice) == "function" then return DR.EffectivePrice() end
-	local p = tonumber(charDB().price) or W.MIN_PRICE
+	local p = tonumber(charDB().price) or W.USUAL_PRICE
 	if p < W.MIN_PRICE then p = W.MIN_PRICE end
 	return math.floor(p)
 end

@@ -16,6 +16,7 @@ local function put(S, name, price)
 	return key
 end
 local function low(S, price, state)
+	S.W.QUIET_UNDER = S.W.WUBER_SHOWS -- (the quiet switch: off as shipped)
 	local key = put(S, "Low Moon", price)
 	S.W.drivers[S.akey].state = state or "open"
 	S.W.Fire("DRIVERS")

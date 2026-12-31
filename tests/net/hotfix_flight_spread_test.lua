@@ -192,8 +192,8 @@ test("hotfix flight spread: channel D from driver not in W.drivers sets no timer
 	local W = a.W
 	w:addBot("Cheap Lock", { spot = "Gadgetzan" })
 	local ckey = W.Key("Cheap Lock")
-	-- price 100 is below W.MIN_PRICE, so heardBeacon rejects and leaves W.drivers[ckey] nil
-	w:inject("Cheap Lock", "D~1~Gadgetzan~1446~515~285~100~Rides~open~1~1~H~2.2.1", "CHANNEL")
+	-- it says no fare, so heardBeacon rejects and leaves W.drivers[ckey] nil
+	w:inject("Cheap Lock", "D~1~Gadgetzan~1446~515~285~~Rides~open~1~1~H~2.2.1", "CHANNEL")
 	eq(W.drivers[ckey], nil, "driver not in W.drivers")
 	eq(W.FlyNet.later[ckey], nil, "no timer set")
 	w:advance(181)

@@ -378,7 +378,7 @@ test("drive.team: own settings put back from damaged saved values are clamped (p
 	T.settle(w)
 	local B = bea.W.Drive
 	local ch = B.char()
-	ch.crewOwn = { price = 1, maxGroup = 2, whisperMode = "shout", kickAfter = "yes", dest = 42 }
+	ch.crewOwn = { price = -1, maxGroup = 2, whisperMode = "shout", kickAfter = "yes", dest = 42 }
 	eq(B.RestoreOwnConfig(), true, "something was kept aside")
 	eq(ch.price, bea.W.MIN_PRICE, "a price under the minimum comes back as the minimum")
 	eq(tonumber(B.opts().maxGroup) or 0, 0, "a largest group under 3 is automatic")

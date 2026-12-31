@@ -49,9 +49,9 @@ test("offers rule: OfferVerdict gives skip / deal / nil for the cases of the tab
 	what, p, limit = verdict(DR, 17000)
 	eq(what, "tell", "skip off, no lowest: told first") eq(p, 17000, "the offer") eq(limit, GOLD, "my price named")
 	eq(verdict(DR, GOLD), nil, "at my price: the normal price")
-	-- (3.0.0) a price of 0 cannot be: it counts as the lowest fare
+	-- (a free ride: no offer is below it)
 	DR.char().price = 0
-	eq(verdict(DR, 100), "tell", "my price 0 counts as 1g: told first")
+	eq(verdict(DR, 100), nil, "free: nothing to tell")
 	T.clean(w)
 end)
 
@@ -95,8 +95,8 @@ test("offers rule: AppDeal keeps an offer like a chat deal, once; the refusal ga
 			d.station = "Undercity"
 			DR.AppDeal(d, GOLD)
 			eq(d.agreed, nil, "not below my price: no deal")
-			DR.AppDeal(d, 100)
-			eq(d.agreed, nil, "under the lowest fare: no deal")
+			DR.AppDeal(d, 0)
+			eq(d.agreed, nil, "no fare named: no deal")
 		end
 	end
 	DR.offerRefused["pat rider"] = 1000

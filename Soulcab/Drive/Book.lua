@@ -1218,13 +1218,13 @@ function DR.SetRegularsPart(which, v)
 end
 
 -- The price (copper) a regular pays for a ride to place, or nil: the rule is off, they are not yet a regular, or the lower
--- price would not be under the driver's own. (3.0.2) Never under the lowest fare a driver can set (1g).
+-- price would not be under the driver's own. (3.0.2) Never under 1g: a rule in percent takes nobody below what the original Wuber shows.
 function DR.RegularPrice(name, place)
 	local r = DR.Regulars()
 	if not r or not name then return nil end
 	if DR.CustomerFacts(name).fares < r.after then return nil end
 	local mine = DR.PriceFor and DR.PriceFor(place) or tonumber(DR.char().price) or 0
-	local price = math.max(W.MIN_PRICE or 10000, math.floor(mine * (100 - r.off) / 100))
+	local price = math.max(W.WUBER_SHOWS, math.floor(mine * (100 - r.off) / 100))
 	if price >= mine then return nil end
 	return price
 end

@@ -24,8 +24,8 @@ local function makeBeaconFields(price, faction, opts)
 	}
 end
 
--- guards Soulcab/Net/Beacons.lua:127 (drop statement: below-MIN_PRICE driver is recorded in fb.rejected)
-test("mutation b4 beacons: driver below MIN_PRICE is marked rejected so directory K skips them", function()
+-- guards Soulcab/Net/Beacons.lua:127 (drop statement: fareless driver is recorded in fb.rejected)
+test("mutation b4 beacons: driver without a fare is marked rejected so directory K skips them", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
 	w:addBot(BOB, { spot = "Orgrimmar" })
@@ -33,13 +33,13 @@ test("mutation b4 beacons: driver below MIN_PRICE is marked rejected so director
 	local key = r.W.Key(BOB)
 	local fb = r.W.Mod("Net.Base").fb
 	local heardBeacon = r.W.Mod("Net.Beacons").heardBeacon
-	heardBeacon(BOB, BOB, key, makeBeaconFields(0, r.W.Faction()), "2", "CHANNEL", false)
-	ok(fb.rejected[key] ~= nil, "below-MIN_PRICE driver is recorded in fb.rejected")
+	heardBeacon(BOB, BOB, key, makeBeaconFields("", r.W.Faction()), "2", "CHANNEL", false)
+	ok(fb.rejected[key] ~= nil, "fareless driver is recorded in fb.rejected")
 	T.clean(w)
 end)
 
--- guards Soulcab/Net/Beacons.lua:128 (drop statement: below-MIN_PRICE driver is removed from W.hiddenDrivers)
-test("mutation b4 beacons: hidden driver who beacons below MIN_PRICE is evicted from hiddenDrivers", function()
+-- guards Soulcab/Net/Beacons.lua:128 (drop statement: fareless driver is removed from W.hiddenDrivers)
+test("mutation b4 beacons: hidden driver who beacons no fare is evicted from hiddenDrivers", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
 	w:addBot(BOB, { spot = "Orgrimmar" })
@@ -50,13 +50,13 @@ test("mutation b4 beacons: hidden driver who beacons below MIN_PRICE is evicted 
 	r.W.HideDriver(key, true)
 	heardBeacon(BOB, BOB, key, makeBeaconFields(10000, fac), "2", "CHANNEL", false)
 	ok(r.W.hiddenDrivers[key] ~= nil, "control: hidden driver is cached in hiddenDrivers")
-	heardBeacon(BOB, BOB, key, makeBeaconFields(0, fac), "2", "CHANNEL", false)
-	eq(r.W.hiddenDrivers[key], nil, "hidden driver below MIN_PRICE is removed from hiddenDrivers")
+	heardBeacon(BOB, BOB, key, makeBeaconFields("", fac), "2", "CHANNEL", false)
+	eq(r.W.hiddenDrivers[key], nil, "hidden driver without a fare is removed from hiddenDrivers")
 	T.clean(w)
 end)
 
--- guards Soulcab/Net/Beacons.lua:131 (drop statement: removing below-MIN_PRICE listed driver fires DRIVERS)
-test("mutation b4 beacons: listed driver who beacons below MIN_PRICE is removed and fires DRIVERS", function()
+-- guards Soulcab/Net/Beacons.lua:131 (drop statement: removing fareless listed driver fires DRIVERS)
+test("mutation b4 beacons: listed driver who beacons no fare is removed and fires DRIVERS", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
 	w:addBot(BOB, { spot = "Orgrimmar" })
@@ -68,9 +68,9 @@ test("mutation b4 beacons: listed driver who beacons below MIN_PRICE is removed 
 	ok(r.W.drivers[key] ~= nil, "control: driver is listed")
 	local fires = 0
 	r.W.Listen("DRIVERS", function() fires = fires + 1 end)
-	heardBeacon(BOB, BOB, key, makeBeaconFields(0, fac), "2", "CHANNEL", false)
+	heardBeacon(BOB, BOB, key, makeBeaconFields("", fac), "2", "CHANNEL", false)
 	eq(r.W.drivers[key], nil, "driver is removed from W.drivers")
-	ok(fires > 0, "DRIVERS fired when below-MIN_PRICE driver was removed")
+	ok(fires > 0, "DRIVERS fired when fareless driver was removed")
 	T.clean(w)
 end)
 

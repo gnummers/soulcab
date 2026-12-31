@@ -2,7 +2,7 @@
 -- Purpose: identity and constants (W.VERSION, PREFIX, CHANNEL, SOULCAB_VERSION), rulesets, secret-value guards (W.Plain/Str/Num), saved-settings
 --   defaults and W.InitDB / W.Char.
 -- API: W.ADDON, Wuber, W.VERSION, W.PREFIX, W.CHANNEL, W.PROTO, W.SOULCAB_VERSION, W.IsCreator, W.IsVig, W.VigGold,
---   W.VigFlag, W.MIN_PRICE, W.MIN_PRICE_HEARD,
+--   W.VigFlag, W.MIN_PRICE, W.MIN_PRICE_HEARD, W.USUAL_PRICE, W.MIN_OFFER, W.WUBER_SHOWS, W.WUBER_READS, W.QUIET_UNDER,
 --   W.SCROLL_HOP_ON, W.MANY_DRIVERS_ON, W.RULESETS, W.SERVER_TYPES, W.RulesetOf, W.Ruleset, W.NamedRuleset, W.ServerId, W.SetRuleset, W.RulesetChosen, W.RulesetSource, W.RulesetKnown, W.RulesetDoubt, W.RulesetSure, W.SaveCharFacts, 
 --   W.PIONEERS, W.PIONEER_NO, W.PIONEER_PLACES, W.PIONEER_LEFT, W.PioneerKind, W.PioneerNo, W.IsPioneer, W.AnyPioneers, W.PioneerNames, W.Plain, W.Str, W.Num, W.DEFAULTS,
 --   W.CHAR_DEFAULTS, W.InitDB, W.Char, W.Advanced, W.SetAdvanced, W.XMAS_HAT_TEX, W.IsXmasDay, W.XmasPreview, W.SetXmasPreview, W.XmasHatOn,
@@ -101,11 +101,15 @@ function W.IsCreator() return false end
 function W.IsVig() return false end
 function W.VigGold() return false end
 function W.VigFlag() return nil end
--- (3.0.0) What a player may SET and what is still HEARD from others are two numbers. An older Wuber lets its driver ask 50s
--- and its rider offer 50s, WUBER HOUR is 67s and a regular's own price may be under 1g: these are listed, booked and paid as said.
-W.MIN_PRICE = 10000     -- 1g: the lowest fare a driver can set and a rider can offer (WUBER HOUR: W.WUBER_HOUR_PRICE)
-W.MIN_PRICE_HEARD = 5000 -- 50s: the lowest fare that counts in a message, a request, an agreed ride or a saved one; a driver
-                        -- beaconing less is not shown to riders at all. No player's own setting is held to this one.
+-- (Soulcab 1.0.0) Every fare is shown and any fare may be asked, free too. What the original Wuber does with a fare is two numbers of its own:
+-- its riders are shown fares from W.WUBER_SHOWS (WUBER HOUR's 67s too), and a message with one under W.WUBER_READS is broken to it.
+W.MIN_PRICE = 0          -- the lowest fare a driver can set (WUBER HOUR: W.WUBER_HOUR_PRICE)
+W.MIN_PRICE_HEARD = 0    -- the lowest fare that counts in a message, a request or an agreed ride. A fare nobody can read is none at all, never 0
+W.USUAL_PRICE = 10000    -- 1g: a driver's fare until they set one
+W.MIN_OFFER = 10000      -- 1g: the least a rider can offer for a place nobody serves
+W.WUBER_SHOWS = 10000    -- 1g: under this the original Wuber leaves a driver out, so who asks less is warned
+W.WUBER_READS = 5000     -- 50s: under this it takes a driver table for a malformed one, so such a row goes in none (Net.RingList)
+W.QUIET_UNDER = 0         -- off: no fare puts a driver behind the others (the original Wuber: 1g). A developer switch (Net.DriverList, Quiet)
 W.USUAL_MOST = 100000   -- 10g: the most a place's button comes to while somebody there asks less (UI.Secure placeMaxCopper, W.DriverList.PlaceFirst)
 W.TIMEGOLD_ON = true     -- 2.7.0: "time is gold" (W.OwnWay): fly-or-summon from the flight paths this character has; false = the old lines
 W.SCROLL_HOP_ON = false -- 2.6.1: Scroll of Liminal Passage hop route switch (anti-abuse protection is on by default)
@@ -961,7 +965,7 @@ W.GLOW = {
 -- put it online by itself).
 W.CHAR_DEFAULTS = {
 	drive = false,          -- online as a driver
-	price = 10000,          -- copper (W.MIN_PRICE)
+	price = 10000,          -- copper (W.USUAL_PRICE)
 	service = "",           -- the name riders see; "" = the character's name
 	team = 1,               -- Warlocks summoning together (1..3); riders bring 3 - team helpers
 	badge = "",             -- the driver's badge (an id from W.BADGES), beaconed; "" none
@@ -1153,40 +1157,6 @@ function W.SetAdvanced(on)
 	if W.Fire then W.Fire("SETTINGS", "advanced") end
 end
 
--- (3.0.0) A driver who typed the old fare as a number into their own advert or price whisper ("only 50s") would go on telling riders that
--- one: there it becomes {price}. Only that very amount, as W.Money writes it, standing alone: never the "50s" of "150s", "1g 50s" or "1 gold 50s".
-local function priceInWords(was)
-	local drive = type(W.db) == "table" and W.db.drive
-	local own = type(drive) == "table" and drive.templates
-	if type(own) ~= "table" then return end
-	for _, kind in ipairs({ "advert", "price" }) do
-		local text = own[kind]
-		if type(text) == "string" then
-			own[kind] = text:gsub("()%f[%w]" .. W.Money(was) .. "%f[%W]()", function(from, to)
-				local before = text:sub(1, from - 1)
-				if before:find("%d%s*g%s*$") or before:find("%d%s*gold%s*$") or before:find("%d[.,]$") or text:find("^%s*%d+c%f[%W]", to) then return nil end
-				return "{price}"
-			end)
-		end
-	end
-end
-
--- (3.0.0) Once for each character: a fare saved under today's lowest (W.MIN_PRICE) becomes the lowest. While the character
--- clicks for a captain the price in use is the captain's (who may have an older Wuber): the character's own one, kept aside,
--- is raised. c.priceRaised: still to be told, by the driver engine when this character opens (DR.TellPriceRaised).
-local function raisePrice(c)
-	c.priceFloor = W.MIN_PRICE
-	local own = c
-	if type(c.captain) == "string" and c.captain ~= "" then own = type(c.crewOwn) == "table" and c.crewOwn or nil end
-	local price = own and tonumber(own.price)
-	if price and price < W.MIN_PRICE then
-		own.price, c.priceRaised = W.MIN_PRICE, true
-		priceInWords(price)
-	end
-	local least = tonumber(c.lowestPrice) -- (the lowest offer this driver takes: nil or 0 is off)
-	if least and least > 0 and least < W.MIN_PRICE then c.lowestPrice = W.MIN_PRICE end
-end
-
 -- This character's driver settings (W.CHAR_DEFAULTS), created on first use.
 function W.Char()
 	local db = W.db or W.InitDB()
@@ -1209,6 +1179,5 @@ function W.Char()
 		db.chars[key] = c
 	end
 	fill(c, W.CHAR_DEFAULTS)
-	if c.priceFloor ~= W.MIN_PRICE then raisePrice(c) end
 	return c
 end

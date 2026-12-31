@@ -4,7 +4,7 @@
 --   InitDB, PLAYER_LOGIN -> W.CheckModules, then the login functions).
 -- API: W.Print, W.Error, W.Safe, W.errorLog, W.eventLog, W.debugLog, W.Debug, W.After, W.Every, W.Now, W.frame, W.On, W.Listen,
 --   W.Fire, W.Sep, W.IsRealmTail, W.SplitName, W.Key, W.Tell, W.Short, W.Full, W.StreamOn, W.ShowName, W.ShowService, W.streamAlias, W.UnitName, W.Me, W.Int, W.Split,
---   W.Money, W.MoneyIcons, W.ParseMoney, W.NoCodes, W.Clean, W.Ago, W.SOUND, W.SOUND_ELSE, W.Sound, W.QuietWhy, W.InBattleground, W.NewsHeldInside, W.InCombat, W.InGroup, W.AfterCombat,
+--   W.Money, W.MoneyIcons, W.CheapWords, W.ParseMoney, W.NoCodes, W.Clean, W.Ago, W.SOUND, W.SOUND_ELSE, W.Sound, W.QuietWhy, W.InBattleground, W.NewsHeldInside, W.InCombat, W.InGroup, W.AfterCombat,
 --   W.InInstance, W.Restricted, W.blocked, W.blockedAt, W.crumbs, W.Log (none until Core.Log is loaded), W.Crumb, W.Build, W.IsBlocked, W.IsProven, W.Try, W.RetryBlocked, W.OnLogin, W.GamepadUI
 -- Internals: (none)
 -- Uses: (none)
@@ -521,11 +521,15 @@ function W.MoneyIcons(copper)
 	return table.concat(out, " ")
 end
 
--- "5" and "5g" are five gold; "50s", "2g 50s", "2.5g" work too. Copper, or nil.
+-- What a driver whose fare is under W.WUBER_SHOWS is told.
+function W.CheapWords() return W.Lf("Riders with the original Wuber don't see fares under %s. Soulcab riders do.", W.Money(W.WUBER_SHOWS)) end
+
+-- "5" and "5g" are five gold; "50s", "2g 50s", "2.5g" work too, and "free" (as W.MoneyShown writes it) is 0. Copper, or nil.
 function W.ParseMoney(text)
 	if type(text) ~= "string" then return nil end
 	local t = text:lower():gsub("%s+", "")
 	if t == "" then return nil end
+	if t == "free" or t == W.LC("price", "free"):lower():gsub("%s+", "") then return 0 end
 	if t:match("^%d*%.?%d+$") then
 		local bare = tonumber(t)
 		if not bare or bare > 99999 then return nil end

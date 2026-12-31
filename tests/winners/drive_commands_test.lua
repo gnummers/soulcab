@@ -841,13 +841,13 @@ test("breakit Drive.Commands: a bad price typed in chat gets the usage hint back
 end)
 
 -- gap drop:165:3:1, written by an automated writer
-test("breakit Drive.Commands: a fare under 1g tells the driver it was raised to 1g", function()
+test("breakit Drive.Commands: a fare under 1g tells the driver who will not see it", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
 	d:slash("/soulcab drive price 40s")
-	ok(d:said("lowest fare is 1g"), "chat says the lowest fare is 1g")
-	ok(d:said("so that's your price"), "chat says 1g is now the price")
+	ok(d:said("Price: 40s"), "chat says the price")
+	ok(d:said("original Wuber don't see fares under 1g"), "and the warning")
 	T.clean(w)
 end)
 

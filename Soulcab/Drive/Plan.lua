@@ -301,7 +301,7 @@ local function idlePlan(plan, was)
 		end
 		local dest = call("Dest") or ""
 		plan.title = W.L["Open · waiting for riders"]
-		local fare = money(tonumber(W.Char().price) or W.MIN_PRICE)
+		local fare = money(tonumber(W.Char().price) or W.USUAL_PRICE)
 		if W.Advanced and W.Advanced() then
 			plan.sub = W.Lf("%s to %s · whisper word: %s", fare, tostring(dest), DR.Keyword and DR.Keyword() or "summon")
 		else

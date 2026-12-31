@@ -81,7 +81,7 @@ local function findName(arg)
 end
 
 local function dest() return tostring(call("Dest") or "") end
-local function price() return tonumber(W.Char().price) or W.MIN_PRICE end
+local function price() return tonumber(W.Char().price) or W.USUAL_PRICE end
 
 local TOGGLES = W.LWords(function() return {
 	kick = { key = "kickAfter", text = W.L["Removing riders after their ride"], shared = true },
@@ -186,15 +186,12 @@ function C.price(arg)
 		say(W.Lf("Your price is %s. Change it like this: %s", W.Money(price()), Y .. "/soulcab drive price 1g" .. R))
 		return
 	end
-	if copper < W.MIN_PRICE then
-		say(W.Lf("Soulcab's lowest fare is %s, so that's your price.", W.Money(W.MIN_PRICE)))
-		copper = W.MIN_PRICE
-	end
 	if type(DR.SetPrice) == "function" then
 		if call("PriceFrom") then say(DR.PriceFromLine()) return end -- (3.0.0) a crew member's: the captain's counts
 		call("SetPrice", copper)
 	else W.Char().price = copper end
 	say(W.Lf("Price: %s (riders already in the group keep the price they were told).", W.Money(price())))
+	if price() < W.WUBER_SHOWS then say(W.CheapWords()) end
 end
 
 function C.dest(arg)

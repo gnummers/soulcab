@@ -297,6 +297,7 @@ end)
 
 test("298 vig first: SOULCAB HOUR: the hour's drivers come first, a VIG goes by the price", function()
 	local w, r = rider(9)
+	r.W.QUIET_UNDER = r.W.WUBER_SHOWS -- (the quiet switch on: off as shipped)
 	local clock = { 16, 30 }
 	r.env.GetGameTime = function() return clock[1], clock[2] end
 	say(w, r, "Hour Hh", 6700, { f = HOUR })
@@ -309,7 +310,7 @@ test("298 vig first: SOULCAB HOUR: the hour's drivers come first, a VIG goes by 
 	vig(w, r, VIG2, 6700, { f = HOUR })
 	ok(plan(r) == VIG2 .. ",Hour Hh,Plain Aa" or plan(r) == "Hour Hh," .. VIG2 .. ",Plain Aa", "a VIG in the hour is one of the hour's drivers: " .. plan(r))
 	vig(w, r, VIG2, 6000)
-	eq(names(r.W.DriverList.OpenFor(SPOT)), "Hour Hh,Plain Aa," .. VIG .. "," .. VIG2, "one under the lowest fare outside the hour is last, as everybody")
+	eq(names(r.W.DriverList.OpenFor(SPOT)), "Hour Hh,Plain Aa," .. VIG .. "," .. VIG2, "one under 1g outside the hour is last, as everybody")
 	T.clean(w)
 end)
 

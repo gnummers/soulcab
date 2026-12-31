@@ -187,9 +187,10 @@ test("298 close fares: a VIG mark, proven or only claimed, changes nothing: a de
 	T.clean(w)
 end)
 
-test("298 close fares: a SOULCAB HOUR driver goes first and never sets the fare for the others, nor does a VIG under the lowest fare, who is last", function()
+test("298 close fares: a SOULCAB HOUR driver goes first and never sets the fare for the others, nor, with the quiet switch on, does a VIG under 1g, who is last", function()
 	for i, o in ipairs({ { vig = true }, { f = HOUR } }) do
 		local w, r = rider(55 + i)
+		r.W.QUIET_UNDER = r.W.WUBER_SHOWS
 		if o.f then r.env.GetGameTime = function() return 16, 30 end end -- (WUBER HOUR runs)
 		sayAll(w, r, { { "First Aa", 6700, o }, { "Two Aa", 20000 }, { "Three Aa", 30000 } })
 		if o.f then eq(row(r, "First Aa").wuberHour, true, "setup: wears the mark") end

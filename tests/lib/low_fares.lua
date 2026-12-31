@@ -1,7 +1,7 @@
 -- tests/lib/low_fares.lua: the older tests whose drivers ask under 1g (50s was the lowest fare until 3.0.0).
--- 3.0.1 offers such a driver to nobody but in WUBER HOUR (Net.Beacons Mod.tooLow; tests/v301/lowest_fare_test.lua holds that). What
--- these tests check has nothing to do with it, so for the names below the fake game leaves that rule out (tests/harness.lua) and
--- they check all they did. No new test belongs here: give its drivers a fare of 1g or more.
+-- The original Wuber (3.0.1 to 4.2.0) offers such a driver to nobody but in WUBER HOUR (its Net.Beacons Mod.tooLow); Soulcab shows every fare
+-- and has no such rule (tests/v301/lowest_fare_test.lua). It still counts where a test plays the original Wuber beside Soulcab: for the names
+-- below the fake game leaves the original's rule out (tests/harness.lua). No new test belongs here: give its drivers a fare of 1g or more.
 local on = {}
 for name in ([==[
 10a empty ride: SeenToday reader: 1 driver is enough, 24h window, capped at 3, no names; RecentPlaces stays 2+
@@ -34,7 +34,6 @@ for name in ([==[
 2961 server type: with a driver listed the guess is enough and nobody is asked
 297 places: City of Dalaran: a 2.9.9 rider with a 2.9.6 driver, the whole ride
 297 places: Ragefire Chasm: a 2.9.9 rider with a 2.9.6 driver, the whole ride
-298 close fares: a SOULCAB HOUR driver goes first and never sets the fare for the others, nor does a VIG under the lowest fare, who is last
 298 close fares: a price lowered for a moment brings nobody in and pushes nobody out
 298 close fares: only open drivers heard first-hand: a cheap one named by others does not set the fare
 298 close fares: the edge to the copper: 1 gold above the cheapest's step, and never more than half as much again
@@ -393,8 +392,6 @@ perf home: drivers come and go, pause and open, a place is searched and cleared:
 pitrickle PriceRange excludes hidden drivers
 player outcomes: ring-told driver appears under Open now without Group full and Request button is active
 price floor: a version 3 rider books a 2.9 driver at 50s and pays 50s
-price floor: an older Soulcab's 50s driver and 50s offer are heard as they are, less is not
-price offer: a place request asks a very low driver after the others, and always when fewer than three others are open
 probes2 b20 ListBar: Open now chip hides non-free drivers and Show button restores them
 probes2 b20 ListBar: Open now with only a busy driver shows 1 busy driver hidden and toggles back
 probes2 b20 ListBar: Sort chip goes Best, Price, Ready now via topmost click and reorders rows

@@ -24,8 +24,8 @@ end
 ---------------------------------------------------------------------------
 
 -- guards Soulcab/UI/Driver/Sheets.lua:150 (drop statement: invalid price disables Save)
--- guards Soulcab/UI/Driver/Sheets.lua:152 (drop statement: below-floor price warns with lowest fare note)
-test("mutation b13 driver sheets: price sheet rejects invalid price and warns below floor", function()
+-- guards Soulcab/UI/Driver/Sheets.lua:152 (drop statement: a price under 1g warns)
+test("mutation b13 driver sheets: price sheet rejects invalid price and warns under 1g", function()
 	local w, d, W = openDriverConsole(false)
 	local D = W.Driver
 	ok(D.ShowSheet("sheet"), "price sheet opens")
@@ -35,15 +35,15 @@ test("mutation b13 driver sheets: price sheet rejects invalid price and warns be
 	eq(s.check(), false, "invalid price fails check")
 	eq(s.save.inactive, true, "Save disabled on invalid price")
 	s.price:SetText("10s")
-	eq(s.check(), true, "below-floor price passes check (clamped on save)")
-	ok(plain(s.priceNote:GetText()):find("it'll be", 1, true), "below-floor note explains clamping")
+	eq(s.check(), true, "a price under 1g passes the check")
+	ok(plain(s.priceNote:GetText()):find("original Wuber", 1, true), "the note says who will not see it")
 	eq(s.save.inactive, false, "Save enabled on below-floor price")
 	T.clean(w)
 end)
 
--- guards Soulcab/UI/Driver/Sheets.lua:254 (copper = floor: saving below-floor price clamps to MIN_PRICE)
+-- guards Soulcab/UI/Driver/Sheets.lua:254 (the typed price is saved)
 -- guards Soulcab/UI/Driver/Sheets.lua:262 (destWords saved in choose mode)
-test("mutation b13 driver sheets: price sheet Save clamps below-floor price and saves choose dest", function()
+test("mutation b13 driver sheets: price sheet Save saves a price under 1g as typed and saves choose dest", function()
 	local w, d, W = openDriverConsole(false)
 	local D = W.Driver
 	ok(D.ShowSheet("sheet"), "price sheet opens")
@@ -55,7 +55,7 @@ test("mutation b13 driver sheets: price sheet Save clamps below-floor price and 
 	s.also:SetText("uc, under city")
 	d:clickOn(s.save)
 	w:advance(1)
-	eq(W.Char().price, W.MIN_PRICE or 5000, "saved price clamped to MIN_PRICE")
+	eq(W.Char().price, 1000, "saved as typed")
 	eq(W.Char().dest, "Undercity", "saved dest in choose mode")
 	eq(W.Char().destWords, "uc, under city", "saved destWords in choose mode")
 	T.clean(w)

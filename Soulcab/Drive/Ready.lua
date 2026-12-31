@@ -589,10 +589,9 @@ function DR.FirstShiftTicks()
 	if statsRides > 0 or logRides > 0 then return nil end
 	local ch = DR.char()
 	local crewOk = not (DR.IsCaptain() ~= false and DR.CrewStops() == true)
-	local price = tonumber(ch and ch.price) or 0
-	local minPrice = W.MIN_PRICE or 5000
+	local price = tonumber(ch and ch.price)
 	local dest = DR.Dest and DR.Dest() or ""
-	local pricePlaceOk = price >= minPrice and dest ~= "" and dest ~= "our spot"
+	local pricePlaceOk = price ~= nil and dest ~= "" and dest ~= "our spot"
 	local openOk = DR.IsOpen and DR.IsOpen() == true or false
 	local riderOk = false
 	if type(DR.customers) == "table" then

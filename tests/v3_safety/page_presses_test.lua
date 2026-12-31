@@ -29,7 +29,7 @@ local function press(c, label, who)
 	return b
 end
 
-test("page presses: a price nobody can read is never saved, and one under the lowest fare is saved as the lowest", function()
+test("page presses: a price nobody can read is never saved, and one under 1g is saved as it is", function()
 	local w, d, W = driver()
 	W.Char().price = 17500
 	ok(W.Driver.ShowSheet("sheet"), "the price sheet opens")
@@ -42,7 +42,7 @@ test("page presses: a price nobody can read is never saved, and one under the lo
 	d:type(box, "10s", false)
 	w:advance(0.2)
 	press(d, "Save")
-	eq(W.Char().price, W.MIN_PRICE, "10s becomes the lowest fare")
+	eq(W.Char().price, 1000, "10s")
 	eq(P.box(d, "10s"), nil, "and the sheet is closed")
 	T.clean(w)
 end)

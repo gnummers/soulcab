@@ -95,27 +95,18 @@ function W.HiddenByMe(key)
 	return key ~= nil and h[key] == true
 end
 
--- (3.0.1) The lowest fare is W.MIN_PRICE for everybody: whether this row asks less. Never in WUBER HOUR, which has a lower fare of
--- its own. A row known from others' tables carries no mark of that hour: then the hour's price in that hour says enough.
-function Mod.tooLow(d)
-	local price = tonumber(d.price)
-	if not price or price <= 0 or price >= W.MIN_PRICE or d.wuberHour == true then return false end
-	return not (d.told and price <= W.WUBER_HOUR_PRICE and W.WuberHourHeard())
-end
--- The same for a driver by key (d: their row, when it is not on the list yet). Not the driver of my ride: it goes on until it is cleared.
-local function cheap(key, d)
-	d = d or key and (W.drivers[key] or W.hiddenDrivers[key])
-	if type(d) ~= "table" or not Mod.tooLow(d) then return false end
-	local r = W.ride
-	return not (type(r) == "table" and W.Key(r.driverKey) == key)
+-- (Soulcab 1.0.0) Whether a D says a fare: any whole number, 0 for a free ride. Nothing, or what is no number, is no fare and never "free".
+local function noFare(text)
+	local price = W.Int(text)
+	return price == nil or price < W.MIN_PRICE_HEARD
 end
 
--- Whether this driver is not offered to the player: hidden by them, (3.0.1) a fare under the lowest one, or left out because their D
+-- Whether this driver is not offered to the player: hidden by them, or left out because their D
 -- fits no version (Net.Vig fit). Every list, pin, card and suggestion asks this; what is no offer (a crew, a clicker, a rider) asks W.HiddenByMe.
 function W.IsHidden(key)
 	if W.HiddenByMe(key) then return true end
 	key = W.Key(key)
-	return cheap(key) or Mod.anyMarked == true and W.VigHides(key) == true
+	return Mod.anyMarked == true and W.VigHides(key) == true
 end
 
 -- The row of a driver heard now, offered to me or not.
@@ -540,14 +531,14 @@ local function typeOf(f)
 	return wire or W.RulesetOf(W.CleanRealm(f[15])), wire ~= nil
 end
 -- (3.0.0) A channel names a player without their server, and two servers may each have one of that name. Whether a D that would
--- take a listed driver off is the other one's: nobody changes faction, Wuber sends no fare below the lowest, and a driver of
+-- take a listed driver off is the other one's: nobody changes faction, Wuber always says a fare, and a driver of
 -- another realm type on a realm of another name than the row's is somebody else. The row stays, by the listed driver's own word.
 function Mod.namesake(key, f)
 	local d = W.drivers[key] or W.hiddenDrivers[key]
 	if not d or d.told then return false end
 	local mine = W.Faction()
 	if d.faction and d.faction == mine and (f[10] == "H" or f[10] == "A") and f[10] ~= mine then return true end
-	if netInt(f[5], 0, NETK.MAX_PRICE, 0) < W.MIN_PRICE_HEARD then return true end
+	if noFare(f[5]) then return true end
 	local ours, realm = W.RulesetSure(), W.CleanRealm(f[15])
 	local theirs = typeOf(f)
 	return ours ~= nil and ours ~= "" and theirs ~= nil and theirs ~= ours and d.saidType == ours
@@ -556,13 +547,13 @@ end
 -- (3.0.0) A name left out for what a D of it said (fb.saidWrong: faction or fare; fb.saidOther: realm type) is heard again as
 -- soon as a D of it says my faction, my realm type and a fare: only that driver's own word was against them. A name whose
 -- whisper bounced stays out its time (Reach).
-fb.saidWrong = {} -- key -> fb.rejected[key] of a D that named the other faction or a fare below the lowest
+fb.saidWrong = {} -- key -> fb.rejected[key] of a D that named the other faction or no fare
 local function saysMine(key, f)
 	local at, other = fb.rejected[key], fb.saidOther[key]
 	local byType = other ~= nil and other.at == at
 	if not byType and fb.saidWrong[key] ~= at then return false end
 	local ours, theirs = W.RulesetSure(), typeOf(f)
-	if f[10] ~= W.Faction() or netInt(f[5], 0, NETK.MAX_PRICE, 0) < W.MIN_PRICE_HEARD then return false end
+	if f[10] ~= W.Faction() or noFare(f[5]) then return false end
 	if theirs ~= ours and (byType or theirs ~= nil) then return false end
 	fb.rejected[key], fb.saidOther[key], fb.saidWrong[key] = nil, nil, nil
 	return true
@@ -625,14 +616,7 @@ local function hourLook()
 			end
 		end
 	end
-	if not any then return end
-	for key, d in pairs(W.drivers) do -- (3.0.1: the hour's fare is under the lowest one again)
-		if cheap(key, d) then
-			W.hiddenDrivers[key] = d
-			W.drivers[key] = nil
-		end
-	end
-	W.DriversChanged()
+	if any then W.DriversChanged() end
 end
 local function watchHour()
 	if hourWatched then return end
@@ -1154,9 +1138,8 @@ function heardBeacon(addr, name, key, f, proto, via, viaComm)
 	d.key, d.name, d.addr = key, name, addr
 	readPlace(d, f)
 	d.price = netInt(f[5], 0, NETK.MAX_PRICE, 0)
-	if d.price < W.MIN_PRICE_HEARD then
-		-- below the lowest fare that is heard: not shown to riders at all
-		W.LogState("driver.left-out", "price-below-the-lowest", key, d.price, "out:" .. key)
+	if noFare(f[5]) then -- (no fare that can be read)
+		W.LogState("driver.left-out", "no-fare", key, d.price, "out:" .. key)
 		fb.rejected[key] = now()
 		fb.saidWrong[key] = fb.rejected[key]
 		W.hiddenDrivers[key] = nil
@@ -1259,7 +1242,7 @@ function heardBeacon(addr, name, key, f, proto, via, viaComm)
 	if type(ride) == "table" and ride.driverKey == key then ride.showPass = d.showPass == true or nil end
 	-- (2.9.9: does it fit the version it names? Only a D that got this far is judged: it takes the row, W.IsHidden says which)
 	if vig.fit then W.Safe("vig", vig.fit, key, addr, f, viaComm) end
-	if cheap(key, d) or W.IsHidden(key) then
+	if W.IsHidden(key) then
 		-- kept aside: no card, pin, toast or nameplate badge
 		W.LogState("driver.left-out", W.HiddenByMe(key) and "on-my-hidden-list" or "not-shown-here", W.HiddenByMe(key) and key or nil, nil, "out:" .. key)
 		W.hiddenDrivers[key] = d
@@ -1419,7 +1402,7 @@ function W.DriversSorted(plain)
 	if ours == "" then ours = nil end
 	local function take(key, d)
 		local drs = type(d) == "table" and d.ruleset or nil
-		if not (anyHidden and W.IsHidden(key)) and not cheap(key, d) and not (ours and drs and drs ~= "" and drs ~= ours) then
+		if not (anyHidden and W.IsHidden(key)) and not (ours and drs and drs ~= "" and drs ~= ours) then
 			list[#list + 1] = d
 			if plain then return end
 			stand[d] = (d.told == true and 2 or 0) + (d.wuberHour == true and d.state == "open" and 0 or 1)
@@ -1457,7 +1440,7 @@ function W.Prominence(d)
 	local price = orderPrice(d)
 	local anyHidden = maybeHidden()
 	for key, o in pairs(W.drivers) do
-		if o.state == "open" and not (anyHidden and W.IsHidden(key)) and not cheap(key, o) and not (DL and DL.Quiet(o)) then
+		if o.state == "open" and not (anyHidden and W.IsHidden(key)) and not (DL and DL.Quiet(o)) then
 			local less = orderPrice(o) < price and 1 or 0
 			if o.told then toldN, toldCheaper = toldN + 1, toldCheaper + less
 			else n, cheaper = n + 1, cheaper + less end
@@ -1639,10 +1622,8 @@ local function normaliseBeacon(b, out)
 	out.glow = (not W.provider) and type(glow) == "string" and glow:match("^[0-9X]$") or nil
 	out.guildHouse = plain(b.guildHouse) == true or nil -- (2.8.2) D field 31: "Guild rides on the house"
 	out.wuberHour = plain(b.wuberHour) == true or nil -- (2.9.1) D field 33: WUBER HOUR active
-	-- (3.0.0) the fare: Wuber's own engine has it sane (DR.char: 1g or more; WUBER HOUR's 67s; as a crew member the captain's) and
-	-- it is said as it is; another addon's goes under 1g only in WUBER HOUR
-	local least = (out.wuberHour or (W.engine ~= nil and impl() == W.engine)) and W.MIN_PRICE_HEARD or W.MIN_PRICE
-	out.price = clamp(localInt(pick(b, "price", 5)) or 0, least, NETK.MAX_PRICE)
+	-- the fare as the driver set it (DR.char has it sane), 0 for a free ride; a driver addon that gives none asks the usual one
+	out.price = clamp(localInt(pick(b, "price", 5)) or W.USUAL_PRICE, W.MIN_PRICE, NETK.MAX_PRICE)
 	return out
 end
 
@@ -2023,7 +2004,7 @@ function Mod.OwnEcho(f)
 	readStand(said, f)
 end
 -- (3.0.0, Net.Inbox) A D or X under my name on the channel that I did not send: another server has a player of this name, and
--- riders read it as my word. While I am open and it says something else (closed, not open, a fare below the lowest, or my own
+-- riders read it as my word. While I am open and it says something else (closed, not open, no fare, or my own
 -- realm, where this name is mine alone, or none, which every Wuber that knows its own names), I say my D again: as a change, once in NETK.AGAIN_GAP s, whatever came meanwhile.
 -- Never for a namesake's open D: two of them would answer each other for good.
 NETK.AGAIN_GAP = 30
@@ -2032,7 +2013,7 @@ function Mod.heardOther(kind, f)
 	local b = beacon.online and beaconFor(nil)
 	if againDue or not b or b.state ~= "open" then return end
 	local mine, realm = W.CleanRealm(W.RealmHere()), W.CleanRealm(f[15])
-	if kind == "D" and f[7] == "open" and netInt(f[5], 0, NETK.MAX_PRICE, 0) >= W.MIN_PRICE_HEARD
+	if kind == "D" and f[7] == "open" and not noFare(f[5])
 		and (mine == "" or realm ~= "" and realm ~= mine) then return end
 	againDue = true
 	W.After(math.max(1, againAt + NETK.AGAIN_GAP - now()) + math.random(), function()

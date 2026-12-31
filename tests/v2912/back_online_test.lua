@@ -79,7 +79,7 @@ end)
 for _, c in ipairs({
 	{ "of the other faction", { faction = "H" } },
 	{ "of another server and another server type", { code = "B", claim = "B" .. OTHER } },
-	{ "below the lowest fare", { price = 1 } },
+	{ "who says no fare", { price = "" } },
 }) do
 	test("back online 2912: a driver " .. c[1] .. " stays out as before", function()
 		local w, r = rider()

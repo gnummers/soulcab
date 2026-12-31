@@ -180,10 +180,6 @@ local function price(arg)
 		say(W.Lf("That isn't a price. Try %s or %s.", Y .. "/soulcab price 1g" .. R, Y .. "/soulcab price 1g 50s" .. R))
 		return
 	end
-	if copper < W.MIN_PRICE then
-		say(W.Lf("The lowest fare on Soulcab is %s. A driver's time is worth it.", W.Money(W.MIN_PRICE)))
-		return
-	end
 	if copper > 99999999 then -- the most the driver engine and the network carry
 		say(W.Lf("The highest fare on Soulcab is %s.", W.Money(99999999)))
 		return
@@ -197,6 +193,7 @@ local function price(arg)
 	W.Fire("SETTINGS", "price")
 	W.SendBeacon()
 	say(W.Lf("Your price is now %s.", W.Money(copper)))
+	if copper < W.WUBER_SHOWS then say(W.CheapWords()) end
 end
 
 local function ping()

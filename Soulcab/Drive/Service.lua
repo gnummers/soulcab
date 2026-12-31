@@ -790,23 +790,6 @@ W.Listen("DRIVE_CREW", function()
 	if DR.on then DR.AutoPauseCheck() end
 end)
 
--- (3.0.0) This character's saved fare was under today's lowest and was raised (W.Char): the driver is told once, some seconds
--- after they open or log in open (the toast of the opening itself has been read then), after a fight. A price they set
--- themselves before that needs no telling (DR.SetPrice). Returns whether it was said now.
-local PRICE_TOLD_AFTER = 6
-function DR.TellPriceRaised()
-	local ch = DR.char()
-	if ch.priceRaised ~= true or ch.drive ~= true or not DR.IsCaptain() then return false end
-	ch.priceRaised = nil
-	DR.Alert(W.Lf("Soulcab's lowest fare is %s: your price is %s", W.Money(W.MIN_PRICE), W.Money(ch.price)), "info")
-	return true
-end
-local function tellPriceRaisedSoon()
-	if DR.char().priceRaised ~= true then return end
-	W.After(PRICE_TOLD_AFTER, function() W.AfterCombat(DR.TellPriceRaised) end)
-end
-W.OnLogin(function() if DR.on then tellPriceRaisedSoon() end end)
-
 -- (2.9.6) In a captain's window: the Warlock who leads the group (k: in my crew, not marked as my own window) pressed Open
 -- (on) or Close. Their Open opens this window too: they invite, and I may be the one to summon. Their Close ends only what
 -- they opened (DR.openedBy; nil = I opened). After my own Close in this group only I open again (ch.shut), and a window that
@@ -1200,7 +1183,6 @@ function DR.SetOpen(on, waitCrew, byItself)
 	end
 	if on then tellClosed() end -- (another captain leads and is closed)
 	if was ~= on then W.Fire("SETTINGS", "drive") end
-	if on then tellPriceRaisedSoon() end
 	if on then openedNow(ch) end -- (first: who asked too long ago goes before anybody is invited)
 	if on and not was and ch.paused == true and DR.IsCaptain() then DR.SetPaused(false, "opened") end -- (3.0.0) a pause from before the break
 	DR.Changed()
@@ -1516,8 +1498,8 @@ end
 -- The live fare to quote/beacon/accept: caps at 67s (W.WUBER_HOUR_PRICE) while WUBER HOUR is active,
 -- never mutating DR.char().price and keeping any lower base price untouched.
 function DR.EffectivePrice(base)
-	local p = tonumber(base) or tonumber(DR.char().price) or W.MIN_PRICE
-	if p < (W.MIN_PRICE_HEARD or 5000) then p = W.MIN_PRICE_HEARD or 5000 end -- (DR.char has raised my own; a crew member's is the captain's)
+	local p = tonumber(base) or tonumber(DR.char().price) or W.USUAL_PRICE
+	if p < W.MIN_PRICE then p = W.MIN_PRICE end
 	p = math.floor(p)
 	if DR.WuberHourActive() then
 		local cap = W.WUBER_HOUR_PRICE or 6700
@@ -1617,19 +1599,19 @@ end
 W.Listen("DRIVE_STATE", function() if DR.LastRide() then DR.CheckLastRide() end end)
 W.Listen("DRIVE_REMOVED", function() if DR.LastRide() then DR.CheckLastRide() end end)
 
--- The price (copper), clamped to Wuber's lowest fare. Returns the price, and true when clamped.
+-- The price (copper), 0 for free rides. Returns the price, and true when it had to be raised to the lowest.
 -- (3.0.0) In a crew member's window while the captain is in the group the captain's price stays: price, false, "captain".
 function DR.SetPrice(copper)
 	copper = tonumber(copper)
 	if not copper or copper ~= copper then return DR.char().price, false end
 	if DR.PriceFrom() then W.Log("price.ignored", "captains-price-counts-here", DR.PriceFrom(), copper) return DR.char().price, false, "captain" end
 	copper = math.floor(copper + 0.5)
-	local min = W.MIN_PRICE or 5000
+	local min = W.MIN_PRICE
 	local clamped = copper < min
 	if clamped then copper = min end
 	copper = math.min(99999999, copper)
 	local ch = DR.char()
-	ch.price, ch.priceRaised = copper, nil
+	ch.price = copper
 	W.Log("price.changed", clamped and "typed-here-raised-to-the-lowest" or "typed-here", nil, copper)
 	clicked("priceAt")
 	typedPrice = not DR.IsCaptain()

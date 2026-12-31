@@ -58,12 +58,12 @@ test("first_shift: driver with no paid rides sees five ticks; each turns on from
 	W.Driver.RefreshNow()
 
 	local ch = DR.char()
-	-- Price and place turns off when price is below W.MIN_PRICE
+	-- Price and place turns off when price is none
 	local origChar = DR.char
-	DR.char = function() return { price = 0, dest = "Orgrimmar", crew = {}, summoners = {}, stations = {}, captain = "" } end
-	eq(tickById(DR.FirstShiftTicks(), "pricePlace").done, false, "pricePlace unticked when price < W.MIN_PRICE")
+	DR.char = function() return { price = nil, dest = "Orgrimmar", crew = {}, summoners = {}, stations = {}, captain = "" } end
+	eq(tickById(DR.FirstShiftTicks(), "pricePlace").done, false, "no price: unticked")
 	DR.char = origChar
-	eq(tickById(DR.FirstShiftTicks(), "pricePlace").done, true, "pricePlace ticked when price >= W.MIN_PRICE")
+	eq(tickById(DR.FirstShiftTicks(), "pricePlace").done, true, "a price: ticked")
 
 	-- Price and place turns off when place is unknown ("our spot")
 	local origDestHere = W.DestHere

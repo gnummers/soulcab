@@ -149,6 +149,7 @@ end)
 
 test("v3 drivers rows: a very cheap driver is last of those as ready as they are, and lower, readable, and opens like any other", function()
 	local w, r, W, hear, show = rider()
+	W.QUIET_UNDER = W.WUBER_SHOWS -- (the quiet switch: off as shipped)
 	local DL = W.DriverList
 	if not DL.Quiet then -- (the engine's rule, until it is on this branch: a quiet driver comes behind all who are as ready: open, then busy)
 		local sorted = DL.Sorted

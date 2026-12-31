@@ -110,7 +110,7 @@ end
 -- the smaller goes first. The rider's own price limit is not known here: the one everybody starts with.
 local function standing(price, hour)
 	if hour then return 2 end
-	return price < W.MIN_PRICE and 20 or 4
+	return price < W.QUIET_UNDER and 20 or 4
 end
 
 -- The free drivers of this place whom I heard myself and who can answer a call, best first for this rider; me: my own row, or nil.

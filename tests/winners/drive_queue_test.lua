@@ -631,7 +631,7 @@ test("breakit Drive.Queue: a rider who pays a fare locked at the minimum is not 
   local a = T.driver(w, T.ANITA, { spot = "Undercity" })
   local dan = w:addBot("Dan Miller", { spot = "Orgrimmar", acceptsInvites = true })
   T.settle(w)
-  local minPrice = a.W.MIN_PRICE or 5000
+  local minPrice = a.W.WUBER_READS
   T.goOnline(a, { price = minPrice + 5000 })
   w:botWhisper("Dan Miller", a, "summon")
   w:advance(4)
@@ -662,7 +662,7 @@ test("breakit Drive.Queue: a rider who pays a fare equal to the minimum is not m
   local a = T.driver(w, T.ANITA, { spot = "Undercity" })
   local dan = w:addBot("Dan Miller", { spot = "Orgrimmar", acceptsInvites = true })
   T.settle(w)
-  local minPrice = a.W.MIN_PRICE or 5000
+  local minPrice = a.W.WUBER_READS
   T.goOnline(a, { price = minPrice + 6000 })
   w:botWhisper("Dan Miller", a, "summon")
   w:advance(4)
@@ -693,7 +693,7 @@ test("breakit Drive.Queue: a changed locked fare is used instead of the window's
   local a = T.driver(w, T.ANITA, { spot = "Undercity" })
   local dan = w:addBot("Dan Miller", { spot = "Orgrimmar", acceptsInvites = true })
   T.settle(w)
-  local minPrice = a.W.MIN_PRICE or 5000
+  local minPrice = a.W.WUBER_READS
   T.goOnline(a, { price = minPrice + 7000 })
   w:botWhisper("Dan Miller", a, "summon")
   w:advance(4)

@@ -468,7 +468,7 @@ local function filledAs(service, kind, c, draft, limit)
 	if type(draft) == "string" and draft ~= "" then template = draft end
 	local written = template
 	if paidKey then template = namePaid(written, paidKey, to) end
-	local price = house and 0 or (c and (call("HeldForPrice", c) or tonumber(c.price))) or tonumber(W.Char().price) or W.MIN_PRICE
+	local price = house and 0 or (c and (call("HeldForPrice", c) or tonumber(c.price))) or tonumber(W.Char().price) or W.USUAL_PRICE
 	local paid = (c and tonumber(c.paid)) or 0
 	-- marked paid by hand (no amount seen): the thanks says the fare
 	if paid <= 0 and (kind == "thanks" or kind == "tip") then paid = price end
@@ -641,7 +641,7 @@ function DR.SetTemplate(kind, text)
 	-- so what is saved is what riders read
 	-- (ING-06) counted as the rider reads it (names and prices filled in, as the editor's counter does)
 	if kind ~= "advert" then
-		local price = tonumber(W.Char().price) or W.MIN_PRICE or 5000
+		local price = tonumber(W.Char().price) or W.USUAL_PRICE
 		local paid = kind == "tip" and math.floor(price * 1.2) or (kind == "short" and math.floor(price * 0.6)) or price
 		local okT, read = pcall(DR.Text, kind, { name = "Dan Rider", key = "dan rider", price = price, paid = paid,
 			state = "arrived", reason = W.L["you left without paying last time"], summoner = W.Me() }, clean)

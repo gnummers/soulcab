@@ -1123,7 +1123,7 @@ end
 -- What the driver asks for a ride to this place (copper). One price for every place today.
 function DR.PriceFor(place)
 	local ch = DR.char and DR.char()
-	return tonumber(ch and ch.price) or W.MIN_PRICE or 5000
+	return tonumber(ch and ch.price) or W.USUAL_PRICE
 end
 
 -- What a rider pays here now, which is what an offer is held against: the driver's price, in WUBER HOUR the hour's.
@@ -1148,14 +1148,13 @@ end
 -- off, a public line naming a price under the driver's own but at least this is taken at the asker's price.
 ---------------------------------------------------------------------------
 
--- The lowest price in force (copper), or nil when it does nothing: unset, or the skip switch on. Never under Wuber's lowest
--- fare; and never above what a rider pays here now: (3.0.0) with both at 1g every lower offer is skipped, none is taken at 1g.
+-- The lowest price in force (copper), or nil when it does nothing: unset, or the skip switch on. Never above what a rider pays here now: (3.0.0) with both at 1g every lower offer is skipped, none is taken at 1g.
 function DR.LowestPrice(place)
 	if not (DR.opts and DR.opts().skipLowOffers == false) then return nil end
 	local ch = DR.char and DR.char()
 	local low = tonumber(ch and ch.lowestPrice)
 	if not low or low ~= low or low <= 0 then return nil end
-	return math.min(math.max(W.MIN_PRICE or 5000, math.floor(low)), asks(place))
+	return math.min(math.floor(low), asks(place))
 end
 
 -- Sets the lowest price (copper); nil or 0 switches it off. Kept on the character, next to the price.
@@ -1166,8 +1165,7 @@ function DR.SetLowestPrice(copper)
 	if not copper or copper ~= copper or copper <= 0 then
 		ch.lowestPrice = nil
 	else
-		ch.lowestPrice = math.max(W.MIN_PRICE or 5000, math.min(99999999, math.floor(copper + 0.5)))
-		if copper < W.MIN_PRICE and DR.Alert then DR.Alert(W.Lf("The lowest fare on Soulcab is %s. A driver's time is worth it.", W.Money(W.MIN_PRICE)), "info") end
+		ch.lowestPrice = math.max(1, math.min(99999999, math.floor(copper + 0.5)))
 	end
 	if DR.Changed then DR.Changed() end
 	return ch.lowestPrice

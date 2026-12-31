@@ -131,7 +131,7 @@ end
 
 ---- the price and place sheet
 
-local function savedPrice(c) return (K.Price and K.Price()) or N(c.price) or W.MIN_PRICE or 5000 end
+local function savedPrice(c) return (K.Price and K.Price()) or N(c.price) or W.USUAL_PRICE end
 
 -- the boxes as they start: the saved price, place and names. dest: "Serve it" on what riders want fills in that place.
 local function formData(arg, out)
@@ -159,7 +159,7 @@ local function stepTo(copper, dir)
 	local function over(edge) return copper > edge or dir > 0 and copper == edge end
 	local step = over(200000) and 10000 or over(50000) and 5000 or 2500
 	local to = dir > 0 and (math.floor(copper / step) + 1) * step or (math.ceil(copper / step) - 1) * step
-	return math.max(W.MIN_PRICE or 5000, to)
+	return math.max(W.MIN_PRICE, to)
 end
 
 -- where riders land while no place is chosen: beside me, or at the one station of a crew that stands somewhere else. nil: not known
@@ -256,10 +256,9 @@ end
 
 local function priceData(arg, out)
 	local c, form = Char() or {}, arg.form or formData({}, {})
-	local floor, isAdv = W.MIN_PRICE or 5000, adv()
-	local lowest = W.Lf("Soulcab's lowest fare is %s", money(floor))
+	local isAdv = adv()
 	out.title, out.priceLabel = W.L["Price and place"], W.L["My price"]
-	out.priceTip = W.L["What one summon costs. Type 1g, 1g 50s or 2g, then Enter or Save. Soulcab's lowest fare is 1g."]
+	out.priceTip = W.L["What one summon costs. Type 1g, 1g 50s or 2g, then Enter or Save. 0 makes the ride free. Riders with the original Wuber don't see fares under 1g."]
 	-- in WUBER HOUR riders pay less than the box says; the box keeps the price that comes back after it
 	local own, live = savedPrice(c), dr("WuberHourActive") == true and N(dr("EffectivePrice")) or nil
 	out.hour = live and live < own and W.L["SOULCAB HOUR"] .. " · " .. money(live) or nil
@@ -272,16 +271,16 @@ local function priceData(arg, out)
 		if not samePrice(c, form) then out.noteTone = "warn" end
 	elseif not copper then
 		out.priceNote = W.L["Type it like 1g, 1g 50s or 2g"]
-	elseif copper < floor and not samePrice(c, form) then
-		out.priceNote = W.Lf("Soulcab's lowest fare is %s: it'll be %s", money(floor), money(floor))
+	elseif copper < W.WUBER_SHOWS then
+		out.priceNote, out.noteTone = W.CheapWords(), "warn"
 	else
-		out.priceNote = nil -- (the - rests at the lowest fare and says why)
+		out.priceNote = nil
 	end
 	-- - and +: the price each would put in the box; both rest while the captain's price counts
 	local from = copper or own
 	out.less, out.more = stepTo(from, -1), stepTo(from, 1)
 	out.moreOff = dr("PriceFrom") and W.L["Follows your driver's setting."] or nil
-	out.lessOff = out.moreOff or from <= floor and lowest or nil
+	out.lessOff = out.moreOff or from <= W.MIN_PRICE and W.L["The ride is free already."] or nil
 	-- (while a place is being typed, "ea" is none yet: nothing is said about it)
 	hitsInto(out, form)
 	local half = #out.hits > 0
@@ -677,12 +676,8 @@ function Acts.savePrice(form)
 		if why then return refuse(why) end
 	end
 	if not samePrice(c, form) then
-		local copper, floor = W.ParseMoney(form.price), W.MIN_PRICE or 5000
+		local copper = W.ParseMoney(form.price)
 		local whose = dr("PriceFrom")
-		if copper < floor and not whose then
-			copper = floor
-			toast(W.Lf("Soulcab's lowest fare is %s: your price is %s", money(floor), money(floor)), "info")
-		end
 		if whose then toast(DR.PriceFromLine(), "info") else dr("SetPrice", math.floor(copper + 0.5)) end
 	end
 	-- with 2+ stations the place is where each Warlock stands: it isn't changed here

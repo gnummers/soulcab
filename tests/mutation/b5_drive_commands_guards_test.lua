@@ -55,11 +55,11 @@ test("mutation b5 drive commands: helper cannot pause or resume via slash comman
 	T.clean(w)
 end)
 
--- guards Soulcab/Drive/Commands.lua:176 (drop statement: price below MIN_PRICE does not tell player lowest fare)
-test("mutation b5 drive commands: price below minimum prints lowest fare notice", function()
+-- guards Soulcab/Drive/Commands.lua:176 (drop statement: a price under 1g does not tell the player who cannot see it)
+test("mutation b5 drive commands: a price under 1g says who will not see it", function()
 	local w, a, DR = setupDriver()
 	DR.Command("price 1s")
-	ok(a:said("lowest fare is"), "prints lowest fare notice when price is below minimum")
+	ok(a:said("original Wuber don't see fares under"), "says it when the price is under 1g")
 	T.clean(w)
 end)
 

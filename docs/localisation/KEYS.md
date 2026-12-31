@@ -1974,7 +1974,6 @@ word comes from the client instead.
 | Empty: off. | UI/Settings/Pages.lua:330 | sentence |  |  |  |
 | Lowest price I accept | UI/Settings/Pages.lua:330 (+1) | label |  |  |  |
 | Someone in public chat or in a whisper who offers less than your price, but at least this, gets the ride for what they offered, and the whisper back names their price. Less than this is skipped. Empty: every offer below your price is skipped. | UI/Settings/Pages.lua:331 | sentence |  |  | glossary: ride, whisper |
-| Wuber's lowest fare is %s, except during WUBER HOUR. | UI/Settings/Pages.lua:332 | format | s |  | glossary: fare |
 | Join WUBER HOUR automatically (16:20-17:19 realm time, 67s cap). | UI/Settings/Pages.lua:334 | sentence |  |  |  |
 | On: join WUBER HOUR every day from 16:20 to 17:19 realm time. Your fare caps at 67s during the hour and returns to your normal price at 17:20. Off: stay at your normal price unless you join for today. | UI/Settings/Pages.lua:335 (+2) | sentence |  |  | glossary: fare |
 | Driving: inviting | UI/Settings/Pages.lua:355 | label |  |  |  |
@@ -2245,7 +2244,6 @@ word comes from the client instead.
 | services, trade, lookingforgroup, world, general | Drive/Core.lua:82 | pending, sentence |  |  |  |
 | services, trade, lookingforgroup | Drive/Core.lua:86 | pending, sentence |  |  |  |
 | our spot | Drive/Core.lua:1058 (+2) | pending, label |  |  |  |
-| The lowest fare on Wuber is %s. A driver's time is worth it. | Drive/Careful.lua:1123 (+1) | format | s |  | glossary: driver, fare |
 | how much | Drive/Careful.lua:27 (+2) | pending, label |  |  |  |
 | also carry | Drive/Careful.lua:31 (+2) | pending, label |  |  |  |
 | pay what you feel | Drive/Careful.lua:31 (+1) | pending, label |  |  |  |
@@ -2488,7 +2486,6 @@ word comes from the client instead.
 | They click the portal for you. A clicker never pays. | Drive/Service.lua:593 (+1) | sentence |  |  | glossary: portal |
 | %s said no | Drive/Service.lua:596 | format | s |  |  |
 | Invite my crew | Drive/Service.lua:629 (+3) | label |  |  | glossary: crew |
-| Wuber's lowest fare is %s: your price is %s | Drive/Service.lua:738 (+1) | format | s s |  | glossary: fare |
 | %s pressed Close, so you are closed too. | Drive/Service.lua:870 (+1) | format | s |  |  |
 | %s pressed Open, so you are open too. | Drive/Service.lua:870 (+2) | format | s |  |  |
 | Riders can't see you | Drive/Service.lua:1005 (+4) | label |  |  | glossary: rider |
@@ -2916,7 +2913,6 @@ word comes from the client instead.
 | Paused: nobody new is invited. Riders already with you carry on. | Drive/Commands.lua:174 | sentence |  |  | glossary: rider |
 | Resumed. | Drive/Commands.lua:175 (+1) | sentence |  |  |  |
 | Your price is %s. Change it like this: %s | Drive/Commands.lua:186 | format | s s |  |  |
-| Wuber's lowest fare is %s, so that's your price. | Drive/Commands.lua:190 | format | s |  | glossary: fare |
 | Price: %s (riders already in the group keep the price they were told). | Drive/Commands.lua:197 | format | s |  | glossary: group, rider |
 | You summon to %s (where you stand). | Drive/Commands.lua:203 | format | s |  | glossary: summon |
 | You summon to %s. | Drive/Commands.lua:203 (+2) | format | s |  | glossary: summon |
@@ -3812,11 +3808,11 @@ word comes from the client instead.
 | Pick a place by name: only listed while you stand there. | UI/Driver/Sheets.lua:242 (+1) | sentence |  |  |  |
 | You're in %s, so riders see %s. | UI/Driver/Sheets.lua:248 | format | s s |  | glossary: rider |
 | Your Warlock is in %s, so riders see %s. | UI/Driver/Sheets.lua:250 | format | s s |  | glossary: rider, warlock |
-| Wuber's lowest fare is %s | UI/Driver/Sheets.lua:260 | format | s |  | glossary: fare |
+| The ride is free already. | UI/Driver/Sheets.lua:283 | sentence |  |  | glossary: fare |
 | My price | UI/Driver/Sheets.lua:261 | label |  |  |  |
-| What one summon costs. Type 1g, 1g 50s or 2g, then Enter or Save. Wuber's lowest fare is 1g. | UI/Driver/Sheets.lua:262 | sentence |  |  | glossary: fare, summon |
+| What one summon costs. Type 1g, 1g 50s or 2g, then Enter or Save. 0 makes the ride free. Riders with the original Wuber don't see fares under 1g. | UI/Driver/Sheets.lua:262 | sentence |  |  | glossary: fare, summon |
 | Type it like 1g, 1g 50s or 2g | UI/Driver/Sheets.lua:274 | sentence |  |  |  |
-| Wuber's lowest fare is %s: it'll be %s | UI/Driver/Sheets.lua:276 | format | s s |  | glossary: fare |
+| Riders with the original Wuber don't see fares under %s. Soulcab riders do. | Core/Runtime.lua (W.CheapWords) | format | s |  | glossary: fare |
 | Each Warlock summons to where they stand | UI/Driver/Sheets.lua:303 | sentence |  |  | glossary: summon, warlock |
 | Right now: %s | UI/Driver/Sheets.lua:303 | format | s |  |  |
 | Summon to | UI/Driver/Sheets.lua:305 | label |  |  | glossary: summon |

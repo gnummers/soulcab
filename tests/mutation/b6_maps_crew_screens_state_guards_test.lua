@@ -30,13 +30,15 @@ end)
 -- Soulcab/UI/Driver/State.lua
 ---------------------------------------------------------------------------
 
--- guards Soulcab/UI/Driver/State.lua:141 (cmp <->>=: Price returns raw low price below MIN_PRICE)
-test("mutation b6 maps: Driver.State Price clamps below MIN_PRICE up to floor", function()
+-- guards Soulcab/UI/Driver/State.lua:141 (cmp <->>=: Price returns a price below MIN_PRICE)
+test("mutation b6 maps: Driver.State Price shows any fare, and the usual one for what is none", function()
 	local w, c = setupClient()
 	local D = c.W.Driver
 	local ch = c.W.Char()
 	ch.price = 100
-	eq(D.kit.Price(), c.W.MIN_PRICE or 5000, "clamps low price to MIN_PRICE")
+	eq(D.kit.Price(), 100, "a low one")
+	ch.price = -1
+	eq(D.kit.Price(), c.W.USUAL_PRICE, "no fare at all")
 	ch.price = 12345.6
 	eq(D.kit.Price(), 12346, "rounds valid price above floor")
 	T.clean(w)

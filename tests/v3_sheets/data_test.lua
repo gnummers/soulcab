@@ -73,29 +73,36 @@ test("v3 sheets data: the price sheet says what is wrong with a price or a name,
 	local g = driver()
 	local W = g.W
 	W.Char().price = 10000
-	local d = g.data("price", { form = form({ price = "1g" }) })
-	eq(d.lessOff, W.Lf("Soulcab's lowest fare is %s", W.Money(W.MIN_PRICE)), "the - says it, at the lowest fare") eq(d.priceNote, nil, "nothing is wrong: no words")
+	local d = g.data("price", { form = form({ price = "0" }) })
+	eq(d.lessOff, "The ride is free already.", "the - says it, at nothing") eq(d.priceNote, W.CheapWords()) eq(d.ok, true)
+	d = g.data("price", { form = form({ price = "1g" }) })
+	eq(d.lessOff, nil) eq(d.priceNote, nil, "nothing is wrong: no words")
 	eq(d.ok, true) eq(d.save.off, nil)
 	d = g.data("price", { form = form({ price = "nonsense" }) })
 	eq(d.priceNote, "Type it like 1g, 1g 50s or 2g") eq(d.noteTone, "warn") eq(d.ok, false) eq(d.save.off, d.priceNote)
 	d = g.data("price", { form = form({ price = "10s" }) })
-	ok(d.priceNote:find("it'll be", 1, true)) eq(d.ok, true, "too low is not wrong: it is lifted")
+	eq(d.priceNote, W.CheapWords()) eq(d.noteTone, "warn") eq(d.ok, true, "low is not wrong: it is only said who will not see it")
 	W.SpamReason = function(name) return name == "cheap gold" and "gold" or nil end
 	d = g.data("price", { form = form({ name = "cheap gold" }) })
 	ok(d.why:find("looks like spam", 1, true)) eq(d.ok, false) eq(d.save.off, d.why)
 	T.clean(g.w)
 end)
 
-test("v3 sheets data: the lowest fare of version 3 is 1g, and SOULCAB HOUR is said beside the price that comes back", function()
+test("v3 sheets data: a fare under 1g is saved as typed, a free one opens again as free, and SOULCAB HOUR is said beside the price that comes back", function()
 	local g = driver()
 	local W, DR = g.W, g.DR
-	W.MIN_PRICE = 10000
 	W.Char().price = 5000
-	eq(g.data("form").price, W.Money(10000), "an old 50s price opens as 1g")
+	eq(g.data("form").price, W.Money(5000), "50s opens as 50s")
 	local d = g.data("price", { form = form({ price = "70s" }) })
-	ok(d.priceNote:find(W.Money(10000), 1, true) and d.priceNote:find("it'll be", 1, true), d.priceNote)
+	eq(d.priceNote, W.CheapWords())
 	g.act("savePrice", form({ price = "70s" }))
-	eq(W.Char().price, 10000, "saved as 1g")
+	eq(W.Char().price, 7000, "saved as typed")
+	for _, text in ipairs({ "0", "free", "0g" }) do
+		W.Char().price = 7000
+		g.act("savePrice", form({ price = text }))
+		eq(W.Char().price, 0, text .. ": free")
+	end
+	eq(g.data("price", { form = form({ price = g.data("form").price }) }).ok, true, "what the box then says can be saved again")
 	eq(d.hour, nil, "no SOULCAB HOUR now")
 	W.Char().price = 15000
 	DR.WuberHourActive = function() return true end
@@ -108,16 +115,15 @@ test("v3 sheets data: the lowest fare of version 3 is 1g, and SOULCAB HOUR is sa
 	T.clean(g.w)
 end)
 
-test("v3 sheets data: a saved price under today's lowest stays when nobody changed the box", function()
+test("v3 sheets data: a saved price stays when nobody changed the box", function()
 	local g = driver()
 	-- (a crew member's price is the captain's, who may drive with an older Wuber: the engine leaves it at 50s then)
 	local c = g.W.Char()
 	g.DR.char = function() return c end
 	c.price = 5000
-	g.W.MIN_PRICE = 10000
 	local calls = watch(g, { SetPrice = true, SetDest = true })
 	local d = g.data("price", { form = form({ price = g.W.Money(5000) }) })
-	ok(not (d.priceNote or ""):find("it'll be", 1, true), d.priceNote)
+	eq(d.priceNote, g.W.CheapWords())
 	eq(g.act("savePrice", form({ price = g.W.Money(5000) })), true)
 	eq(calls.SetPrice, nil, "a fare the crew agreed on is not lifted behind their back")
 	T.clean(g.w)
@@ -159,7 +165,7 @@ test("v3 sheets acts: Save saves what the boxes say, once, and nothing when some
 	eq(table.concat(calls, " "), "SetPrice(15000) SetDest(Undercity) SetService(Taxi)")
 	eq(c.destWords, "uc")
 	eq(g.act("savePrice", form({ price = "10s" })), true)
-	eq(calls.SetPrice[1], W.MIN_PRICE, "too low: lifted") ok(g.said[1]:find("lowest fare", 1, true), "and said")
+	eq(calls.SetPrice[1], 1000, "low: as typed")
 	eq(calls.SetDest[1], "", "where I stand")
 	T.clean(g.w)
 end)

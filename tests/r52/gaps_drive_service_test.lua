@@ -44,12 +44,12 @@ local function setup()
 end
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("drive.service: SetPrice rounds, clamps up to the lowest fare and says so, caps, and ignores junk", function()
+test("drive.service: SetPrice rounds, takes less than nothing as free and says so, caps, and ignores junk", function()
 	local w, d, DR = setup()
 	local MIN = d.W.MIN_PRICE or 5000
 	local p, clamped = DR.SetPrice(MIN + 0.4)
 	eq(p, MIN, "rounded") eq(clamped, false, "not clamped") -- Service.lua:136
-	p, clamped = DR.SetPrice(1)
+	p, clamped = DR.SetPrice(-1)
 	eq(p, MIN, "clamped up to the lowest fare") eq(clamped, true, "says so")
 	eq(DR.char().price, MIN, "saved")
 	p, clamped = DR.SetPrice(1e12)
@@ -62,9 +62,8 @@ test("drive.service: SetPrice rounds, clamps up to the lowest fare and says so, 
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("drive.service: GO ONLINE opens (raising a too-low price), SETTINGS fires once per change; Close closes", function()
+test("drive.service: GO ONLINE opens (with a low price as it is), SETTINGS fires once per change; Close closes", function()
 	local w, d, DR = setup()
-	local MIN = d.W.MIN_PRICE or 5000
 	local fired = 0
 	d.W.Listen("SETTINGS", function(what) if what == "drive" then fired = fired + 1 end end)
 	DR.char().price = 1
@@ -72,7 +71,7 @@ test("drive.service: GO ONLINE opens (raising a too-low price), SETTINGS fires o
 	eq(okO, true, "opened: " .. tostring(why))
 	eq(DR.char().drive, true, "saved: Open is W.Char().drive") -- Service.lua:95
 	eq(DR.IsOpen(), true, "open")
-	eq(DR.char().price, MIN, "a price under the lowest fare is raised") -- Service.lua:93
+	eq(DR.char().price, 1, "the driver's own fare stays")
 	eq(fired, 1, "SETTINGS drive once")
 	DR.SetOpen(true)
 	eq(fired, 1, "no change, no SETTINGS") -- Service.lua:101

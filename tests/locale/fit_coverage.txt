@@ -1189,9 +1189,8 @@ drawn	Soulcab · crew offer
 drawn	Soulcab · raid summons
 drawn	Soulcab's channel is resting here for %d h
 drawn	Soulcab's channel isn't answering
-drawn	Soulcab's lowest fare is %s
-drawn	Soulcab's lowest fare is %s, except during SOULCAB HOUR.
-drawn	Soulcab's lowest fare is %s: it'll be %s
+drawn	The ride is free already.
+drawn	Riders with the original Wuber don't see fares under %s. Soulcab riders do.
 drawn	Soulcab: %s
 drawn	Sound %s · effects %s · badges %s
 drawn	Sound and effects
