@@ -308,7 +308,7 @@ marks releases: riders of 2.9.18 and 2.9.6 beside a new driver, a new rider besi
 minimap drawing: what it shows comes from its data half
 minimap hover: 0, 1, 3 open drivers, usual first, watched place, and while riding
 minimap hover: count badge for usual or watched open drivers, hidden at 0 and while driving, dot unchanged
-minimum fare 50s: a 1c cheater is invisible, a listed driver's fare never shows below it, low R refused
+any fare is heard: a 1c and a free driver are listed, a lower fare is shown as said, a rider's lower offer is refused
 minute 2921: K.OWN_ROOM table questions in 70 s go when plain questions have used the room up, and no more
 minute 2921: a driver answers with the D alone: while no table has come the next is asked at once, K.ALONE_MAX times at most
 minute 2921: a driver heard on WuberNet is not preferred in the first K.FAR_ASK s, and is after them

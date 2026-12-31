@@ -1955,7 +1955,7 @@ test("search box: typing a place filters, Escape and hiding clear focus", functi
 	clean(w)
 end)
 
-test("minimum fare 50s: a 1c cheater is invisible, a listed driver's fare never shows below it, low R refused", function()
+test("any fare is heard: a 1c and a free driver are listed, a lower fare is shown as said, a rider's lower offer is refused", function()
 	local w = newWorld()
 	local d = driver(w)
 	local r = rider(w)
@@ -1963,31 +1963,20 @@ test("minimum fare 50s: a 1c cheater is invisible, a listed driver's fare never 
 	w:inject("Cheap Lock", "D~1~Ratchet~1413~627~370~1~Cheap~open~1~1~H~1.0.0", "CHANNEL")
 	w:inject("Free Lock", "D~1~Ratchet~1413~627~370~0~Free~open~1~1~H~1.0.0", "CHANNEL")
 	w:advance(1)
-	eq(r.W.drivers["cheap lock"], nil, "a 1c driver is not listed")
-	eq(r.W.drivers["free lock"], nil, "a free driver is not listed")
-	-- (3.0.0) no Wuber sends less, so a lower fare in a listed driver's name is not theirs: it is never shown. The driver stays with the
-	-- fare they said themselves, for as long as a driver who says nothing more (Net.Beacons Mod.namesake)
+	eq((r.W.drivers["cheap lock"] or {}).price, 1, "a 1c driver is listed")
+	eq((r.W.drivers["free lock"] or {}).price, 0, "a free driver is listed")
 	w:inject("Fair Lock", "D~1~Ratchet~1413~627~370~5000~Fair~open~1~1~H~1.0.0", "CHANNEL")
 	w:advance(1)
-	ok(r.W.drivers["fair lock"], "a 50s driver is listed")
+	eq((r.W.drivers["fair lock"] or {}).price, 5000, "a 50s driver is listed")
+	w:advance(20)
 	w:inject("Fair Lock", "D~1~Ratchet~1413~627~370~4999~Fair~open~1~1~H~1.0.0", "CHANNEL")
 	w:advance(1)
-	eq((r.W.drivers["fair lock"] or {}).price, 5000, "49s 99c in a listed driver's name: the fare stays")
-	for _ = 1, 8 do
-		w:advance(20)
-		w:inject("Fair Lock", "D~1~Ratchet~1413~627~370~4999~Fair~open~1~1~H~1.0.0", "CHANNEL")
-	end
-	w:advance(1)
-	eq(r.W.drivers["fair lock"], nil, "and nothing but low fares for 150 s: gone")
-	if HAVE_UI then
-		r.W.UI.Show("home")
-		w:advance(2.5)
-		ok(#r:findText("Cheap") == 0 and #r:findText("Fair") == 0, "no card for them")
-	end
-	-- (3.0.0) our own driver can't beacon under 1g
+	eq((r.W.drivers["fair lock"] or {}).price, 4999, "and 49s 99c is shown as they said it")
+	-- (Soulcab 1.0.0) our own driver may say any fare
 	goOnline(d)
 	d.W.Char().price = 100
-	eq(d.W.DriverBeacon().price, 10000, "own beacon clamped to 1g")
+	eq(d.W.DriverBeacon().price, 100, "own beacon as set")
+	d.W.Char().price = 10000
 	-- a 1c request is refused with N price
 	w:addBot("Cheap Rider")
 	w:inject("Cheap Rider", "R~1~ABCDEF~Ratchet~1", "WHISPER", d)
@@ -1999,13 +1988,13 @@ test("minimum fare 50s: a 1c cheater is invisible, a listed driver's fare never 
 	clean(w)
 end)
 
-test("minimum fare 1g: /soulcab price and the Drive price box refuse less", function()
+test("any fare can be typed: /soulcab price and the Drive price box take less than 1g, with the warning", function()
 	local w = newWorld()
 	local d = driver(w)
 	settle(w)
 	d:slash("/soulcab price 10s")
-	ok(d:said("lowest fare on Soulcab is 1g"), "told")
-	eq(d.W.Char().price, 10000, "price unchanged")
+	ok(d:said("don't see fares under 1g"), "told what the original Wuber does")
+	eq(d.W.Char().price, 1000, "10s taken")
 	d:slash("/soulcab price 2g")
 	eq(d.W.Char().price, 20000, "2g taken")
 	openDrive(d)
@@ -2015,9 +2004,7 @@ test("minimum fare 1g: /soulcab price and the Drive price box refuse less", func
 	ok(price and H.visible(price) and (price:GetText() or ""):find("2g"), "the price box")
 	d:type(price, "5c")
 	w:advance(1)
-	-- SPEC3 2.3: the field clamps to 1g and says so (1.x refused and kept 2g)
-	ok(d.W.Char().price == 20000 or d.W.Char().price == 10000, "5c refused: " .. tostring(d.W.Char().price))
-	ok(d.W.Char().price >= 10000, "never under 1g")
+	eq(d.W.Char().price, 5, "5c taken")
 	clean(w)
 end)
 

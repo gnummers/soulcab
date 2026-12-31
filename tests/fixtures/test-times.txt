@@ -59,8 +59,8 @@
 1.694	slash commands: /soulcab, /ride, drive, price, ping, map, minimap, status, help
 0.649	Drive tab: price typed in the box
 0.612	search box: typing a place filters, Escape and hiding clear focus
-0.657	minimum fare 50s: a 1c cheater is invisible, a listed driver's fare never shows below it, low R refused
-0.518	minimum fare 1g: /soulcab price and the Drive price box refuse less
+0.657	any fare is heard: a 1c and a free driver are listed, a lower fare is shown as said, a rider's lower offer is refused
+0.518	any fare can be typed: /soulcab price and the Drive price box take less than 1g, with the warning
 1.196	summon: accepting in combat is refused, an expired summon goes back to waiting
 0.578	lost S messages: the rider still follows the ride from the game's own events
 0.692	a trade from another of the driver's Warlocks still counts as paying
