@@ -2,7 +2,7 @@
 -- and the one soft click on mouse down; no click handler adds a second; A.Tap scales nothing.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local CLICK = "Interface\\AddOns\\Soulcab\\Media\\sound\\tap.ogg"
+local CLICK = 856 -- (W.SOUND.click)
 
 local function clicks(c, from)
 	local n = 0

@@ -56,13 +56,10 @@ test("fga g: a world's realm names every client's realm; a client's own realm wi
 end)
 
 -- the hard rule with the measured default: no realm named, nothing remembered, so no founder anywhere
-test("fga g: with no realm named nobody is a founder: no ruleset, no crown, a founder's summon stays violet, no seed drivers", function()
+test("fga g: with no realm named there is no ruleset, and a summon stays violet", function()
 	local w, _, r, ride = founderRide()
 	eq(r.W.Ruleset(), nil, "no ruleset from an empty realm or a surname")
-	eq(r.W.OnFounderRuleset(), false, "not on the founders' ruleset")
-	eq(r.W.IsFounder(T.ANITA), false, "the founder's name alone crowns nobody")
-	eq(r.W.FounderSummon(ride), false, "the violet portal, not the gold one")
-	eq(#r.W.SeedList(), 0, "no seed drivers on an unknown ruleset")
+	eq(r.W.GoldSummon(ride), false, "the violet portal, not the gold one")
 	T.clean(w)
 end)
 
@@ -80,10 +77,9 @@ end)
 -- guard: a world that names the founders' realm crowned the founders before this change too (the old default)
 
 -- guard: another ruleset was never the founders' and still is not
-test("fga g: a client on another ruleset (US PvP) never crowns a founder, whatever the world names", function()
+test("fga g: a client on another ruleset (US PvP) keeps its own ruleset, whatever the world names", function()
 	local w, _, r, ride = founderRide({ realm = H.FOUNDER_REALM }, { realm = "CAMWOW US2 Realm 1 PvP" })
 	eq(r.W.Ruleset(), "US-PvP", "the client's own realm wins")
-	eq(r.W.IsFounder(T.ANITA), false, "no crown")
-	eq(r.W.FounderSummon(ride), false, "violet")
+	eq(r.W.GoldSummon(ride), false, "violet")
 	T.clean(w)
 end)

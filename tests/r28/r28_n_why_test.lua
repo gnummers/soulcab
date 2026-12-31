@@ -97,6 +97,7 @@ end)
 local function upd(saved)
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { saved = saved, version = "2.3.0" })
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	T.settle(w)
 	return w, r, r.W, r.W.Mod("Net.Update")
 end

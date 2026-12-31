@@ -78,6 +78,7 @@ test("mutation b6 net: Update.Why names each busy reason holding back the notice
 	local w, c, W = setupClient({ spot = "Orgrimmar", class = "WARLOCK", faction = "Horde", version = "2.3.0" })
 	W.InitDB()
 	local Upd = W.Mod("Net.Update")
+	Upd.U.ON = true -- (Soulcab ships with the notice off)
 	W.db.newer = { ver = NEXT(W), at = c.env.time() }
 
 	local origCombat, origToast, origRide, origBusy, origInc =
@@ -119,6 +120,7 @@ test("mutation b6 net: Update.tryNotice tries again after being held back, then 
 	local w, c, W = setupClient({ spot = "Orgrimmar", class = "WARLOCK", faction = "Horde", version = "2.3.0" })
 	W.InitDB()
 	local Upd = W.Mod("Net.Update")
+	Upd.U.ON = true -- (Soulcab ships with the notice off)
 	W.db.newer = { ver = NEXT(W), at = c.env.time() }
 
 	local told = c:toldOfNewer()
@@ -157,51 +159,5 @@ test("mutation b6 net: Passphrase requires non-empty id and riderKey and returns
 	local p2 = W.Passphrase("r1", "ana smith")
 	ok(type(p1) == "string" and p1:match("^%S+ %S+$") ~= nil, "two-word passphrase returned")
 	eq(p1, p2, "case-insensitive riderKey gives same phrase")
-	T.clean(w)
-end)
-
--- guards Soulcab/Net/Portal.lua:201 (swap and->or: foreignRealm fails when second is nil)
--- guards Soulcab/Net/Portal.lua:202 (swap and->or: foreignRealm builds wrong full name)
--- guards Soulcab/Net/Portal.lua:210 (cmp ~=->==: groupMember aborts when UnitName is function)
--- guards Soulcab/Net/Portal.lua:211 (local value -> nil: groupMember units nil)
--- guards Soulcab/Net/Portal.lua:216 (swap and->or: groupMember skips pcall result)
--- guards Soulcab/Net/Portal.lua:218 (local value -> nil: groupMember full nil)
--- guards Soulcab/Net/Portal.lua:222 (return false->true: groupMember returns true when founder not in group)
--- guards Soulcab/Net/Portal.lua:229 (cmp ==->~=: trustedCaster skips ritual caster)
--- guards Soulcab/Net/Portal.lua:231 (local value -> nil: trustedCaster payee nil)
--- guards Soulcab/Net/Portal.lua:233 (return -> nil: trustedCaster returns nil)
--- guards Soulcab/Net/Portal.lua:249 (local value -> nil: FounderSummon caster nil)
--- guards Soulcab/Net/Portal.lua:253 (cmp ==->~=: FounderSummon allows arrival without summonedBy)
--- guards Soulcab/Net/Portal.lua:254 (swap and->or: FounderSummon rejects nil summonedBy on non-arrival)
--- guards Soulcab/Net/Portal.lua:255 (return true->false: FounderSummon returns false for valid founder)
-test("mutation b6 net: FounderSummon verifies trusted caster, same-realm group member, and summonedBy", function()
-	local w, c, W = setupClient({ spot = "Orgrimmar", class = "WARLOCK", faction = "Horde" })
-	local origRuleset, origCreator, origUnitName = W.OnFounderRuleset, W.IsCreator, c.env.UnitName
-	W.OnFounderRuleset = function() return true end
-	W.IsCreator = function(k) return k == "founder one" end
-
-	-- Not in group -> false
-	c.env.UnitName = function() return nil end
-	eq(W.FounderSummon({ driverKey = "founder one", payee = "Founder One" }), false, "false when not in group")
-
-	-- In group from foreign realm -> false
-	c.env.UnitName = function(u)
-		if u == "party1" then return "Founder One-OtherRealm", nil end
-	end
-	local origRealmTail = W.IsRealmTail
-	W.IsRealmTail = function(t) return t == "OtherRealm" end
-	eq(W.FounderSummon({ driverKey = "founder one" }), false, "false when founder is on foreign realm")
-
-	-- In group on same realm -> true for summon, requires summonedBy for arrival, rejects mismatch
-	c.env.UnitName = function(u)
-		if u == "party1" then return "Founder", "One" end
-	end
-	eq(W.FounderSummon({ driverKey = "founder one", payee = "Founder One" }), true, "true for same-realm founder")
-	eq(W.FounderSummon({ payee = "Founder One" }), true, "true when only payee names same-realm founder")
-	eq(W.FounderSummon({ driverKey = "founder one" }, "arrival"), false, "arrival requires summonedBy")
-	eq(W.FounderSummon({ driverKey = "founder one", summonedBy = "Other Guy" }), false, "mismatching summonedBy rejected")
-	eq(W.FounderSummon({ driverKey = "founder one", summonedBy = "Founder One" }, "arrival"), true, "matching summonedBy passes arrival")
-
-	W.OnFounderRuleset, W.IsCreator, W.IsRealmTail, c.env.UnitName = origRuleset, origCreator, origRealmTail, origUnitName
 	T.clean(w)
 end)

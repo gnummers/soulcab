@@ -3,7 +3,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local Fit = dofile(T.dir .. "/lib/fit.lua")
-local CLICK = "Interface\\AddOns\\Soulcab\\Media\\sound\\tap.ogg"
+local CLICK = 856 -- (W.SOUND.click)
 
 local function theme()
 	local w = T.newWorld()

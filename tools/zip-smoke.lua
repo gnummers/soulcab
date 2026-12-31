@@ -7,7 +7,7 @@
 -- What it checks, on the files as unpacked (never on the repository):
 --   - the folder holds Soulcab/ and nothing else;
 --   - Soulcab/Soulcab.toc exists, and EVERY .toc in the folder has ## Version: <version> (the TOC's own when none is given);
---   - Soulcab/Core/Base.lua has W.VERSION = "<version>";
+--   - Soulcab/Core/Base.lua has W.SOULCAB_VERSION = "<version>";
 --   - every file the TOC lists is there, and every Lua file in it compiles;
 --   - Soulcab/Bindings.xml is there and the TOC does not list it (the game loads it itself).
 -- Library use: loadfile("tools/zip-smoke.lua")("--lib") returns check(dir, version, opts) -> problems, counted

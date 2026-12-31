@@ -27,7 +27,6 @@ test("run1 k: UnitFullName gives no realm Soulcab can read (empty, a bare 'Forev
 		if realm ~= false then fullNameRealm(r, realm) end
 		T.settle(w)
 		eq(r.W.Ruleset(), nil, "ruleset for " .. tostring(realm))
-		eq(r.W.OnFounderRuleset(), false, "not on the founders' ruleset")
 		T.clean(w)
 	end
 end)
@@ -38,6 +37,5 @@ test("run1 k: another ruleset in UnitFullName is read as that ruleset (a PvP rea
 	fullNameRealm(r, "CAMWOWEU4Realm7PvP")
 	T.settle(w)
 	eq(r.W.Ruleset(), "EU-PvP", "ruleset")
-	eq(r.W.OnFounderRuleset(), false, "not the founders'")
 	T.clean(w)
 end)

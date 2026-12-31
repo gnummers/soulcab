@@ -103,7 +103,7 @@ nopay/* 59
 regulars/* 19
 v2913/* 37
 v2914/* 22
-v2915/* 90
+v2915/* 77
 cancelfare/* 39
 v3_last_ride/* 14
 skipprice/* 37
@@ -166,7 +166,7 @@ net/rings_rider_test 11
 net/rings_trust_test 27
 net/unreachable_driver_test 2
 net/waiting_rider_270_test 7
-net/names_news_test 15
+net/names_news_test 4
 net/version_two_digit_test 5
 net/network_means_whisper_265_test 6
 beacon290/fields_test 7
@@ -182,7 +182,7 @@ v3_engine/has_wuber_mark_test 7
 v3_engine/pure_reads_test 3
 
 # Guards that fail when a line of the summon, pay or message code is taken out
-mutation/* 838
+mutation/* 835
 
 # The safety net of version 3: attacks on the clicks, a reload at every step, old and new versions together, clicks through scrolled lists
 attacks/* 156

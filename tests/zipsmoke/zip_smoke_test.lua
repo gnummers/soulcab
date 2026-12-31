@@ -39,7 +39,7 @@ local function put(path, text)
 	f:close()
 end
 
--- A small unpacked zip: a TOC listing three files, a Base.lua with W.VERSION, Bindings.xml. over: files to change.
+-- A small unpacked zip: a TOC listing three files, a Base.lua with W.SOULCAB_VERSION, Bindings.xml. over: files to change.
 local n = 0
 local function fixture(over)
 	over = over or {}
@@ -47,11 +47,11 @@ local function fixture(over)
 	local d = root .. "/f" .. n
 	mkdir(root)
 	mkdir(d)
-	mkdir(d .. "/Wuber")
+	mkdir(d .. "/Soulcab")
 	mkdir(d .. "/Soulcab/Core")
 	local files = {
 		["Soulcab/Soulcab.toc"] = "## Interface: 16001\n## Title: Soulcab\n## Version: 2.4.4\nCore\\Base.lua\nCore\\More.lua\nMain.xml\n",
-		["Soulcab/Core/Base.lua"] = 'local _, W = ...\nW.VERSION = "2.4.4"\n',
+		["Soulcab/Core/Base.lua"] = 'local _, W = ...\nW.SOULCAB_VERSION = "2.4.4"\n',
 		["Soulcab/Core/More.lua"] = "local x = 1\n",
 		["Soulcab/Main.xml"] = "<Ui/>\n",
 		["Soulcab/Bindings.xml"] = "<Bindings/>\n",
@@ -63,7 +63,7 @@ local function fixture(over)
 	return d
 end
 local function run(d, version, tocs)
-	return check(d, version, { tocs = tocs or { "Soulcab/Soulcab.toc" }, top = { d .. "/Wuber" } })
+	return check(d, version, { tocs = tocs or { "Soulcab/Soulcab.toc" }, top = { d .. "/Soulcab" } })
 end
 
 -- guard: infra (a tool test; the tool is new)
@@ -77,9 +77,9 @@ test("zip smoke: a TOC that says another version fails, and so does a Base.lua t
 	local a = run(fixture({ ["Soulcab/Soulcab.toc"] = "## Version: 2.4.3\nCore\\Base.lua\nCore\\More.lua\nMain.xml\n" }), "2.4.4")
 	eq(#a, 1)
 	ok(a[1]:find("## Version: 2.4.3", 1, true), a[1])
-	local b = run(fixture({ ["Soulcab/Core/Base.lua"] = 'W.VERSION = "2.4.4-dev"\n' }), "2.4.4")
+	local b = run(fixture({ ["Soulcab/Core/Base.lua"] = 'W.SOULCAB_VERSION = "2.4.4-dev"\n' }), "2.4.4")
 	eq(#b, 1)
-	ok(b[1]:find("W.VERSION 2.4.4-dev", 1, true), b[1])
+	ok(b[1]:find("W.SOULCAB_VERSION 2.4.4-dev", 1, true), b[1])
 end)
 
 -- guard: infra
@@ -118,7 +118,7 @@ end)
 -- guard: infra
 test("zip smoke: a folder next to Soulcab/ in the unpacked zip fails", function()
 	local d = fixture()
-	local p = check(d, "2.4.4", { tocs = { "Soulcab/Soulcab.toc" }, top = { d .. "/Wuber", d .. "/tests" } })
+	local p = check(d, "2.4.4", { tocs = { "Soulcab/Soulcab.toc" }, top = { d .. "/Soulcab", d .. "/tests" } })
 	eq(#p, 1)
 	ok(p[1]:find("tests", 1, true), p[1])
 end)
@@ -140,7 +140,7 @@ test("zip smoke: the repository's own Soulcab/ passes the file checks (what a bu
 	fh:close()
 	local version = text:match("## Version:%s*(%S+)")
 	ok(version, "the TOC has a version")
-	local p = check(T.dir .. "/..", version, { tocs = { "Soulcab/Soulcab.toc" }, top = { T.dir .. "/../Wuber" } })
+	local p = check(T.dir .. "/..", version, { tocs = { "Soulcab/Soulcab.toc" }, top = { T.dir .. "/../Soulcab" } })
 	eq(#p, 0, table.concat(p, "; "))
 end)
 
@@ -153,8 +153,8 @@ test("zip smoke live: the unpacked zip loads in the fake game, logs in, and says
 	local version = os.getenv("WUBER_SMOKE_VERSION")
 	local w = T.newWorld()
 	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", addons = { "Soulcab" },
-		addonDirs = { Soulcab = smokeDir .. "/Wuber" } })
+		addonDirs = { Soulcab = smokeDir .. "/Soulcab" } })
 	eq(#w.errors, 0, "no load errors: " .. T.list(w.errors, "\n"))
 	ok(c.W.loggedIn, "the unpacked addon logged in")
-	if version and version ~= "" then eq(c.W.VERSION, version, "W.VERSION of the unpacked zip") end
+	if version and version ~= "" then eq(c.W.SOULCAB_VERSION, version, "W.SOULCAB_VERSION of the unpacked zip") end
 end)

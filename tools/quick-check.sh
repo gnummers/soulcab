@@ -98,7 +98,7 @@ wfiles=$(printf '%s\n' "$changed" | grep -E '^Soulcab/.*\.lua$')
 # a locale file is data (words, no logic): it picks the locale and text fit tests (below), not every test that loaded it
 locfiles=$(printf '%s\n' "$wfiles" | grep -E '^Soulcab/Locales/')
 codefiles=$(printf '%s\n' "$wfiles" | grep -vE '^Soulcab/Locales/')
-otherfiles=$(printf '%s\n' "$changed" | grep -E '^(tests/|Wuber/.*\.(toc|xml)$|Soulcab/Media/)')
+otherfiles=$(printf '%s\n' "$changed" | grep -E '^(tests/|Soulcab/.*\.(toc|xml)$|Soulcab/Media/)')
 
 # the bookkeeping gates nothing they watch changed (tools/gates.lua --skip): their test-name starts and test parts are left out
 gateskip=""; gateparts=""; gatenames=""
@@ -113,7 +113,7 @@ for c in "${QC_MAP:-}" "tests/out/coverage-map.txt" "$CACHE/coverage-map.txt"; d
   [ "$usemap" = 1 ] && [ -n "$c" ] && [ -f "$c" ] && { MAP="$c"; break; }
 done
 
-ALWAYS=( "every TOC file exists and parses" "tests/lib/files.lua accounts for every Wuber TOC file" "HAVE_UI is true:"
+ALWAYS=( "every TOC file exists and parses" "tests/lib/files.lua accounts for every Soulcab TOC file" "HAVE_UI is true:"
   "tools/check.lua passes:" "TOC order: SPEC3's list" "tools/map.lua lists" "module headers: every hook slot"
   "every Media texture the Lua names exists" "every effect sheet FX.lua names exists" "TOC metadata: Author"
   # whole-repo bookkeeping the coverage map cannot pick (they read files, they call no addon code); the two gates are still left
@@ -218,11 +218,11 @@ parts=$(printf '%s' "$parts" | tr ',' '\n' | grep . | sort -u | paste -sd, -)
 REACH_SECS="${QC_REACH_SECS:-120}"
 case "$REACH_SECS" in ''|*[!0-9]*) REACH_SECS=120 ;; esac
 if [ "$usemap" = 0 ] && [ "$REACH_SECS" -gt 0 ] && [ -f tools/reach-tests.lua ] && printf '%s\n' "$changed" | grep -qE '^(Soulcab|lab)/.*\.lua$'; then
-  { git -c diff.noprefix=false -c diff.mnemonicPrefix=false diff -U0 --no-color --no-ext-diff "$diffbase" -- Wuber lab ':!Soulcab/Locales'
-    for f in $(git ls-files --others --exclude-standard -- Wuber lab | grep '\.lua$'); do
+  { git -c diff.noprefix=false -c diff.mnemonicPrefix=false diff -U0 --no-color --no-ext-diff "$diffbase" -- Soulcab lab ':!Soulcab/Locales'
+    for f in $(git ls-files --others --exclude-standard -- Soulcab lab | grep '\.lua$'); do
       echo "+++ b/$f"; echo "@@ -0,0 +1,$(wc -l < "$f" | tr -d ' ') @@"; sed 's/^/+/' "$f"; echo
     done; } > "$tmp/reach-diff.txt" 2>/dev/null
-  git ls-files -co --exclude-standard -- Wuber lab tests > "$tmp/reach-tree.txt"
+  git ls-files -co --exclude-standard -- Soulcab lab tests > "$tmp/reach-tree.txt"
   "$LUA" tools/reach-tests.lua --diff="$tmp/reach-diff.txt" --tree="$tmp/reach-tree.txt" --budget="$REACH_SECS" --have="$parts" 2>&1 | tr -d '\r' > "$tmp/reach.txt"
   rp=$(sed -n 's/^reach: \([^[:space:]]*\).*/\1/p' "$tmp/reach.txt" | paste -sd, -)
   if grep -q '^reached: ' "$tmp/reach.txt"; then notes+=("older tests the change reaches: $(sed -n 's/^reached: //p' "$tmp/reach.txt") (why: $tmp/reach.txt)")

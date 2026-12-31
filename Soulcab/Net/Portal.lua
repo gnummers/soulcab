@@ -2,7 +2,7 @@
 -- Purpose: the live portal tracker's wire (kind G, driver -> rider), the two-word passphrase, and
 --   the founder's genuine gold portal check (W.FounderSummon; W.ride.summonedBy at CONFIRM_SUMMON).
 -- API: W.SendRitual, W.Passphrase, W.PASS_WORDS, W.GoldSummon
--- Internals: ADJ, NOUN, PHASES, PK, out, heardCount, groupMember, foreignRealm, trustedCaster,
+-- Internals: ADJ, NOUN, PHASES, PK, out, heardCount,
 --   casterOf, sendNow, prune; hook slot heard (kind G, called by Net.Base's W.NetKind handler)
 -- Uses: Net.Base, Net.Transport, Net.Requests
 -- Later: (none)
@@ -200,48 +200,6 @@ function W.Passphrase(id, riderKey)
 	local h = 0
 	for i = 1, #s do h = (h * 31 + s:byte(i)) % 2147483647 end
 	return ADJ[h % 64 + 1] .. " " .. NOUN[math.floor(h / 64) % 64 + 1]
-end
-
----------------------------------------------------------------------------
--- The founder's gold portal: never on a name in a message alone
----------------------------------------------------------------------------
-
--- Whether a group member's name as the game gives it carries another realm ("Name-Realm",
--- or a second part that is a realm rather than a surname).
-local function foreignRealm(first, second)
-	if second and W.IsRealmTail(second) then return true end
-	local full = second and (first .. " " .. second) or first
-	if full:match("^%S+ %S+%-.+$") then return true end
-	local tail = full:match("%-([^%-]+)$")
-	return tail ~= nil and W.IsRealmTail(tail)
-end
-
--- Whether this key is in my party or raid now, under a name of my own realm.
-local function groupMember(key)
-	if type(UnitName) ~= "function" then return false end
-	local units = {}
-	for i = 1, 4 do units[#units + 1] = "party" .. i end
-	for i = 1, 40 do units[#units + 1] = "raid" .. i end
-	for _, unit in ipairs(units) do
-		local ok, first, second = pcall(UnitName, unit)
-		first, second = ok and str(first) or nil, ok and str(second) or nil
-		if first then
-			local full = second and (first .. " " .. second) or first
-			if W.Key(full) == key or W.Key(first) == key then return not foreignRealm(first, second) end
-		end
-	end
-	return false
-end
-
--- Who cast the ride's summon, from the ride's trusted messages only: the G caster (from the
--- ride's driver), the S payee (the same), else the driver. Two that disagree: nil (doubt).
-local function trustedCaster(r)
-	local g = nil
-	if type(r.ritual) == "table" then g = casterOf(r, r.ritual) end
-	if g == false then return nil end -- (a short name that is neither payee nor driver: doubt)
-	local p = r.payee and W.Key(str(r.payee)) or nil
-	if g and p and g ~= p then return nil end
-	return g or p or (r.driverKey and W.Key(str(r.driverKey))) or nil
 end
 
 -- (Soulcab) Whether a summon is drawn in gold: never, everybody's portal is the same.

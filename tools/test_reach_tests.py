@@ -58,7 +58,7 @@ class Reach(unittest.TestCase):
 
     def reach(self, *extra):
         with open(os.path.join(self.d, "diff.txt"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(self.git("diff", "-U0", "--", "Wuber", "lab"))
+            f.write(self.git("diff", "-U0", "--", "Soulcab", "lab"))
         with open(os.path.join(self.d, "tree.txt"), "w", newline="\n") as f:
             f.write(self.git("ls-files"))
         r = subprocess.run([LUA, os.path.join(ROOT, "tools", "reach-tests.lua"), "--diff=diff.txt", "--tree=tree.txt", *extra], cwd=self.d, capture_output=True, text=True)

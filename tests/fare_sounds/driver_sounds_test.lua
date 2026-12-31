@@ -42,9 +42,9 @@ test("driver sounds: traded fare plays coin and rising note; tip plays brighter;
 	w:advance(1)
 
 	eq(W.db.driverSounds, "all", "default driverSounds is all")
-	ok(W.SOUND.coin:find("paid.ogg", 1, true), "a fare has Soulcab's own sound (3.0.0)")
-	eq(W.SOUND.tip, W.SOUND.coin, "with a tip it is the same one")
-	ok(W.SOUND_ELSE.tip[1] ~= W.SOUND_ELSE.coin[1], "of the game's own sounds the tip has the brighter one")
+	ok(type(W.SOUND.coin) == "number", "W.SOUND.coin is defined")
+	ok(type(W.SOUND.tip) == "number", "W.SOUND.tip is defined")
+	ok(W.SOUND.tip ~= W.SOUND.coin, "tip sound differs from coin sound")
 	ok(type(W.SOUND.fare1) == "number" and type(W.SOUND.fare8) == "number", "fare ladder sounds defined")
 
 	local n0 = #c.sounds

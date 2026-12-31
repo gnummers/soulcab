@@ -1,5 +1,5 @@
 -- Round 8 (Wuber 2.3.0), agent C (rider): the folded rider UI of every new feature, on the
--- Net/Drive stubs (W.Bounty, W.Passphrase, W.FounderSummon replaced per test).
+-- Net/Drive stubs (W.Bounty, W.Passphrase, W.GoldSummon replaced per test).
 -- Test names start "r8 c:". Loaded by run.lua with the module tests' helpers.
 --   Two clients (SPEC7 8.2, "r8 c e2e:"): the PvP warning on Confirm from a real beacon, the
 --     passphrase on Found matching the driver's, the live tracker from real G messages, a bounty served -> the toast.
@@ -157,9 +157,9 @@ test("r8 c: found - the passphrase (2.3.0 drivers only), the gold ring for a gen
 	r.W.UI.Refresh(true)
 	w:advance(1)
 	ok(not H.visible(s.pass), "hidden without the driver's flag")
-	-- founder: the ring turns gold (W.FounderSummon decides; any doubt is violet)
+	-- founder: the ring turns gold (W.GoldSummon decides; any doubt is violet)
 	r.W.ride.state, r.W.ride.summonUp = "summoning", true
-	r.W.FounderSummon = function() return true end
+	r.W.GoldSummon = function() return true end
 	r.W.UI.Refresh(true)
 	w:advance(1)
 	forgiveArt(w)
@@ -171,7 +171,7 @@ test("r8 c: found - the passphrase (2.3.0 drivers only), the gold ring for a gen
 	end
 	eq(s.data.portal.colour, "founder", "gold ring")
 	ok(near("founder") < near("accent"), "and it is drawn in gold")
-	r.W.FounderSummon = function() return false end
+	r.W.GoldSummon = function() return false end
 	r.W.UI.Refresh(true)
 	w:advance(1)
 	ok(s.data.portal.colour == false and near("accent") < near("founder"), "violet otherwise")

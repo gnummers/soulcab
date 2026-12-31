@@ -22,8 +22,8 @@ The first release of Soulcab, a community fork of Wuber 4.2.0 by Anita Lift.
 - **Back in sight sooner:** stop and open again with a long queue, and riders see you at once.
 
 ### Changed
-- New name, logo and sounds.
-- Type `/soulcab` to open the window. `/wuber` still works.
+- New name and logo. Most actions play the game's own sounds again, as they did before Wuber 3.0.0; the three GLOW UP sounds are new.
+- Type `/soulcab` to open the window. It replaces the old `/wuber` command.
 
 ### Coming from Wuber
 - Your rides, favourites and settings are copied once. Wuber's own data is left alone, so you can go back.

@@ -6,12 +6,13 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local path = T.dir .. "/lib/transcript.lua"
 
-test("transcript: the build's version is read from Core/Base.lua and agrees with the TOC", function()
+test("transcript: the build's version is read from Core/Base.lua and the TOC carries Soulcab's own", function()
 	local TR = dofile(path)
 	local ver = TR.buildVersion(T.dir .. "/..")
 	ok(type(ver) == "string" and ver ~= "", "W.VERSION found")
 	local toc = T.readFile(T.dir .. "/../Soulcab/Soulcab.toc")
-	eq(toc:match("## Version: *([^\r\n]+)"), ver, "the TOC says the same")
+	local own = T.readFile(T.dir .. "/../Soulcab/Core/Base.lua"):match('\nW%.SOULCAB_VERSION = "([^"]+)"')
+	eq(toc:match("## Version: *([^\r\n]+)"), own, "the TOC says Soulcab's own version")
 end)
 
 test("transcript: a.b.c-dev stays itself, a stamped a.b.c runs as a.b.c-dev, a test's rc is left alone", function()

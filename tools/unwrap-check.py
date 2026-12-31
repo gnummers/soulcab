@@ -166,7 +166,7 @@ def main(argv):
             return 0
         print("unwrap-check: no merge base with %s" % base)
         return 2
-    changed = git(repo, "diff", "--name-status", mb, "--", "Wuber") or ""
+    changed = git(repo, "diff", "--name-status", mb, "--", "Soulcab") or ""
     files = pure = 0
     noisy = []
     lost = []

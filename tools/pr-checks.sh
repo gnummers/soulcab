@@ -447,7 +447,7 @@ start_layout() {
   if [ "$layout" = changed ]; then
     # the fast gate: 2 game windows, only the shots the changed Soulcab/ files draw (all shots when only the layout check's own files changed)
     lflags=(--no-languages --quick)
-    mapfile -t lfiles < <({ git diff --name-only --diff-filter=AMR "$mbase" -- Wuber/; git ls-files --others --exclude-standard -- Wuber/; } 2>/dev/null | sort -u | grep .)
+    mapfile -t lfiles < <({ git diff --name-only --diff-filter=AMR "$mbase" -- Soulcab/; git ls-files --others --exclude-standard -- Soulcab/; } 2>/dev/null | sort -u | grep .)
     [ "${#lfiles[@]}" -gt 0 ] && lflags+=(--files "${lfiles[@]}")
   fi
   timeout "${WUBER_LAYOUT_TIMEOUT:-1800}" "$LUA" tools/layout-check.lua "${lflags[@]}" > "$out/pr-checks-layout.txt" 2>&1 &

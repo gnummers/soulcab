@@ -40,7 +40,7 @@ local DELIVERY = { ["addon whisper"] = true, ["addon channel"] = true, ["addon g
 -- "@.../Soulcab/Net/Base.lua" -> "Soulcab/Net/Base.lua"; the harness and the test libraries by their place under tests/
 local function shortSrc(src)
 	src = tostring(src or "?"):gsub("\\", "/"):gsub("^@", "")
-	return src:match("^.*/(Wuber/.+)$") or src:match("^.*/(tests/.+)$") or src:match("([^/]+)$") or src
+	return src:match("^.*/(Soulcab/.+)$") or src:match("^.*/(tests/.+)$") or src:match("([^/]+)$") or src
 end
 FC.shortSrc = shortSrc
 

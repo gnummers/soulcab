@@ -24,13 +24,13 @@ test("mutation b13 moments OnDriveRitual plays gold portal once per ride for fou
 		played[#played + 1] = { name = name, opts = opts }
 		return { Stop = function() end }
 	end
-	local origFounder = W.FounderSummon
+	local origFounder = W.GoldSummon
 
-	W.FounderSummon = function() return false end
+	W.GoldSummon = function() return false end
 	eq(FX.OnDriveRitual("RiderOne", "c", { ride = "r1" }), nil, "non-founder gets nil")
 	eq(#played, 0, "non-founder does not play portal")
 
-	W.FounderSummon = function() return true end
+	W.GoldSummon = function() return true end
 	eq(FX.OnDriveRitual("RiderOne", "start", { ride = "r1" }), nil, "non-'c' phase ignored")
 	eq(#played, 0, "non-'c' phase does not play portal")
 
@@ -44,7 +44,7 @@ test("mutation b13 moments OnDriveRitual plays gold portal once per ride for fou
 	eq(#played, 1, "castSeen prevents duplicate portal")
 
 	FX.Fullscreen = origFull
-	W.FounderSummon = origFounder
+	W.GoldSummon = origFounder
 	T.clean(w)
 end)
 

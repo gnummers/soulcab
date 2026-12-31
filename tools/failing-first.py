@@ -185,7 +185,7 @@ def make_scratch(target, repo, base, scratch, base_tools=False):
         rel = os.path.relpath(d, target).replace("\\", "/")
         skip = {".git", "node_modules"}
         if rel == ".":
-            skip |= {"Wuber", "release", "failing-first-out"}  # the default --out sits in the target: never copy it into itself
+            skip |= {"Soulcab", "release", "failing-first-out"}  # the default --out sits in the target: never copy it into itself
         if rel == "tests":
             skip |= {"out"}
         return [n for n in names if n in skip]

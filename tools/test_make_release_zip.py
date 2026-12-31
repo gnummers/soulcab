@@ -316,7 +316,7 @@ class Smoke(unittest.TestCase):
                 return data.replace(b"## Version: ", b"## Version: 9.", 1)
             return data
         folder, problems = M.smoke_zip(self.own_zip(change), None, os.path.dirname(HERE))
-        self.assertTrue(any("W.VERSION" in p for p in problems), problems)
+        self.assertTrue(any("W.SOULCAB_VERSION" in p for p in problems), problems)
 
     def test_smoke_cannot_go_with_check_only(self):
         d, _ = repo(ADDON)

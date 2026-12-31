@@ -38,7 +38,7 @@ BASE, RULES, MERGED, GENERATED = owners.BASE, owners.RULES, owners.MERGED, owner
 BASE_REF = "refs/heads/" + BASE
 # a change here can touch any test, and the whole suite never runs on this PC
 MACHINERY = re.compile(r"(tests/(run|harness[^/]*)\.lua|tests/(lib|fixtures|transcripts)/.*|\.github/.*"
-                       r"|Soulcab/Wuber\.toc|tools/(check|tests-for|quick-[a-z]+|reach-tests|gates|forbidden)\.lua|tools/quick-check\.sh|tools/affected/.*)\Z")
+                       r"|Soulcab/Soulcab\.toc|tools/(check|tests-for|quick-[a-z]+|reach-tests|gates|forbidden)\.lua|tools/quick-check\.sh|tools/affected/.*)\Z")
 READERS_TEST = "net/rings_rider_test"  # checks tests/net/driver-readers.txt: about any addon file can change that count
 PART_SECONDS = 1800
 REACH_SECONDS = 600  # recorded time of the older tests a change reaches that the quick check may spend here (its own default: 120)

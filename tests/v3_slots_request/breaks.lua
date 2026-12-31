@@ -72,8 +72,6 @@ return {
 		edits = { swap("UI/Rider/Done.lua", 'UI.Drivers(nil, "best")', "UI.Drivers()") } },
 	{ name = "a close fare takes no turn", file = "order", tests = { "slots-request order: of two close fares" }, says = "the dearer one's turn",
 		edits = { swap("Net/DriverList.lua", "	if order == \"offer\" then shareCloseFares(list) end\n", "") } },
-	{ name = "a mark that is only claimed counts for the order", file = "order", tests = { "slots-request order: a mark nobody has proven" }, says = "control: and not proven",
-		edits = { swap("Net/Vig.lua", "	if not (m and m.serial and claims(m)) then return false end\n	local d = ", "	if m and claims(m) and not m.serial then return true end\n	if not (m and m.serial and claims(m)) then return false end\n	local d = ") } },
 	{ name = "a tile names the lowest fare, not the fare of who is asked first", file = "order", tests = { "slots-request order: of two close fares" }, says = "where: the fare of who is asked stood",
 		edits = { swap(CONFIRM, "	local first, house = N((plan and plan.drivers and plan.drivers[1] or open).price) or 0, houseFirst(plan)\n", "	local first, house = N(open.price) or 0, houseFirst(plan)\n	for _, e in ipairs(plan and plan.drivers or {}) do first = math.min(first, N(e.price) or 0) end\n") } },
 

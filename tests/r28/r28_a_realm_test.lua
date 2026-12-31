@@ -33,26 +33,12 @@ local function founderRide(realm, saved)
 	return w, d, r, ride
 end
 
-test("r28 REC-03: realm unknown after an earlier named login: the rider still has the founders as seed drivers", function()
-	local saved = earlierLogin({ T.TESTCHAR })
-	local w = T.newWorld()
-	local r = make(w, T.TESTCHAR, { realm = false, saved = { Soulcab = saved[T.TESTCHAR] } })
-	T.settle(w)
-	local list = r.W.SeedList()
-	eq(list[1], T.ANITA, "the founders first")
-	eq(r.W.db.ruleset, "EU-PvE", "the account's last-login ruleset (tools/build-seeds.js) is the remembered one, not cleared")
-	T.clean(w)
-end)
-
 test("r28 REC-02: a named realm of another ruleset always wins over a remembered founders' ruleset, and replaces it", function()
 	local saved = earlierLogin({ T.TESTCHAR })
 	local w = T.newWorld()
 	local r = make(w, T.TESTCHAR, { realm = "CAMWOW US2 Realm 1 PvP", saved = { Soulcab = saved[T.TESTCHAR] } })
 	T.settle(w)
 	eq(r.W.Ruleset(), "US-PvP", "the realm the game names now")
-	eq(r.W.OnFounderRuleset(), false, "not the founders' ruleset")
-	eq(r.W.IsFounder(T.ANITA), false, "another player's founder name is not crowned")
-	eq(#r.W.SeedList(), 0, "no founders as seed drivers")
 	eq(r.W.db.chars[T.TESTCHAR:lower()].ruleset, "US-PvP", "the memory now holds the named ruleset")
 	-- the realm goes quiet again: the newer memory is the one used
 	r.realm = false
@@ -68,8 +54,6 @@ test("r28 REC-02: nothing remembered and no realm name: the ruleset stays unknow
 	local r = make(w, T.TESTCHAR, { realm = false })
 	T.settle(w)
 	eq(r.W.Ruleset(), nil, "no ruleset")
-	eq(r.W.IsFounder(T.ANITA), false, "nobody else is crowned")
-	eq(#r.W.SeedList(), 0, "no seed drivers")
 	eq(r.W.db.chars[T.TESTCHAR:lower()] and r.W.db.chars[T.TESTCHAR:lower()].ruleset, nil, "nothing remembered")
 	T.clean(w)
 end)

@@ -62,20 +62,18 @@ local function setupArrivedRide(priceCopper, acceptUnder)
 	return w, d, r, cust, gold
 end
 
-test("trade sound: Soulcab's own, distinct from other W.SOUND entries; where the file will not play 39516, and 891 if that is refused", function()
+test("trade sound: W.SOUND.trade is 39516, distinct from other W.SOUND entries, and falls back to 891 if refused", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	local W = d.W
 	local SOUND = W.SOUND
-	ok(SOUND.trade:find("payment_ready.ogg", 1, true), "Soulcab's own sound (3.0.0)")
-	eq(W.SOUND_ELSE.trade[1], 39516, "and the game's 39516 where the file will not play")
+	eq(SOUND.trade, 39516, "W.SOUND.trade is 39516")
 	for k, v in pairs(SOUND) do
 		if k ~= "trade" then
 			ok(v ~= SOUND.trade, "W.SOUND.trade differs from W.SOUND." .. tostring(k))
 		end
 	end
 
-	d.env.PlaySoundFile = function() return false end
 	-- Fallback check when client refuses 39516 or PlaySound errors (both soundMaster states)
 	for _, master in ipairs({ false, true }) do
 		local wantChan = master and "Master" or nil
@@ -264,7 +262,7 @@ test("trade sound: respects Sounds off, Driver sounds All/Fares/Off, and Master 
 	w:typeTradeMoney(r.player, 1, 0, 0)
 	w:advance(0.2)
 	eq(tradeSoundCount(d), 1, "plays when driverSounds is fares")
-	eq(lastTradeSoundChannel(d), "SFX", "soundMaster=false uses the effects channel")
+	eq(lastTradeSoundChannel(d), nil, "soundMaster=false uses default channel")
 	w:tradeCancel(r.player)
 	w:advance(0.5)
 

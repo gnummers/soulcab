@@ -19,14 +19,14 @@ end
 
 -- Promise: a client whose game names no realm, on a founders' server, is on EU-PvE.
 
-test("r53 c: every listed server id gives EU-PvE; unlisted ids, odd GUIDs and no UnitGUID give nothing", function()
+test("r53 c: every listed server id gives its type; unlisted ids, odd GUIDs and no UnitGUID give nothing", function()
 	local w = T.newWorld()
 	local r = client(w, T.TESTCHAR, { realm = false })
 	T.settle(w)
-	for id in pairs(r.W.FOUNDER_SERVERS) do
+	for id, type in pairs(r.W.SERVER_TYPES) do
 		r.W.db.chars[r.W.myKey].ruleset = nil
 		r.env.UnitGUID = function() return "Player-" .. id .. "-00FF" end
-		eq(r.W.Ruleset(), "EU-PvE", "server " .. id)
+		eq(r.W.Ruleset(), type, "server " .. id)
 	end
 	for _, g in ipairs({ "Player-6000-0A1B", "Player-6947", "Creature-0-6947-0-0-1-0", "garbage", "Player-6947-ZZ" }) do
 		r.W.db.chars[r.W.myKey].ruleset = nil
@@ -46,7 +46,6 @@ test("r53 c: a named PvP realm with a listed GUID is EU-PvP, not the founders'",
 	r.env.GetRealmName = function() return "CAMWOW EU4 Realm 7 PvP" end
 	T.settle(w)
 	eq(r.W.Ruleset(), "EU-PvP", "named wins")
-	eq(r.W.OnFounderRuleset(), false, "not the founders'")
 	T.clean(w)
 end)
 
@@ -56,6 +55,6 @@ test("r53 c: unknown server id: no ruleset, no founder crown on the other founde
 	local r = client(w, T.TESTCHAR, { realm = false, server = 7001 })
 	T.settle(w)
 	eq(r.W.Ruleset(), nil, "nothing assumed")
-	eq(r.W.IsFounder(T.ANITA), false, "not crowned")
+	eq(r.W.IsCreator(T.ANITA), false, "not crowned")
 	T.clean(w)
 end)

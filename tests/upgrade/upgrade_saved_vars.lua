@@ -11,7 +11,7 @@ local function fixture(name)
 	local env = {}
 	setfenv(f, env)
 	f()
-	return env.SoulcabDB
+	return env.WuberDB -- (as Wuber wrote it: Soulcab's copy starts from the same table)
 end
 
 local function copy(v)

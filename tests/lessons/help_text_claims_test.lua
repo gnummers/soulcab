@@ -13,7 +13,7 @@ end
 local FIX = {
 	{ "Soulcab/UI/Settings/Panel.lua",
 		{ [[every Soulcab nearby hears them]], [[It reaches every layer and every copy of the world.]], [[Nobody can fake a driver or a price.]], [[It reaches every Soulcab on your realm.]], [[Nothing here is shared outside the game]] },
-		{ [[You see every open driver on your realm who uses Wuber.]], [[A driver's price comes only from that driver's own character.]] } },
+		{ [[You see every open driver on your realm who uses Soulcab.]], [[A driver's price comes only from that driver's own character.]] } },
 	{ "Soulcab/UI/Coach.lua",
 		{ [[Cheaper drivers glow brighter. ]], [[then Request.]], [[Settings > Replay tips shows them again]] },
 		{ [[Click a driver to see the price.]], [[Settings > Help > Replay shows them again]] } },
@@ -25,7 +25,7 @@ local FIX = {
 		{ [[or right-click a driver in the list.]] } },
 	{ "Soulcab/UI/Commands.lua",
 		{ [[Asked drivers to check in.]], [[You're not on the network yet, so riders can't see you.]] },
-		{ [[Drivers have been asked to check in.]], [[Wuber can't send messages right now, so riders may not see you. Your adverts in chat still work.]] } },
+		{ [[Drivers have been asked to check in.]], [[Soulcab can't send messages right now, so riders may not see you. Your adverts in chat still work.]] } },
 	{ "Soulcab/UI/Settings/Pages.lua",
 		{ [[falls back to the chat box if the game refuses]], [[Fit window sizes it for small multibox windows.]], [[good for small multibox windows]], [[nobody is in your list]] },
 		{ [[falls back to the chat box if your whispers do not go through]], [[Fit window sizes it for small screens.]], [[good for small screens]], [[whether or not anyone is in your list]] } },
