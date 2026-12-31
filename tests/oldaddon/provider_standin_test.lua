@@ -134,7 +134,7 @@ test("old driver addon: a queued Soulcab rider is told their place (P through Wu
 	T.clean(w)
 end)
 
-test("old driver addon: a price under 50s never goes out under 50s", function()
+test("old driver addon: a price under 50s goes out as it is (Soulcab 1.0.0: no lowest fare)", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r = T.rider(w)
@@ -146,11 +146,11 @@ test("old driver addon: a price under 50s never goes out under 50s", function()
 	for _, e in ipairs(T.msgs(w, "D", T.ANA)) do
 		if e.at > w.time - 60 then
 			late = late + 1
-			ok(tonumber(T.fields(e)[7]) >= 5000, "no beacon under 50s: " .. e.text)
+			eq(tonumber(T.fields(e)[7]), 1000, "the beacon has the addon's own fare: " .. e.text)
 		end
 	end
-	ok(late >= 1, "the team still beacons, at the 50s floor")
-	ok(r.W.drivers["ana smith"] and r.W.drivers["ana smith"].price >= 5000, "listed at 50s or more")
+	ok(late >= 1, "the team still beacons")
+	ok(r.W.drivers["ana smith"] and r.W.drivers["ana smith"].price == 1000, "listed at 10s")
 	T.clean(w)
 end)
 

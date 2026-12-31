@@ -166,6 +166,7 @@ test("breakit Net.Update: a newer-version notice already waiting is not shown ea
 	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	T.settle(w)
 	w:addBot(T.ANITA)
+	w:addBot(T.BEA) -- (a fare of 50s is listed, so she is asked too: she must be there to answer)
 	w:enterCombat(r)
 	w:inject(T.ANITA, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.1", "CHANNEL")
 	w:inject(T.BEA, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.1", "CHANNEL")
