@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local gfOn = dofile(T.dir .. "/lib/group_finder_on.lua")
 
-local NOTE = "Soulcab summons to Ashenvale"
+local NOTE = "Wuber summons to Ashenvale"
 
 -- a driver online, a rider who hears him; on: the rider's setting
 local function world(on)

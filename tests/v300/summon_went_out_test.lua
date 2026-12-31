@@ -240,7 +240,7 @@ test("v300 summon went out: a cast over my own open portal loses the first rider
 	eq(P.rowState(who.cap, DAN), "waiting", "Dan's summon went out")
 	wentOut(w, 0, "the first rider's was lost")
 	eq(who.r.player.pendingSummon, nil, "control: no box at the first rider")
-	ok(who.cap.W.Drive.Plan().title:find("Soulcab", 1, true), "the first rider is next: " .. who.cap.W.Drive.Plan().title)
+	ok(who.cap.W.Drive.Plan().title:find("Wuber", 1, true), "the first rider is next: " .. who.cap.W.Drive.Plan().title)
 	P.cast(w, who.cap, P.RIDER)
 	P.portal(w, who.second, who.clicker)
 	w:advance(3)

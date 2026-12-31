@@ -5,7 +5,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local gfOn = dofile(T.dir .. "/lib/group_finder_on.lua")
 
-local NOTE = "Soulcab summons to Ashenvale"
+local NOTE = "Wuber summons to Ashenvale"
 local SEARCH = "Search the Group Finder"
 
 local function world(on)

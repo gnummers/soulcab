@@ -28,8 +28,8 @@ X.same("both windows shut from the request to the fare", function(w)
 	eq(P.state(r), "done", "paid")
 	P.idle(w, 20)
 end, "R, A, S:invited, S:arrived, S:paid", nil, {
-	{ "an invite is only accepted while the window is open", "Net/Rides.lua", "if not (W.db and W.db.autoAccept) then return false end",
-		"if not (W.db and W.db.autoAccept) or not (W.UI and W.UI.IsShown()) then return false end" },
+	{ "an invite is only accepted while the window is open", "Net/Rides.lua", "if not (W.db and W.db.autoAccept) then\n",
+		"if not (W.db and W.db.autoAccept) or not (W.UI and W.UI.IsShown()) then\n" },
 })
 
 X.same("the driver's window open on Drive, with room to unfold: Open and the ride by the docked button, then a ride from another tab", function(w)

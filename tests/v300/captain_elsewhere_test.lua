@@ -68,7 +68,7 @@ local function told(w, stage)
 end
 
 local function plainCast(w, cap)
-	ok(cap.W.Drive.Plan().title:find("^Ask .+ to summon Soulcab$"), "the captain's button: " .. cap.W.Drive.Plan().title)
+	ok(cap.W.Drive.Plan().title:find("^Ask .+ to summon Wuber$"), "the captain's button: " .. cap.W.Drive.Plan().title)
 	P.press(cap)
 	w:advance(1)
 	w:botCast(LOCK, P.RIDER)

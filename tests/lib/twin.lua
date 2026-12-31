@@ -36,6 +36,11 @@ return function(T, opts) -- opts.sha: another commit of Wuber than the last one 
 	local H, eq, ok = T.H, T.eq, T.ok
 	local Base = dofile(T.dir .. "/lib/baseline.lua")(T, opts)
 	X.Base = Base
+	-- X.same holds this tree against the original's own newest code without any change of Soulcab's (Wuber 4.2.0 with its author's unreleased
+	-- 3.0.4 merged in): what differs there, Soulcab did. Mixed rides (X.withOld) are played with the released Wuber that Base names.
+	local Near = dofile(T.dir .. "/lib/baseline.lua")(T, { sha = "080a80fa7c8af7de6397032e664f827ba1c916a8" })
+	X.Near = Near
+	local playing = Base
 	X.allowed = dofile(T.dir .. "/oldnew/allowed.lua")
 
 	-- what every window of a "same bytes" run says it is
@@ -117,7 +122,7 @@ return function(T, opts) -- opts.sha: another commit of Wuber than the last one 
 	-- rewrite: World:addClient's, for every window.
 	function X.world(sides, opts)
 		opts = opts or {}
-		local oldDir = Base.dir()
+		local oldDir = playing.dir()
 		local w = T.newWorld({ seed = 42, helperEvents = true, tradeOrder = opts.tradeOrder, clubs = opts.clubs })
 		local function versionOf(side)
 			local v = opts.version
@@ -183,16 +188,18 @@ return function(T, opts) -- opts.sha: another commit of Wuber than the last one 
 
 	-- While old windows run, the fake game must know their files as an addon's (its rules for lines sent without a click name
 	-- the file that sent them), and must not look for their pictures, which are not unpacked.
-	local function withOld(fn)
+	local function withOld(fn, base)
+		local other = playing
+		playing = base or Base
 		local before, check = H.ADDONS.WuberBefore, H.checkFile
-		local oldDir = Base.dir()
+		local oldDir = playing.dir()
 		H.ADDONS.WuberBefore = oldDir
 		H.checkFile = function(client, ...)
 			if client.addonDirs and client.addonDirs.Soulcab == oldDir then return true end
 			return check(client, ...)
 		end
 		local good, err = xpcall(fn, function(e) return type(e) == "string" and debug.traceback(e, 2) or e end)
-		H.ADDONS.WuberBefore, H.checkFile = before, check
+		H.ADDONS.WuberBefore, H.checkFile, playing = before, check, other
 		if not good then error(err, 0) end
 	end
 	X.withOld = withOld
@@ -320,51 +327,21 @@ return function(T, opts) -- opts.sha: another commit of Wuber than the last one 
 		error(("%s Soulcab, at %.2f s: %s\nwhat was sent last:\n%s"):format(who, w.time, tostring(err), X.tell(X.record(w), 25)), 0)
 	end
 
-	-- What this tree has and main has not yet, kept quiet while the messages are compared: it would add its own questions to every
-	-- script. { file, its text, what it becomes }. Once main has the file the line goes (a test in a_allowed_test.lua says so). Old and new
-	-- in one ride (m_mixed_test.lua) play with it.
-	-- rule = true: main has the file, but not this rule of it, one that only moves messages by a moment, in every script. Why it is there
-	-- and the test it has of its own are said here; the line goes once main has the text.
-	-- PLAINLY: the two Drive/Queue.lua lines below switch the new guild rule OFF in this comparison (a whisper of a guild member books again,
-	-- and every ride counts as booked), so nothing in tests/oldnew/ says that "free only when booked through Wuber" works. That is tested in
-	-- tests/v3_guild_rides/driver_test.lua, crew_test.lua and rider_test.lua, and how such a ride ends in the last test of
-	-- tests/oldnew/g_free_test.lua.
-	X.LATER = {
-		-- (3.0.0) while a rider's request waits, three of the four turns stay free for ride messages, so a driver's row goes a second
-		-- later and a yes at once (tests/v300/whole_rows_test.lua, "a rider's ride never waits behind the answers")
-		{ "Net/Transport.lua", "NETK.RIDE_ROOM = 3", "NETK.RIDE_ROOM = 0", rule = true },
-		-- (3.0.0) the word that a ride is free goes beside the ride's step, never in its place, so a free ride's steps all arrive and what
-		-- follows them comes up to a second later (tests/v300/mends_c_net_test.lua; with a rider of main's: mends_c_mixed_test.lua)
-		{ "Net/Transport.lua", 'if word == "gift" or word == "crew" then', "if false then", rule = true },
-		-- (3.0.0) the second a rider listens before her first question counts from when she is in the channel, not from the first look at it
-		-- (tests/net/cold_ask_test.lua, "the second a rider listens")
-		{ "Net/ChannelSlots.lua", "at = math.max(t - K.COLD_LISTEN, math.min(t, S.inSince[l] or t))", "at = t", rule = true },
-		-- (3.0.0) a guild member's whisper alone books nothing any more, the request beside it does, a moment later, and only a ride booked
-		-- through Wuber is free (tests/v3_guild_rides/driver_test.lua; how such a ride ends: the last test of tests/oldnew/g_free_test.lua)
-		{ "Drive/Queue.lua", "local line = DR.WuberLine(text) and not DR.CrewRideKey(key)",
-			"local line = DR.WuberLine(text) and not DR.CrewRideKey(key) and not DR.GuildHouseFree(sender)", rule = true },
-		{ "Drive/Queue.lua", "booked = booked,", "booked = true,", rule = true },
-		{ "Net/Rides.lua", "(not fromDriver or r.fareToCome)", "(not fromDriver)", rule = true }, -- (they join with the driver's yes: tests/v300/fare_as_read_test.lua)
-		-- (3.0.0) an open driver whose window is shown asks for the list as a rider does (tests/v300/driver_sees_list_test.lua)
-		{ "Net/RingRider.lua", "if not Mod.listsOn() or not uiShown() then return false end", "if not Mod.listsOn() or amOpen() or not uiShown() then return false end", rule = true },
-		-- (3.0.0) riders in the group hear their place in the order of the summons; each such whisper takes a turn of the second
-		-- (tests/v300/place_and_trade_test.lua)
-		{ "Drive/Net.lua", "if n > 0 or r.posAt then", "if false then", rule = true },
-		-- (3.0.0) "Remove riders after the thanks" is "At once" by default, main's "When full": a crew hears that in the settings, and who is
-		-- thanked leaves the group (tests/v3_remove_now/default_test.lua). Here both have main's
-		{ "Drive/Core.lua", "kickAfter = true, kickNow = true,", "kickAfter = true, kickNow = false,", rule = true },
-		{ "Drive/Core.lua", "if d.removeV ~= 1 then", "if false then", rule = true },
-		-- (3.0.0) crew members who stand here and whose window said nothing (these scripts have some without Wuber) get the crew question by
-		-- itself once, and the group the crew list and the settings (tests/crew/clicker_window_300_test.lua: how often, to whom, and when not)
-		{ "Drive/Team.lua", "W.After(after == LOOK_STEP and after or LOOK_AFTER, silentLook)", "lookDue = true", rule = true },
+	-- The one thing Soulcab changed on purpose in who is asked and when: Wuber's founders and its list of starter names are drivers like
+	-- everybody else (tests/fair/). They are taken out of Wuber's side too while the messages are compared, or a script whose driver has a
+	-- founder's name would be asked by another rule. Everything else must be the same. { file, its text, what it becomes }
+	X.FAIR = {
+		{ "Core/Base.lua", 'W.CREATOR = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wuber rocks"] = true }', "W.CREATOR = {}" },
+		{ "Core/Base.lua", "\nW.SEEDS = {", "\nW.SEEDS = {} W.SEEDS_WERE = {" },
+		{ "Core/Base.lua", 'W.SEED_FOUNDERS = { "Anita Lift", "Farra Way", "Hayley Cab", "Wuber Rocks" }', "W.SEED_FOUNDERS = {}" },
 	}
-	local function quietLater(before)
+	local function fair(before)
 		return function(addon, name, text)
 			if before then text = before(addon, name, text) end
-			for _, l in ipairs(addon == "Soulcab" and X.LATER or {}) do
+			for _, l in ipairs(addon == "Soulcab" and X.FAIR or {}) do
 				if name:gsub("\\", "/") == l[1] then
 					local a, z = text:find(l[2], 1, true)
-					if not a then error(l[1] .. ": the text that keeps it quiet is not there any more: " .. l[2], 0) end
+					if not a then error(l[1] .. ": the text is not there any more: " .. l[2], 0) end
 					text = text:sub(1, a - 1) .. l[3] .. text:sub(z + 1)
 				end
 			end
@@ -373,10 +350,10 @@ return function(T, opts) -- opts.sha: another commit of Wuber than the last one 
 	end
 
 	function X.play(side, script, opts)
-		if side == "new" then
+		if side == "old" then
 			local own = {}
 			for k, v in pairs(opts or {}) do own[k] = v end
-			own.rewrite = quietLater(own.rewrite)
+			own.rewrite = fair(own.rewrite)
 			opts = own
 		end
 		local w = X.world({ all = side }, opts)
@@ -472,8 +449,8 @@ return function(T, opts) -- opts.sha: another commit of Wuber than the last one 
 				end
 				X.allow(name, rec)
 				local d = X.differ(rec.old, rec.new)
-				if d then error("this tree does not send what main (" .. Base.sha:sub(1, 7) .. ") sends: " .. d, 0) end
-			end)
+				if d then error("this tree does not send what Wuber (" .. Near.sha:sub(1, 7) .. ") sends: " .. d, 0) end
+			end, Near)
 		end)
 		for _, b in ipairs(broken or {}) do
 			T.test("same messages, a broken Soulcab is seen: " .. b[1], function()
@@ -486,6 +463,7 @@ return function(T, opts) -- opts.sha: another commit of Wuber than the last one 
 						if out ~= text then touched = touched + 1 end
 						return out
 					end
+					own.rewrite = fair(own.rewrite)
 					local w = X.world({ all = "old" }, own)
 					local went, why = pcall(script, w, X)
 					-- (a script that stops because the line to break is gone proves nothing)
@@ -502,7 +480,7 @@ return function(T, opts) -- opts.sha: another commit of Wuber than the last one 
 					end
 					ok(d, "nobody would notice")
 					if os.getenv("WUBER_TWIN_SHOW") then print("broken, " .. b[1] .. ": " .. d) end
-				end)
+				end, Near)
 			end)
 		end
 	end

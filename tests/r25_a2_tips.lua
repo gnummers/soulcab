@@ -20,7 +20,7 @@ local function setup(w, withDriver, sc, wide)
 		w:advance(3)
 	end
 	local c = T.rider(w, T.TESTCHAR, { saved = { Soulcab = { coach = true } } })
-	w:advance(2)
+	w:advance(withDriver and 60 or 2) -- (time to hear the driver on the channel)
 	local W = c.W
 	local m = W.Mod("UI.TipTexts")
 	m.list = FAKE

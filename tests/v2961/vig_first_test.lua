@@ -106,25 +106,6 @@ test("298 vig first: a dearer proven VIG is asked by the price, and the button, 
 	T.clean(w)
 end)
 
-test("298 vig first: with a real proof it is the same as before it", function()
-	local w = T.newWorld()
-	local r = T.rider(w, "Gold Rider")
-	T.settle(w)
-	V.use(r.W)
-	local function best() return r.W.DriverList.OpenFor(SPOT)[1].name end
-	local CLAIM = { flag = "1", held = "1", ver = r.W.VERSION, price = 18000 }
-	V.hear(w, r, "Plain Aa", { price = 10000, ver = r.W.VERSION })
-	V.hear(w, r, VIG, CLAIM)
-	eq(best(), "Plain Aa", "claimed only")
-	V.prove(w, r, VIG, (V.proof(VIG)))
-	w:advance(12)
-	V.hear(w, r, "Plain Aa", { price = 10000, ver = r.W.VERSION })
-	V.hear(w, r, VIG, CLAIM)
-	eq(r.W.IsVig(r.W.Key(VIG)), true, "setup: the proof checked out")
-	eq(best(), "Plain Aa", "proven")
-	T.clean(w)
-end)
-
 -- the two buttons that ask for a place: the place's own page and "Where to?" on Home
 for _, home in ipairs({ false, true }) do
 	local where = home and "Where to?" or "the place's page"

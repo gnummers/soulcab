@@ -23,7 +23,7 @@ local function heardAll(w, driver, rider, id)
 	ok(count(driver, rider, "G") >= 3, "the live tracker")
 	eq(count(rider, driver, "L"), 1, "landed")
 	eq(count(rider, driver, "Y"), 1, "the summon was accepted")
-	eq(count(rider, driver, "T"), w:clientOf(rider).side == "new" and 0 or 1, "rated once by a rider who is asked for stars")
+	eq(count(rider, driver, "T"), 0, "no stars are asked for")
 	eq(count(rider, driver, "C") + count(driver, rider, "N"), 0, "no cancel, no refusal")
 end
 
@@ -54,7 +54,7 @@ local function ride(w, d, r, caster, click, crew)
 		ok(s == "paid" or s == "done", c.player.name .. " (" .. c.side .. ") knows the ride is paid: " .. tostring(s))
 	end
 	P.stars(w, r, 5)
-	eq(#d.W.Drive.Log().ratings, r.side == "new" and 0 or 1, "the driver counts the stars of a rider who is asked for them")
+	eq(#d.W.Drive.Log().ratings, 0, "no rider is asked for stars")
 	eq((caster.W.Drive.Stats()).rides, 1, "the Warlock who was paid counts the ride")
 	heardAll(w, d.player.name, r.player.name, id)
 	eq(#w.invites, 1, "one invite")

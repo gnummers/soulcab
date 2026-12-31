@@ -36,7 +36,7 @@ end
 local WANT = "R 2, A 2, S:invited 2, S:arrived, S:paid, C"
 
 X.same("a paid ride and a cancelled one in German", function(w) script(w) end, WANT, { locale = "deDE" }, {
-	{ "the Request button only where the tab is called Ride", "UI/Secure.lua", '	if ui.tab ~= "Ride" then return nil end\n	local scr =', '	if ui.tab ~= W.L["Ride"] then return nil end\n	local scr =' },
+	{ "the Request button only where the tab is called Ride", "UI/Window.lua", 'if scr and scr.update and ui.tab == "Ride"', 'if scr and scr.update and ui.tab == W.L["Ride"]' },
 	{ "the big button docks only where the tab is called Drive", "UI/Driver/Console.lua", 'st.tab ~= "Drive"', 'st.tab ~= W.L["Drive"]' },
 })
 -- (Wuber's Russian greeting has no room beside the cast. From 3.0.0 on the cast goes first and the greeting follows while the portal

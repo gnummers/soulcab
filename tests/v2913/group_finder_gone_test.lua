@@ -6,7 +6,7 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local gfOn = dofile(T.dir .. "/lib/group_finder_on.lua")
 
-local NOTE = "Soulcab summons to Ashenvale"
+local NOTE = "Wuber summons to Ashenvale"
 local SECTIONS = { "riding", "driving", "map", "sound", "window" }
 
 -- the feature's own words as they start on the screen ("In the Group Finder, %s" up to the %)

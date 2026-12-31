@@ -30,7 +30,7 @@ test('breakit Drive.Plan: a driver who accepted a full trade is told to wait for
 	w:advance(0.3)
 	w:tradeAccept(d)
 	w:advance(0.3)
-	ok(#d:findText('Waiting for Soulcab to accept') > 0, 'the big button waits for Soulcab to accept')
+	ok(#d:findText('Waiting for Wuber to accept') > 0, 'the big button waits for Soulcab to accept')
 	T.clean(w)
 end)
 
