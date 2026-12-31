@@ -89,7 +89,7 @@ def main(argv):
     tpl = bs.read(os.path.join(OWN, "templates", "base.html"))
     urls = []
     for meta in pages:
-        meta.setdefault("og_image_alt", "Soulcab: a purple soul shard above a taxi's checkered band")
+        meta.setdefault("og_image_alt", "Soulcab: a purple soul shard in a taxi-check ring beside a lit cab sign")
         if meta["path"] == "404.html":
             bs.write(os.path.join(out, "404.html"), finish(bs.render(meta, cfg, tpl, root="/"), meta, cfg))
             continue

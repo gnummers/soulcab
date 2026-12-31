@@ -5,7 +5,7 @@ https://soulcab.muthur.us.in/, built from this folder plus the guides in `site/`
     python tools/build-soulcab-site.py --check     # builds into _soulcab/ and checks links and left-out artwork
 
 `tools/build-soulcab-site.py` says what is taken from Wuber's site and what is left out, and why.
-The logo is `assets/img/soulcab.svg`; the PNG files beside it are drawn from it.
+The logo files in `assets/img` are cut from the art drawn by `brand/soulcab/make_soulcab_art.py` (branch `claude/soulcab-release`).
 
 ## Deploying
 
