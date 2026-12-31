@@ -5,10 +5,9 @@ local T = ...
 local test, ok = T.test, T.ok
 
 local REQUIRED_PILLS = {
-	"https://wuber.io/",
-	"https://www.youtube.com/@WuberAddon/live",
-	"https://github.com/WuberAddon/wuber",
-	"https://ko-fi.com/wuber",
+	"https://soulcab.muthur.us.in/",
+	"https://github.com/gnummers/wuber",
+	"https://www.curseforge.com/wow/addons/wuber",
 }
 
 local SAFE_TAGS = {

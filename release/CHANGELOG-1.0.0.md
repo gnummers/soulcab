@@ -1,0 +1,25 @@
+# Soulcab 1.0.0
+
+The first release of Soulcab, a community fork of Wuber 4.2.0 by Anita Lift.
+
+### Every driver is treated equally
+- Founder perks, VIG status and the built-in list of drivers are gone. Nobody can pay, donate or know someone to get ahead.
+- Drivers are ordered by place, fare and who is free, plus your own favourites and guild. When fares are close, drivers take turns.
+
+### New since Wuber 4.2.0
+- **Clicker button:** move a friend who came to click your portal from your rider list to your crew with one click, with Undo.
+- **Gifted riders are told:** a rider who whispered you gets a message that there is nothing to pay, and their row turns gold.
+- **See where you are going:** the place you picked is the largest line on the summon button.
+- **Quiet thank-yous:** a switch in Settings, Driving, Alerts turns off alerts for riders who only say thank you.
+- **One group, one turn:** drivers in the same group take one turn between them when fares are close.
+- **The place itself comes first:** drivers in the city or zone you asked for are asked before those at a dungeon entrance near it.
+- **Back in sight sooner:** stop and open again with a long queue, and riders see you at once.
+
+### Changed
+- New name, logo and sounds.
+- Type `/soulcab` to open the window. `/wuber` still works.
+
+### Coming from Wuber
+- Your rides, favourites and settings are copied once. Wuber's own data is left alone, so you can go back.
+- Soulcab works with players who still use Wuber 4.2.0. Run only one of the two at a time.
+- Close the game completely and start it again after installing. `/reload` is not enough.
