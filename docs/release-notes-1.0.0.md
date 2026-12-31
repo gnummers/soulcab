@@ -23,7 +23,7 @@ The first release of Soulcab, a community fork of Wuber 4.2.0 by Anita Lift.
 
 ### Changed
 - New name, logo and sounds.
-- Type `/soulcab` to open the window. `/wuber` still works.
+- Type `/soulcab` to open the window. It replaces the old `/wuber` command.
 
 ### Coming from Wuber
 - Your rides, favourites and settings are copied once. Wuber's own data is left alone, so you can go back.
