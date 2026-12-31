@@ -33,3 +33,4 @@ streamer-kit/backups/
 # private scrub list: never committed
 .scrub-patterns.private.txt
 scrub-patterns.private.txt
+/_soulcab/

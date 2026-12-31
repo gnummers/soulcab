@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Builds the Soulcab website (https://soulcab.muthur.us.in/) into a folder of static files.
+
+  python tools/build-soulcab-site.py [--out _soulcab] [--check]
+
+soulcab-site/ holds what is Soulcab's own: the name, the logo, the page frame and the home, download, credits, privacy
+and guides pages. The guides themselves, the FAQ and the changelog are read from site/ (Wuber's website, left as it is)
+and get a note saying they were written for Wuber. Left out on purpose:
+  * Wuber's logo and artwork, and pictures that show them: they are not under the GPL (see NOTICE);
+  * the pages that need the author's own service (bug form, Helper, name removal) or are about the author's other work.
+Uses tools/build-site.py for the rendering and the link check. Standard library only; no network.
+"""
+import importlib.util
+import json
+import os
+import re
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OWN = os.path.join(ROOT, "soulcab-site")
+spec = importlib.util.spec_from_file_location("build_site", os.path.join(ROOT, "tools", "build-site.py"))
+bs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bs)
+
+UPSTREAM = "https://wuber.io/"
+KEEP = re.compile(r"^(guides/.+|faq/)$")          # pages taken from Wuber's website
+ASSETS = ["site.css", "site.js", "js-boot.js", "fonts"]   # and the files they need
+NOTE = ('<div class="callout"><p>This %s was written for Wuber %s, the addon Soulcab is based on. '
+        'Names and commands may change in Soulcab.</p></div>')
+# nothing from Wuber's logo or artwork, and nothing that talks to the author's service, may reach the built site
+BANNED = re.compile(r"helper\.wuber\.io|assets/img/(?!soulcab)|youtube-nocookie\.com/embed/[A-Za-z0-9_-]{11}")
+
+
+def toc_version():
+    for folder in ("Wuber", "Soulcab"):
+        path = os.path.join(ROOT, folder, folder + ".toc")
+        if os.path.exists(path):
+            m = re.search(r"^## Version:\s*(\S+)", bs.read(path), re.M)
+            if m:
+                return m.group(1)
+    sys.exit("build-soulcab-site: no addon .toc with a version")
+
+
+def adapt(meta, cfg):
+    """One of Wuber's own pages, without its pictures and with its links to the author's services pointing at wuber.io."""
+    body = re.sub(r"<figure.*?</figure>", "", meta["body"], flags=re.S)
+    body = re.sub(r"<img[^>]*>", "", body)
+    body = re.sub(r'\{\{root\}\}((?:helper|bug|privacy)/)', UPSTREAM + r"\1", body)
+    note = NOTE % ("changelog" if meta["path"] == "changelog/" else "page", cfg["version"])
+    body, n = re.subn(r"(</header>\s*<div class=\"wrap[^\"]*\">)", lambda m: m.group(1) + "\n" + note, body, count=1)
+    if not n:
+        sys.exit("build-soulcab-site: no place for the note in " + meta["path"])
+    meta["body"] = body
+    for key in ("video", "og_image", "og_image_width", "og_image_height", "og_image_alt"):
+        meta.pop(key, None)
+    meta["from_wuber"] = True
+    return meta
+
+
+def finish(page, meta, cfg):
+    page = page.replace('"publisher":{"@type":"Organization","name":"Wuber"', '"publisher":{"@type":"Organization","name":"Soulcab"')
+    page = page.replace('"name":"The Wuber maintainers","url":"%s"' % cfg["base_url"], '"name":"The Wuber maintainers","url":"%s"' % UPSTREAM)
+    page = page.replace("assets/img/logo-512.webp", "assets/img/soulcab-180.png")
+    if meta.get("from_wuber") and meta["path"] != "changelog/":   # search engines should credit the original page
+        page = page.replace('<link rel="canonical" href="%s' % cfg["base_url"], '<link rel="canonical" href="%s' % UPSTREAM)
+    return page
+
+
+def main(argv):
+    out = os.path.abspath(argv[argv.index("--out") + 1]) if "--out" in argv else os.path.join(ROOT, "_soulcab")
+    cfg = json.loads(bs.read(os.path.join(OWN, "site.json")))
+    base = cfg["base_url"]
+    cfg["version"], cfg["downloads_count"] = toc_version(), "0"
+
+    pages = [adapt(m, cfg) for m in bs.load_pages() if KEEP.match(m["path"]) and not m.get("redirect")]
+    pages.append(adapt(bs.changelog_page(cfg), cfg))
+    wuber_assets = os.path.join(bs.SITE, "assets")
+    bs.SITE = OWN
+    pages += bs.load_pages()
+
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    shutil.copytree(os.path.join(OWN, "assets"), os.path.join(out, "assets"))
+    for name in ASSETS:
+        src, dst = os.path.join(wuber_assets, name), os.path.join(out, "assets", name)
+        (shutil.copytree if os.path.isdir(src) else shutil.copyfile)(src, dst)
+
+    tpl = bs.read(os.path.join(OWN, "templates", "base.html"))
+    urls = []
+    for meta in pages:
+        meta.setdefault("og_image_alt", "Soulcab: a purple soul shard above a taxi's checkered band")
+        if meta["path"] == "404.html":
+            bs.write(os.path.join(out, "404.html"), finish(bs.render(meta, cfg, tpl, root="/"), meta, cfg))
+            continue
+        bs.write(os.path.join(out, meta["path"], "index.html"), finish(bs.render(meta, cfg, tpl), meta, cfg))
+        if not meta.get("from_wuber"):
+            urls.append(base + meta["path"])
+    bs.write(os.path.join(out, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n'
+             % "\n".join("  <url><loc>%s</loc></url>" % u for u in sorted(urls)))
+    bs.write(os.path.join(out, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % base)
+    print("build-soulcab-site: %d pages -> %s" % (len(pages), out))
+
+    if "--check" in argv:
+        problems, n = bs.check(out, cfg)
+        for folder, _, files in os.walk(out):
+            for f in files:
+                if f.endswith((".html", ".js", ".css")):
+                    for hit in sorted(set(BANNED.findall(bs.read(os.path.join(folder, f))))):
+                        problems.append("%s: %s must not be on the Soulcab site" % (os.path.relpath(os.path.join(folder, f), out), hit))
+        for p in problems:
+            print("  " + p)
+        print("build-soulcab-site check: %d pages, %d problems" % (n, len(problems)))
+        return 1 if problems else 0
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
