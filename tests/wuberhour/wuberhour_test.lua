@@ -83,10 +83,10 @@ test("wuberhour: clock boundaries 4:19 / 4:20 / 5:19 / 5:20 and skewed PC clock"
 	eq(DR.WuberHourActive(), false, "17:20 not active")
 	eq(DR.EffectivePrice(), 10000, "17:20 restores normal base price")
 
-	-- (3.0.0) a base price under 67s cannot be set any more: a stray 50s counts as 1g, so WUBER HOUR makes it 67s
+	-- (Soulcab 1.0.0) a base price under 67s may be set: the hour is a cap and never raises it
 	W.Char().price = 5000
 	setRealmClock(d, 16, 30, baseSrv + 660, skewedPc)
-	eq(DR.EffectivePrice(), 6700, "a stray base price of 50s: 67s")
+	eq(DR.EffectivePrice(), 5000, "a base price of 50s stays 50s")
 
 	-- Raid mode never discounts or activates WUBER HOUR
 	W.Char().price = 10000

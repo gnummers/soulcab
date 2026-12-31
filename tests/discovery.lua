@@ -168,7 +168,7 @@ test("advert: channel choice (Services in a capital, else Trade, LookingForGroup
 	set({ "2. Trade - City" })
 	eq(W.ChannelBase("Trade (Services) - City"), "services", "the Services spelling")
 	eq(W.AdvertText("uc", 15000), "[Soulcab] Selling summons to Undercity, 1g 50s. Pay after you land. /w me or get the Soulcab addon. Warlocks: it sells for you too. (works with [Wuber])", "place and price")
-	eq(W.AdvertText("Unknown", 100), "[Soulcab] Selling summons, 50s. Pay after you land. /w me or get the Soulcab addon. Warlocks: it sells for you too. (works with [Wuber])", "no place, the lowest fare")
+	eq(W.AdvertText("Unknown", 100), "[Soulcab] Selling summons, 1s. Pay after you land. /w me or get the Soulcab addon. Warlocks: it sells for you too. (works with [Wuber])", "no place, a low fare as it is")
 	ok(not W.AdvertText("|cffff0000www.gold|r", 5000):find("|", 1, true), "no codes")
 	clean(w)
 end)

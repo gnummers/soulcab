@@ -373,7 +373,7 @@ end)
 
 -- Two drivers of two servers can have one name. What another one sends is not theirs when it does not even take their row.
 both("299 fit guard: a D that is no driver for me at all says nothing about the driver of that name here", function()
-	for what, theirs in pairs({ ["the other faction"] = { faction = "A" }, ["another server type"] = { letter = "B" }, ["a fare below the lowest"] = { price = 50 } }) do
+	for what, theirs in pairs({ ["the other faction"] = { faction = "A" }, ["another server type"] = { letter = "B" }, ["no fare in it"] = { price = "x" } }) do
 		local w, r = rider()
 		r.W.SetRuleset("EU-PvE")
 		theirs.none = kind.none

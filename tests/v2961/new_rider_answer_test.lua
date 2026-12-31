@@ -54,8 +54,8 @@ local function lone(seed)
 end
 
 local NOBODY = {
-	{ "no fare", { price = 0 } },
-	{ "no fare and paused", { price = 0, state = "paused" } },
+	{ "no fare", { price = "x" } },
+	{ "no fare and paused", { price = "x", state = "paused" } },
 	{ "paused", { state = "paused" } },
 	{ "the other faction", { faction = "A" } },
 }
@@ -73,7 +73,7 @@ end
 
 test("2961 new rider: names the list did not take count for nobody, however many: every rider gets an answer", function()
 	local w, d = lone()
-	for i = 1, 6 do says(w, d, "Evan Low" .. ("abcdef"):sub(i, i), { price = 0 }) end
+	for i = 1, 6 do says(w, d, "Evan Low" .. ("abcdef"):sub(i, i), { price = "x" }) end
 	for i = 1, 12 do
 		asks(d, "Rider " .. string.char(64 + i) .. "shvale")
 		w:advance(15)
@@ -128,7 +128,7 @@ test("2961 new rider: six real drivers, a real new rider: listed within 10 s, an
 		local ds = {}
 		for i, s in ipairs({ "Ash", "Birch", "Clay", "Dale", "Elm", "Gorse" }) do ds[i] = driver(w, "Driver " .. s .. "vale") end
 		w:advance(90)
-		says(w, ds[1], "Evan Low", { price = 0 })
+		says(w, ds[1], "Evan Low", { price = "x" })
 		local r = w:addClient(RIDER, { spot = "Orgrimmar", class = "MAGE", faction = "Horde" })
 		w:advance(5)
 		r.W.UI.Toggle(true)
