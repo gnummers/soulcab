@@ -199,7 +199,10 @@ class Tree(unittest.TestCase):
             self.assertEqual({"a.txt", "b.txt", "c.txt"}, {f for f in os.listdir(tree) if f.endswith(".txt")})
             self.assertEqual(C.git("rev-parse", "HEAD^1", cwd=tree), self.base)
             self.assertEqual(C.git("rev-parse", "HEAD^2", cwd=tree), self.work)
-        self.assertFalse(os.path.exists(tree))
+            left = os.path.join(C.own_temp({}, tree)["TEMP"], "left")
+            open(left, "w").close()
+            os.chmod(left, 0o400)
+        self.assertFalse(os.path.exists(os.path.dirname(tree)))
         self.assertEqual(len(self.g("worktree", "list").splitlines()), 1)
 
     def test_a_branch_that_does_not_merge_says_so(self):

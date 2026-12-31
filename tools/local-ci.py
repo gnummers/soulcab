@@ -523,6 +523,23 @@ def clock(seconds):
     return "%d:%02d" % divmod(int(seconds), 60)
 
 
+def remove_folder(folder):
+    """Also what git marks read-only, which Windows does not delete."""
+    for top, _, files in os.walk(folder):
+        for f in files:
+            if not os.path.islink(os.path.join(top, f)):
+                with contextlib.suppress(OSError):
+                    os.chmod(os.path.join(top, f), 0o600)
+    shutil.rmtree(folder, ignore_errors=True)
+
+
+def own_temp(env, tree):
+    """The tests get a temp folder beside the worktree, so what they leave there goes when the worktree goes."""
+    folder = os.path.join(os.path.dirname(tree), "t")
+    os.makedirs(folder, exist_ok=True)
+    return dict(env, TMPDIR=folder, TEMP=folder, TMP=folder)
+
+
 @contextlib.contextmanager
 def tested_tree(event, commit, base_sha, keep=False):
     """A clean worktree of its own: the commit, or for a pull request its merge into the base."""
@@ -542,7 +559,7 @@ def tested_tree(event, commit, base_sha, keep=False):
             say("the worktree is still there: %s (git worktree remove --force removes it)" % tree)
         else:
             git("worktree", "remove", "--force", tree, check=False)
-            shutil.rmtree(where, ignore_errors=True)
+            remove_folder(where)
             git("worktree", "prune", check=False)
 
 
@@ -734,7 +751,7 @@ def check(rev="HEAD", base=None, event=None, only=None, slots=None, listing=Fals
     try:
         with tested_tree(event, sha, base_sha, keep) as tree:
             plan = Plan(event, tree, base if event == "pull_request" else "", branch, facts)
-            env = test_env(plan, lua)
+            env = own_temp(test_env(plan, lua), tree)
             heavy, layout, languages, why = scope(plan, env, bash)
             say(why)
             first = [quick_job(plan, lua)]
@@ -825,7 +842,7 @@ def record_map(slots=None):
     logs = os.path.join(ROOT, "tests", "out", "local-ci", sha[:9])
     os.makedirs(logs, exist_ok=True)
     with tested_tree("push", sha, sha) as tree:
-        env = test_env(Plan("push", tree), lua)
+        env = own_temp(test_env(Plan("push", tree), lua), tree)
         return 0 if run_all(record_jobs(bash), tree, env, logs, slots or default_jobs()) and join_map(tree, env, bash) else 1
 
 
