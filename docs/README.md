@@ -8,6 +8,7 @@
 | [../ARCHITECTURE.md](../ARCHITECTURE.md) | What each addon file does and what it may use (generated) |
 | [../SECURITY.md](../SECURITY.md) | How to report a security problem |
 | [../CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | How we treat each other |
+| [HANDOVER.md](HANDOVER.md) | Where the work on Soulcab stands, and how another agent carries it on |
 | [PLAYER-GUIDE.md](PLAYER-GUIDE.md) | The player guide for Wuber 2.4.3: install, riding, driving, settings, commands, troubleshooting |
 | [COMPATIBILITY.md](COMPATIBILITY.md) | How Soulcab and the original Wuber work together, and what must stay as it is |
 | [OTHER-ADDONS.md](OTHER-ADDONS.md) | The other ride addons, which ones share the network, and a proposal for one pool |

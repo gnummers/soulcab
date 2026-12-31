@@ -3,7 +3,8 @@
 For any coding tool or person working on this project. Read it first, then:
 - before you touch code: `CODE-RULES.md`;
 - before you build, fix, test, review or push: `.agents/skills/wow-addon-workflow/SKILL.md`;
-- your role and its limits: `ROLES.md`.
+- your role and its limits: `ROLES.md`;
+- taking over from another agent, or handing back: `docs/HANDOVER.md` (what is done, what is next, what the maintainer decided).
 
 ## What the project is
 Wuber is a World of Warcraft addon for WoW Forever (Interface 16001, Lua 5.1) that treats a Warlock summon like a ride: a rider sees which Warlocks are online, requests one with a click, and the driver summons and is paid in the trade window. There is no server; clients talk over a chat channel, whispers and addon messages.
