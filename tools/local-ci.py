@@ -256,6 +256,10 @@ def quick_job(plan, lua):
     return Job("quick", steps, minutes=30)
 
 
+# the steps of changed_job that read the pull request's text or labels
+ABOUT_THE_PULL_REQUEST = ("Pull request scope check", "No safety test may go (tests/safety-tests.txt)")
+
+
 def changed_job(plan, lua, bash, cores):
     base = "%s/%s" % (REMOTE, plan.base)
     labels = {"PR_LABELS": ",".join(plan.facts.get("labels", []))}
@@ -616,6 +620,13 @@ def strangers(base_sha, sha):
     return list(found)
 
 
+def refuse_strangers(base_sha, sha, trust):
+    others = [] if trust else strangers(base_sha, sha)
+    if others:
+        raise Stop("%s holds commits of %s. This code would run as you and could read your files, tokens and gh login. Read the changes "
+                   "first, then add --trust" % (sha[:9], ", ".join(others[:5]) + (" and others" if len(others) > 5 else "")))
+
+
 def pull_request_facts(branch, sha, base=None):
     """The open pull request of this commit, else the branch's: title, text, labels, author, base, head, whether it comes from
     another repository, and "other": only somebody else's pull request, for another base or a newer commit, holds this commit. None: no gh, no GitHub remote, or none open."""
@@ -724,10 +735,7 @@ def check(rev="HEAD", base=None, event=None, only=None, slots=None, listing=Fals
     if fork and not trust and not on_base:
         raise Stop("pull request #%d comes from another repository (%s). Its code would run as you and could read your files, tokens "
                    "and gh login. Read its changes first, then add --trust" % (fork["number"], fork["repo"]))
-    others = [] if trust else strangers(base_sha, sha)
-    if others:
-        raise Stop("%s holds commits of %s. This code would run as you and could read your files, tokens and gh login. Read the changes "
-                   "first, then add --trust" % (sha[:9], ", ".join(others[:5]) + (" and others" if len(others) > 5 else "")))
+    refuse_strangers(base_sha, sha, trust)
     event = event or ("push" if on_base else "pull_request")
     if status and not listing:
         # green must mean that every check of a pull request ran
@@ -769,8 +777,10 @@ def check(rev="HEAD", base=None, event=None, only=None, slots=None, listing=Fals
                 third += record_jobs(bash)
             old = remembered(sha) if status and event == "pull_request" and not only and not listing else {}
             if (old.get("event"), old.get("base"), old.get("diet")) == (event, base_sha, plan.diet):
-                say("all of it passed here on %s; only the quick checks run again" % old["time"])
-                second = third = []
+                say("all of it passed here on %s; only the quick checks and those of the pull request itself run again" % old["time"])
+                # (its text and labels are no part of the commit: there may have been no pull request yet, or another text)
+                own = [s for j in second if j.name == "changed" for s in j.steps if s.name in ABOUT_THE_PULL_REQUEST]
+                second, third = [Job("changed", own, minutes=30)], []
             chosen = choose(first + second + third, only)
             if listing:
                 for j in chosen:
@@ -809,9 +819,9 @@ def check(rev="HEAD", base=None, event=None, only=None, slots=None, listing=Fals
                 reported = False
     say("local-ci: %s%s, %s" % ("PASS" if good else "FAIL", " (only %s)" % only if only else "", clock(time.time() - began)))
     if not reported:
-        say("local-ci: the result is not on GitHub. %s" % ("Run the same command again: only the quick checks are repeated." if good and not only else ""))
-        return 2
-    return 0 if good else 1
+        say("local-ci: the result is not on GitHub. %s" % ("Run the same command again: only the quick checks are repeated." if good and not only else "The checks FAILED, see above."))
+    # 2 says "nothing is known about the code" (tools/release.sh), which is never true of a red run
+    return 1 if not good else 0 if reported else 2
 
 
 def lists(tree, logs):
@@ -839,10 +849,11 @@ def join_map(tree, env, bash):
     return True
 
 
-def record_map(slots=None):
+def record_map(slots=None, trust=False):
     lua, bash = need_tools()
     released_versions()
     sha = git("rev-parse", "HEAD")
+    refuse_strangers("%s/%s" % (REMOTE, base_of(branch_of("HEAD", sha), sha)), sha, trust)
     logs = os.path.join(ROOT, "tests", "out", "local-ci", sha[:9])
     os.makedirs(logs, exist_ok=True)
     with tested_tree("push", sha, sha) as tree:
@@ -1169,6 +1180,7 @@ def parser():
     n.add_argument("--status", action="store_true")
     r = sub.add_parser("record-map")
     r.add_argument("--jobs", type=int)
+    r.add_argument("--trust", action="store_true")
     s = sub.add_parser("site")
     s.add_argument("--publish", action="store_true")
     p = sub.add_parser("release")
@@ -1200,7 +1212,7 @@ def main(argv=None):
         if a.what == "nightly":
             return nightly(a.jobs, a.status)
         if a.what == "record-map":
-            return record_map(a.jobs)
+            return record_map(a.jobs, a.trust)
         if a.what == "site":
             return site(a.publish)
         if a.what == "release":

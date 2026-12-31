@@ -330,28 +330,60 @@ class Tree(unittest.TestCase):
             with mock.patch.object(C, "gh", login):
                 self.assertEqual(C.strangers("HEAD~1", "HEAD"), [] if own else ["A"])
 
-    def test_a_pass_is_not_lost_when_github_does_not_take_it(self):
-        self.origin()
-        self.g("config", "user.email", "t")
+    def runs(self, facts, statuses, red=(), **kw):
+        """check() with every job a stand-in: its exit code, and the steps that ran."""
         ran = []
 
         def run_all(jobs, *a):
-            ran.append([j.name for j in jobs])
+            ran.extend(st.name for j in jobs for st in j.steps)
             for j in jobs:
-                j.code = 0
-            return True
+                j.code = int(j.name in red)
+            return not [j for j in jobs if j.code]
         job = lambda name: C.Job(name, [C.Step(name, ["x"])])
-        with mock.patch.object(C, "need_tools", lambda: ("lua", "bash")), mock.patch.object(C, "pull_request_facts", lambda *a: dict(self.FACTS)), \
+        with mock.patch.object(C, "need_tools", lambda: ("lua", "bash")), mock.patch.object(C, "pull_request_facts", lambda *a: facts and dict(facts)), \
                 mock.patch.object(C, "released_versions", lambda: None), mock.patch.object(C, "gh", lambda *a, **k: None), \
+                mock.patch.object(C, "long_branches", list), \
                 mock.patch.object(C, "scope", lambda *a: (True, False, False, "")), mock.patch.object(C, "quick_job", lambda *a: job("quick")), \
-                mock.patch.object(C, "changed_job", lambda *a: job("changed")), mock.patch.object(C, "suite_jobs", lambda *a: [job("suite-1")]), \
+                mock.patch.object(C, "suite_jobs", lambda *a: [job("suite-1")]), \
                 mock.patch.object(C, "site_job", lambda *a: None), mock.patch.object(C, "run_all", run_all), \
-                mock.patch.object(C, "set_status", side_effect=[None, C.Stop("down"), None, None]):
-            self.assertEqual(quiet(C.check, self.work, status=True)[0], 2)
-            self.assertEqual(ran, [["quick"], ["changed"], ["suite-1"]])
-            del ran[:]
-            self.assertEqual(quiet(C.check, self.work, status=True)[0], 0)
-            self.assertEqual(ran, [["quick"]])
+                mock.patch.object(C, "set_status", side_effect=statuses) as said:
+            code = quiet(C.check, self.work, branch="work", **kw)[0]
+        return code, ran, [c[0][1] for c in said.call_args_list]
+
+    OF_THE_PULL_REQUEST = ["quick", "Pull request scope check", "No safety test may go (tests/safety-tests.txt)"]
+
+    def test_a_pass_is_not_lost_when_github_does_not_take_it(self):
+        self.origin()
+        self.g("config", "user.email", "t")
+        code, ran, _ = self.runs(self.FACTS, [None, C.Stop("down")], status=True)
+        self.assertEqual((code, ran[-1]), (2, "suite-1"))
+        self.assertEqual(self.runs(self.FACTS, [None, None], status=True), (0, self.OF_THE_PULL_REQUEST, ["pending", "success"]))
+
+    def test_red_is_red_also_when_github_does_not_take_it(self):
+        self.origin()
+        self.g("config", "user.email", "t")
+        for red in ("quick", "suite-1"):
+            self.assertEqual(self.runs(self.FACTS, [None, C.Stop("down")], red=(red,), status=True)[0], 1)
+
+    def test_a_pass_from_before_the_pull_request_does_not_cover_its_text(self):
+        self.origin()
+        self.g("config", "user.email", "t")
+        code, ran, _ = self.runs(None, [])
+        self.assertEqual(code, 0)
+        self.assertNotIn("Pull request scope check", ran)
+        code, ran, posted = self.runs(self.FACTS, [None, None], red=("changed",), status=True)
+        self.assertEqual((code, ran, posted), (1, self.OF_THE_PULL_REQUEST, ["pending", "failure"]))
+
+    def test_the_test_map_of_somebody_else_needs_trust_too(self):
+        self.origin()
+        self.g("config", "user.email", "me")
+        self.g("checkout", "-q", "work")
+        with mock.patch.object(C, "need_tools", lambda: ("lua", "bash")), mock.patch.object(C, "released_versions", lambda: None), \
+                mock.patch.object(C, "long_branches", list), mock.patch.object(C, "gh", lambda *a, **k: None), \
+                mock.patch.object(C, "tested_tree", side_effect=C.Stop("reached the tree")):
+            for trust, said in ((False, "commits of t"), (True, "reached")):
+                with self.assertRaisesRegex(C.Stop, said):
+                    C.record_map(trust=trust)
 
     def test_a_long_branch_from_before_this_script(self):
         names = lambda tree: [s.name for s in C.quick_job(C.Plan("push", tree), "lua").steps]
