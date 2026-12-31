@@ -33,16 +33,6 @@ COMMAND = re.compile(r"(?<![\w.}/-])/wuber(?![\w/-]|\.\w)")   # the chat command
 BANNED = re.compile(r"helper\.wuber\.io|assets/img/(?!soulcab)|youtube-nocookie\.com/embed/[A-Za-z0-9_-]{11}")
 
 
-def toc_version():
-    for folder in ("Wuber", "Soulcab"):
-        path = os.path.join(ROOT, folder, folder + ".toc")
-        if os.path.exists(path):
-            m = re.search(r"^## Version:\s*(\S+)", bs.read(path), re.M)
-            if m:
-                return m.group(1)
-    sys.exit("build-soulcab-site: no addon .toc with a version")
-
-
 def adapt(meta, cfg):
     """One of Wuber's own pages, without its pictures and with its links to the author's services pointing at wuber.io."""
     body = re.sub(r"<figure.*?</figure>", "", meta["body"], flags=re.S)
@@ -77,7 +67,7 @@ def main(argv):
     out = os.path.abspath(argv[argv.index("--out") + 1]) if "--out" in argv else os.path.join(ROOT, "_soulcab")
     cfg = json.loads(bs.read(os.path.join(OWN, "site.json")))
     base = cfg["base_url"]
-    cfg["version"], cfg["downloads_count"] = toc_version(), "0"
+    cfg["version"], cfg["downloads_count"] = cfg["wuber_version"], "0"   # the pages name the Wuber version they describe
 
     pages = [adapt(m, cfg) for m in bs.load_pages() if KEEP.match(m["path"]) and not m.get("redirect")]
     pages.append(adapt(bs.changelog_page(cfg), cfg))
