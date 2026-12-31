@@ -13,6 +13,9 @@ Set `released` to `true` in `site.json`: the guides and FAQ then say `/soulcab` 
 both; the changelog keeps its history). The download, home and guides pages and `templates/install.html` are written by
 hand and need their "not out yet" text, their `/wuber` mentions and the CurseForge link changed at the same time.
 
+The Helper page is left out for now. When Soulcab has its own Helper releases and the page comes back, drop its
+`gh attestation verify` step (GitHub only records that for builds on its own runners) and keep the SHA-256 step.
+
 ## Deploying
 
 The site is static files on the EC2 box that also serves muthur.us.in. SSH access is described in
