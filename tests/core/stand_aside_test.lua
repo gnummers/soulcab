@@ -109,3 +109,24 @@ test("stand aside: a copied Wuber save loads in Soulcab, and Soulcab notes that 
 	eq(r.env.SLASH_WUBER3, nil, "/wuber stays the original's")
 	T.clean(w)
 end)
+
+-- The card is drawn before the window kit exists, so nothing shrinks its words: they must fit as they are, in every language.
+test("stand aside: the card's words fit in every language, on the card and on its two buttons", function()
+	for _, l in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }) do
+		local w = T.newWorld()
+		local c = T.rider(w, nil, { locale = l })
+		w:advance(1)
+		local M = c.W.Mod("Core.StandAside")
+		local f = M.show()
+		local L = c.W.L
+		for _, b in ipairs({ f.use, f.keep }) do
+			ok(b.text:GetStringWidth() * 1.08 <= b:GetWidth() - 8, l .. ": " .. b.text:GetText() .. " " .. b.text:GetStringWidth())
+		end
+		for _, t in ipairs({ f.body:GetText(), L["Wuber is switched off. Type /reload to start Soulcab."], L["Switch Wuber off in the game's AddOns list, then type /reload."] }) do
+			f.body:SetText(t)
+			ok(f.body:GetStringHeight() <= f:GetHeight() - 42 - 14 - 26 - 6, l .. ": " .. t .. " " .. f.body:GetStringHeight())
+		end
+		f:Hide()
+		T.clean(w)
+	end
+end)

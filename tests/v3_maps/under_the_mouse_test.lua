@@ -443,7 +443,10 @@ end)
 
 test("v3 maps mouse: the creator's glow and the soft ring stand still with effects off, with Reduce motion and in a fight", function()
 	local w, r = world()
+	-- (no driver of Soulcab's gets this look: Prominence names no creator. The drawing is still there and must keep these rules)
+	local prominence = r.W.Prominence
 	r.W.IsCreator = function(k) return k == "bob stone" end
+	r.W.Prominence = function(d) return prominence(d), d.key == "bob stone" end
 	driver(r, "bob stone")
 	open(w, r)
 	local pin = pinOf(r, "bob stone")

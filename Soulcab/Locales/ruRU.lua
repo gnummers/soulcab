@@ -4539,7 +4539,6 @@ L["%s accepts summons for you. To check the fare first, switch that off: %s"] = 
 L["open Soulcab"] = "открыть Soulcab"
 L["Nearest driver: %s · %s · %s"] = "Ближайший водитель: %s · %s · %s"
 
-L["Your VIG mark needs a new code, made for this character. Ask for it where you got the first one."] = "Для вашего знака VIG нужен новый код, созданный для этого персонажа. Попросите его там же, где получили первый."
 L["Answer the open group invite first. Then %s can invite you."] = "Сначала ответьте на открытое приглашение в группу. Потом %s сможет вас пригласить."
 L["%s pressed Open, so you are open too."] = "%s: нажата кнопка «Открыться», поэтому вы тоже открыты."
 L["%s stopped driving, so you are closed too."] = "%s больше не водит, поэтому вы тоже закрыты."

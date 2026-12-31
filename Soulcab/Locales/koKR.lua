@@ -4443,7 +4443,6 @@ L["%s accepts summons for you. To check the fare first, switch that off: %s"] = 
 L["open Soulcab"] = "Soulcab 열기"
 L["Nearest driver: %s · %s · %s"] = "가장 가까운 기사: %s · %s · %s"
 
-L["Your VIG mark needs a new code, made for this character. Ask for it where you got the first one."] = "VIG 표시에는 이 캐릭터 전용으로 만든 새 코드가 필요합니다. 첫 코드를 받은 곳에 요청하세요."
 L["Answer the open group invite first. Then %s can invite you."] = "먼저 열린 파티 초대에 답하세요. 그다음 %s님이 초대합니다."
 L["%s pressed Open, so you are open too."] = "%s님이 열기를 눌러서 나도 함께 열렸습니다."
 L["%s stopped driving, so you are closed too."] = "%s님이 운행을 종료해서 나도 함께 닫혔습니다."

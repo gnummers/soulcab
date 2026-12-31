@@ -4444,7 +4444,6 @@ L["%s accepts summons for you. To check the fare first, switch that off: %s"] = 
 L["open Soulcab"] = "Soulcab öffnen"
 L["Nearest driver: %s · %s · %s"] = "Nächster Fahrer: %s · %s · %s"
 
-L["Your VIG mark needs a new code, made for this character. Ask for it where you got the first one."] = "Deine VIG-Auszeichnung braucht einen neuen Code, der für diesen Charakter gemacht ist. Frag dort danach, wo du den ersten bekommen hast."
 L["Answer the open group invite first. Then %s can invite you."] = "Erst die offene Einladung beantworten, dann kann %s dich einladen."
 L["%s pressed Open, so you are open too."] = "%s hat auf Öffnen geklickt, deshalb bist du jetzt auch offen."
 L["%s stopped driving, so you are closed too."] = "%s hat das Fahren beendet, deshalb bist du jetzt auch geschlossen."

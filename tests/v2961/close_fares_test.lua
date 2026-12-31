@@ -204,15 +204,14 @@ test("298 close fares: a SOULCAB HOUR driver goes first and never sets the fare 
 	end
 end)
 
-test("298 close fares: the founder is first at the cheapest fare, as before, and only shares when dearer", function()
+test("298 close fares: a founder of Wuber has no better place than anybody: an even share at the cheapest fare", function()
 	local w, r = rider(60)
-	sayAll(w, r, { { "Two Aa", 20000 }, { "Two Bb", 20000 }, { "Three Aa", 30000 } })
-	row(r, "Two Bb").creator = true
-	riders(r, 100, function(list) eq(list[1].name, "Two Bb", "at the cheapest fare") end)
-	row(r, "Two Bb").creator = nil
-	row(r, "Three Aa").creator = true
+	sayAll(w, r, { { "Two Aa", 20000 }, { "Anita Lift", 20000 }, { "Two Bb", 20000 } })
+	row(r, "Anita Lift").creator = true -- (what Wuber's own list wrote on the row; nothing reads it here)
 	local share = riders(r, 600)
-	ok((share["Three Aa"] or 0) > 0.23 and (share["Three Aa"] or 0) < 0.43, "dearer: a third of the riders: " .. tostring(share["Three Aa"]))
+	for _, who in ipairs({ "Two Aa", "Anita Lift", "Two Bb" }) do
+		ok((share[who] or 0) > 0.23 and (share[who] or 0) < 0.43, who .. ": a third of the riders: " .. tostring(share[who]))
+	end
 	T.clean(w)
 end)
 

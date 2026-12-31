@@ -4443,7 +4443,6 @@ L["%s accepts summons for you. To check the fare first, switch that off: %s"] = 
 L["open Soulcab"] = "打开Soulcab"
 L["Nearest driver: %s · %s · %s"] = "最近的司机：%s · %s · %s"
 
-L["Your VIG mark needs a new code, made for this character. Ask for it where you got the first one."] = "你的 VIG 标记需要一个专为该角色制作的新代码。请向给你第一个代码的人索取。"
 L["Answer the open group invite first. Then %s can invite you."] = "请先处理已打开的小队邀请，然后%s才能邀请你。"
 L["%s pressed Open, so you are open too."] = "%s点击了“开放”，所以你也已开放。"
 L["%s stopped driving, so you are closed too."] = "%s已停止驾驶，所以你也已关闭。"

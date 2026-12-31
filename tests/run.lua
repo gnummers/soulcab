@@ -356,10 +356,10 @@ local SAVED = { SoulcabDB = true, RitualRidesDB = true, GigaLocksTeam = true }
 local function clean(w, opts)
 	opts = opts or {}
 	if H.taint then for _, c in ipairs(w.clients) do H.taint.scan(c) end end -- the taint guard (tests/fakegame/taint-allow.lua)
-	-- (decisions K) a blocked action handed to the game's error handler (at most once in 30 s) is not a Lua error
+	-- (decisions K) a blocked action handed to the game's error handler (at most once in 30 s) is not a Lua error (an old Wuber beside this one says it by its own name)
 	local errs = {}
 	for _, e in ipairs(w.errors) do
-		if not tostring(e):find("errorhandler: Soulcab: the game blocked ", 1, true) then errs[#errs + 1] = e end
+		if not tostring(e):find("errorhandler: Soulcab: the game blocked ", 1, true) and not tostring(e):find("errorhandler: Wuber: the game blocked ", 1, true) then errs[#errs + 1] = e end
 	end
 	eq(#errs, 0, "Lua errors (" .. list(errs, "\n") .. ")")
 	if not opts.violations then eq(#w.violations, 0, "violations (" .. list(w.violations, "\n") .. ")") end

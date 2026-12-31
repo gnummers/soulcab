@@ -290,7 +290,6 @@ word comes from the client instead.
 | UI.RiderPlaces: tiles is not a list | Net/Discovery.lua:1477 | pending, sentence |  |  |  |
 | UI.RiderPlaces: a tile without the name of its place, or a gap between the tiles | Net/Discovery.lua:1483 | pending, sentence |  |  |  |
 | UI.RiderPlaces is missing | Net/Discovery.lua:1498 | pending, sentence |  |  |  |
-| Your VIG mark needs a new code, made for this character. Ask for it where you got the first one. | Net/Vig.lua:798 | sentence |  |  |  |
 | Book | Net/Outreach.lua:526 (+1) | label |  |  |  |
 | Leave combat first | Net/Outreach.lua:540 (+6) | label |  |  |  |
 | Network: channel joined, %d driver by whisper. | Net/Outreach.lua:589 | plural | d |  | glossary: driver, whisper |
