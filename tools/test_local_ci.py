@@ -66,7 +66,9 @@ class Jobs(unittest.TestCase):
             self.assertTrue(os.path.isfile(os.path.join(root, a[1])), a[1])
 
     def test_the_temporary_files_go_where_the_setting_says(self):
-        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ), mock.patch.object(tempfile, "tempdir", None):
+        # (not as Windows: the folder this test gets is called tmp..., which is refused there)
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ), mock.patch.object(tempfile, "tempdir", None), \
+                mock.patch.object(C, "WINDOWS", False):
             there = os.path.join(d, "other")
             C.use_temp(there)
             self.assertEqual(tempfile.gettempdir(), there)
