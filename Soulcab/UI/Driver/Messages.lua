@@ -145,7 +145,7 @@ end
 -- of it would be refused: it is the same line without them, and the place and the fare in it follow the driver.
 local function advertStart()
 	local price = DR.EffectivePrice()
-	local head, line = W.ADVERT_TAG .. " Selling summons, " .. W.Money(price), S(W.AdvertText("", price)) or ""
+	local head, line = "Selling summons, " .. W.Money(price), S(W.AdvertBody(W.AdvertText("", price))) or ""
 	if line:sub(1, #head) ~= head then return DR.TEMPLATES.advert end
 	local words = blank(DR.Text("advert", nil, "{dest}")) and "Summons, {price}." or "Summons to {dest}, {price}."
 	for sentence in line:sub(#head + 2):gmatch("[^.]+%.") do
@@ -198,7 +198,7 @@ function Mod.Preview(kind, text)
 		local own = not blank(text) and W.Clean(text, DR.ADVERT_MAX) or nil
 		local usual = S(DR.DefaultAdvertLine())
 		local line = own and own ~= DR.TEMPLATES.advert and DR.Text(kind, nil, own) or usual and usual ~= "" and usual or DR.TEMPLATES.advert
-		return W.AdvertOwnText(line) or W.ADVERT_TAG .. " " .. line, #line
+		return W.AdvertOwnText(line) or W.ADVERT_TAG .. " " .. line .. W.ADVERT_WORKS, #line
 	end
 	if text == nil then text = Mod.Words(kind) end
 	-- (HUNT-75) an emptied box: Save goes back to Wuber's words

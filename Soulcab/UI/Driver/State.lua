@@ -1194,7 +1194,7 @@ local function advertTip()
 	local plan, why = D.AdvertPlan()
 	if why == "crew" then return nil end -- (the reason alone)
 	local line = type(plan) == "table" and S(plan.text)
-	return W.L["Posts one line in public chat, always starting [Wuber], so riders find you and get the addon."]
+	return W.L["Posts one line in public chat, always starting [Soulcab], so riders find you and get the addon."]
 		.. (line and ("\n\n" .. line) or "")
 		.. "\n\n" .. W.L["Typing your own adverts in Trade? Put Soulcab in them: other Soulcab players' addons hear it and add you."]
 		.. "\n\n" .. W.L["At most once every 15 minutes, never in combat, only when you click. Change the line in Messages."]

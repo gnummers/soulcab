@@ -302,7 +302,7 @@ return function(Hunt)
 				end
 			end
 			for _, p in ipairs(myPosts(ctx)) do
-				if tostring(p.text):find("%[Wuber%]") then ctx:fail("You run free raid summons and an advert goes out in chat: " .. tostring(p.text)) end
+				if tostring(p.text):find("%[Soulcab%]") then ctx:fail("You run free raid summons and an advert goes out in chat: " .. tostring(p.text)) end
 			end
 			if #(ctx.w.tradeLog or {}) > 0 then ctx:fail("You run free raid summons and a trade is opened.") end
 		end,

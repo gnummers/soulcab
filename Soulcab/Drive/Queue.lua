@@ -1296,7 +1296,7 @@ function onWhisper(text, sender)
 		return
 	end
 	-- (r27 AUD-02) the answer to "Where would you like to go?": just a place we serve ("Orgrimmar")
-	if kind == "other" and c and c.state == "lead" and c.elsewhere and not text:find("[Wuber]", 1, true)
+	if kind == "other" and c and c.state == "lead" and c.elsewhere and not W.HasAdvertTag(text)
 		and DR.DestIn and inPlaces(DR.DestIn(text), servedNow()) and DR.Norm(text) ~= " bb " then -- ("bb" is "bye bye" at any place)
 		DR.Request(sender, "whisper", text)
 		return

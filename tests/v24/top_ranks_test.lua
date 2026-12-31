@@ -11,17 +11,17 @@ local ROOT = T.dir .. "/../"
 local FX_DIR = ROOT .. "Soulcab/Media/fx/"
 
 local TOP_STEPS = {
-	{ rung = 6,  at = 2000,  prev = 1999,  after = 2001,   title = "Been Busy, Mate?",     id = "night_shift",    first = 0,   nextAt = 3000,  gold = false, brag = "[Wuber] Bob has summoned 2,000 riders and Been Busy, Mate?" },
-	{ rung = 7,  at = 3000,  prev = 2999,  after = 3001,   title = "2 Mins Away",           id = "surge_pricing",  first = 10,  nextAt = 4000,  gold = false, brag = "[Wuber] Bob has summoned 3,000 riders and is 2 Mins Away." },
-	{ rung = 8,  at = 4000,  prev = 3999,  after = 4001,   title = "Free Mints",            id = "five_stars",     first = 20,  nextAt = 5000,  gold = false, brag = "[Wuber] Bob has summoned 4,000 riders and has Free Mints." },
-	{ rung = 9,  at = 5000,  prev = 4999,  after = 5001,   title = "Knows a Shortcut",      id = "rift_captain",   first = 30,  nextAt = 10000, gold = true,  brag = "[Wuber] Bob has summoned 5,000 riders and Knows a Shortcut." },
-	{ rung = 10, at = 10000, prev = 9999,  after = 10001,  title = "Card Machine's Broken", id = "shard_baron",    first = 40,  nextAt = 20000, gold = true,  brag = "[Wuber] Bob has summoned 10,000 riders and the Card Machine's Broken." },
-	{ rung = 11, at = 20000, prev = 19999, after = 20001,  title = "High Mileage",          id = "portal_tycoon",  first = 50,  nextAt = 30000, gold = true,  brag = "[Wuber] Bob has summoned 20,000 riders and reached High Mileage." },
-	{ rung = 12, at = 30000, prev = 29999, after = 30001,  title = "Epic Soulcab Driver",     id = "closet_captain", first = 60,  nextAt = 40000, gold = true,  brag = "[Wuber] Bob has summoned 30,000 riders and is now an Epic Soulcab Driver." },
-	{ rung = 13, at = 40000, prev = 39999, after = 40001,  title = "The Dispatcher",        id = "grand_summoner", first = 70,  nextAt = 50000, gold = true,  brag = "[Wuber] Bob has summoned 40,000 riders and is now The Dispatcher." },
-	{ rung = 14, at = 50000, prev = 49999, after = 50001,  title = "Lord of the Rift",      id = "rift_lord",      first = 80,  nextAt = 75000, gold = true,  brag = "[Wuber] Bob has summoned 50,000 riders and is now Lord of the Rift." },
-	{ rung = 15, at = 75000, prev = 74999, after = 75001,  title = "Cosmic Cabbie",         id = "astral_cablord", first = 90,  nextAt = 99999, gold = true,  brag = "[Wuber] Bob has summoned 75,000 riders and is now a Cosmic Cabbie." },
-	{ rung = 16, at = 99999, prev = 99998, after = 100000, title = "Literally Uber",        id = "owns_fleet",     first = 100, nextAt = nil,   gold = true,  brag = "[Wuber] Bob has summoned 99,999 riders and is Literally Uber." },
+	{ rung = 6,  at = 2000,  prev = 1999,  after = 2001,   title = "Been Busy, Mate?",     id = "night_shift",    first = 0,   nextAt = 3000,  gold = false, brag = "[Soulcab] Bob has summoned 2,000 riders and Been Busy, Mate?" },
+	{ rung = 7,  at = 3000,  prev = 2999,  after = 3001,   title = "2 Mins Away",           id = "surge_pricing",  first = 10,  nextAt = 4000,  gold = false, brag = "[Soulcab] Bob has summoned 3,000 riders and is 2 Mins Away." },
+	{ rung = 8,  at = 4000,  prev = 3999,  after = 4001,   title = "Free Mints",            id = "five_stars",     first = 20,  nextAt = 5000,  gold = false, brag = "[Soulcab] Bob has summoned 4,000 riders and has Free Mints." },
+	{ rung = 9,  at = 5000,  prev = 4999,  after = 5001,   title = "Knows a Shortcut",      id = "rift_captain",   first = 30,  nextAt = 10000, gold = true,  brag = "[Soulcab] Bob has summoned 5,000 riders and Knows a Shortcut." },
+	{ rung = 10, at = 10000, prev = 9999,  after = 10001,  title = "Card Machine's Broken", id = "shard_baron",    first = 40,  nextAt = 20000, gold = true,  brag = "[Soulcab] Bob has summoned 10,000 riders and the Card Machine's Broken." },
+	{ rung = 11, at = 20000, prev = 19999, after = 20001,  title = "High Mileage",          id = "portal_tycoon",  first = 50,  nextAt = 30000, gold = true,  brag = "[Soulcab] Bob has summoned 20,000 riders and reached High Mileage." },
+	{ rung = 12, at = 30000, prev = 29999, after = 30001,  title = "Epic Soulcab Driver",     id = "closet_captain", first = 60,  nextAt = 40000, gold = true,  brag = "[Soulcab] Bob has summoned 30,000 riders and is now an Epic Soulcab Driver." },
+	{ rung = 13, at = 40000, prev = 39999, after = 40001,  title = "The Dispatcher",        id = "grand_summoner", first = 70,  nextAt = 50000, gold = true,  brag = "[Soulcab] Bob has summoned 40,000 riders and is now The Dispatcher." },
+	{ rung = 14, at = 50000, prev = 49999, after = 50001,  title = "Lord of the Rift",      id = "rift_lord",      first = 80,  nextAt = 75000, gold = true,  brag = "[Soulcab] Bob has summoned 50,000 riders and is now Lord of the Rift." },
+	{ rung = 15, at = 75000, prev = 74999, after = 75001,  title = "Cosmic Cabbie",         id = "astral_cablord", first = 90,  nextAt = 99999, gold = true,  brag = "[Soulcab] Bob has summoned 75,000 riders and is now a Cosmic Cabbie." },
+	{ rung = 16, at = 99999, prev = 99998, after = 100000, title = "Literally Uber",        id = "owns_fleet",     first = 100, nextAt = nil,   gold = true,  brag = "[Soulcab] Bob has summoned 99,999 riders and is Literally Uber." },
 }
 
 local function texName(o) return tostring((o and S[o] and S[o].texture) or "") end

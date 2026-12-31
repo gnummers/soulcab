@@ -38,7 +38,7 @@ local DR = W.Drive
 local plain, str = W.Plain, W.Str
 
 DR.TEXT_MAX = 190   -- what one whisper may hold, so that its macro line still fits
-DR.ADVERT_MAX = 200 -- the advert line (W.AdvertPlan adds the [Wuber] tag)
+DR.ADVERT_MAX = 200 -- the advert line (W.AdvertPlan adds the [Soulcab] tag)
 DR.MACRO_MAX = 255  -- what one macro may hold
 
 -- {service} {guild} {dest} {price} {keyword} {name} {paid} {due} {reason} {payto} {places}
@@ -135,7 +135,7 @@ local function changed() call("Changed") end
 -- whose language is not shown (the language gate, W.Locale.Active), writes the English as before: byte for byte.
 -- Only Wuber's own wording is translated, when the line is made: a message the driver wrote and saved goes out as
 -- saved, and nothing translated is ever saved, so changing the language or the switch changes no saved data.
--- The "[Wuber]" tag, the request word ("summon") and the advert line stay as they are in every language.
+-- The "[Soulcab]" tag, the request word ("summon") and the advert line stay as they are in every language.
 local inEnglish = false -- true while a line is made again in English (its translation did not fit)
 
 function DR.WritesEnglish()

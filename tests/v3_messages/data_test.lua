@@ -112,7 +112,7 @@ test("v3 messages data: the advert's preview is the line a click on Advertise po
 	local function posted() return (W.AdvertOwnText(DR.AdvertText())) end
 	local p = open(w, Mod, "advert")
 	local e = data(Mod).editor
-	eq(e.when, "Sent in public chat when you click Advertise. Soulcab adds [Wuber] in front.")
+	eq(e.when, "Sent in public chat when you click Advertise. Soulcab adds [Soulcab] in front.")
 	eq(e.preview, posted(), "Soulcab's own line") eq(p.text, DR.DefaultAdvertLine())
 	eq(e.why, nil, "Soulcab's own line is never refused") eq(e.save.off, nil)
 	eq(e.box.bytes, 200) has(e.note, "Typing your own adverts in Trade?")
@@ -121,7 +121,7 @@ test("v3 messages data: the advert's preview is the line a click on Advertise po
 	local before = Mod.Preview("advert", own)
 	ok(DR.SetTemplate("advert", own))
 	eq(before, posted(), "own words: nobody is meant, so {name} is empty, as in chat")
-	has(before, "[Wuber] ")
+	has(before, "[Soulcab] ")
 	-- WUBER HOUR: the engine posts its own line whatever the driver wrote, and the page says so
 	eq(data(Mod).editor.hour, nil)
 	local active = DR.WuberHourActive

@@ -30,7 +30,7 @@ Every limit on what Wuber sends to other players, in plain sentences, each with 
 | ... each at most once in this many seconds. | `NETK.RODE_GAP` | 60 | `Soulcab/Net/Discovery.lua` |
 | At most this many unconfirmed names are asked to confirm. | `NETK.UNCONFIRMED_MAX` | 60 | `Soulcab/Net/Discovery.lua` |
 | An unconfirmed name gets at most this many Qs before it is dropped. | `NETK.UNCONFIRMED_TRIES` | 2 | `Soulcab/Net/Discovery.lua` |
-| The sender of a "[Wuber]" advert line is asked for this many seconds. | `NETK.ADVERT_FRESH` | 120 | `Soulcab/Net/Discovery.lua` |
+| The sender of a "[Soulcab]" or "[Wuber]" advert line is asked for this many seconds. | `NETK.ADVERT_FRESH` | 120 | `Soulcab/Net/Discovery.lua` |
 | A name that says "wuber" in public chat gets one hidden Q per this many seconds. | `NETK.MENTION_GAP` | 3600 | `Soulcab/Net/Discovery.lua` |
 | ... at most this many such Qs in any hour. | `NETK.MENTION_CAP` | 12 | `Soulcab/Net/Discovery.lua` |
 | ... at most one per this many seconds. | `NETK.MENTION_STEP` | 10 | `Soulcab/Net/Discovery.lua` |
@@ -168,7 +168,7 @@ A rider who lists no driver asks on her channel name (ChannelSlots `K.COLD_TRIES
 
 | Limit | Constant | Value | Where |
 |---|---|---|---|
-| A "[Wuber]" advert is posted at most once per this many seconds. | `W.ADVERT_GAP` | 900 | `Soulcab/Net/Outreach.lua` |
+| A "[Soulcab]" advert is posted at most once per this many seconds. | `W.ADVERT_GAP` | 900 | `Soulcab/Net/Outreach.lua` |
 | An advert line is at most this many bytes. | `NETK.ADVERT_MAX` | 200 | `Soulcab/Net/Outreach.lua` |
 | A periodic D goes to the community this many seconds after the last copy. | `CX.EVERY` | 80 | `Soulcab/Net/Community.lua` |
 | A rider's Q copy to the community goes at most this often (seconds). | `CX.Q_GAP` | 60 | `Soulcab/Net/Community.lua` |

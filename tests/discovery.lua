@@ -62,8 +62,8 @@ test("advert: GO ONLINE is one click that also posts ONE line in Trade; then at 
 	eq(d.W.Char().drive, true, "online by the same click")
 	local p = posts(w, BOB)
 	eq(#p, 1, "one line posted")
-	-- SPEC3 1.1 adverts: the driver's own line (the "advert" message) with the [Wuber] tag first
-	ok(p[1].text:find("^%[Wuber%] "), "tagged: " .. p[1].text)
+	-- SPEC3 1.1 adverts: the driver's own line (the "advert" message) with the [Soulcab] tag first
+	ok(p[1].text:find("^%[Soulcab%] "), "tagged: " .. p[1].text)
 	ok(p[1].text:find("Ratchet", 1, true) and p[1].text:find("1g", 1, true), "place and fare: " .. p[1].text)
 	eq(p[1].channel, "Trade", "in Trade (Ratchet is not a capital)")
 	eq(p[1].how, "macro", "by the secure macro button")
@@ -167,8 +167,8 @@ test("advert: channel choice (Services in a capital, else Trade, LookingForGroup
 	eq(why, "channel", "no channel, no plan")
 	set({ "2. Trade - City" })
 	eq(W.ChannelBase("Trade (Services) - City"), "services", "the Services spelling")
-	eq(W.AdvertText("uc", 15000), "[Wuber] Selling summons to Undercity, 1g 50s. Pay after you land. /w me or get the Soulcab addon. Warlocks: it sells for you too.", "place and price")
-	eq(W.AdvertText("Unknown", 100), "[Wuber] Selling summons, 50s. Pay after you land. /w me or get the Soulcab addon. Warlocks: it sells for you too.", "no place, the lowest fare")
+	eq(W.AdvertText("uc", 15000), "[Soulcab] Selling summons to Undercity, 1g 50s. Pay after you land. /w me or get the Soulcab addon. Warlocks: it sells for you too. (works with [Wuber])", "place and price")
+	eq(W.AdvertText("Unknown", 100), "[Soulcab] Selling summons, 50s. Pay after you land. /w me or get the Soulcab addon. Warlocks: it sells for you too. (works with [Wuber])", "no place, the lowest fare")
 	ok(not W.AdvertText("|cffff0000www.gold|r", 5000):find("|", 1, true), "no codes")
 	clean(w)
 end)
@@ -213,7 +213,7 @@ test("tagged line: its sender is asked (Q) and listed once he answers with his o
 	eq(fired(r, "ADVERT", "heard"), 1, "heard fired")
 	eq(fired(r, "ADVERT", "confirmed"), 1, "confirmed fired")
 	local lines = table.concat(r.W.NetStatusLines(), " ")
-	ok(lines:find("[Wuber] adverts heard: 1.", 1, true), "status: " .. lines)
+	ok(lines:find("[Soulcab] and [Wuber] adverts heard: 1.", 1, true), "status: " .. lines)
 	ok(lines:find("Ruleset: EU-PvE.", 1, true), "status ruleset: " .. lines)
 	eq(#r.W.NetStatusLines(), 2, "no more status lines than before")
 	-- a tagged line from someone who never answers: asked twice at most, then dropped

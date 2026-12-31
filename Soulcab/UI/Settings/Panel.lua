@@ -407,7 +407,7 @@ UI.HELP = {
 	{ icon = "check", title = "",
 		text = W.L["Whispers are the backup, so a driver may show a few seconds late. A driver's price comes only from that driver's own character."] },
 	{ icon = "pin", title = "",
-		text = W.L["Drivers: Soulcab adds the [Wuber] tag to your advert for you. Other players' Soulcab reads it."] },
+		text = W.L["Drivers: Soulcab adds the [Soulcab] tag to your advert for you. Other players' Soulcab reads it."] },
 	{ icon = "lock", title = "",
 		text = W.L["You only see drivers on your own server type."] },
 	{ icon = "pin", title = "",

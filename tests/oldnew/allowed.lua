@@ -11,8 +11,8 @@
 -- ended = { { "a Lua pattern", "what it becomes" }, ... }: what follows from the change in how the game ended (X.record).
 -- A line that finds nothing to change is a failure. So once main has the change and the baseline names that commit, the line goes.
 -- Old and new Wuber must still ride together (m_mixed_test.lua): there is no list for that.
--- Soulcab's own: the driver's advert names the addon to get by its own name. (The [Wuber] mark in front of it is the same: it is what
--- every copy, old or new, knows an advert by.)
+-- Soulcab's own: the driver's advert starts with [Soulcab] and names the addon to get by its own name. It ends with "(works with [Wuber])"
+-- because the original Wuber knows an advert by [Wuber] anywhere in the line (m_advert_tag_test.lua rides that with an unmodified 4.2.0).
 local allowed = {}
 for _, script in ipairs({
 	"a ride by the buttons only: Open, Pause, Resume, Accept invite, Accept summon, BALLER MODE, no stars, Close",
@@ -21,8 +21,8 @@ for _, script in ipairs({
 	"the driver's window open on Drive, with room to unfold: Open and the ride by the docked button, then a ride from another tab",
 }) do
 	for _, road in ipairs({ "chat lines", "clicked macros" }) do
-		allowed[#allowed + 1] = { script = script, side = "old", road = road, words = "get the Wuber addon", to = "get the Soulcab addon",
-			why = "the advert names Soulcab" }
+		allowed[#allowed + 1] = { script = script, side = "old", road = road, words = "%[Wuber%] (.-)get the Wuber addon(.*it sells for you too%.)",
+			to = "[Soulcab] %1get the Soulcab addon%2 (works with [Wuber])", why = "the advert names Soulcab, and Wuber's tag is behind it" }
 	end
 end
 return allowed

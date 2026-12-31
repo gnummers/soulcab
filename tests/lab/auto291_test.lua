@@ -226,7 +226,7 @@ test("lab auto291: the Auto test over the a291 rows ends by itself, shoots each 
 
 	-- Lab log recorded the exact English WUBER HOUR advert line
 	local loggedAdvert = false
-	local wantLine = "[Wuber] It's gone 4:20pm, it's SOULCAB HOUR! Summons to Undercity 67s"
+	local wantLine = "[Soulcab] It's gone 4:20pm, it's SOULCAB HOUR! Summons to Undercity 67s (works with [Wuber])"
 	local charLog = (c.env.WuberLabDB.chars or {})[ME]
 	for _, line in ipairs(type(charLog) == "table" and charLog.lines or {}) do
 		if type(line) == "string" and line:find(wantLine, 1, true) then loggedAdvert = true break end
@@ -268,7 +268,7 @@ test("lab auto291: non-English locale (deDE) still composes exact English SOULCA
 	eq(#bad, 0, "deDE advert check zero looks: " .. list(bad, " | "))
 	ok(((L.lastAuto and L.lastAuto.counts and L.lastAuto.counts.pass) or 0) >= 4, "deDE advert check passed all 4 verify assertions")
 	local logged = false
-	local wantLine = "[Wuber] It's gone 4:20pm, it's SOULCAB HOUR! Summons to Orgrimmar 67s"
+	local wantLine = "[Soulcab] It's gone 4:20pm, it's SOULCAB HOUR! Summons to Orgrimmar 67s (works with [Wuber])"
 	local charLog = (c.env.WuberLabDB.chars or {})[ME]
 	for _, line in ipairs(type(charLog) == "table" and charLog.lines or {}) do
 		if type(line) == "string" and line:find(wantLine, 1, true) then logged = true break end

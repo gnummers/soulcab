@@ -69,9 +69,9 @@ not the folder.
 
 | Folder | Modules | Lines |
 |---|---|---|
-| `Soulcab/Core/` | 16 | 9172 |
+| `Soulcab/Core/` | 16 | 9179 |
 | `Soulcab/Locales/` | 9 | 49037 |
-| `Soulcab/Net/` | 42 | 34330 |
+| `Soulcab/Net/` | 42 | 34348 |
 | `Soulcab/Theme/` | 7 | 13236 |
 | `Soulcab/Theme/Skins/` | 10 | 1145 |
 | `Soulcab/FX/` | 4 | 7437 |
@@ -80,14 +80,14 @@ not the folder.
 | `Soulcab/UI/Rider/` | 17 | 16429 |
 | `Soulcab/UI/Settings/` | 5 | 6916 |
 | `Soulcab/UI/Map/` | 4 | 3127 |
-| `Soulcab/Drive/` | 30 | 33396 |
+| `Soulcab/Drive/` | 30 | 33394 |
 | `Soulcab/UI/Driver/` | 19 | 22044 |
 | `Soulcab/Eats/` | 11 | 4957 |
 | `Soulcab/UI/Eats/` | 6 | 3408 |
 | `Soulcab/Stow/` | 6 | 1005 |
 | `Soulcab/UI/Stow/` | 3 | 1827 |
 | `Soulcab/Features/BagMarks/` | 2 | 78 |
-| total | 218 | 233583 |
+| total | 218 | 233606 |
 
 ### Features
 
@@ -220,7 +220,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/core/stats_test.lua`; standalone: no
 
 #### 16. Core.Runtime
-`Soulcab/Core/Runtime.lua`, 1070 lines. Print/Error/Safe/Debug, timers, the event bus (W.On, W.Listen, W.Fire, W.OnLogin), names, money and text helpers, sounds, combat/group facts, the blocked-action guard, and start-up (ADDON_LOADED -> InitDB, PLAYER_LOGIN -> W.CheckModules, then the login functions).
+`Soulcab/Core/Runtime.lua`, 1077 lines. Print/Error/Safe/Debug, timers, the event bus (W.On, W.Listen, W.Fire, W.OnLogin), names, money and text helpers, sounds, combat/group facts, the blocked-action guard, and start-up (ADDON_LOADED -> InitDB, PLAYER_LOGIN -> W.CheckModules, then the login functions).
 
 - API: W.Print, W.Error, W.Safe, W.errorLog, W.eventLog, W.debugLog, W.Debug, W.After, W.Every, W.Now, W.frame, W.On, W.Listen, W.Fire, W.Sep, W.IsRealmTail, W.SplitName, W.Key, W.Tell, W.Short, W.Full, W.StreamOn, W.ShowName, W.ShowService, W.streamAlias, W.UnitName, W.Me, W.Int, W.Split, W.Money, W.MoneyIcons, W.ParseMoney, W.NoCodes, W.Clean, W.Ago, W.SOUND, W.SOUND_ELSE, W.Sound, W.QuietWhy, W.InBattleground, W.NewsHeldInside, W.InCombat, W.InGroup, W.AfterCombat, W.InInstance, W.Restricted, W.blocked, W.blockedAt, W.crumbs, W.Log (none until Core.Log is loaded), W.Crumb, W.Build, W.IsBlocked, W.IsProven, W.Try, W.RetryBlocked, W.OnLogin, W.GamepadUI
 - Uses: (none); Later: Core.Perf, Core.Log (W.Log, W.LogState, W.LogPlace, W.LogRefused)
@@ -428,9 +428,9 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/net/helper_channels_265_test.lua`; standalone: yes
 
 #### 42. Net.Outreach
-`Soulcab/Net/Outreach.lua`, 625 lines. Adverts in public chat ([Wuber] lines, W.AdvertPlan, W.HeardChatLine, [Book] chat link); no community invites (forbidden in this client since round 12: CX.tickInvites is a no-op).
+`Soulcab/Net/Outreach.lua`, 643 lines. Adverts in public chat ([Soulcab] and [Wuber] lines, W.AdvertPlan, W.HeardChatLine, [Book] chat link); no community invites (forbidden in this client since round 12: CX.tickInvites is a no-op).
 
-- API: W.ADVERT_TAG, W.ADVERT_GAP, W.ADVERT_CHANNELS, W.net.advertsHeard, W.net.advertsPosted, W.AdvertText, W.ChannelBase, W.AdvertChannel, W.AdvertWait, W.AdvertWords, W.AdvertOwnText, W.AdvertPlan, W.AdvertPosted, W.HeardChatLine, W.BookChatFilter, W.BookLinkClick, W.NetStatus, W.NetStatusLines, CX.tickInvites, NETK.{ADVERT_MAX}
+- API: W.ADVERT_TAG, W.ADVERT_WORKS, W.AdvertBody, W.ADVERT_GAP, W.ADVERT_CHANNELS, W.net.advertsHeard, W.net.advertsPosted, W.AdvertText, W.ChannelBase, W.AdvertChannel, W.AdvertWait, W.AdvertWords, W.AdvertOwnText, W.AdvertPlan, W.AdvertPosted, W.HeardChatLine, W.BookChatFilter, W.BookLinkClick, W.NetStatus, W.NetStatusLines, CX.tickInvites, NETK.{ADVERT_MAX}
 - Uses: Net.Base, Net.Community, Net.Favourites, Net.Discovery; Later: (none)
 - Events: listens On CHAT_MSG_CHANNEL, On CHAT_MSG_SAY, On CHAT_MSG_YELL; fires ADVERT
 - Test: `tests/net/outreach_test.lua` (not written yet); standalone: no
@@ -1244,7 +1244,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/drive/trade_test.lua` (not written yet); standalone: no
 
 #### 144. Drive.Service
-`Soulcab/Drive/Service.lua`, 2421 lines. Open/pause, price, place, service, caster, summoners, who casts, soul shards, advert targets.
+`Soulcab/Drive/Service.lua`, 2419 lines. Open/pause, price, place, service, caster, summoners, who casts, soul shards, advert targets.
 
 - API: W.Drive, DR.refusals, DR.adPosted, DR.IsOpen, DR.Selling, DR.Mode, DR.RaidOn, DR.IsPaused, DR.AutoPauseReason, DR.AutoPauseLine, DR.AutoPauseCheck (driver auto pause), DR.CREW_NEED, DR.CREW_LINE, DR.CrewHere, DR.CrewShort, DR.CrewOffline (Open needs the crew, 2.4.8), DR.InviteMissingCrew, DR.InviteClicker, DR.CrewRefusalButtons (2.6.2: refusal buttons when crew is short), DR.CrewWaitLine (2.5.1: a crew member relogging), DR.CrewGuests, DR.AddCrewGuests, DR.CrewLine (3.0.0: people in my group who could click but are not in my crew), DR.recentPaid, DR.RecentPaidSave, DR.RecentPaidLoad, DR.IsRider, DR.HelpersHere, DR.HelpersToTake, DR.TakeHelpers, DR.TakeHelper, DR.HELPERS_MAX, DR.HeardClosed (3.0.0: who may be made a helper by one click, and never a rider), DR.CanBeClicker, DR.MakeClicker, DR.UndoClicker (3.0.4: "Clicker" on a rider's row), DR.CrewParked, DR.CrewStops, DR.CrewHold, DR.CrewParkedLine, DR.CrewOnCall (2.5.1/2.6.2: "Keep driving with clickers offline", "Open with my crew on call"), DR.ClickersOfflineWire, DR.ClickersOfflineHeard (2.5.1: a crew window follows its captain's setting), DR.TakesNext, DR.TakeNextWire, DR.TakeNextHeard, DR.ClearTakeNext, DR.TakeNextKnown (the next rider while one is on the way, for the summons of two Warlocks: always, but a crew window follows a captain with an older Wuber who has it off), DR.TakesTurns, DR.TakeTurnsWire, DR.TakeTurnsHeard, DR.ClearTakeTurns, DR.TurnsByShards (2.9.1 "Take turns": the cast order by Soul Shards, CFG field 16), DR.WuberHourWindow, DR.WuberHourOptedIn, DR.WuberHourActive, DR.WuberHourJoinToday, DR.WuberHourSkipToday, DR.WuberHourSetAuto, DR.EffectivePrice, DR.WuberHourWire, DR.WuberHourHeard, DR.ClearWuberHour, DR.CheckWuberHourNudge, DR.WuberHourAdvertDue, DR.WuberHourDue (2.9.1 WUBER HOUR, CFG field 17), DR.SetOpen, DR.OpenNeedsCrew (3.0.0), DR.LeadOpen, DR.OpenedBy, DR.LeadSign, DR.LeadClosed, DR.OpenSaid (2.9.6: the leading crew Warlock's Open and Close), DR.HeardSign, DR.OpenClickAt, DR.PriceClickAt, DR.PriceFrom, DR.PriceFromLine (3.0.0: one open sign for the crew, and whose price counts), DR.LeadCasts (2.9.6: two captains, the leader summons first), DR.SetPaused, DR.LastRide, DR.SetLastRide, DR.UnfinishedCount, DR.LastRideOwed, DR.CheckLastRide, DR.SetPrice, DR.TellPriceRaised (3.0.0), DR.SetDest, DR.SetService, DR.SetCaster, DR.NameOf, DR.Summoners, DR.SetSummoners, DR.AddSummoner, DR.RemoveSummoner, DR.SetOpt, DR.CastOrder, DR.MainCaster, DR.CanCast, DR.MayCast, DR.NextCaster, DR.Payee, DR.PayeeHasApp, DR.WhoIs, DR.TeamShards, DR.ShardsChanged, DR.AdTargets, DR.NextAd, DR.MarkAdvert, DR.AdvertDue, DR.AdvertText, DR.CheckAdvert
 - Uses: (none); Later: (none)
@@ -1700,7 +1700,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/eats/titles_test.lua`; standalone: no
 
 #### 201. Eats.Advert
-`Soulcab/Eats/Advert.lua`, 75 lines. Wuber Eats (2.6.0): the Mage's chat advert (Q9 B), only on the Mage's own click on the secure overlay WuberEatsAdvertButton (UI.Secure's advertButton path, which = "eats"). Eats.AdvertPlan builds the macro the way W.AdvertPlan does (the channel order of W.AdvertChannel, never in combat, never in the test addon's test mode, the one 15-minute wait W.AdvertWait shared with the driver advert) but with the Eats line and NOT through W.AdvertPlan's own-text path (W.AdvertOwnText adds the "[Wuber]" tag, which would make a Mage count as a driver). The line is sent in English (never through W.L): "[Wuber Eats] Conjured food & water, up to 6 stacks for {fee}. I come to you. Whisper me." Nothing is ever posted on Delivering: on, on a timer or on an event; no Eats Lua calls SendChatMessage.
+`Soulcab/Eats/Advert.lua`, 75 lines. Wuber Eats (2.6.0): the Mage's chat advert (Q9 B), only on the Mage's own click on the secure overlay WuberEatsAdvertButton (UI.Secure's advertButton path, which = "eats"). Eats.AdvertPlan builds the macro the way W.AdvertPlan does (the channel order of W.AdvertChannel, never in combat, never in the test addon's test mode, the one 15-minute wait W.AdvertWait shared with the driver advert) but with the Eats line and NOT through W.AdvertPlan's own-text path (W.AdvertOwnText adds the "[Soulcab]" tag, which would make a Mage count as a driver). The line is sent in English (never through W.L): "[Soulcab Eats] Conjured food & water, up to 6 stacks for {fee}. I come to you. Whisper me." Nothing is ever posted on Delivering: on, on a timer or on an event; no Eats Lua calls SendChatMessage.
 
 - API: Eats.ADVERT_LINE, Eats.AdvertText, Eats.AdvertPlan, Eats.AdvertClicked
 - Uses: Eats.Core, Eats.Switch, Eats.Mage; Later: UI.Secure (WuberEatsAdvertButton), UI.Eats.Console (console.advert: the pill and Eats.AdvertTarget)

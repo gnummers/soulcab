@@ -25,7 +25,7 @@ test("words244 A3: /soulcab market line says riders", function()
 end)
 
 test("words244 A4: the chat-post tip says riders find you", function()
-	ok(has("Soulcab/UI/Driver/State.lua", "always starting [Wuber], so riders find you and get the addon."), "State") -- (3.0.0: it moved there from Console.lua)
+	ok(has("Soulcab/UI/Driver/State.lua", "always starting [Soulcab], so riders find you and get the addon."), "State") -- (3.0.0: it moved there from Console.lua)
 end)
 
 test("words244 A5/A6: Earnings day and total views say riders asked", function()

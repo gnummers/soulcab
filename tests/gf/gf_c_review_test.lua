@@ -363,7 +363,7 @@ test("gf c8.1: the List me sheet's note with no known destination uses a DRAFT_W
 	w:advance(1.5)
 	local sh = d.W.Driver.ui.sheets.gflist
 	ok(sh and sh.note, "the sheet opens")
-	local dest = sh.note:GetText():match("^Wuber summons to (.*)$")
+	local dest = sh.note:GetText():match("^Soulcab %(Wuber%) summons to (.*)$")
 	ok(dest and dest ~= "", "a destination word stands in the note")
 	T.clean(w)
 end)

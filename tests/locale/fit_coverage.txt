@@ -494,7 +494,7 @@ drawn	Drivers show up here the moment they go online.
 drawn	Drivers to %s
 drawn	Drivers wanted: %s. Nobody is open there.
 drawn	Drivers: %s
-drawn	Drivers: Soulcab adds the [Wuber] tag to your advert for you. Other players' Soulcab reads it.
+drawn	Drivers: Soulcab adds the [Soulcab] tag to your advert for you. Other players' Soulcab reads it.
 drawn	Driving
 drawn	Driving window size
 drawn	Driving with %s
@@ -974,7 +974,7 @@ drawn	Position not shared by the game here
 drawn	Post an advert when I go online
 drawn	Post to party
 drawn	Posts a short line in party or raid chat when you start a summon.
-drawn	Posts one line in public chat, always starting [Wuber], so riders find you and get the addon.
+drawn	Posts one line in public chat, always starting [Soulcab], so riders find you and get the addon.
 drawn	Press Ctrl+C to copy, then paste in your browser.
 drawn	Press Start, then raiders type 123 in raid chat
 drawn	Press...

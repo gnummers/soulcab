@@ -1528,7 +1528,7 @@ word comes from the client instead.
 | privacy private public see visible shown reveals who sees data information | UI/Settings/Rows.lua:95 | sentence |  |  |  |
 | Show drivers' notes | UI/Settings/Rows.lua:96 (+1) | label |  |  | glossary: driver |
 | note notes privacy hide drivers list rider | UI/Settings/Rows.lua:96 | sentence |  |  | glossary: driver, rider |
-| wuber hour 4:20 16:20 happy hour 67s baller discount | UI/Settings/Rows.lua:97 | sentence |  |  |  |
+| soulcab hour 4:20 16:20 happy hour 67s baller discount | UI/Settings/Rows.lua:97 | sentence |  |  |  |
 | Invite riders who whisper me | UI/Settings/Rows.lua:98 (+1) | sentence |  |  | glossary: rider, whisper |
 | auto invite group party whisper app requests | UI/Settings/Rows.lua:98 | sentence |  |  | glossary: group, party, whisper |
 | Invite public chat riders | UI/Settings/Rows.lua:99 (+1) | sentence |  |  | glossary: rider |
@@ -1546,9 +1546,9 @@ word comes from the client instead.
 | Riders who leave without paying | UI/Settings/Rows.lua:105 (+1) | sentence |  |  | glossary: rider |
 | block blocked tell why unpaid leavers leave paying | UI/Settings/Rows.lua:105 | sentence |  |  |  |
 | Whisper to riders already in a group | UI/Settings/Rows.lua:106 (+2) | sentence |  |  | glossary: group, rider, whisper |
-| busy group leave whisper again wuber users only nobody everyone | UI/Settings/Rows.lua:106 | sentence |  |  | glossary: group, whisper |
+| busy group leave whisper again soulcab users only nobody everyone | UI/Settings/Rows.lua:106 | sentence |  |  | glossary: group, whisper |
 | Whisper about paying by mail | UI/Settings/Rows.lua:107 (+2) | sentence |  |  | glossary: whisper |
-| mail pay owe whisper wuber users only nobody everyone | UI/Settings/Rows.lua:107 | sentence |  |  | glossary: whisper |
+| mail pay owe whisper soulcab users only nobody everyone | UI/Settings/Rows.lua:107 | sentence |  |  | glossary: whisper |
 | Key for the big button | UI/Settings/Rows.lua:108 (+2) | label |  |  |  |
 | keybind hotkey binding key | UI/Settings/Rows.lua:108 | sentence |  |  |  |
 | Big button size | UI/Settings/Rows.lua:109 (+1) | label |  |  |  |
@@ -1556,7 +1556,7 @@ word comes from the client instead.
 | Lock the big button | UI/Settings/Rows.lua:110 (+1) | label |  |  |  |
 | lock big button position move reset middle centre center place | UI/Settings/Rows.lua:110 | sentence |  |  |  |
 | Big button on screen | UI/Settings/Rows.lua:111 (+1) | label |  |  |  |
-| show big button keep closed always waiting only in wuber | UI/Settings/Rows.lua:111 | sentence |  |  |  |
+| show big button keep closed always waiting only in soulcab | UI/Settings/Rows.lua:111 | sentence |  |  |  |
 | Alerts in battlegrounds | UI/Settings/Rows.lua:112 (+2) | label |  |  |  |
 | battleground bg pvp warsong arathi alterac alerts sounds pop-ups news instance | UI/Settings/Rows.lua:112 | sentence |  |  |  |
 | Alert character | UI/Settings/Rows.lua:113 (+3) | label |  |  |  |
@@ -1631,7 +1631,7 @@ word comes from the client instead.
 | Map | UI/Settings/Rows.lua:156 (+1) | label |  |  |  |
 | Riding | UI/Settings/Rows.lua:156 (+1) | label |  |  |  |
 | Hidden messages: at most 12 at once, then 2 a second. One whisper back to a public request (once an hour for each person, never in combat), and one thank-you whisper to your driver after you pay (change or switch off in Settings). Every other line waits for your click, unless you switched it on in Messages. | UI/Settings/Rows.lua:181 | sentence |  |  | glossary: driver, whisper |
-| Hidden messages go only to Wuber's own hidden channels, to your group and to your driver, your riders, your crew and your alert character, and to other Wuber players Wuber knows of or who write "wuber" in public chat (a hidden question whether they are driving, from login and before you use any feature, which shows them that you run Wuber and are online), and while you drive other Wuber players see your name, that you are online and driving, your price, place and map position, whether you are open, paused or busy, your faction and your Wuber version: at most 12 at once, then at most 2 a second. The only chat lines Wuber sends by itself are one whisper back to a public request (at most once an hour for each person; never in combat, in an instance or during a ride), one thank-you whisper to your driver after a paid or free ride (which you can change or switch off in Settings; never in combat, in a raid or in an instance), and the lines you switch on in Messages; every other line waits for your own click or key press. | UI/Settings/Rows.lua:182 | sentence |  |  | glossary: crew, driver, group, raid, ride, rider, whisper |
+| Hidden messages go only to Wuber's own hidden channels, to your group and to your driver, your riders, your crew and your alert character, and to other Wuber players Wuber knows of or who write "soulcab" or "wuber" in public chat (a hidden question whether they are driving, from login and before you use any feature, which shows them that you run Wuber and are online), and while you drive other Wuber players see your name, that you are online and driving, your price, place and map position, whether you are open, paused or busy, your faction and your Wuber version: at most 12 at once, then at most 2 a second. The only chat lines Wuber sends by itself are one whisper back to a public request (at most once an hour for each person; never in combat, in an instance or during a ride), one thank-you whisper to your driver after a paid or free ride (which you can change or switch off in Settings; never in combat, in a raid or in an instance), and the lines you switch on in Messages; every other line waits for your own click or key press. | UI/Settings/Rows.lua:182 | sentence |  |  | glossary: crew, driver, group, raid, ride, rider, whisper |
 | A short line riders read on your row. Empty: none. | UI/Settings/Rows.lua:187 | sentence |  |  | glossary: rider |
 | A short line (32 letters at most) that rides on your regular beacon, so riders read it on your row and on the Confirm card before they ask you. Empty: nothing is added. Letters, digits and simple punctuation only; no links, no gold selling. Changing it sends no extra message: the next regular beacon carries it. | UI/Settings/Rows.lua:188 | sentence |  |  | glossary: ride, rider |
 | No note | UI/Settings/Rows.lua:189 | label |  |  |  |
@@ -2121,7 +2121,7 @@ word comes from the client instead.
 | Nobody there? Click Ping drivers, or Tell me when a driver opens. | UI/Settings/Panel.lua:404 | sentence |  |  | glossary: driver |
 | You see every open driver on your realm who uses Wuber. | UI/Settings/Panel.lua:406 | sentence |  |  | glossary: driver |
 | Whispers are the backup, so a driver may show a few seconds late. A driver's price comes only from that driver's own character. | UI/Settings/Panel.lua:408 | sentence |  |  | glossary: driver, whisper |
-| Drivers: Wuber adds the [Wuber] tag to your advert for you. Other players' Wuber reads it. | UI/Settings/Panel.lua:410 | sentence |  |  | glossary: driver |
+| Drivers: Soulcab adds the [Soulcab] tag to your advert for you. Other players' Soulcab reads it. | UI/Settings/Panel.lua:410 | sentence |  |  | glossary: driver |
 | You only see drivers on your own server type. | UI/Settings/Panel.lua:412 | sentence |  |  | glossary: driver |
 | World map: best with the free OpenMap addon. | UI/Settings/Panel.lua:414 | sentence |  |  | glossary: world map |
 | Wuber answers riders and thanks your driver for you. Settings can turn both off. | UI/Settings/Panel.lua:416 | sentence |  |  | glossary: driver, rider |
@@ -2270,7 +2270,7 @@ word comes from the client instead.
 | sum me | Drive/Careful.lua:52 | pending, label |  |  |  |
 | summ me | Drive/Careful.lua:52 | pending, label |  |  |  |
 | summon me | Drive/Careful.lua:52 | pending, label |  |  | glossary: summon |
-| wuber advert | Drive/Careful.lua:241 (+2) | pending, label |  |  |  |
+| soulcab advert | Drive/Careful.lua:241 (+2) | pending, label |  |  |  |
 | too long | Drive/Careful.lua:242 | pending, label |  |  |  |
 | price question | Drive/Careful.lua:245 | pending, label |  |  |  |
 | word not understood | Drive/Careful.lua:250 | pending, label |  |  |  |
@@ -2331,7 +2331,7 @@ word comes from the client instead.
 | portals up | Drive/AutoReply.lua:343 | pending, label |  |  | glossary: portal |
 | ports up | Drive/AutoReply.lua:343 | pending, label |  |  |  |
 | no text | Drive/AutoReply.lua:360 (+2) | pending, label |  |  |  |
-| wuber tag | Drive/AutoReply.lua:362 (+1) | pending, label |  |  |  |
+| soulcab tag | Drive/AutoReply.lua:362 (+1) | pending, label |  |  |  |
 | no asking shape | Drive/AutoReply.lua:368 (+2) | pending, label |  |  |  |
 | seller word | Drive/AutoReply.lua:376 (+4) | pending, label |  |  |  |
 | no portal word | Drive/AutoReply.lua:405 (+1) | pending, label |  |  | glossary: portal |
@@ -3089,7 +3089,7 @@ word comes from the client instead.
 | Summon raiders again. | UI/Driver/State.lua:1241 | sentence |  |  | glossary: summon |
 | A short break: raiders can still ask and stay in the queue, but nobody is summoned until you resume. | UI/Driver/State.lua:1242 | sentence |  |  |  |
 | A short break: no new invites. Riders already in your group are still summoned and paid. | UI/Driver/State.lua:1243 | sentence |  |  | glossary: group, rider |
-| Posts one line in public chat, always starting [Wuber], so riders find you and get the addon. | UI/Driver/State.lua:1249 | sentence |  |  | glossary: rider |
+| Posts one line in public chat, always starting [Soulcab], so riders find you and get the addon. | UI/Driver/State.lua:1249 | sentence |  |  | glossary: rider |
 | Typing your own adverts in Trade? Put Wuber in them: other Wuber players' addons hear it and add you. | UI/Driver/State.lua:1251 | sentence |  |  |  |
 | At most once every 15 minutes, never in combat, only when you click. Change the line in Messages. | UI/Driver/State.lua:1252 | sentence |  |  |  |
 | Advert %dm | UI/Driver/State.lua:1264 (+2) | format | d |  |  |

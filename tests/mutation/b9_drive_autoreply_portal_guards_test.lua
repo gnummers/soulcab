@@ -42,7 +42,7 @@ test("mutation b9 drive.autoreply.portal: PortalAsk rejects empty, >160 chars, l
 
 	local pWub, whyWub = DR.PortalAsk("[Wuber] portal to Orgrimmar")
 	eq(pWub, nil, "wuber tag rejected")
-	eq(whyWub, "wuber tag", "wuber tag reason")
+	eq(whyWub, "soulcab tag", "wuber tag reason")
 
 	local pPrice, whyPrice = DR.PortalAsk("WTB portal to Orgrimmar 15g")
 	eq(pPrice, nil, "price rejected")

@@ -1,7 +1,7 @@
 -- Module: Net.Outreach
--- Purpose: Adverts in public chat ([Wuber] lines, W.AdvertPlan, W.HeardChatLine, [Book] chat link); no community
+-- Purpose: Adverts in public chat ([Soulcab] and [Wuber] lines, W.AdvertPlan, W.HeardChatLine, [Book] chat link); no community
 --   invites (forbidden in this client since round 12: CX.tickInvites is a no-op).
--- API: W.ADVERT_TAG, W.ADVERT_GAP, W.ADVERT_CHANNELS, W.net.advertsHeard, W.net.advertsPosted,
+-- API: W.ADVERT_TAG, W.ADVERT_WORKS, W.AdvertBody, W.ADVERT_GAP, W.ADVERT_CHANNELS, W.net.advertsHeard, W.net.advertsPosted,
 --   W.AdvertText, W.ChannelBase, W.AdvertChannel, W.AdvertWait, W.AdvertWords,
 --   W.AdvertOwnText, W.AdvertPlan, W.AdvertPosted, W.HeardChatLine, W.BookChatFilter, W.BookLinkClick, W.NetStatus,
 --   W.NetStatusLines, CX.tickInvites, NETK.{ADVERT_MAX}
@@ -19,8 +19,8 @@
 -- A driver may post ONE public line when he goes online (Settings "Post an advert when I go
 -- online") or with the Drive tab's Advertise pill - only by his own click on a secure macro
 -- button (UI.lua), never in combat, at most once per 15 min:
---   "[Wuber] Selling summons to Undercity, 50s. Pay after you land. /w me or get the Wuber addon. Warlocks: it sells for you too."
--- In: a line with the tag "[Wuber]" (any case) in a public channel, /say or /yell makes its
+--   "[Soulcab] Selling summons to Undercity, 50s. Pay after you land. /w me or get the Soulcab addon. Warlocks: it sells for you too. (works with [Wuber])"
+-- In: a line with the tag "[Soulcab]" or "[Wuber]" (any case) in a public channel, /say or /yell makes its
 -- sender a name to ask (an unconfirmed name, or a known driver asked again soon): we whisper
 -- a Q within the usual caps and list him only when he answers with his own D. The line
 -- itself is never shown. Lines without the tag (other summoners, mage portals) are ignored:
@@ -47,7 +47,10 @@ local goodName, round, sendMentionQ = DiscoveryMod.goodName, DiscoveryMod.round,
 local plain, str, num = W.Plain, W.Str, W.Num
 
 do
-W.ADVERT_TAG = "[Wuber]"
+W.ADVERT_TAG = "[Soulcab]"
+-- The original Wuber (4.2.0) knows a driver's advert by "[wuber]" anywhere in the line, so the line ends with that tag too:
+-- its riders still find the driver, and get the [Book] link.
+W.ADVERT_WORKS = " (works with [Wuber])"
 W.ADVERT_GAP = 900
 NETK.ADVERT_MAX = 200
 local ADVERT_CHANNELS = { "services", "trade", "lookingforgroup", "general" }
@@ -58,6 +61,27 @@ W.net.advertsPosted = 0
 local DEFAULT_TAIL = ". Pay after you land. /w me or get the Soulcab addon. Warlocks: it sells for you too."
 local OLD_TAIL = ". Pay after you land. /w me or use my Soulcab addon (on curse), you can also set it up and become a driver"
 local DEFAULT_TAIL_PATTERNS = { DEFAULT_TAIL:gsub("%p", "%%%0"), OLD_TAIL:gsub("%p", "%%%0") }
+
+-- body with the tag in front and, unless its own words have "[Wuber]" already, the other tag behind it. Never cuts either of them.
+local function tagged(body, max)
+	local line = W.Clean(W.ADVERT_TAG .. " " .. body, max)
+	return line:lower():find("[wuber]", 1, true) and line or line .. W.ADVERT_WORKS
+end
+
+-- The words of an advert without what tagged() puts around them (and without the "[Wuber]" an older line starts with).
+function W.AdvertBody(text)
+	local t, works = W.Str(text) or "", W.ADVERT_WORKS:lower()
+	local cut = true
+	while cut do
+		cut = false
+		local low = t:lower()
+		for _, tag in ipairs({ W.ADVERT_TAG:lower(), "[wuber]" }) do
+			if low:sub(1, #tag) == tag then t, cut = t:sub(#tag + 1):gsub("^%s+", ""), true break end
+		end
+	end
+	if (" " .. t):sub(-#works):lower() == works then t = t:sub(1, math.max(0, #t - #works)) end
+	return t
+end
 
 -- The advert line for a dest and price (copper): at most 200 bytes, no links or codes.
 -- (2.9.1) wuberHour: when true, uses the "It's gone 4:20pm, it's WUBER HOUR" voice (WUBER HOUR kept in English).
@@ -73,7 +97,7 @@ function W.AdvertText(dest, price, wuberHour)
 		else
 			body = "It's gone 4:20pm, it's SOULCAB HOUR! Summons " .. W.Money(price)
 		end
-		return W.Clean(W.ADVERT_TAG .. " " .. body, NETK.ADVERT_MAX)
+		return tagged(body, NETK.ADVERT_MAX)
 	end
 	local head
 	if d ~= "" and d ~= "Unknown" then
@@ -81,7 +105,7 @@ function W.AdvertText(dest, price, wuberHour)
 	else
 		head = "Selling summons, " .. W.Money(price)
 	end
-	return W.Clean(W.ADVERT_TAG .. " " .. head .. DEFAULT_TAIL, NETK.ADVERT_MAX)
+	return tagged(head .. DEFAULT_TAIL, NETK.ADVERT_MAX)
 end
 
 -- The game names its own channels in the client's language: "Allgemein - Dalaran" on a German
@@ -207,13 +231,7 @@ function W.AdvertWords(text)
 end
 
 function W.AdvertOwnText(text)
-	local t = W.Clean(plain(text) or "", 400)
-	local low = t:lower()
-	local tag = W.ADVERT_TAG:lower()
-	while low:sub(1, #tag) == tag do
-		t = t:sub(#tag + 1):gsub("^%s+", "")
-		low = t:lower()
-	end
+	local t = W.AdvertBody(W.Clean(plain(text) or "", 400))
 	if t == "" then return nil, "text" end
 	-- (playtest) Wuber's own default line says "Selling summons ... Pay after you land": the word filter is for the
 	-- driver's own words, so the fixed words of the default pass, and only its place and fare are checked
@@ -224,7 +242,7 @@ function W.AdvertOwnText(text)
 		if fare then break end
 	end
 	if fare and not (W.SentenceSpam and W.SentenceSpam((dest or "") .. " " .. fare)) then
-		return W.Clean(W.ADVERT_TAG .. " " .. t, NETK.ADVERT_MAX + #W.ADVERT_TAG + 1)
+		return tagged(t, NETK.ADVERT_MAX + #W.ADVERT_TAG + 1)
 	end
 	-- (2.9.1) WUBER HOUR default line (always English): validate W.SentenceSpam on dest only
 	local whDest, whFare = t:match("^It's gone 4:20pm, it's SOULCAB HOUR! Summons to (.-) ([%w ]+)$")
@@ -234,14 +252,14 @@ function W.AdvertOwnText(text)
 	end
 	if whFare then
 		if whDest and W.SentenceSpam and W.SentenceSpam(whDest) then return nil, "spam", W.SentenceSpam(whDest) end
-		return W.Clean(W.ADVERT_TAG .. " " .. t, NETK.ADVERT_MAX + #W.ADVERT_TAG + 1)
+		return tagged(t, NETK.ADVERT_MAX + #W.ADVERT_TAG + 1)
 	end
 	-- (the spam check reads the driver's own words, not what Wuber
 	-- filled in: the guild's name, the service name and the fare never trip it)
 	local why = W.SentenceSpam and W.SentenceSpam(W.AdvertWords(t), true)
 	if why and why ~= "letters" then return nil, "spam", why end
 	-- the editor's limit counts the driver's own words; the tag and its space go in front on top of it
-	return W.Clean(W.ADVERT_TAG .. " " .. t, NETK.ADVERT_MAX + #W.ADVERT_TAG + 1)
+	return tagged(t, NETK.ADVERT_MAX + #W.ADVERT_TAG + 1)
 end
 
 -- A joined channel by its number: index, name, base; nil when that number is not joined.
@@ -256,7 +274,7 @@ local function channelByIndex(index)
 	return id, name, channelBase(name) or name
 end
 
--- What a click would post now: { macro = "/2 [Wuber] ...", text, channel, index, base }, or
+-- What a click would post now: { macro = "/2 [Soulcab] ...", text, channel, index, base }, or
 -- nil and why: "combat", "wait" (and the seconds left), "channel" (none joined), "text",
 -- "spam" (and W.SpamReason's reason). opts (2.0, optional): text = the driver's own line
 -- (W.AdvertOwnText: tag added, spam-checked); channel = a channel number to post in (the
@@ -449,9 +467,9 @@ local function heardChatLine(text, sender, chanName, chanBase)
 		local who = goodName(W.CleanName(address(sender)))
 		if who then BaseMod.backOnline(W.Key(who)) end
 	end
-	-- (Wuber Eats, 2.6.0) a Mage's food line ("[Wuber Eats] ..."): never a driver advert and no hidden mention Q
-	if low:find("[wuber eats]", 1, true) then return nil end
-	if not low:find("[wuber]", 1, true) then
+	-- (Wuber Eats, 2.6.0) a Mage's food line ("[Soulcab Eats] ...", "[Wuber Eats] ..."): never a driver advert and no hidden mention Q
+	if low:find("[wuber eats]", 1, true) or low:find("[soulcab eats]", 1, true) then return nil end
+	if not W.HasAdvertTag(low) then
 		if low:find("wuber", 1, true) or low:find("soulcab", 1, true) then mentionHeard(sender, chanName, chanBase) end
 		return nil
 	end
@@ -488,7 +506,7 @@ end)
 W.On("CHAT_MSG_SAY", function(text, sender) heardChatLine(text, sender, nil, "say") end)
 W.On("CHAT_MSG_YELL", function(text, sender) heardChatLine(text, sender, nil, "yell") end)
 
--- Book from chat (2.6.3, 07): appends a violet [Book] link to [Wuber] adverts from confirmed
+-- Book from chat (2.6.3, 07): appends a violet [Book] link to [Soulcab] and [Wuber] adverts from confirmed
 -- open drivers in W.drivers. Secret values pass untouched before any string work.
 local BOOK_LINK_PREFIX = "addon:wuber:book:"
 local BOOK_LINK_MARKER = "|Haddon:wuber:book:"
@@ -507,8 +525,8 @@ local function bookChatFilter(_, event, text, sender, ...)
 	if not s then return false end
 	if s:find(BOOK_LINK_MARKER, 1, true) then return false end
 	local low = s:lower()
-	if low:find("[wuber eats]", 1, true) then return false end
-	if not low:find("[wuber]", 1, true) then return false end
+	if low:find("[wuber eats]", 1, true) or low:find("[soulcab eats]", 1, true) then return false end
+	if not W.HasAdvertTag(low) then return false end
 	if event == "CHAT_MSG_CHANNEL" then
 		local _, chanName, _, _, _, _, chanBase = ...
 		if isOurChannel(chanName) or isOurChannel(chanBase) then return false end
@@ -610,7 +628,7 @@ function W.NetStatusLines()
 	if #parts > 0 then drivers = W.Lf("Drivers online: %s (%s).", #list, table.concat(parts, "; "))
 	else drivers = W.Lf("Drivers online: %s.", #list) end
 	local adverts = W.net.advertsHeard or 0
-	drivers = drivers .. " [Wuber] adverts heard: " .. adverts .. "."
+	drivers = drivers .. " [Soulcab] and [Wuber] adverts heard: " .. adverts .. "."
 	-- the ruleset on the network line (old subcommands print no more lines than before)
 	return { net .. " " .. W.Lf("Ruleset: %s.", W.Ruleset() or W.L["unknown"]), drivers }
 end

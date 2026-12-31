@@ -7,12 +7,13 @@ Soulcab is a fork of Wuber 4.2.0. Many players still run Wuber, which gets no mo
 | Addon message prefixes | `WUBER`, `WUBERT` | `Core/Base.lua` |
 | Protocol number | `1` | `Core/Base.lua` |
 | Hidden channel names | `WuberNet` and the other `Wuber…` names | `Net/Channels.lua` |
-| Chat tags in adverts | `[Wuber]`, `[Wuber Eats]` | `Net/Outreach.lua` |
+| Wuber's tag in a driver's advert | `[Wuber]`, anywhere in the line | `Net/Outreach.lua` |
 | The version said to others | `4.2.0` (`W.VERSION`) | `Core/Base.lua` |
 | The community looked for | `Wuber` | `Net/Community.lua` |
 
 - Never raise `W.VERSION`: other clients read it as "what this player's addon can do". Soulcab's own version is `W.SOULCAB_VERSION`; it is shown to the player and stamped by the release tools, and is not sent.
 - A message may get a new field only at its end, and only where Wuber 4.2.0 ignores it.
+- A driver's advert starts with `[Soulcab]` and ends with `(works with [Wuber])`. Wuber 4.2.0 looks for `[Wuber]` anywhere in a public line; without it, its riders would not find the driver by the advert and would get no [Book] link. Soulcab reads `[Soulcab]` and `[Wuber]` alike (`W.HasAdvertTag`). A Mage's food line starts with `[Soulcab Eats]`; Wuber does nothing with its own `[Wuber Eats]`, so nothing is lost.
 - Names inside the code (`Wuber`, `WuberAPI`, frames named `Wuber…`) stay, because other addons may use them.
 
 ## What Soulcab reads past

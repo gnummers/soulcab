@@ -33,7 +33,7 @@ DR.REPLY_CODES = {
 	["price"] = "N2",
 	["seller word"] = "N2",
 	["advert phrase"] = "N2",
-	["wuber tag"] = "N2",
+	["soulcab tag"] = "N2",
 	-- N3: mid-ride
 	["a ride is in progress"] = "N3",
 	-- N4: combat or instance

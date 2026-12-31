@@ -167,41 +167,41 @@ end
 function Mod.GuildLine(x)
 	if not x or not news("NewsToShare", x) then return nil end
 	if x.kind == "firstFare" then
-		return "[Wuber] " .. myShortName() .. " just took their first Soulcab fare (" .. W.Money(x.copper) .. ")."
+		return "[Soulcab] " .. myShortName() .. " just took their first Soulcab fare (" .. W.Money(x.copper) .. ")."
 	end
 	local n, title = x.n, x.title or "New title" -- (not through W.L: the line for the guild is English on purpose)
 	local who = myShortName()
 	-- a run of four digits is refused by the line checks (a phone-number look), so 1000 is written 1,000
 	n = tostring(n):reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")
 	if title == "Has The Knowledge" then
-		return "[Wuber] " .. who .. " has summoned " .. n .. " riders and Has The Knowledge."
+		return "[Soulcab] " .. who .. " has summoned " .. n .. " riders and Has The Knowledge."
 	end
 	if title == "Been Busy, Mate?" then
-		return "[Wuber] " .. who .. " has summoned " .. n .. " riders and Been Busy, Mate?"
+		return "[Soulcab] " .. who .. " has summoned " .. n .. " riders and Been Busy, Mate?"
 	end
 	if title == "2 Mins Away" then
-		return "[Wuber] " .. who .. " has summoned " .. n .. " riders and is 2 Mins Away."
+		return "[Soulcab] " .. who .. " has summoned " .. n .. " riders and is 2 Mins Away."
 	end
 	if title == "Free Mints" then
-		return "[Wuber] " .. who .. " has summoned " .. n .. " riders and has Free Mints."
+		return "[Soulcab] " .. who .. " has summoned " .. n .. " riders and has Free Mints."
 	end
 	if title == "Knows a Shortcut" then
-		return "[Wuber] " .. who .. " has summoned " .. n .. " riders and Knows a Shortcut."
+		return "[Soulcab] " .. who .. " has summoned " .. n .. " riders and Knows a Shortcut."
 	end
 	if title == "Card Machine's Broken" then
-		return "[Wuber] " .. who .. " has summoned " .. n .. " riders and the Card Machine's Broken."
+		return "[Soulcab] " .. who .. " has summoned " .. n .. " riders and the Card Machine's Broken."
 	end
 	if title == "High Mileage" then
-		return "[Wuber] " .. who .. " has summoned " .. n .. " riders and reached High Mileage."
+		return "[Soulcab] " .. who .. " has summoned " .. n .. " riders and reached High Mileage."
 	end
 	if title == "The Dispatcher" or title == "Lord of the Rift" then
-		return "[Wuber] " .. who .. " has summoned " .. n .. " riders and is now " .. title .. "."
+		return "[Soulcab] " .. who .. " has summoned " .. n .. " riders and is now " .. title .. "."
 	end
 	if title == "Literally Uber" then
-		return "[Wuber] " .. who .. " has summoned " .. n .. " riders and is Literally Uber."
+		return "[Soulcab] " .. who .. " has summoned " .. n .. " riders and is Literally Uber."
 	end
 	local art = title:match("^[AEIOUaeiou]") and "an " or "a "
-	return "[Wuber] " .. who .. " has summoned " .. n .. " riders and is now " .. art .. title .. "."
+	return "[Soulcab] " .. who .. " has summoned " .. n .. " riders and is now " .. art .. title .. "."
 end
 
 -- the player: a VIG (their milestones are gold), and the founder (a crest of their own)

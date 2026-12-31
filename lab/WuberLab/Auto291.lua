@@ -524,9 +524,9 @@ do
 			if type(p) == "table" and p.name then d = p.name end
 			st.place = d
 			if d ~= "" and d ~= "Unknown" then
-				st.want = "[Wuber] It's gone 4:20pm, it's SOULCAB HOUR! Summons to " .. d .. " 67s"
+				st.want = "[Soulcab] It's gone 4:20pm, it's SOULCAB HOUR! Summons to " .. d .. " 67s (works with [Wuber])"
 			else
-				st.want = "[Wuber] It's gone 4:20pm, it's SOULCAB HOUR! Summons 67s"
+				st.want = "[Soulcab] It's gone 4:20pm, it's SOULCAB HOUR! Summons 67s (works with [Wuber])"
 			end
 			-- the second press: as if that line had just gone out (never calls SendChatMessage)
 			W.db.advertAt = num(call(rawget(_G, "time")))

@@ -58,7 +58,7 @@ Peer-to-peer addon messaging, discovery beacons, ride state protocol, community 
 - `Soulcab/Net/Discovery.lua` (`Net.Discovery`): whisper rounds, gossip mesh (`K`), known drivers, contacts (`W.WhisperRound`, `W.KnownDrivers`).
 - `Soulcab/Net/Vig.lua` (`Net.Vig`): reads past the VIG marks of older Wubers, and leaves out a driver whose message does not fit the version it names (`W.VigHides`).
 - `Soulcab/Net/HelperChannels.lua` (`Net.HelperChannels`): the channel name the Wuber Helper's file gives for this character's world (`W.HelperChannelHint`): read only, one voice for where the channel walk starts.
-- `Soulcab/Net/Outreach.lua` (`Net.Outreach`): public chat `[Wuber]` adverts (`W.AdvertPlan`, `W.HeardChatLine`) and network status lines (`W.NetStatus`).
+- `Soulcab/Net/Outreach.lua` (`Net.Outreach`): public chat `[Soulcab]` and `[Wuber]` adverts (`W.AdvertPlan`, `W.HeardChatLine`) and network status lines (`W.NetStatus`).
 - `Soulcab/Net/Heard.lua` (`Net.Heard`): sellers heard in public chat for the "Heard in chat" block (`W.Heard`): a short-lived list in memory, never drivers, nothing sent (the list itself is never saved); the one-click whisper's words. Also "Say thanks": whether a whispered seller's summon worked, and the thank you the player sends with their own Enter (only who was thanked or answered is saved, `W.db.sellersThanked`).
 - `Soulcab/Net/Flights.lua` (`Net.Flights`): shared flight prices between Wuber users (`W.FlyNet`, `W.AskFlight`, `F~` messages).
 - `Soulcab/Net/Inbox.lua` (`Net.Inbox`): incoming `CHAT_MSG_ADDON`/`CHAT_MSG_WHISPER` dispatchers, channel/club events, and the 1 s `W.NetTick`.

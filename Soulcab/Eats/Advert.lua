@@ -3,8 +3,8 @@
 --   WuberEatsAdvertButton (UI.Secure's advertButton path, which = "eats"). Eats.AdvertPlan builds the macro the way
 --   W.AdvertPlan does (the channel order of W.AdvertChannel, never in combat, never in the test addon's test mode, the
 --   one 15-minute wait W.AdvertWait shared with the driver advert) but with the Eats line and NOT through W.AdvertPlan's
---   own-text path (W.AdvertOwnText adds the "[Wuber]" tag, which would make a Mage count as a driver). The line is sent
---   in English (never through W.L): "[Wuber Eats] Conjured food & water, up to 6 stacks for {fee}. I come to you. Whisper me." Nothing is
+--   own-text path (W.AdvertOwnText adds the "[Soulcab]" tag, which would make a Mage count as a driver). The line is sent
+--   in English (never through W.L): "[Soulcab Eats] Conjured food & water, up to 6 stacks for {fee}. I come to you. Whisper me." Nothing is
 --   ever posted on Delivering: on, on a timer or on an event; no Eats Lua calls SendChatMessage.
 -- API: Eats.ADVERT_LINE, Eats.AdvertText, Eats.AdvertPlan, Eats.AdvertClicked
 -- Internals: MAX, channelLabel
@@ -21,7 +21,7 @@ local Mod = W.Module("Eats.Advert", { "Eats.Core", "Eats.Switch", "Eats.Mage" })
 if not Eats.ENABLED then return end
 
 -- the maintainer's line (4 Dec, E5 B), sent in English: never through W.L (it goes to other players' chat)
-Eats.ADVERT_LINE = "[Wuber Eats] Conjured food & water, up to 6 stacks for %s. I come to you. Whisper me."
+Eats.ADVERT_LINE = "[Soulcab Eats] Conjured food & water, up to 6 stacks for %s. I come to you. Whisper me."
 local MAX = 200 -- bytes at most (as NETK.ADVERT_MAX)
 
 -- Eats.AdvertText() -> the line with this Mage's fee in Wuber's price format ("50s", "2g 50s")
@@ -29,7 +29,7 @@ function Eats.AdvertText()
 	return (Eats.ADVERT_LINE:format(W.Money(Eats.Fee())))
 end
 
--- Eats.AdvertPlan() -> what a click would post now: { macro = "/2 [Wuber Eats] ...", text, channel, index, base }, or
+-- Eats.AdvertPlan() -> what a click would post now: { macro = "/2 [Soulcab Eats] ...", text, channel, index, base }, or
 -- nil and why: "off" (Eats is not on), "signup", "resting" (not delivering), "paused" (delivering, but away or in an instance), "spell"
 -- (neither a conjure spell nor conjured goods: nobody can be served), "combat", "test" (the test addon's test mode), "wait" (and the
 -- seconds left: one wait for the driver and the Eats advert), "channel" (none joined), "text"

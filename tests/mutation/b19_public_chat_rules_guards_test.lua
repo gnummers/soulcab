@@ -123,7 +123,7 @@ test("mutation b19 publicchat a Soulcab advert and a game link say why they are 
 	local w, a, DR = driver()
 	local v, why = verdictOf(DR, "[Wuber] summons to Orgrimmar")
 	eq(v, "ignore", "advert")
-	eq(why, "wuber advert", "advert reason")
+	eq(why, "soulcab advert", "advert reason")
 	v, why = verdictOf(DR, "LF summon to org |cffffd000|Hitem:6948::::::::::|h[Hearthstone]|h|r")
 	eq(v, "ignore", "link")
 	eq(why, "game link", "link reason")

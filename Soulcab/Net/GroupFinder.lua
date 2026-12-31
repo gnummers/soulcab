@@ -43,7 +43,7 @@ GF.CATEGORY = nil
 GF.DRAFT_WORDS = W.LWords(function() return {
 	settingName = W.L["Group Finder (preview)"],                                        -- draft
 	settingHint = W.L["Find and be found through the game's Group Finder"],             -- draft
-	note = "Wuber summons to %s",                                                  -- draft: the short note the driver types by hand (%s = destination); must contain "Wuber" (handleResults)
+	note = "Soulcab (Wuber) summons to %s",                                                  -- draft: the short note the driver types by hand (%s = destination); must contain "Wuber" (handleResults)
 	listed = W.L["You are listed in the Group Finder"],                                 -- draft: the driver's status line
 	notListed = W.L["You are not listed in the Group Finder"],                          -- draft: the driver's status line
 	listButton = W.L["List me in the Group Finder"],                                    -- draft
@@ -206,7 +206,7 @@ local function handleResults()
 				local info = api.GetSearchResultInfo(ids[i])
 				if type(info) ~= "table" then return end
 				local note, leader = text(info.comment), text(info.leaderName)
-				if not note or not note:lower():find("wuber", 1, true) then return end
+				if not note or not (note:lower():find("wuber", 1, true) or note:lower():find("soulcab", 1, true)) then return end
 				if not leader then return end -- a secret or missing leader name: nothing to name, nothing to count
 				local key = W.Key(leader)
 				if key == me then return end

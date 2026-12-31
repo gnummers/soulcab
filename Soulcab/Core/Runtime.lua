@@ -568,6 +568,13 @@ function W.Clean(text, max)
 	return text
 end
 
+-- Whether a chat line carries a driver's advert tag: "[Soulcab]", or "[Wuber]" as the original addon writes it (any case, any place in it).
+function W.HasAdvertTag(text)
+	if type(text) ~= "string" then return false end
+	local low = text:lower()
+	return low:find("[soulcab]", 1, true) ~= nil or low:find("[wuber]", 1, true) ~= nil
+end
+
 -- "just now", "2 min ago"
 function W.Ago(seconds)
 	seconds = math.max(0, math.floor(seconds or 0))

@@ -80,8 +80,12 @@ test("mutation b10 net: AdvertWords strips guild/service names and AdvertOwnText
 	eq(emptyWhy, "text", "tag-only text returns 'text' reason")
 
 	local cleanLine = W.AdvertOwnText("[wuber] Summons to Orgrimmar, 50s")
-	ok(type(cleanLine) == "string" and cleanLine:find("^%[Wuber%] Summons") ~= nil, "leading tag normalized once")
-	ok(cleanLine:lower():find("[wuber] [wuber]", 1, true) == nil, "no duplicate tag")
+	ok(type(cleanLine) == "string" and cleanLine:find("^%[Soulcab%] Summons") ~= nil, "leading tag normalized once")
+	eq(cleanLine, "[Soulcab] Summons to Orgrimmar, 50s (works with [Wuber])", "one tag in front, the other behind")
+	eq(W.AdvertOwnText(cleanLine), cleanLine, "a line that has both already stays as it is")
+	eq(W.AdvertOwnText("[Soulcab] [Wuber] Summons"), "[Soulcab] Summons (works with [Wuber])", "both tags in front: one")
+	eq(W.AdvertOwnText("Summons, also for [Wuber] riders"), "[Soulcab] Summons, also for [Wuber] riders", "the driver's own words name it already")
+	eq(W.AdvertOwnText("[soulcab] (works with [Wuber])"), nil, "nothing but the tags")
 	T.clean(w)
 end)
 

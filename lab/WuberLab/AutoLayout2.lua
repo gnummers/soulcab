@@ -2454,7 +2454,7 @@ screen({ id = "console_waiting_room", side = "driver",
 			shotStub(w.Bounty, "Demand", function() return nil end)
 		end
 		shotStub(w.BusyZones, "Summary", function() return { riders = 4, asking = 4, checking = 0, zones = {} } end)
-		shotStub(d, "AdvertPlan", function() return { text = "[Wuber] Summoning!" } end)
+		shotStub(d, "AdvertPlan", function() return { text = "[Soulcab] Summoning!" } end)
 		refreshUI(w)
 		return true
 	end,
@@ -2483,7 +2483,7 @@ screen({ id = "console_waiting_room_one", side = "driver",
 			shotStub(w.Bounty, "Demand", function() return nil end)
 		end
 		shotStub(w.BusyZones, "Summary", function() return { riders = 1, asking = 1, checking = 0, zones = {} } end)
-		shotStub(d, "AdvertPlan", function() return { text = "[Wuber] Summoning!" } end)
+		shotStub(d, "AdvertPlan", function() return { text = "[Soulcab] Summoning!" } end)
 		refreshUI(w)
 		return true
 	end,

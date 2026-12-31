@@ -238,7 +238,7 @@ function Mod.IsWhisperIf(text)
 end
 
 local function checkWhisper(text, norm, allWords, isWhisper)
-	if text:lower():find("[wuber]", 1, true) then return false, "wuber advert" end
+	if W.HasAdvertTag(text) then return false, "soulcab advert" end
 	if #text > 80 then return false, "too long" end
 	local lower = text:lower()
 	for _, p in ipairs(PRICE_WORDS) do
@@ -788,7 +788,7 @@ for w in ("to 2 go i id ill like want wanna need me us actually instead sorry sr
 local ON_THE_WAY = {}
 for w in ("way omw going heading headed flying fly running run walking riding back left leaving just from until till"):gmatch("%S+") do ON_THE_WAY[w] = true end
 function DR.WantsNow(text)
-	if type(text) ~= "string" or #text > 80 or text:find("|", 1, true) or text:lower():find("[wuber]", 1, true) then return nil end
+	if type(text) ~= "string" or #text > 80 or text:find("|", 1, true) or W.HasAdvertTag(text) then return nil end
 	-- the place alone, in any language
 	local rest, nice = nicely(sayWords(text))
 	local led = towards(rest)
@@ -971,7 +971,7 @@ function DR.Careful(text, channel, sender, bare)
 		end
 		return "lead", reason
 	end
-	if text:lower():find("[wuber]", 1, true) then return "ignore", "wuber advert" end
+	if W.HasAdvertTag(text) then return "ignore", "soulcab advert" end
 	if DR.HasGameLink and DR.HasGameLink(text) then return "ignore", "game link" end
 	local seller = findSeller(norm, allWords, clearBuyerAsk(text, allWords))
 	if seller then return "ignore", seller end
@@ -1325,7 +1325,7 @@ end
 -- the same word lists. Pure: no state, nothing logged.
 function DR.SellerLine(text)
 	if type(text) ~= "string" or #text == 0 or #text > SELLER_LINE_MAX then return nil end
-	if text:lower():find("[wuber]", 1, true) then return nil end
+	if W.HasAdvertTag(text) then return nil end
 	if DR.HasGameLink and DR.HasGameLink(text) then return nil end
 	if text:find("\n", 1, true) or text:find("\r", 1, true) or text:find("|", 1, true) then return nil end
 	if text:gsub("\226\128\153", "'"):find("[\128-\255]") then return nil end
@@ -1377,7 +1377,7 @@ local function whisperAsks(text)
 	if kind ~= "request" and kind ~= "price" then return false end
 	local verdict, why = DR.Careful(text, "whisper", nil, false) -- (DR.BareAsk said nothing above)
 	if verdict == "invite" then return true, true end
-	if why == "thanks about the past" or why == "wuber advert" then return false end
+	if why == "thanks about the past" or why == "soulcab advert" then return false end
 	local norm = DR.Norm(text)
 	if hasAnyPhrase(norm, NO_MORE) then return false end
 	local words, summon = {}, false

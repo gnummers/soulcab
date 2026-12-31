@@ -1091,7 +1091,7 @@ local function onRequest(ride)
 		if (newVer or finished) and not due then call("Remove", old, "rebook")
 		elseif due and old.state == "joined" then goesTo(old, here) end
 	end
-	local c = (mate or stays) and customerOf(key) == served and served or call("Request", buyer, "wuber", "WTB summon to " .. wuberDest(here) .. " (Wuber)")
+	local c = (mate or stays) and customerOf(key) == served and served or call("Request", buyer, "wuber", "WTB summon to " .. wuberDest(here) .. " (Soulcab)")
 	if type(c) ~= "table" then
 		-- one of the crew, a helper, held, or a name that can't be served: a 2.7.0 rider is told which
 		local why = W.VerAtLeast and W.VerAtLeast(str(ride.riderVer), "2.7.0") and call("WhyNot", key)

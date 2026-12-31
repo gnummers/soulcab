@@ -52,7 +52,7 @@ return function(Hunt)
 		return out
 	end
 
-	local TAGS = { "[Wuber]", "[WUBER]", "[wuber]" }
+	local TAGS = { "[Soulcab]", "[soulcab]", "[Wuber]", "[WUBER]", "[wuber]" }
 	local LINKS = {
 		"|cff9d9d9d|Hitem:12345::::::::60:::::|h[Portal Scroll]|h|r",
 		"|cff71d5ff|Hspell:23161|h[Summon Dreadsteed]|h|r",

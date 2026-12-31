@@ -1492,7 +1492,7 @@ watch("w264", "#264 Earnings: the target value", { "/ hour" }, { "earnings" }, "
 watch("w266", "#266 Settings: Always narrow", { "Always narrow" }, { "a_set_window", "a_wide_reset" }, "text")
 watch("w268", "#268 Bounty card: the Custom pick", { "Custom" }, { "home_bounty" }, "text")
 watch("w265", "#265 Help: the whispers lines", { "Whispers are the backup" }, { "help" }, "text")
-watch("w265b", "#265 Help: Soulcab adds the [Wuber] tag", { "Soulcab adds the [Wuber] tag" }, { "help" }, "text")
+watch("w265b", "#265 Help: Soulcab adds the [Soulcab] tag", { "Soulcab adds the [Soulcab] tag" }, { "help" }, "text")
 watch("w267", "#267 Soulcab answers riders by itself, said at once", { "Soulcab answers riders" }, { "help" }, "text")
 watch("w270", "#270 Group card sub line", nil, { "home_gf", "home_gf_busy", "gf_console_none" })
 watch("w272", "#272 queue owes words", nil, { "float_summon_held", "console_summon_long" })

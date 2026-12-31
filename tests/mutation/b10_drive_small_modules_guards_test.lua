@@ -117,7 +117,7 @@ test("mutation b10 drive: Careful whisper gate rejects adverts, long lines, past
 
 	local v1, r1 = DR.Careful("[Wuber] summon please", "whisper", "Dan Miller")
 	eq(v1, "lead", "wuber tag in whisper is lead")
-	eq(r1, "wuber advert", "reason is wuber advert")
+	eq(r1, "soulcab advert", "reason is wuber advert")
 
 	local longText = string.rep("summon me please ", 6)
 	local v2, r2 = DR.Careful(longText, "whisper", "Dan Miller")
@@ -192,7 +192,7 @@ test("mutation b10 drive: Careful public gate ignores Soulcab adverts and elsewh
 
 	local v1, r1 = DR.Careful("[Wuber] wtb summon to Orgrimmar", "public", "Dan Miller")
 	eq(v1, "ignore", "public wuber advert ignored")
-	eq(r1, "wuber advert", "reason is wuber advert")
+	eq(r1, "soulcab advert", "reason is wuber advert")
 
 	local v2, r2 = DR.Careful("wtb summon to Booty Bay", "public", "Dan Miller")
 	eq(v2, "ignore", "public elsewhere ignored")

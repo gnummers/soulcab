@@ -64,12 +64,12 @@
 -- most once a day per customer (the stamp is shared with the crew).
 -- Round 12 (TEST-FINDINGS-1119 item 4: it went to an app rider who had whispered by hand): never to
 -- anyone Wuber knows runs Wuber (DR.HasWuber): a ride booked through the app (also a crew window's
--- ride id), the Wuber request line or a [Wuber] line, me or my crew, a driver heard, any Wuber addon
+-- ride id), the Wuber request line or a tagged line, me or my crew, a driver heard, any Wuber addon
 -- message from them this session, a saved Wuber contact (W.db.peers, W.db.seenDrivers), a rider who
 -- pinged or booked on the network, or a book record marked so (rec.wuber, set the first time one of
 -- the others said so while the rider has a record: it outlives a reload). (3.0) That is written when Wuber learns it
 -- (noteWuber: an addon message from them, a ride of theirs moving on, a record made), not when a menu is opened; and never for the
--- request line or a [Wuber] line alone: they are words that anybody can type, so they count while the row stands and no longer.
+-- request line or a tagged line alone: they are words that anybody can type, so they count while the row stands and no longer.
 
 local _, W = ... if W.OFF then return end
 local Mod = W.Module("Drive.Book", {})
@@ -1236,14 +1236,14 @@ end
 local function tbl(t, k) return type(t) == "table" and k and t[k] or nil end
 
 -- Why Wuber knows this rider (a queue customer { name, key, source, msg, ... }, or a name) runs
--- Wuber: "app" (booked through it), "line" (the Wuber request line or a [Wuber] line), "crew" (me or
+-- Wuber: "app" (booked through it), "line" (the Wuber request line or a tagged line), "crew" (me or
 -- my crew), "driver", "heard" (an addon message or a network ping this session), "contact" (a saved
 -- Wuber contact or driver), "book" (their record says so); nil when nothing says so.
 function DR.HasWuber(c)
 	if type(c) ~= "table" then c = { name = c } end
 	if c.source == "wuber" or S(c.wuberRide) or S(c.wuberVer) or S(c.wuberBuyer) or S(c.rideId) then return "app" end
 	local msg = S(c.msg)
-	if msg and (call("WuberLine", msg) or msg:find("[Wuber]", 1, true)) then return "line" end
+	if msg and (call("WuberLine", msg) or W.HasAdvertTag(msg)) then return "line" end
 	local k = keyOf(c.name) or S(c.key)
 	if not k then return nil end
 	if k == W.myKey or call("IsCrewKey", k) or tbl(DR.peers, k) then return "crew" end

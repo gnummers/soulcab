@@ -73,7 +73,7 @@ test("first fare card: first paid ride ever waits in the window, a click shows t
 	ok(b and b:IsVisible(), "real WuberShareButton overlay is visible over Tell the guild")
 	d:clickOn(b)
 	eq(#(w.guildPosts or {}), 1, "one guild post after clicking Tell the guild")
-	ok(w.guildPosts[1].text:find("%[Wuber%] Anita"), "guild post names Anita")
+	ok(w.guildPosts[1].text:find("%[Soulcab%] Anita"), "guild post names Anita")
 	local d2 = w:reload(d) or d
 	w:advance(5)
 	eq(line(w, d2), nil, "after a reload it is not said again")

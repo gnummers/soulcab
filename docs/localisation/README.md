@@ -33,7 +33,7 @@ player of that language: see "Translations" in CONTRIBUTING.md.
 - Keep the call on one line (the tools read the key from the line it is on).
 - Never through W.L: addon messages and anything sent to other players' addons, saved variables, table keys,
   text compared with `==` or matched in chat (patterns, the blocked words in Core/Words.lua, place nicknames read from
-  riders' chat), slash command names, the `[Wuber]` advert tag, debug and error-report text.
+  riders' chat), slash command names, the `[Soulcab]` and `[Wuber]` advert tags, debug and error-report text.
 - Game terms the client names itself are taken from the client, never translated by hand: class names
   (`LOCALIZED_CLASS_NAMES_MALE`), spell names by spell id (`C_Spell.GetSpellName`), item names by item id, zone
   and subzone names (`C_Map.GetMapInfo`, `GetRealZoneText`), money symbols (`GOLD_AMOUNT_SYMBOL` ...), faction names.

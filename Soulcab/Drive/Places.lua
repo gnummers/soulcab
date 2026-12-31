@@ -940,7 +940,7 @@ end
 
 -- What a public chat line asks for: "match" (names my destination, or with several stations an open
 -- one a crew Warlock summons from), "elsewhere", "noplace", "unclear" (two places, listed only), or
--- nil (not a buyer). A tagged [Wuber] line is an advert.
+-- nil (not a buyer). A tagged [Soulcab] or [Wuber] line is an advert.
 -- (2.4 fix round, LRN-06) A game link ("|Hitem:..|h[Name]|h": item, spell, quest, achievement, enchant, trade skill) in a
 -- public line means the words are about the linked thing, not a ride request. Careful, the public reader and the
 -- auto-reply all ask this one question; a whisper to the driver is not asked.
@@ -1021,7 +1021,7 @@ end
 function DR.PublicWant(text)
 	if type(text) ~= "string" or #text > 160 then return nil end
 	if DR.HasGameLink(text) then return nil end
-	if text:lower():find("[wuber]", 1, true) then return nil end
+	if W.HasAdvertTag(text) then return nil end
 	local norm = DR.Norm(arrows(text))   -- "org > uc" reads as "org to uc"
 	local topic, want, sellish, asked = false, false, false, text:find("?", 1, true) ~= nil
 	local role, hasTo, offers, polite, ready = false, false, false, false, false

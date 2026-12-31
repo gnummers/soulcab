@@ -359,7 +359,7 @@ function DR.PortalAsk(text)
 	text = W.Str(text)
 	if not text or text == "" or #text > 160 then return nil, "no text" end
 	if DR.HasGameLink and DR.HasGameLink(text) then return nil, "game link" end
-	if text:lower():find("[wuber]", 1, true) then return nil, "wuber tag" end
+	if W.HasAdvertTag(text) then return nil, "soulcab tag" end
 	local norm = DR.Norm and DR.Norm(arrowText(text)) or text:lower()
 	local words = {}
 	for w in norm:gmatch("%S+") do words[#words + 1] = w end

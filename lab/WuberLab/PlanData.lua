@@ -37,7 +37,7 @@ L.PLAN = {
 			S("r232_6", "Nameplates on (Ctrl+V): look at a Soulcab user's nameplate. Then in a dungeon: no error, nothing drawn.", "any"),
 			S("r232_7", "Open Confirm folded and unfolded: the driver card, the map and the verdict are all readable.", "Wuber Rocks"),
 			S("r232_8", "Open the world map and the Ride map: pins, the route and their tooltips show.", "Wuber Rocks"),
-			S("r232_9", "As a rider: Home lists only [Wuber] drivers; book one; the Ride screen follows them.", "Wuber Rocks"),
+			S("r232_9", "As a rider: Home lists only Soulcab and Wuber drivers; book one; the Ride screen follows them.", "Wuber Rocks"),
 			S("r232_10", "Driver console: go online, take a rider from the queue, read the row tooltip, go offline.", "Anita"),
 			S("r232_11", "If time allows, a quick look: Trips, Settings search and the Settings panel, the update notice line in Settings.", "Wuber Rocks"),
 			S("r232_12", "Log out of all four normally (not Alt-F4) so WoW saves the logs, then tell the person running the test \"done\".", "all four",

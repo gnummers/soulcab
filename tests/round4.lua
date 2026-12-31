@@ -1024,7 +1024,7 @@ test("drive: the chat-box advert waits for your Enter, never goes out by itself"
 	local w, ana = team()
 	local posts0 = #(w.chatPosts or {})
 	local text = DRof(ana).AdvertText()
-	ok(text:find("^%[Wuber%]") or text ~= "", "an advert line: " .. tostring(text))
+	ok(text:find("^%[Soulcab%]") or text ~= "", "an advert line: " .. tostring(text))
 	DRof(ana).ChatBox("/2 " .. text)
 	w:advance(0.2)
 	eq(ana.chatBox, "/2 " .. text)
@@ -3090,7 +3090,7 @@ test("scenario 10: Advertise: the click posts one [Wuber] line; a second inside 
 	local posts = {}
 	for _, p in ipairs(w.chatPosts or {}) do if p.from == ANITA then posts[#posts + 1] = p end end
 	eq(#posts, 1, "one line")
-	ok(posts[1].text:find("^%[Wuber%]"), posts[1].text)
+	ok(posts[1].text:find("^%[Soulcab%]"), posts[1].text)
 	eq(posts[1].how, "macro", "by the secure click")
 	d:clickOn(adv)
 	w:advance(1)

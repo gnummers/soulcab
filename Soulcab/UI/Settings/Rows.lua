@@ -94,7 +94,7 @@ local KEYWORDS = W.LWords(function() return {
 	[W.L["Note for riders"]] = W.L["note message line text say public riders list row"],
 	[W.L["What riders see about you"]] = W.L["privacy private public see visible shown reveals who sees data information"],
 	[W.L["Show drivers' notes"]] = W.L["note notes privacy hide drivers list rider"],
-	[W.L["SOULCAB HOUR"]] = W.L["wuber hour 4:20 16:20 happy hour 67s baller discount"], -- (a Row's search words: never drawn)
+	[W.L["SOULCAB HOUR"]] = W.L["soulcab hour 4:20 16:20 happy hour 67s baller discount"], -- (a Row's search words: never drawn)
 	[W.L["Invite riders who whisper me"]] = W.L["auto invite group party whisper app requests"],
 	[W.L["Invite public chat riders"]] = W.L["auto invite trade lfg lookingforgroup public chat riders buyers"],
 	[W.L["Also answer portal requests"]] = W.L["portal port teleport mage whisper public"],
@@ -103,12 +103,12 @@ local KEYWORDS = W.LWords(function() return {
 	[W.L["Request words"]] = W.L["keywords whisper words"],
 	[W.L["How whispers leave"]] = W.L["whisper send button chat"],
 	[W.L["Riders who leave without paying"]] = W.L["block blocked tell why unpaid leavers leave paying"],
-	[W.L["Whisper to riders already in a group"]] = W.L["busy group leave whisper again wuber users only nobody everyone"], -- (2.8.2)
-	[W.L["Whisper about paying by mail"]] = W.L["mail pay owe whisper wuber users only nobody everyone"], -- (2.8.2)
+	[W.L["Whisper to riders already in a group"]] = W.L["busy group leave whisper again soulcab users only nobody everyone"], -- (2.8.2)
+	[W.L["Whisper about paying by mail"]] = W.L["mail pay owe whisper soulcab users only nobody everyone"], -- (2.8.2)
 	[W.L["Key for the big button"]] = W.L["keybind hotkey binding key"],
 	[W.L["Big button size"]] = W.L["scale size bigger smaller fit window"],
 	[W.L["Lock the big button"]] = W.L["lock big button position move reset middle centre center place"],
-	[W.L["Big button on screen"]] = W.L["show big button keep closed always waiting only in wuber"],
+	[W.L["Big button on screen"]] = W.L["show big button keep closed always waiting only in soulcab"],
 	[W.L["Alerts in battlegrounds"]] = W.L["battleground bg pvp warsong arathi alterac alerts sounds pop-ups news instance"], -- (2.8.2)
 	[W.L["Thank-you alerts"]] = W.L["thank you thanks thx alert alerts sound banner glow bell quiet mute"], -- (3.0.4) the search words of a settings row
 	[W.L["Alert character"]] = W.L["bell alert alt multibox account test forget crew"],
@@ -182,7 +182,7 @@ end
 -- (the 20 rewrites, W-13) the row shows the short line; the whole of what is sent is its tooltip
 local SENDING = W.LWords(function() return { title = W.L["What Soulcab sends"],
 	text = W.L["Hidden messages: at most 12 at once, then 2 a second. One whisper back to a public request (once an hour for each person, never in combat), and one thank-you whisper to your driver after you pay (change or switch off in Settings). Every other line waits for your click, unless you switched it on in Messages."],
-	tip = W.L["Hidden messages go only to Soulcab's own hidden channels, to your group and to your driver, your riders, your crew and your alert character, and to other Soulcab players Soulcab knows of or who write \"wuber\" in public chat (a hidden question whether they are driving, from login and before you use any feature, which shows them that you run Soulcab and are online), and while you drive other Soulcab players see your name, that you are online and driving, your price, place and map position, whether you are open, paused or busy, your faction and your Soulcab version: at most 12 at once, then at most 2 a second. The only chat lines Soulcab sends by itself are one whisper back to a public request (at most once an hour for each person; never in combat, in an instance or during a ride), one thank-you whisper to your driver after a paid or free ride (which you can change or switch off in Settings; never in combat, in a raid or in an instance), and the lines you switch on in Messages; every other line waits for your own click or key press."] } end)
+	tip = W.L["Hidden messages go only to Soulcab's own hidden channels, to your group and to your driver, your riders, your crew and your alert character, and to other Soulcab players Soulcab knows of or who write \"soulcab\" or \"wuber\" in public chat (a hidden question whether they are driving, from login and before you use any feature, which shows them that you run Soulcab and are online), and while you drive other Soulcab players see your name, that you are online and driving, your price, place and map position, whether you are open, paused or busy, your faction and your Soulcab version: at most 12 at once, then at most 2 a second. The only chat lines Soulcab sends by itself are one whisper back to a public request (at most once an hour for each person; never in combat, in an instance or during a ride), one thank-you whisper to your driver after a paid or free ride (which you can change or switch off in Settings; never in combat, in a raid or in an instance), and the lines you switch on in Messages; every other line waits for your own click or key press."] } end)
 -- (driver list, build C) the driver's note, what riders see about a driver, and the rider's switch for notes.
 -- Every word here is a DRAFT for the maintainer (listed in the pull request); none is shortened to fit.
 local LISTWORDS = W.LWords(function() return {

@@ -279,8 +279,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "leads.c089_advert_cut_by_tag",
 		area = "Messages",
-		text = "An advert line the Messages editor accepts (up to 200 characters, the counter never goes red) is posted whole after '[Wuber] '.",
-		source = "Google lead C089: UI/Driver/Messages.lua:72,299-307 (limit 200, no tag in the count) vs Net/Outreach.lua:159-172 (the line plus '[Wuber] ' cut at 200)",
+		text = "An advert line the Messages editor accepts (up to 200 characters, the counter never goes red) is posted whole after '[Soulcab] '.",
+		source = "Google lead C089: UI/Driver/Messages.lua:72,299-307 (limit 200, no tag in the count) vs Net/Outreach.lua:159-172 (the line plus '[Soulcab] ' cut at 200)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		check = function(ctx)

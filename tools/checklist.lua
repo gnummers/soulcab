@@ -40,7 +40,7 @@ C.RULES = {
 	{ { "^UI%.Map%.", "^UI%.Rider%.WorldMap$", "^UI%.Rider%.HomeMap$" },
 		"Open the world map and the Ride map: pins, the route and their tooltips show." },
 	{ { "^UI%.Rider%.Home$", "^UI%.Rider%.Cards$", "^UI%.Rider%.Booking$", "^UI%.Rider%.Ride$" },
-		"As a rider: Home lists only [Wuber] drivers; book one; the Ride screen follows them." },
+		"As a rider: Home lists only Soulcab and Wuber drivers; book one; the Ride screen follows them." },
 	{ { "^UI%.Driver%.", "^Drive%.Core$", "^Drive%.Queue$", "^Drive%.Service$", "^Drive%.Ready$", "^Drive%.Team$" },
 		"Driver console: go online, take a rider from the queue, read the row tooltip, go offline." },
 	{ { "^Drive%.Chat$", "^Drive%.Places$" }, "A chat buyer: someone whispers \"summon to <place>\": they join the queue." },

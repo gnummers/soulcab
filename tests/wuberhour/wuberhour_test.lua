@@ -263,10 +263,10 @@ test("wuberhour: advert gap respected at 16:20 (no waiver), combat-deferred 4:20
 	eq(sentChat, 0, "nudge never calls SendChatMessage")
 
 	-- All 9 locales + English: advert is exact English line with no comma/tail, <= 200 bytes,
-	-- keeps [Wuber] tag and WUBER HOUR, no BALLER/GLOW UP/VIP, and passes W.AdvertOwnText
+	-- keeps both tags and WUBER HOUR, no BALLER/GLOW UP/VIP, and passes W.AdvertOwnText
 	local locales = { "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }
 	local longDest = "Eastern Plaguelands Chapel North" -- 32 bytes
-	local wantLong = "[Wuber] It's gone 4:20pm, it's SOULCAB HOUR! Summons to " .. longDest .. " 67s"
+	local wantLong = "[Soulcab] It's gone 4:20pm, it's SOULCAB HOUR! Summons to " .. longDest .. " 67s (works with [Wuber])"
 	for _, loc in ipairs(locales) do
 		local wL = T.newWorld()
 		local cL = T.driver(wL, "Loc Lock", { locale = loc, price = 10000, dest = longDest })
@@ -279,7 +279,7 @@ test("wuberhour: advert gap respected at 16:20 (no waiver), combat-deferred 4:20
 		ok(own ~= nil, loc .. " passes AdvertOwnText (why=" .. tostring(why) .. "): " .. line)
 		-- Lower driver price (50s) keeps 50s in exact English format
 		local lowLine = WL.AdvertText("Undercity", 5000, true)
-		eq(lowLine, "[Wuber] It's gone 4:20pm, it's SOULCAB HOUR! Summons to Undercity 50s", loc .. " lower price 50s exact English line")
+		eq(lowLine, "[Soulcab] It's gone 4:20pm, it's SOULCAB HOUR! Summons to Undercity 50s (works with [Wuber])", loc .. " lower price 50s exact English line")
 		T.clean(wL)
 	end
 

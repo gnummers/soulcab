@@ -136,7 +136,7 @@ function Heard.Line(text, sender, guid, chanName, chanBase)
 	local low = text:lower()
 	-- (#337) "tp" as a whole word reads like "summon" ("WTS tp to Undercity"), never inside "http" or "setup"
 	if not (low:find("sum", 1, true) or low:find("taxi", 1, true) or (" " .. low:gsub("[^%a%d']+", " ") .. " "):find(" tp ", 1, true)) then return nil end
-	if low:find("[wuber]", 1, true) then return nil end
+	if W.HasAdvertTag(low) then return nil end
 	local DR = W.Drive
 	if not (type(DR) == "table" and type(DR.SellerLine) == "function") then return nil end
 	guid = str(guid)

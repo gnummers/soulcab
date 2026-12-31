@@ -157,7 +157,7 @@ test("v24 words c: 5 Help shows its short cards, what to do first, no title line
 		"Nobody there? Click Ping drivers, or Tell me when a driver opens.",
 		"You see every open driver on your realm who uses Soulcab.",
 		"Whispers are the backup, so a driver may show a few seconds late. A driver's price comes only from that driver's own character.",
-		"Drivers: Soulcab adds the [Wuber] tag to your advert for you. Other players' Soulcab reads it.",
+		"Drivers: Soulcab adds the [Soulcab] tag to your advert for you. Other players' Soulcab reads it.",
 		"You only see drivers on your own server type.",
 		"World map: best with the free OpenMap addon.",
 	}

@@ -330,8 +330,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "leads.c003_long_advert_not_cut",
 		area = "Adverts",
-		text = "A driver's own advert line of 200 bytes (the Messages editor's limit) is posted whole, after the [Wuber] tag.",
-		source = "Google lead C003: UI/Driver/Messages.lua:72,342 (limit 200, Soulcab adds [Wuber] in front) vs Net/Outreach.lua:172 (tag plus text cut to 200)",
+		text = "A driver's own advert line of 200 bytes (the Messages editor's limit) is posted whole, after the [Soulcab] tag.",
+		source = "Google lead C003: UI/Driver/Messages.lua:72,342 (limit 200, Soulcab adds [Soulcab] in front) vs Net/Outreach.lua:172 (tag plus text cut to 200)",
 		kind = "scenario",
 		when = function(sit) return sit.role == "warlock" end,
 		check = function(ctx)
@@ -347,7 +347,7 @@ return function(Hunt)
 			local line = W.AdvertOwnText(DR.Template("advert"))
 			if not line then ctx:cannot("no advert line made") end
 			if line:sub(-#text) ~= text then
-				ctx:fail("You save a 200 byte advert (the editor said 200 / 200 and that Soulcab adds [Wuber] in front) and the posted line loses its last " .. (#text + #W.ADVERT_TAG + 1 - #line) .. " bytes (" .. #line .. " bytes posted).")
+				ctx:fail("You save a 200 byte advert (the editor said 200 / 200 and that Soulcab adds [Soulcab] in front) and the posted line loses its last " .. (#text + #W.ADVERT_TAG + 1 - #line) .. " bytes (" .. #line .. " bytes posted).")
 			end
 		end,
 	}
