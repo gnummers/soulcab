@@ -574,7 +574,7 @@ def strangers(base_sha, sha):
         mail, _, name = line.partition("\t")
         mail = mail.lower()
         if not (mail == mine or mail.endswith("@anthropic.com") or
-                (login and re.match(r"^(\d+\+)?%s@users\.noreply\.github\.com$" % re.escape(login), mail))):
+                (login and re.sub(r"^[0-9]+[+]", "", mail) == login + "@" + "users.noreply.github.com")):
             found[name] = True
     return list(found)
 
