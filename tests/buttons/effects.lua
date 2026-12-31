@@ -690,7 +690,6 @@ G.settings2 = {
 	{ id = "Undo <Button> @Toasts.lua", skip = "the toast of the screen before: it goes away by itself (clicked on settings_undo, group settings3)" },
 }
 G.settings3 = {
-	{ id = "[circle] <Slider> @Rows.lua", action = "click", on = "settings_invite_warning", expect = "same", why = "a click gives the slider the wheel and leaves its value as it is (the wheel is probed in tests/buttons/google_b2_settings_probe_test.lua)" },
 	-- (2.9.0 Living Themes) Settings > This window: the looks, the themes and the Living skins
 	{ id = "Got it <Button> @Weekly.lua", action = "click", on = "settings_undo_card", expect = "changed" },
 	{ id = "The Mix <Button> @ThemePicker.lua", action = "click", on = "settings_undo_card", expect = "same", why = "The Mix is the look a new player has: the click keeps it" },

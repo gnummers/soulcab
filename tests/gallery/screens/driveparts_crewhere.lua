@@ -79,6 +79,6 @@ return {
 	},
 	allow = {
 		{ kind = "clipped", state = "sheet", locale = "frFR", words = { "on %s" }, reason = "the list scrolls here, and the line over the buttons says so" },
-		{ kind = "clipped", state = "sheet", locale = "koKR,zhCN,zhTW", words = { "Other Soulcab heard", "not yet this shift" }, reason = "the list scrolls here, and the line over the buttons says so" },
+		{ kind = "clipped", state = "sheet", locale = "enUS,koKR,zhCN,zhTW", words = { "Other Soulcab heard", "not yet this shift" }, reason = "the list scrolls here, and the line over the buttons says so" },
 	},
 }

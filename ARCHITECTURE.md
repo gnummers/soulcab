@@ -71,7 +71,7 @@ not the folder.
 |---|---|---|
 | `Soulcab/Core/` | 16 | 9172 |
 | `Soulcab/Locales/` | 9 | 49037 |
-| `Soulcab/Net/` | 42 | 34312 |
+| `Soulcab/Net/` | 42 | 34330 |
 | `Soulcab/Theme/` | 7 | 13236 |
 | `Soulcab/Theme/Skins/` | 10 | 1145 |
 | `Soulcab/FX/` | 4 | 7437 |
@@ -87,7 +87,7 @@ not the folder.
 | `Soulcab/Stow/` | 6 | 1005 |
 | `Soulcab/UI/Stow/` | 3 | 1827 |
 | `Soulcab/Features/BagMarks/` | 2 | 78 |
-| total | 218 | 233565 |
+| total | 218 | 233583 |
 
 ### Features
 
@@ -412,7 +412,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/net/discovery_test.lua` (not written yet); standalone: no
 
 #### 40. Net.Vig
-`Soulcab/Net/Vig.lua`, 93 lines. (Soulcab) reads past the VIG marks of older Wubers: a claim ("1" in a D's field 25 or a Q's field 3), a proof (kind VG) and a question for one change nothing, and nothing of the kind is sent. What is left of the original file is one check that is the same for every driver (2.9.9): one whose own D does not fit the version it names, or names none, is left out of my lists.
+`Soulcab/Net/Vig.lua`, 111 lines. (Soulcab) reads past the VIG marks of older Wubers: a claim ("1" in a D's field 25 or a Q's field 3), a proof (kind VG) and a question for one change nothing, and nothing of the kind is sent. What is left of the original file is one check that is the same for every driver (2.9.9): one whose own D does not fit the version it names, or names none, is left out of my lists.
 
 - API: W.VigHides, NETK.{FIT_GAP,FIT_SAME,FIT_KEEP}
 - Uses: Net.Base, Net.Beacons; Later: (none)
