@@ -101,7 +101,7 @@ return {
 		edits = { before(RIDES, MACRO_START, "	for k, d in pairs(W.drivers) do if k ~= driverKey and d.state == \"open\" then driverKey = k break end end") } },
 	{ name = "a yes sets the price", proves = list("yes-dearer-page yes-dearer-page-fight yes-dearer-place yes-dearer-next"),
 		edits = {
-			swap(RIDES, "	elseif price then r.price = clamp(price, 1, math.max(W.MIN_PRICE_HEARD, localInt(r.price) or W.MIN_PRICE_HEARD)) end",
+			swap(RIDES, "	elseif price then r.price = clamp(price, 0, localInt(r.price) or 0) end",
 				"	elseif price then r.price = price end"),
 			swap(RIDES, "	if most and (price or localInt(r.price) or 0) > most then", "	if most and (price or 0) > 200000 then"),
 		} },

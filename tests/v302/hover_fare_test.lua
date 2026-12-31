@@ -1,4 +1,4 @@
--- (3.0.2) The line in the game's own tooltip over a driver's character names no fare of a driver who is not offered: one under 1g.
+-- (3.0.2) The line in the game's own tooltip over a driver's character. Soulcab 1.0.0: it names every fare, one under 1g too (Wuber left those out).
 -- FX.Nameplates TooltipLine. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -27,20 +27,21 @@ local function hear(w, r, name, price, o)
 	w:advance(0.5)
 end
 
-test("302 hover fare: the line over a driver's character shows a fare of 1g and more, never one under it", function()
+test("302 hover fare: the line over a driver's character shows every fare, one under 1g too", function()
 	local w, r, W = rider()
 	local line = W.Plates.TooltipLine
 	hear(w, r, FAIR, 10000)
 	hear(w, r, LOW, 10000)
 	local low, fair = W.Key(LOW), W.Key(FAIR)
 	ok(tostring(line(fair)):find(W.Money(10000), 1, true), "1g is named: " .. tostring(line(fair)))
-	-- a row known from others' tables follows what they say of the fare, and is offered no more when it falls under 1g
-	W.drivers[low].told, W.drivers[low].price = true, 9900
-	eq(W.IsHidden(low), true, "setup")
-	local said = tostring(line(low))
-	ok(not said:find(W.Money(9900), 1, true), "99s is not: " .. said)
-	ok(said:find(W.L["Soulcab driver"], 1, true) and said:find("Ratchet", 1, true), "still a Soulcab driver, and where to: " .. said)
-	W.drivers[low].price = 10000
-	ok(tostring(line(low)):find(W.Money(10000), 1, true), "a fare put right is named at once")
+	for _, price in ipairs({ 9900, 100, 5000 }) do
+		W.drivers[low].price = price
+		eq(W.IsHidden(low), false, "not hidden at " .. price)
+		local said = tostring(line(low))
+		ok(said:find(W.Money(price), 1, true), "its fare: " .. said)
+		ok(said:find(W.L["Soulcab driver"], 1, true) and said:find("Ratchet", 1, true), "a Soulcab driver, and where to: " .. said)
+	end
+	hear(w, r, "Free Lock", 0)
+	ok(tostring(line(W.Key("Free Lock"))):find("free", 1, true), "a free one: " .. tostring(line(W.Key("Free Lock"))))
 	T.clean(w)
 end)
