@@ -316,7 +316,7 @@ test("r8 c e2e: a hot drop on the driver's beacon warns on Confirm; Request is s
 	eq(s.danger.head.wuberText, "Danger at the landing spot", "its head")
 	ok(tostring(s.danger.body.wuberText):match("^Anita's crew fought enemy players %d+ min ago%. You may land in a fight%.$"),
 		"its words: " .. tostring(s.danger.body.wuberText))
-	ok(has(r, "Summon me · 1g", true), "a warning, never a block: " .. texts(r))
+	ok(has(r, "Summon me · 50s", true), "a warning, never a block: " .. texts(r))
 	forgiveArt(w)
 	clean(w)
 end)
