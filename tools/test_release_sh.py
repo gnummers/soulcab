@@ -3,6 +3,7 @@ and a fake zip builder. They check the ORDER (the version bump is the commit tha
 one plain line, and that --ship merges, checks the merged tree against the tested one, tags the merged main commit and builds from it.
     python tools/test_release_sh.py
 """
+import importlib.util
 import json
 import os
 import shutil
@@ -14,7 +15,10 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-BASH = shutil.which("bash")
+_spec = importlib.util.spec_from_file_location("local_ci", os.path.join(HERE, "local-ci.py"))
+_ci = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_ci)
+BASH = _ci.bash_path()  # Git Bash on Windows, never WSL's, which comes first on many PCs' PATH
 VER = "2.5.3"
 REAL_KEY, TEST_KEY = "c" * 255 + "1", "d" * 255 + "1"  # (stand-ins for the public numbers in Core/Proof.lua)
 

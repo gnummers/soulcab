@@ -27,7 +27,7 @@ From PowerShell the commands are the same. `--jobs N` sets how many processes ru
 
 It checks **committed** work only, in a clean worktree in the temp folder, so you can go on editing. For a branch it tests the merge into the base (`origin/main`, or the long branch it grew from), and leaves out what the change can not touch: `tools/ci-scope.py` and `tools/text-scope.sh` decide, as before. For a commit that is already on the base, and with `--event push`, everything runs. The heavy jobs start only after `quick` passed.
 
-The logs are in `tests/out/local-ci/<commit>/`, with all failing tests in `failed-tests.txt`. The whole suite is about 7.5 hours of processor time, so a whole run takes roughly that divided by `--jobs`, plus the layout and language jobs.
+The logs are in `tests/out/local-ci/<commit>/`, with all failing tests in `failed-tests.txt`. The whole suite is 8 to 12 hours of processor time, so it takes roughly that divided by `--jobs` (about 70 minutes with 10), and the layout and language jobs come on top.
 
 The title and text of the pull request are checked when `gh` finds an open one for the branch.
 
