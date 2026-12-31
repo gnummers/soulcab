@@ -153,9 +153,10 @@ class Release(unittest.TestCase):
         put(os.path.join(t, "fakegh.sh"), '#!/bin/bash\nexec "%s" "%s" "$@"\n' % (py, os.path.join(t, "fakegh.py").replace("\\", "/")))
         self.out = os.path.join(t, "out")
         self.gate_sha = os.path.join(t, "gate-sha.txt").replace("\\", "/")
+        os.chmod(os.path.join(t, "fakegh.sh"), 0o755)  # (Git Bash runs it anyway; Linux asks for the bit)
         self.state = os.path.join(t, "gh.json")
         self.env = dict(os.environ, RELEASE_GH=os.path.join(t, "fakegh.sh").replace("\\", "/"), RELEASE_ZIP='"%s" "%s"' % (py, os.path.join(t, "fakezip.py").replace("\\", "/")),
-                        RELEASE_PIONEERS="echo pioneer-list: fake; exit 3", RELEASE_POLL="1", RELEASE_START_WAIT="2", FAKEGH_STATE=self.state, FAKEGH_ORIGIN=self.origin, PYTHON=py,
+                        RELEASE_PIONEERS="echo pioneer-list: fake; exit 3", RELEASE_CI="true", RELEASE_POLL="1", RELEASE_START_WAIT="2", FAKEGH_STATE=self.state, FAKEGH_ORIGIN=self.origin, PYTHON=py,
                         RELEASE_GATE='git rev-parse HEAD > "%s"; echo "pr-checks: PASS (full gate)"; echo "pr-checks: mode=full check=ok suite=9/0 => PASS"' % self.gate_sha)
         self.holds = os.path.join(t, "reviews")
         os.makedirs(self.holds)
@@ -200,6 +201,13 @@ class Release(unittest.TestCase):
         code, out = self.run_release(FAKEGH_CHECKS_FAIL="1")
         self.assertEqual(code, 1, out)
         self.assertIn("hosted checks failed", self.stop_lines(out)[0])
+        self.assertFalse(os.path.exists(os.path.join(self.out, "TESTED.txt")))
+
+    def test_a_red_local_ci_stops_and_builds_nothing(self):
+        code, out = self.run_release(RELEASE_CI="echo shard 7 failed; exit 1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("hosted checks failed", self.stop_lines(out)[0])
+        self.assertIn("shard 7 failed", read(os.path.join(self.out, "local-ci.txt")))
         self.assertFalse(os.path.exists(os.path.join(self.out, "TESTED.txt")))
 
     def test_the_test_key_never_goes_out(self):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tools/discord-release-message.py: the Discord post for a published release (used by .github/workflows/discord-release.yml).
+"""tools/discord-release-message.py: the Discord post for a published release (used by python tools/local-ci.py release <tag>).
 
     python tools/discord-release-message.py <release.json> <message.json>
         release.json: the output of gh release view <tag> --json name,tagName,body,url

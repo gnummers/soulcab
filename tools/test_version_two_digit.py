@@ -253,14 +253,12 @@ class ReleaseBodyAndBranchVersions(unittest.TestCase):
             self.assertIsNotNone(RTC.BRANCH_OK.match("release/" + v))
             self.assertIsNotNone(PG.RELEASE_BRANCH.match("release/" + v))
 
-    def test_workflows_accept_two_digit_tags(self):
-        with open(os.path.join(ROOT, ".github", "workflows", "addon-hosts.yml"), encoding="utf-8") as f:
-            yml = f.read()
-        pats = re.findall(r'\[\[ "\$TAG" =~ (.+?) \]\]', yml)
-        self.assertEqual(len(pats), 2)
-        for p in pats:
-            for v in ("v2.9.10", "v2.10.0", "v2.99.99", "v3.0.0"):
-                self.assertRegex(v, p)
+    def test_the_ci_script_accepts_two_digit_tags(self):
+        with open(os.path.join(ROOT, "tools", "local-ci.py"), encoding="utf-8") as f:
+            pats = re.findall(r're\.match\(r"(\^v[^"]+)", tag\)', f.read())
+        self.assertEqual(len(pats), 1)
+        for v in ("v2.9.10", "v2.10.0", "v2.99.99", "v3.0.0"):
+            self.assertRegex(v, pats[0])
 
 
 class ReleaseShPlanVersions(unittest.TestCase):

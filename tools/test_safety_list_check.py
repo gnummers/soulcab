@@ -72,14 +72,11 @@ class List(unittest.TestCase):
             os.remove(path)
             self.assertEqual(said("HEAD"), 1)
 
-    def test_the_hosted_checks_ask_the_bases_copy(self):
-        with open(os.path.join(HERE, "..", ".github", "workflows", "ci.yml"), encoding="utf-8") as fh:
+    def test_the_ci_script_asks_the_bases_copy(self):
+        with open(os.path.join(HERE, "local-ci.py"), encoding="utf-8") as fh:
             ci = fh.read()
-        step = re.search(r"      - name: No safety test may go[^\n]*\n(?:        [^\n]*\n)+", ci).group(0)
-        self.assertIn("git show HEAD^1:tools/safety-list-check.py >", step)
-        self.assertIn("--base HEAD^1", step)
-        self.assertNotIn("continue-on-error", step)
-        self.assertIn("python3 tools/test_safety_list_check.py", ci)
+        self.assertIn('base_copy(plan, "tools/safety-list-check.py"), "--base", "HEAD^1"', ci)
+        self.assertIn("tools/test_safety_list_check.py", ci)
 
 
 if __name__ == "__main__":

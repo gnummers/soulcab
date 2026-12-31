@@ -3,6 +3,7 @@
 
     python tests/tools/v3_owners_test.py        (from the repo root; standard library and git only, a few seconds)
 """
+import importlib.util
 import io
 import os
 import subprocess
@@ -488,13 +489,10 @@ class Repo(unittest.TestCase):
             self.assertEqual("belongs to kit" in text, want, text)
             self.git("checkout", "-q", "-f", "claude/300-base")
 
-    def test_the_hosted_step_runs_it_with_the_bases_copy(self):
-        with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as fh:
-            quick = fh.read().split("\n  quick:\n")[1].split("\n  quick-changed:\n")[0]
-        step = quick.split("- name: May this version 3 branch change these files?\n")[1].split("\n      - name:")[0]
-        self.assertIn("github.base_ref == 'claude/300-base'", step)
-        self.assertNotIn("continue-on-error", step)
-        script = "set -e\n" + "\n".join(l.strip() for l in step.split("run: |\n")[1].split("\n"))
+    def test_the_ci_script_runs_it_with_the_bases_copy(self):
+        spec = importlib.util.spec_from_file_location("local_ci", os.path.join(ROOT, "tools", "local-ci.py"))
+        ci = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ci)
         self.real("tools/v3/owners.py")
         self.commit("tools")
         for path, want in (("Wuber/UI/Trips.lua", 0), ("Wuber/UI/Kit.lua", 1)):
@@ -504,8 +502,11 @@ class Repo(unittest.TestCase):
             self.commit("work")
             self.git("checkout", "-q", "--detach", "claude/300-base")
             self.git("merge", "-q", "--no-ff", "-m", "m", "claude/300-trips")
-            with tempfile.TemporaryDirectory() as temp:
-                code, text = self.bash(script, RUNNER_TEMP=temp.replace("\\", "/"), HEAD_REF="claude/300-trips", BASE_REF="claude/300-base")
+            plan = ci.Plan("pull_request", self.d, "claude/300-base", "claude/300-trips")
+            step = ci.quick_job(plan, "lua5.1").steps[0]
+            self.assertFalse(step.optional)
+            r = subprocess.run(step.argv, cwd=self.d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=dict(os.environ, **step.env))
+            code, text = r.returncode, r.stdout.decode("utf-8", "replace")
             self.assertEqual(code, want, text)
 
 
