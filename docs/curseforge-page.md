@@ -75,9 +75,10 @@ Run one of the two at a time. If both are switched on, Soulcab stays off and tel
 
 ## Getting started
 
-1. Install Soulcab, and switch off Wuber if you have it.
+1. Install Soulcab. If you use Wuber, leave it on for the first start.
 2. Close the game completely and start it again.
-3. Type `/soulcab` to open the window.
+3. If you use Wuber, a card appears. Click **Use Soulcab** and type `/reload`, and your Wuber rides and settings come along.
+4. Type `/soulcab` to open the window.
 
 Soulcab follows your game's language in nine languages besides English. The translations were made by machine, so corrections are welcome.
 
