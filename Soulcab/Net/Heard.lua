@@ -1,5 +1,5 @@
 -- Module: Net.Heard
--- Purpose: Sellers heard in public chat (setting heardSellers, off by default): a short-lived list in memory for the rider's
+-- Purpose: Sellers heard in public chat (setting heardSellers, on by default): a short-lived list in memory for the rider's
 --   "Heard in chat" block. Not drivers: nothing here reaches W.drivers, a map, a count or a ride record.
 -- API: W.Heard (On, List, Line, Whisper, CapLeft, Whispered, WasWhispered, Hide, Clear, Card, SayThanks, CardDone, DropCard, THANKS),
 --   NETK.{HEARD_TTL, HEARD_MAX, HEARD_WHISPER_GAP, HEARD_WHISPER_CAP, HEARD_LINE_MAX, HEARD_READ_RATE, THANKS_TTL, THANKS_LAND,
@@ -23,6 +23,9 @@
 -- place table and W.Money only; no character of the seller's text is in it. W.Heard.Whispered(key) books the click.
 -- With the switch off no line is read at all; with it on a line is read only when it holds "sum" or "taxi", at most
 -- NETK.HEARD_READ_RATE lines a second, and a line over NETK.HEARD_LINE_MAX bytes is not read.
+-- Whose lines: every channel the player is in, /say and /yell. What players type themselves, and what the drivers of other ride addons
+-- post ("[Wlyft] Selling summons to ..."). An addon on our network ([Soulcab], [Wuber], [Hailstone]) is not one of them: its drivers
+-- are asked over the network (Net.Outreach) and stand among the drivers, where they can be booked.
 --
 -- "Say thanks" (setting thankSellers, on by default): a seller the rider whispered from here, who is not on Wuber, summoned them.
 -- The whisper is remembered NETK.THANKS_TTL seconds, in memory (a /reload forgets it). The card is made only when all of it is
@@ -48,7 +51,7 @@ NETK.HEARD_TTL = 300
 NETK.HEARD_MAX = 8
 NETK.HEARD_WHISPER_GAP = 300
 NETK.HEARD_WHISPER_CAP = 3
-NETK.HEARD_LINE_MAX = 160
+NETK.HEARD_LINE_MAX = 255 -- (the longest chat line there is; DR.SellerLine has its own limit for typed ones)
 NETK.HEARD_READ_RATE = 5
 NETK.THANKS_TTL = 1800 -- how long a whisper, and then the card, is remembered
 NETK.THANKS_LAND = 120 -- from accepting the summon box to standing there (a long loading screen counts)

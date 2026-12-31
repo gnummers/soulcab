@@ -83,9 +83,22 @@
 -- From: new (REFACTOR-MAP 3.2; the code was at the end of Core.lua since restructure step 0)
 --
 local _, W = ...
--- (Soulcab) the original addon runs too (## OptionalDeps loads it first): nothing of ours but Core.StandAside may start. Every other
--- file begins with "if W.OFF then return end".
-W.OFF = type(rawget(_G, "Wuber")) == "table" or nil
+-- (Soulcab) the original addon runs too, or another one made from it that speaks its messages (## OptionalDeps loads them first): nothing
+-- of ours but Core.StandAside may start, or two addons would answer for one player. Every other file begins with "if W.OFF then return end".
+-- By the names of their folders: Wyft and others leave no mark of their own, and FairSummon, Guber, Warmo, Wabify and WubEx all fill the
+-- global table "Wuber". (Wlyft is not one of them: it has its own messages.) W.BESIDE: the ones that run now.
+W.SAME_NETWORK = { "Wuber", "FairFare", "FairSummon", "Guber", "Hailstone", "HaySummon", "Wabify", "WarDash", "WarlockExpress", "Warmo", "Wride",
+	"WubEx", "Wyft" }
+W.BESIDE = {}
+do
+	local loaded = type(C_AddOns) == "table" and C_AddOns.IsAddOnLoaded or rawget(_G, "IsAddOnLoaded")
+	for _, name in ipairs(type(loaded) == "function" and W.SAME_NETWORK or {}) do
+		local went, yes = pcall(loaded, name)
+		if went and yes then W.BESIDE[#W.BESIDE + 1] = name end
+	end
+	if #W.BESIDE == 0 and type(rawget(_G, "Wuber")) == "table" then W.BESIDE[1] = "Wuber" end -- (one that is not in the list)
+end
+W.OFF = #W.BESIDE > 0 or nil
 
 local tables, order, wanted = {}, {}, {}
 W.modules = {} -- name -> { seq, deps, opts }: read by tools/map.lua (in game: /dump), tests

@@ -49,7 +49,7 @@ test("heard ui: the block is hidden with the switch off", function()
 	T.clean(w)
 end)
 
-test("heard ui: with the switch on the block shows when no Soulcab driver is open and hides when one is", function()
+test("heard ui: with the switch on the block shows, under the drivers when one is open", function()
 	for _, withDriver in ipairs({ true, false }) do
 		local w, d, r = world(true, withDriver)
 		open(w, r)
@@ -57,7 +57,8 @@ test("heard ui: with the switch on the block shows when no Soulcab driver is ope
 		say(w, "Bea Seller", "WTS summons to Stratholme")
 		w:advance(3)
 		if withDriver then
-			eq(has(r, HEADING), nil, "hidden when a Soulcab driver is open")
+			ok(has(r, HEADING), "the heading with a Soulcab driver open too")
+			ok(has(r, "Dan Seller"), "and the seller's name")
 			eq(count(r.W.UI.state.cards), 1, "driver card shows")
 		else
 			ok(has(r, HEADING), "the heading when no driver is open")

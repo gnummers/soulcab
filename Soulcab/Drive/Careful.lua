@@ -1317,13 +1317,39 @@ local function plainAdvert(text)
 	return entry, price
 end
 
+local SELL_TAG = { selling = true, summon = true, summons = true, taxi = true, tp = true }
+-- (Soulcab 1.0.0) The advert of a ride addon that is not on our network: "[Wlyft] Selling summons to Orgrimmar, 1g. Pay after you
+-- land. ..." The addon's name in front, or in brackets at the end, goes. Those made from Wuber write its line word for word, so the
+-- place and the fare are read out of it. Returns the place's entry and the price, or nil and the words that are left to read.
+local function addonAdvert(text)
+	local tag, rest = text:match("^%s*%[(%a[%a ']+)%]%s*:?%s*(.+)$")
+	if not tag then
+		rest, tag = text:match("^(.-)%s*%((%a[%a ']+)%)%s*$")
+	end
+	if not tag or #tag > 24 then return nil, text end
+	local place, fare = rest:match("^[Ss]elling summons to ([^,]+), ([%w ]+)%f[.%z]")
+	if not place then place, fare = rest:match("^It's gone 4:20pm, it's [%a ]+ HOUR! Summons to (.-) (%d[%w ]*)$") end
+	local entry = place and DR.PlaceEntry(place)
+	local price = entry and W.ParseMoney(fare)
+	if price then return entry, price end
+	-- (a tag that says something itself is read with the rest: "[WTB] summons to uc", "[WTS] summon to uc 1g")
+	for w in DR.Norm(tag):gmatch("%S+") do
+		if NOT_SELLER[w] or PORT_WORDS[w] or STRONG_SELL[w] or SELL_TAG[w] then return nil, tag .. " " .. rest end
+	end
+	return nil, rest
+end
+
 -- What a public line sells: the place (the place table's own spelling) and the price in copper (nil when it names
 -- none), or nil when the line is not clearly one seller's advert for one summon to one known place. Strict on
 -- purpose: a missed seller costs nothing, a wrong one costs trust. The careful gate's reading in reverse; it uses
 -- the same word lists. Pure: no state, nothing logged.
 function DR.SellerLine(text)
-	if type(text) ~= "string" or #text == 0 or #text > SELLER_LINE_MAX then return nil end
-	if W.HasAdvertTag(text) then return nil end
+	if type(text) ~= "string" or #text == 0 then return nil end
+	if W.HasAdvertTag(text) or text:find("|", 1, true) then return nil end
+	local known, more = addonAdvert(text)
+	if known then return known[1], more end
+	text = more
+	if #text > SELLER_LINE_MAX then return nil end
 	if DR.HasGameLink and DR.HasGameLink(text) then return nil end
 	if text:find("\n", 1, true) or text:find("\r", 1, true) or text:find("|", 1, true) then return nil end
 	if text:gsub("\226\128\153", "'"):find("[\128-\255]") then return nil end

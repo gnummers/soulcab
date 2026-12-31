@@ -7038,7 +7038,7 @@
 0.747	heard whisper: one per seller per 300 seconds and three per 60 seconds
 3.415	heard whisper: nothing is whispered or sent on its own
 0.634	heard ui: the block is hidden with the switch off
-1.032	heard ui: with the switch on the block shows when no Soulcab driver is open and hides when one is
+1.032	heard ui: with the switch on the block shows, under the drivers when one is open
 0.572	heard ui: turning the switch off takes the block and the rows away
 0.369	heard ui: the secure button is made at login and holds no text until a click
 0.438	heard ui: a real click sends exactly one whisper and the row says so
@@ -7049,7 +7049,7 @@
 0.743	heard settings: the switch is on the Riding page, on on a fresh install, and found by search
 0.055	heard 263: new install defaults heardSellers to true and sets heardSellersFor
 0.052	heard 263: old saved file with heardSellers false becomes true once, then stays off across reload and second login
-1.258	heard 263: shown when no Soulcab driver is open, hidden when a Soulcab driver is open
+1.258	heard 263: shown when no Soulcab driver is open, and when one is (Soulcab 1.0.0)
 1.011	heard 263: Settings switch is renamed and visible in Simple mode
 0.255	heard selling words: a plain advert with selling, cheap, gold, dm me or pls is a seller (invented lines)
 0.083	heard selling words: hard not-sellers with those words stay out (invented lines)

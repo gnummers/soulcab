@@ -47,7 +47,7 @@ test("heard 263: old saved file with heardSellers false becomes true once, then 
 	T.clean(w)
 end)
 
-test("heard 263: shown when no Soulcab driver is open, hidden when a Soulcab driver is open", function()
+test("heard 263: shown when no Soulcab driver is open, and when one is (Soulcab 1.0.0)", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	local r = T.rider(w, T.TESTCHAR)
@@ -61,11 +61,11 @@ test("heard 263: shown when no Soulcab driver is open, hidden when a Soulcab dri
 	ok(has(r, NOTE), "non-driver note shown")
 	ok(has(r, "Dan Seller"), "seller row shown")
 
-	-- Open a Wuber driver: Heard in chat hides
+	-- a Soulcab driver opens: every advert in chat stays listed
 	T.goOnline(d)
 	w:advance(3)
-	eq(has(r, HEADING), nil, "hidden while a Soulcab driver is open")
-	eq(has(r, "Dan Seller"), nil, "seller row hidden while a Soulcab driver is open")
+	ok(has(r, HEADING), "still shown while a Soulcab driver is open")
+	ok(has(r, "Dan Seller"), "seller row too")
 
 	-- Driver pauses (no Wuber driver is open): Heard in chat shows again
 	d.W.Drive.SetPaused(true)

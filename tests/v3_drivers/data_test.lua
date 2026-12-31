@@ -278,8 +278,8 @@ test("v3 drivers data: a VIG in the list goes by the rules for everybody: who is
 	eq(list({ state = "paused" }), "Bob Nia Eve Mia", "paused: after everybody who drives")
 	eq(list({ told = true, queue = 1 }), "Bob Nia Mia Eve", "only told of: after who was heard, open before busy")
 	eq(list({ price = 110000, queue = 1 }), "Bob Nia Mia Eve", "above the rider's own price limit: by the price")
-	eq(list({ price = 5000, queue = 1 }), "Bob Nia Mia Eve", "a very low fare: last of the open ones, as it is for everybody")
-	eq(list({ price = 5000 }), "Bob Nia Mia Eve", "and with nobody waiting")
+	eq(list({ price = 5000, queue = 1 }), "Mia Bob Nia Eve", "a very low fare: first, by the price, as it is for everybody")
+	eq(list({ price = 5000 }), "Mia Bob Nia Eve", "and with nobody waiting")
 	hear(r, "Ivy Moss", "Undercity", 22000)
 	eq(list({ queue = 4 }), "Bob Nia Ivy Mia Eve", "two of them: by the price")
 	W.drivers["ivy moss"] = nil
@@ -294,6 +294,7 @@ end)
 
 test("v3 drivers data: the list: best first, Open now hides who cannot take a rider, a search keeps who matches", function()
 	local w, r, W, List = rider()
+	W.QUIET_UNDER = W.WUBER_SHOWS -- (the quiet switch: off as shipped)
 	hear(r, "Bob Stone", "Ratchet", 10000, { state = "busy", queue = 2 })
 	hear(r, "Mia Runner", "Undercity", 9000)
 	hear(r, "Nia Walker", "Undercity", 20000)

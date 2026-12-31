@@ -7,7 +7,7 @@
 ## X-Curse-Project-ID: 1923603
 ## IconTexture: Interface\AddOns\Soulcab\Media\icon
 ## SavedVariables: SoulcabDB
-## OptionalDeps: Wuber, OpenMap
+## OptionalDeps: Wuber, FairFare, FairSummon, Guber, Hailstone, HaySummon, Wabify, WarDash, WarlockExpress, Warmo, Wride, WubEx, Wyft, OpenMap
 ## Category: Transportation
 ## X-Category: Transportation
 

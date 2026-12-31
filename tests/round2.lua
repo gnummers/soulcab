@@ -271,7 +271,7 @@ test("TOC order: SPEC3's list (Core ... Map, Drive_*, Driver, UI_Drive, Nameplat
 	eq(addonVer, tocVer, "the addon's W.SOULCAB_VERSION (Core/Base.lua) equals the TOC version")
 	-- no load-order tie to the old summoning addon (its data is read at login)
 	-- SPEC7 4.1 / H11: Enhanced Flight Map support is removed; OpenMap stays optional
-	ok(toc:find("## OptionalDeps: Wuber, OpenMap\n", 1, true), "OptionalDeps: the original (its saved data is copied once) and OpenMap only")
+	ok(toc:find("## OptionalDeps: Wuber, FairFare, FairSummon, Guber, Hailstone, HaySummon, Wabify, WarDash, WarlockExpress, Warmo, Wride, WubEx, Wyft, OpenMap\n", 1, true), "OptionalDeps: the original (its saved data is copied once), the addons made from it (Core/Registry.lua W.SAME_NETWORK) and OpenMap only")
 	ok(not toc:find("EnhancedFlightMap", 1, true), "no EnhancedFlightMap in the TOC")
 end)
 

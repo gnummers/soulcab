@@ -210,7 +210,7 @@ local function requestMacro(key, d)
 		if line and target then macro = "/w " .. tostring(target) .. " " .. tostring(line) end
 	elseif d then
 		local target = W.Tell and call(W.Tell, d.name) or (d.name:gsub("%s+", "-"))
-		macro = "/w " .. tostring(target) .. " WTB summon to " .. d.dest .. " for " .. W.Money(d.price)
+		macro = "/w " .. tostring(target) .. " WTB summon to " .. d.dest .. " for " .. (tonumber(d.price) == 0 and "0g" or W.Money(d.price))
 	end
 	return checkMacro(macro)
 end

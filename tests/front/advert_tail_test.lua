@@ -15,7 +15,7 @@ test("advert tail: W.AdvertText ends with the new Warlocks line", function()
 		"[Soulcab] Selling summons to Orgrimmar, 50s" .. NEW_TAIL .. WORKS,
 		"place and price use the new tail")
 	eq(W.AdvertText("Unknown", 100),
-		"[Soulcab] Selling summons, 50s" .. NEW_TAIL .. WORKS,
+		"[Soulcab] Selling summons, 1s" .. NEW_TAIL .. WORKS,
 		"no place uses the new tail")
 	local long = W.AdvertText("Blackrock Mountain", 123456789)
 	ok(#long <= 200, "long destination stays within 200 bytes (" .. #long .. ")")
@@ -30,7 +30,7 @@ test("advert tail: W.AdvertOwnText accepts both the new and 2.6.1 tails, and sti
 	local W = d.W
 
 	local newWithPlace = "[Soulcab] Selling summons to Orgrimmar, 50s" .. NEW_TAIL .. WORKS
-	local newNoPlace = "[Soulcab] Selling summons, 50s" .. NEW_TAIL .. WORKS
+	local newNoPlace = "[Soulcab] Selling summons, 1s" .. NEW_TAIL .. WORKS
 	eq(W.AdvertOwnText(newWithPlace), newWithPlace, "new tail with place accepted")
 	eq(W.AdvertOwnText(newNoPlace), newNoPlace, "new tail without place accepted")
 

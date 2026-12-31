@@ -851,7 +851,7 @@ end
 -- The chat line the Request button whispers, and the name to whisper (with a hyphen):
 -- "WTB summon to Ratchet for 50s", "Anita-Lift". The dest is the driver's beaconed text when
 -- it passed the whitelist, else the name riders are shown. nil if the driver is unknown.
--- (3.0.0) A guild ride on the house: "for 0g". With a number, because every Wuber knows the line by it (DR.WuberLine).
+-- (3.0.0) A guild ride on the house, and a driver who asks nothing: "for 0g". With a number, because every Wuber knows the line by it (DR.WuberLine).
 function W.RequestWhisper(driverKey)
 	local key = W.Key(driverKey)
 	local d = W.drivers[driverKey] or (key and W.drivers[key])
@@ -861,7 +861,7 @@ function W.RequestWhisper(driverKey)
 	end
 	if not d then return nil end
 	local dest = (d.destOk and d.destWire) or d.dest
-	return "WTB summon to " .. tostring(dest) .. " for " .. (W.GuildRideWith(d) and "0g" or W.Money(d.price)), W.MacroName(d.name)
+	return "WTB summon to " .. tostring(dest) .. " for " .. ((W.GuildRideWith(d) or tonumber(d.price) == 0) and "0g" or W.Money(d.price)), W.MacroName(d.name)
 end
 
 -- The Request button's whole macro: "/w Anita-Lift WTB summon to Ratchet for 50s", or nil.

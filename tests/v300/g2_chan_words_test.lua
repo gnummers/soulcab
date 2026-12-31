@@ -22,7 +22,7 @@ local function world(seed)
 end
 
 test("v300 words: a D that is turned away puts none of the driver's own later words aside", function()
-	for what, wrong in pairs({ faction = { [10] = "A" }, ["realm type"] = { [29] = "B", [15] = THERE }, ["fare too low"] = { [5] = "1" } }) do
+	for what, wrong in pairs({ faction = { [10] = "A" }, ["realm type"] = { [29] = "B", [15] = THERE }, ["no fare in it"] = { [5] = "x" } }) do
 		local w = world(3)
 		local r = T.rider(w, TESTCHAR)
 		w:addBot("Bran Ashvale")

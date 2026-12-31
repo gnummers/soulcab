@@ -2,6 +2,8 @@
 -- Purpose: two addons that drive the same summons must never run at once. When the original Wuber runs too, Soulcab stays off (W.OFF,
 --   set by Core.Registry before anything else loads): this file alone works then. It copies the player's Wuber data into SoulcabDB,
 --   as long as Soulcab has never run by itself, and shows a card with one button that switches Wuber off. WuberDB is only read.
+--   The same card stands for the other addons made from Wuber (W.BESIDE, Core.Registry): it names the one that runs and switches off
+--   that one and no other. Their data is not copied.
 -- API: W.OFF (set in Core/Registry.lua)
 -- Internals: Mod.copy, Mod.take, Mod.show, Mod.switch, Mod.LEFT_OUT, Mod.frame
 -- Uses: (none)
@@ -52,28 +54,39 @@ function Mod.take()
 	return true
 end
 
--- Switches the original off for the next /reload. true when the game took it.
+-- Switches the addons that run beside us off for the next /reload, and only those. true when the game took it. An addon that fills
+-- the global table "Wuber" and is not in the list is not known by name: false, and the player finds it.
 function Mod.switch()
 	local off = type(C_AddOns) == "table" and C_AddOns.DisableAddOn or rawget(_G, "DisableAddOn")
-	if type(off) ~= "function" then return false end
-	return (pcall(off, "Wuber"))
+	local loaded = type(C_AddOns) == "table" and C_AddOns.IsAddOnLoaded or rawget(_G, "IsAddOnLoaded")
+	if type(off) ~= "function" or type(loaded) ~= "function" then return false end
+	local all = #W.BESIDE > 0
+	for _, name in ipairs(W.BESIDE) do
+		local went, yes = pcall(loaded, name)
+		all = went and yes and pcall(off, name) and all or false
+	end
+	return all
 end
 
 local function words()
 	local L = W.L or setmetatable({}, { __index = function(_, k) return k end })
+	local who = table.concat(W.BESIDE, ", ")
+	if who == "" then who = "Wuber" end
+	local function with(key) return (L[key]:gsub("%%s", who)) end
+	local body = with("%s is running too, so Soulcab is waiting. Only one of them can drive at a time.")
+	if who:find("^Wuber%f[^%a]") then body = body .. "\n" .. L["Your Wuber settings and rides are copied; Wuber keeps its own."] end
 	return {
-		title = "Soulcab",
-		body = L["Wuber is running too, so Soulcab is waiting. Only one of them can drive at a time. Your Wuber settings and rides are copied; Wuber keeps its own."],
-		use = L["Use Soulcab"], keep = L["Keep Wuber for now"],
-		done = L["Wuber is switched off. Type /reload to start Soulcab."],
-		failed = L["Switch Wuber off in the game's AddOns list, then type /reload."],
-		again = L["Soulcab is waiting while Wuber runs. Type /soulcab to switch."],
+		title = "Soulcab", body = body,
+		use = L["Use Soulcab"], keep = with("Keep %s for now"),
+		done = with("%s is switched off. Type /reload to start Soulcab."),
+		failed = with("Switch %s off in the game's AddOns list, then type /reload."),
+		again = with("Soulcab is waiting while %s runs. Type /soulcab to switch."),
 	}
 end
 
 local function button(f, text, x, click)
 	local b = CreateFrame("Button", nil, f)
-	b:SetSize(220, 26)
+	b:SetSize(270, 26)
 	b:SetPoint("BOTTOM", f, "BOTTOM", x, 14)
 	local bg = b:CreateTexture(nil, "BACKGROUND")
 	bg:SetAllPoints(b)
@@ -91,7 +104,7 @@ function Mod.show()
 	if not f then
 		f = CreateFrame("Frame", "WuberStandAsideFrame", UIParent)
 		Mod.frame = f
-		f:SetSize(468, 170)
+		f:SetSize(568, 170)
 		f:SetPoint("CENTER", UIParent, "CENTER", 0, 140)
 		f:SetFrameStrata("DIALOG")
 		f:EnableMouse(true)
@@ -102,19 +115,20 @@ function Mod.show()
 		f.title:SetPoint("TOP", f, "TOP", 0, -14)
 		f.body = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 		f.body:SetPoint("TOP", f, "TOP", 0, -42)
-		f.body:SetWidth(436)
-		f.use = button(f, w.use, -114, function()
+		f.body:SetWidth(536)
+		f.use = button(f, w.use, -139, function()
 			f.body:SetText(Mod.switch() and w.done or w.failed)
 			f.use:Hide()
 			f.keep:Hide()
 		end)
-		f.keep = button(f, w.keep, 114, function()
+		f.keep = button(f, w.keep, 139, function()
 			f:Hide()
 			if type(DEFAULT_CHAT_FRAME) == "table" then DEFAULT_CHAT_FRAME:AddMessage("Soulcab: " .. w.again) end
 		end)
 	end
 	f.title:SetText(w.title)
 	f.body:SetText(w.body)
+	f.keep.text:SetText(w.keep)
 	f.use:Show()
 	f.keep:Show()
 	f:Show()

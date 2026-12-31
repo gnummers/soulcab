@@ -1495,9 +1495,6 @@ local function stand(f, high, part)
 end
 function Mod.guests()
 	UI.Block("home", "heard", { Data = function(d)
-		-- (it has nothing to say while a Wuber driver is open, and would go through every driver to find that out)
-		if s.heardRows and s.heardRows:IsShown() then return d end
-		for _, driver in ipairs(d.all) do if driver.state == "open" then return nil end end
 		return d
 	end, Build = host, Paint = function(f)
 		local was = s.content

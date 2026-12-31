@@ -1,5 +1,5 @@
 -- Module: UI.Rider.HeardRows
--- Purpose: The "Heard in chat" block on Home (setting heardSellers, off by default): sellers heard in public chat, one row
+-- Purpose: The "Heard in chat" block on Home (setting heardSellers, on by default): sellers heard in public chat, one row
 --   each, under the drivers (or under the empty state's cards). They are not Wuber drivers: no card, no heart, no price
 --   type, no map, no count, no ride. Each row has a Whisper button; the real click is on UI.Secure's WuberHeardButton.
 -- API: UI.HeardBlock (Layout, Target, Key, Tick, Scrolled)
@@ -160,20 +160,11 @@ local function fillRow(row, r)
 	end
 end
 
-local function hasOpenDriver()
-	if type(UI.Driver) ~= "function" or type(W.DriversSorted) ~= "function" then return false end
-	for _, d in ipairs(W.DriversSorted()) do -- (a yes or a no, asked at every paint: no view of all forty is made for it)
-		if W.Plain(d.state) == "open" and UI.Driver(d.key) then return true end
-	end
-	return false
-end
-
 -- The card's height under the drivers (0: nothing shows). Called by the block "heard" of Ride home.
 function HB.Layout(s)
 	local on = type(W.Heard) == "table" and W.Heard.On()
-	local blocked = not on or hasOpenDriver()
-	local list = not blocked and W.Heard.List() or {}
-	if blocked or #list == 0 then
+	local list = on and W.Heard.List() or {}
+	if #list == 0 then
 		if s.heardRows then
 			setShown(s.heardRows, false)
 			hoverKey = nil
@@ -286,7 +277,7 @@ end
 -- Every 10 s while Home shows: draw again when the rows, their ages or a whisper changed.
 function HB.Tick(s)
 	if not (s and W.Heard and W.Heard.On()) then return end
-	local list = hasOpenDriver() and {} or W.Heard.List()
+	local list = W.Heard.List()
 	local sig = #list > 0 and signature(list) or nil
 	if sig ~= s.heardSig then UI.Refresh(true) end
 end

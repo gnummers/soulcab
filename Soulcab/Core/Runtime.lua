@@ -150,7 +150,12 @@ end
 local FROM = { CHAT_MSG_ADDON = 4, CHAT_MSG_WHISPER = 2, CHAT_MSG_CHANNEL = 2, CHAT_MSG_SAY = 2, CHAT_MSG_YELL = 2,
 	CHAT_MSG_PARTY = 2, CHAT_MSG_PARTY_LEADER = 2, CHAT_MSG_RAID = 2, CHAT_MSG_RAID_LEADER = 2 }
 
-frame:SetScript("OnEvent", function(_, event, ...)
+local onEvent
+frame:SetScript("OnEvent", function(_, event, text, ...)
+	if event == "CHAT_MSG_WHISPER" or event == "CHAT_MSG_WHISPER_INFORM" then text = W.Untag(text) end -- (Hailstone's name in front of its whispers)
+	return onEvent(event, text, ...)
+end)
+function onEvent(event, ...)
 	local list = handlers[event]
 	if not list then return end
 	if W.LabCrewWaiver == true and FROM[event] and not (event == "CHAT_MSG_ADDON" and ... == W.PREFIX)
@@ -169,7 +174,7 @@ frame:SetScript("OnEvent", function(_, event, ...)
 		if not ok then W.Error(event, err) end
 	end
 	endCache()
-end)
+end
 
 -- Internal messages between Wuber's own files: W.Listen(name, fn(...)), W.Fire(name, ...).
 -- Names in use (see SPEC.md): "DRIVERS" (the driver list changed), "RIDE" (the buyer's
@@ -572,11 +577,20 @@ function W.Clean(text, max)
 	return text
 end
 
--- Whether a chat line carries a driver's advert tag: "[Soulcab]", or "[Wuber]" as the original addon writes it (any case, any place in it).
+-- Whether a chat line carries the advert tag of an addon on our network: "[Soulcab]", "[Wuber]" (the original, and most addons made from
+-- it) or "[Hailstone]" (its drivers answer Wuber's messages too). Any case, any place in it. The tag of an addon that is not on the
+-- network ("[Wlyft]") is none: its driver could not be booked here (DR.SellerLine reads those lines for "Heard in chat").
 function W.HasAdvertTag(text)
 	if type(text) ~= "string" then return false end
 	local low = text:lower()
-	return low:find("[soulcab]", 1, true) ~= nil or low:find("[wuber]", 1, true) ~= nil
+	return low:find("[soulcab]", 1, true) ~= nil or low:find("[wuber]", 1, true) ~= nil or low:find("[hailstone]", 1, true) ~= nil
+end
+
+-- Hailstone puts its name in front of every whisper it writes ("[Hailstone] WTB summon to Ratchet for 50s"). That is for people: the
+-- words behind it are the ones the original Wuber writes, so they are read without it (as Hailstone itself does).
+function W.Untag(line)
+	local s = W.Str(line)
+	return s and s:match("^%[[Hh]ailstone%]%s*(.+)$") or line
 end
 
 -- "just now", "2 min ago"

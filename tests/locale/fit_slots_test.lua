@@ -853,6 +853,10 @@ local function readCoverage()
 end
 
 -- the keys that are neither drawn, nor in a slot, nor self-sizing, sorted
+-- (Soulcab) the card of Core/StandAside.lua, drawn before the kit exists: tests/core/stand_aside_test.lua measures it in every language
+local STAND_ASIDE = { "%s is running too, so Soulcab is waiting. Only one of them can drive at a time.",
+	"Your Wuber settings and rides are copied; Wuber keeps its own.", "Use Soulcab", "Keep %s for now",
+	"%s is switched off. Type /reload to start Soulcab.", "Switch %s off in the game's AddOns list, then type /reload." }
 local function uncoveredOf(keys, drawn, inSlot, selfK)
 	local uncovered = {}
 	for k in pairs(keys) do
@@ -867,6 +871,7 @@ test("text fit coverage: keys neither drawn in the sweep, nor in a slot, nor sel
 	local sc = slotsOnce()
 	local inSlot = {}
 	for _, s in ipairs(sc.slots) do inSlot[s.key] = true end
+	for _, k in ipairs(STAND_ASIDE) do inSlot[k] = true end
 	local files, skipped, faults = skipDataHalves(sources())
 	local selfK = selfSizing(files)
 	local cov = readCoverage() or { drawn = {} }
@@ -993,6 +998,7 @@ end)
 test("text fit coverage: in the addon itself, a file with a data half still counts today's drawing", function()
 	local keys, cov, inSlot = allKeys(), readCoverage(), {}
 	for _, s in ipairs(slotsOnce().slots) do inSlot[s.key] = true end
+	for _, k in ipairs(STAND_ASIDE) do inSlot[k] = true end
 	local files, version = sources()
 	local function count(change)
 		local list, hit = {}, nil
