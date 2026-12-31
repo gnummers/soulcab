@@ -19,7 +19,8 @@ local PRICE = 17000 -- (3.0.0: from 1g on. A lower one is a very low fare, and a
 -- (field 27 needs the real channels: the test with every release at once has them)
 local RELEASES = { { "2.6.4", 25 }, { "2.6.5", 26 }, { "2.7.0", 26 }, { "2.7.1", 26 }, { "2.7.2", 29 }, { "2.7.3", 29 }, { "2.7.4", 29 },
 	{ "2.7.5", 29 }, { "2.7.6", 29 }, { "2.8.0", 29 }, { "2.8.1", 29 }, { "2.8.2", 31 }, { "2.9.0", 32 }, { "2.9.1", 33 }, { "2.9.2", 33 },
-	{ "2.9.3", 33 }, { "2.9.4", 33 }, { "2.9.5", 33 }, { "2.9.6", 34 }, { "2.9.7", 34 }, { "2.9.8", 34 }, { "now", 34 } }
+	{ "2.9.3", 33 }, { "2.9.4", 33 }, { "2.9.5", 33 }, { "2.9.6", 34 }, { "2.9.7", 34 }, { "2.9.8", 34 }, { "4.2.0", 34 },
+	{ "now", 33 } } -- (Soulcab holds no VIG proof, so its D ends at field 33)
 
 local dirs = {}
 local function dirOf(ver)
@@ -314,7 +315,7 @@ end
 
 -- a client of this version, with a proof, that names an older version
 local function misfit(w, name, says)
-	local d = driver(w, name, "now")
+	local d = driver(w, name, "4.2.0") -- (the last Wuber: Soulcab itself never sends field 34)
 	dressFull(d)
 	d.real = d.W.VERSION
 	d.W.VERSION = says or "2.9.5"
