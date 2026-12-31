@@ -73,14 +73,7 @@ The CurseForge project exists (id 1923603), is hidden, holds the 10 screenshots,
 
 ### Step 1. Finish the test run on `claude/soulcab`
 
-The full run (3,086 test files) was about two thirds through, on commit `615a59ed`. These were still failing. All come from dropping the 1g floor, and none is known to be a bug in the addon:
-
-| Test file | Why | Likely fix |
-| --- | --- | --- |
-| `oldaddon/provider_standin_test` | Wants the old lowest fare of 50s | Change the expectation to the new rule |
-| `winners/net_update_test` | Its last test sets up drivers at 50s | Probably a stale setup. Find out before you change it |
-| `v3_shell/log_words_test` | The log reason `no-fare` is new | Make `log_reasons_test` reach it, then `lua5.1 tests/v3_shell/log_words.lua take <file>` |
-| `lessons/lang_a_languages_pass_test` | The German home screen has 82 words, the budget is 70, because drivers under 1g are listed now | An entry in `tests/layout/allow.lua` with the reason |
+The full run (3,086 test files, on commit `615a59ed`) is past 2,300. Eight files failed, all because they still expected the 1g floor, and all eight are fixed in later commits: `attacks/list_test`, `affected/shard_test`, `v302/hover_fare_test`, `lessons/lang_a_languages_pass_test`, `upgrade/upgrade_saved_vars`, `v3_shell/log_words_test`, `oldaddon/provider_standin_test`, `winners/net_update_test`. The slow files are left.
 
 Then run the files the first run didn't reach, or simply the whole check (section 6), and `lua5.1 tools/layout-check.lua --languages-only`.
 
