@@ -55,7 +55,7 @@ local function crew(o)
 			if m ~= n then mates[#mates + 1] = { name = m, role = class[m] == "WARLOCK" and "lock" or "helper", app = true } end
 		end
 		s.cl[n] = s.w:addClient(n, { rewrite = o.rewrite, spot = HOME, class = class[n], shards = o.shards or 10, money = 100000, saved = { Soulcab = { chars = { [key(n)] = {
-			crew = (o.alone and o.alone ~= n) and {} or mates, captain = n == ANA and "" or not o.alone and ANA or "", wizard = true, price = n == ANA and 5000 or 30000 } } } } })
+			crew = (o.alone and o.alone ~= n) and {} or mates, captain = n == ANA and "" or not o.alone and ANA or "", wizard = true, price = n == ANA and 10000 or 30000 } } } } })
 		s.D[n] = s.cl[n].W.Drive
 	end
 	for _, n in ipairs({ DAN, EVE }) do s.w:addBot(n, { spot = FAR, class = "ROGUE", acceptsInvites = true, money = 1000000 }) end
