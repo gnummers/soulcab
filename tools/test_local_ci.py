@@ -65,6 +65,14 @@ class Jobs(unittest.TestCase):
         for a in argvs(jobs):
             self.assertTrue(os.path.isfile(os.path.join(root, a[1])), a[1])
 
+    def test_the_temporary_files_go_where_the_setting_says(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ), mock.patch.object(tempfile, "tempdir", None):
+            there = os.path.join(d, "other")
+            C.use_temp(there)
+            self.assertEqual(tempfile.gettempdir(), there)
+            env = C.test_env(self.plan(), "lua5.1")
+            self.assertEqual({env[k] for k in ("TMPDIR", "TEMP", "TMP")}, {there})
+
     def test_choose(self):
         jobs = C.suite_jobs(self.plan(), "bash") + C.layout_jobs(self.plan(), "lua")
         self.assertEqual([j.name for j in C.choose(jobs, "suite-7,layout-extra")], ["suite-7", "layout-extra"])

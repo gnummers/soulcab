@@ -59,6 +59,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WINDOWS = os.name == "nt"
 PY = sys.executable or "python"
 REMOTE = "origin"  # --remote
+LOW_GB = 5  # below this much free space the checks say so
 STATUS = "all-checks"  # the name tools/release.sh waits for
 SHARDS = 72
 RECORD_SHARDS = 48
@@ -71,7 +72,7 @@ LANGUAGES = [("a", "deDE"), ("b", "ruRU"), ("c", "zhCN"), ("d", "frFR,esES,esMX"
 EVERY_SCREEN = {"deDE", "ruRU", "zhCN"}
 TOKENS = ("CF_API_KEY", "WAGO_API_TOKEN", "WOWI_API_TOKEN", "DISCORD_RELEASES_WEBHOOK", "DISCORD_BOT_TOKEN", "WEBHOOK",
           "GH_TOKEN", "GITHUB_TOKEN", "OVERFLOW_DISPATCH_TOKEN")
-SETTINGS = ("CURSE_PROJECT_ID", "WAGO_PROJECT_ID", "WOWI_ADDON_ID", "RELEASE_JSON")
+SETTINGS = ("WUBER_CI_TEMP", "CURSE_PROJECT_ID", "WAGO_PROJECT_ID", "WOWI_ADDON_ID", "RELEASE_JSON")
 # the original author's listing: a fork never uploads to it
 NOT_OURS = {("curseforge", "1813140")}
 
@@ -155,6 +156,20 @@ def gh(*args, check=True):
     return r.stdout if r.returncode == 0 else None
 
 
+def use_temp(folder):
+    """WUBER_CI_TEMP: the worktrees and every temporary file of the tests go there (another drive, when the first one is full)."""
+    if folder:
+        folder = os.path.abspath(os.path.expanduser(folder))
+        os.makedirs(folder, exist_ok=True)
+        for name in ("TMPDIR", "TEMP", "TMP"):
+            os.environ[name] = folder
+        tempfile.tempdir = None  # (asked again, now with these)
+
+
+def free_gb():
+    return shutil.disk_usage(tempfile.gettempdir()).free / 1e9
+
+
 def doctor():
     def lua_ok():
         lua = lua_path()
@@ -172,6 +187,7 @@ def doctor():
         good = good and ok
         say("%-8s %s: %s" % ("ok" if ok else "MISSING", name, text))
     say("%-8s gh: %s" % ("ok" if shutil.which("gh") else "optional", shutil.which("gh") or "only for --status, --publish and release"))
+    say("%-8s temporary files: %s, %.0f GB free (WUBER_CI_TEMP sets another folder)" % ("ok" if free_gb() > LOW_GB else "LOW", tempfile.gettempdir(), free_gb()))
     return 0 if good else 1
 
 
@@ -706,6 +722,8 @@ def check(rev="HEAD", base=None, event=None, only=None, slots=None, listing=Fals
                                            "merged into %s %s" % (base, base_sha[:9]) if event == "pull_request" else "as it is", slots))
     if event == "pull_request" and not facts:
         say("note: no open pull request found for this branch, so its title, text and scope are not checked")
+    if free_gb() < LOW_GB:
+        say("note: only %.1f GB free in %s; WUBER_CI_TEMP=<folder> puts the temporary files on another drive" % (free_gb(), tempfile.gettempdir()))
     logs = os.path.join(ROOT, "tests", "out", "local-ci", sha[:9])
     os.makedirs(logs, exist_ok=True)
     began = time.time()
@@ -1152,6 +1170,7 @@ def main(argv=None):
     global REMOTE
     REMOTE = getattr(a, "remote", None) or "origin"
     try:
+        use_temp(secrets().get("WUBER_CI_TEMP"))
         if a.what == "doctor":
             return doctor()
         if a.what == "check":
