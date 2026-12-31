@@ -23,15 +23,21 @@ From PowerShell the commands are the same. `--jobs N` sets how many processes ru
 | `discord-release-fix.yml` | `discord-fix <tag>` |
 | the split over two pools of runners (`tools/ci-overflow/`) | gone: there is one PC |
 
+## Somebody else's code
+
+`check` runs the scripts and tests of the commit it checks **as you**. GitHub's runners were thrown away after each run; your PC is not. That code could read every file you can read, `.wuber-ci.env` and your `gh` login too. So `check` refuses a pull request from another repository until you have read its changes and add `--trust`. It can only tell when `gh` is there: before you check any branch that somebody else wrote, read it first, above all what it changes in `tools/` and `tests/`. The tokens are not handed to the checks, but that alone does not keep them safe.
+
 ## How `check` works
 
 It checks **committed** work only, in a clean worktree in the temp folder, so you can go on editing. For a branch it tests the merge into the base (`origin/main`, or the long branch it grew from), and leaves out what the change can not touch: `tools/ci-scope.py` and `tools/text-scope.sh` decide, as before. For a commit that is already on the base, and with `--event push`, everything runs. The heavy jobs start only after `quick` passed.
 
 The logs are in `tests/out/local-ci/<commit>/`, with all failing tests in `failed-tests.txt`. The whole suite is 8 to 12 hours of processor time, so it takes roughly that divided by `--jobs` (about 70 minutes with 10), and the layout and language jobs come on top.
 
-The title and text of the pull request are checked when `gh` finds an open one for the branch.
+The website is built and its links are checked when the change touches what it is made of.
 
-`--status` puts the result on the commit on GitHub as the status `all-checks`. `tools/release.sh` runs `check` that way and waits for it. A run of only some jobs never sets it to green.
+The title, text and scope of the pull request are checked when `gh` finds an open one for the commit or its branch. A release branch, and a commit whose branch is not known, get every check.
+
+`--status` puts the result on the commit on GitHub as the status `all-checks`. `tools/release.sh` runs `check` that way and waits for it. It is refused when the pull request can not be found, and a run of only some jobs never sets it to green.
 
 ## Every night
 
@@ -43,7 +49,7 @@ A commit that already passed everything is left alone.
 
 ## Publishing
 
-`release` and `discord-fix` are dry runs until you add `--yes`. Publish the GitHub release first; `release` then uploads its zip to the addon sites, posts it to Discord, updates the Discord info posts and publishes the website. `--only hosts,discord,info,site` and `--hosts curseforge,wago,wowi` choose parts. Do not run a part twice with `--yes`: that uploads or posts again.
+`release` and `discord-fix` are dry runs until you add `--yes`. Publish the GitHub release first; `release` then uploads its zip to the addon sites, posts it to Discord, updates the Discord info posts and publishes the website. `--only hosts,discord,info,site` and `--hosts curseforge,wago,wowi` choose parts. They run the scripts of `main` as it is on GitHub, whatever you have checked out. When one part fails the others still go out; run the same command again and only what is missing is sent (this clone remembers it; `--again` sends everything once more).
 
 Tokens come from the environment or from `.wuber-ci.env` in your home folder, one `NAME=value` a line. Never put that file in the repository. A part without its token is skipped.
 
@@ -56,4 +62,4 @@ Tokens come from the environment or from `.wuber-ci.env` in your home folder, on
 
 CurseForge project 1813140 is the original author's; the script refuses to upload to it.
 
-`site --publish` adds a commit to the branch `gh-pages`. Set it up once: Settings, Pages, Source "Deploy from a branch", branch `gh-pages`. The download counts on the site are as of the last build, because nothing rebuilds it every six hours any more.
+`site --publish` builds `main` as it is on GitHub, never your checkout, and adds a commit to the branch `gh-pages`. A `CNAME` file there (your own domain) is kept. Set it up once: Settings, Pages, Source "Deploy from a branch", branch `gh-pages`. The download counts on the site are as of the last build, because nothing rebuilds it every six hours any more.
