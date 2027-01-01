@@ -289,22 +289,16 @@ local function prominence(d, list)
 end
 UI.Prominence = prominence
 
+-- The cards name the same fare first as a booking does (W.PickBefore), within each state.
 local function sortDrivers(list)
-	-- (2.9.15) d.letDown also: known from others alone and not asked yet whether a whisper gets there
-	for _, d in ipairs(list) do d.letDown, d.orderPrice = W.LetDown(d.key) or d.raw.told == true and W.Unchecked(d.key), W.OrderPrice(d) end
 	table.sort(list, function(a, b)
 		-- (2.9.6) known only from others' tables: below every open driver heard first-hand
 		if (a.raw.told == true) ~= (b.raw.told == true) then return W.RowStanding(a) < W.RowStanding(b) end
 		local oa, ob = STATE_ORDER[a.state] or 3, STATE_ORDER[b.state] or 3
 		if oa ~= ob then return oa < ob end
-		-- (2.9.6) who let this player down (no answer, a refusal) after the others in the same state
-		if a.letDown ~= b.letDown then return b.letDown == true end
-		if (a.wuberHour == true) ~= (b.wuberHour == true) then return a.wuberHour == true end
-		if a.orderPrice ~= b.orderPrice then return a.orderPrice < b.orderPrice end -- (2.9.6: a lowered price settles first)
-		-- the creator first among drivers of the same price
-		local ta, tb = W.TieRank(a.key), W.TieRank(b.key)
-		if ta ~= tb then return ta < tb end
-		return a.key < b.key
+		local pa, pb = W.FareNow(a, true), W.FareNow(b, true) -- (the player asked for the price: a very low fare stands where it belongs)
+		if pa ~= pb then return pa < pb end
+		return W.PickBefore(a, b)
 	end)
 	return list
 end

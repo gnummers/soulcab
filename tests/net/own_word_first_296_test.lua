@@ -73,11 +73,11 @@ test("own word 296 hour: the marks go when the hour is over, with no word from t
 	say(w, r, "Plain Driver", { price = 5000 })
 	w:advance(15)
 	eq(row(r, "Hour Driver").wuberHour, true, "still the hour")
-	eq(r.W.DriversSorted()[1].name, "Hour Driver", "first in the hour")
+	eq(r.W.DriversSorted()[1].name, "Plain Driver", "the lower fare is first in the hour too")
 	setClock(r, 17, 21)
 	w:advance(12)
 	eq(row(r, "Hour Driver").wuberHour, nil, "over")
-	eq(r.W.DriversSorted()[1].name, "Plain Driver", "the lower fare is first again")
+	eq(r.W.DriversSorted()[1].name, "Plain Driver", "the lower fare is first")
 	T.clean(w)
 end)
 
