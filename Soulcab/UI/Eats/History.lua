@@ -16,17 +16,8 @@ if not Eats.ENABLED then return end
 local T = W.Theme
 
 local IN, PAGE, PRICE_W, STAR = 14, 20, 84, 10
-local WORDS = W.LWords(function() return {
-	mage = {
-		week = W.L["Earned in 7 days"], tip = W.L["The fee of every order you delivered. Soulcab can't see tips."],
-		head = W.L["Your deliveries"], empty = W.L["No deliveries yet. Your first one shows up here."],
-	},
-	buyer = {
-		week = W.L["Spent in 7 days"], tip = W.L["The fee of every order you got. Soulcab can't see tips."],
-		head = W.L["Your orders"], empty = W.L["No orders yet. Your first one shows up here."],
-	},
-} end)
-
+local SEGMENT_W = 300 -- the narrow Eats page: 360 wide, with 16 px page padding and 14 px history insets
+local MORE_W = 300
 local panels = {} -- holder -> { panel, rows, max, who, segment, more }
 
 local function money(copper)
@@ -49,18 +40,19 @@ end
 local function average()
 	local tally = Eats.Tally()
 	local n, stars = W.Num(tally.rated) or 0, W.Num(tally.stars) or 0
-	if n <= 0 then return W.L["Not rated."] end
+	if n <= 0 then return nil end
 	return W.Locale.Decimal(("%.1f"):format(stars / n))
 end
 
 local function build(holder, width)
 	local panel = T.Card(holder, width, 120, { colour = "card", radius = 22 })
+	panel:SetPoint("TOPLEFT", holder, "TOPLEFT", 0, 0)
 	panel.title = T.Para(panel, "heading", "white", width - IN * 2, "bold")
 	panel.week = T.Para(panel, "body", "white", width - IN * 2, "medium")
+	panel.tip = T.Para(panel, "caption", "muted", width - IN * 2)
 	panel.today = T.Para(panel, "caption", "muted", width - IN * 2)
 	panel.all = T.Para(panel, "caption", "muted", width - IN * 2)
 	panel.rating = T.Para(panel, "caption", "muted", width - IN * 2)
-	T.Tip(panel.week, function() return WORDS[panel.who].week end, function() return WORDS[panel.who].tip end)
 	return { panel = panel, rows = {}, max = PAGE, who = Eats.IsMage() and "mage" or "buyer" }
 end
 
@@ -121,24 +113,25 @@ local function draw(state, width)
 	local mage, buyer = Eats.BookHas("mage"), Eats.BookHas("buyer")
 	local both = mage and buyer
 	if not both then state.who = mage and "mage" or buyer and "buyer" or Eats.IsMage() and "mage" or "buyer" end
+	local function choose(value)
+		state.who, state.max = value, PAGE
+		Eats.RefreshCard()
+	end
 	if both and not state.segment then
 		state.segment = T.Segmented(panel, {
 			{ value = "mage", label = W.L["Delivered"] }, { value = "buyer", label = W.L["Ordered"] },
-		}, state.who, function(value)
-			state.who, state.max = value, PAGE
-			Eats.RefreshCard()
-		end, width - IN * 2, 32, { byLabel = true })
+		}, state.who, choose, SEGMENT_W, 32, { byLabel = true })
 	elseif both then
 		state.segment:Show()
 	elseif not both and state.segment then
 		state.segment:Hide()
 	end
 	panel.who = state.who
-	local words, sum, log = WORDS[state.who], Eats.BookSum(state.who), Eats.BookLog(state.who)
+	local sum, log = Eats.BookSum(state.who), Eats.BookLog(state.who)
 	local y = IN
 	panel.title:ClearAllPoints()
 	panel.title:SetPoint("TOPLEFT", panel, "TOPLEFT", IN, -y)
-	y = y + (tonumber(panel.title:SetPara(words.head)) or 16) + 8
+	y = y + (tonumber(panel.title:SetPara(state.who == "mage" and W.L["Your deliveries"] or W.L["Your orders"])) or 16) + 8
 	if both then
 		state.segment:SetValue(state.who)
 		state.segment:ClearAllPoints()
@@ -148,8 +141,17 @@ local function draw(state, width)
 	end
 	panel.week:ClearAllPoints()
 	panel.week:SetPoint("TOPLEFT", panel, "TOPLEFT", IN, -y)
-	local count = state.who == "mage" and W.Plural(sum.week.n, "%d delivery", "%d deliveries") or W.Plural(sum.week.n, "%d order", "%d orders")
-	y = y + (tonumber(panel.week:SetPara(words.week .. ": " .. money(sum.week.fee) .. " · " .. count)) or 16) + 3
+	if state.who == "mage" then
+		y = y + (tonumber(panel.week:SetPara(W.L["Earned in 7 days"] .. ": " .. money(sum.week.fee) .. " · " .. W.Plural(sum.week.n, "%d delivery", "%d deliveries"))) or 16) + 3
+		panel.tip:ClearAllPoints()
+		panel.tip:SetPoint("TOPLEFT", panel, "TOPLEFT", IN, -y)
+		y = y + (tonumber(panel.tip:SetPara(W.L["The fee of every order you delivered. Soulcab can't see tips."])) or 14) + 3
+	else
+		y = y + (tonumber(panel.week:SetPara(W.L["Spent in 7 days"] .. ": " .. money(sum.week.fee) .. " · " .. W.Plural(sum.week.n, "%d order", "%d orders"))) or 16) + 3
+		panel.tip:ClearAllPoints()
+		panel.tip:SetPoint("TOPLEFT", panel, "TOPLEFT", IN, -y)
+		y = y + (tonumber(panel.tip:SetPara(W.L["The fee of every order you got. Soulcab can't see tips."])) or 14) + 3
+	end
 	panel.today:ClearAllPoints()
 	panel.today:SetPoint("TOPLEFT", panel, "TOPLEFT", IN, -y)
 	y = y + (tonumber(panel.today:SetPara(W.L["Today"] .. ": " .. money(sum.today.fee))) or 14) + 2
@@ -159,7 +161,11 @@ local function draw(state, width)
 	panel.rating:ClearAllPoints()
 	panel.rating:SetPoint("TOPLEFT", panel, "TOPLEFT", IN, -y)
 	panel.rating:SetShown(state.who == "mage")
-	if state.who == "mage" then y = y + (tonumber(panel.rating:SetPara(W.L["Rating"] .. ": " .. average())) or 14) + 8 end
+	if state.who == "mage" then
+		local avg = average()
+		if avg then y = y + (tonumber(panel.rating:SetPara(W.L["Rating"] .. ": " .. avg)) or 14) + 8
+		else y = y + (tonumber(panel.rating:SetPara(W.L["Rating"] .. ": " .. W.L["Not rated."])) or 14) + 8 end
+	end
 	local n = math.min(#log, state.max)
 	for i = 1, n do
 		if not state.rows[i] then state.rows[i] = row(panel, width) end
@@ -170,13 +176,17 @@ local function draw(state, width)
 		panel.empty = panel.empty or T.Para(panel, "sub", "muted", width - IN * 2)
 		panel.empty:ClearAllPoints()
 		panel.empty:SetPoint("TOPLEFT", panel, "TOPLEFT", IN, -y)
-		y = y + (tonumber(panel.empty:SetPara(words.empty)) or 14) + 6
+		if state.who == "mage" then
+			y = y + (tonumber(panel.empty:SetPara(W.L["No deliveries yet. Your first one shows up here."])) or 14) + 6
+		else
+			y = y + (tonumber(panel.empty:SetPara(W.L["No orders yet. Your first one shows up here."])) or 14) + 6
+		end
 		panel.empty:Show()
 	elseif panel.empty then
 		panel.empty:Hide()
 	end
 	if #log > n then
-		panel.more = panel.more or T.Pill(panel, W.L["Show more"], "dark", width - IN * 2, 34)
+		panel.more = panel.more or T.Pill(panel, W.L["Show more"], "dark", MORE_W, 34)
 		panel.more:ClearAllPoints()
 		panel.more:SetPoint("TOPLEFT", panel, "TOPLEFT", IN, -y)
 		panel.more:SetScript("OnClick", function()

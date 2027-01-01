@@ -25,7 +25,7 @@ local Mod = W.Module("UI.Eats.Card", { "Eats.Core", "Eats.Switch", "Eats.Probe" 
 if not Eats.ENABLED then return end
 local T, UI = W.Theme, W.UI
 
-local PIC = 48 -- the gnome on the first look: as tall as the words beside it, so that more drivers show under the card
+local PIC, HISTORY_W = 48, 324 -- 360-wide page less its two 18 px insets; the gnome and the History control's room
 
 local WORDS = W.LWords(function() return {
 	broken = W.L["Soulcab Eats is unavailable on this client (it hit an error)"], -- (the console's: a T.Para line)
@@ -418,12 +418,19 @@ local function furnishPage(card)
 	card.trouble = c:Add(T.Text(c.body, "sub", "warn", "LEFT", "medium"))
 	card.troubleTip = T.TipArea(c.body, function() return card.trouble:GetText() end, function() return card.troubleWords end, card.trouble)
 	card.wait = c:Add(T.Text(c.body, "body", "quiet", "CENTER", "medium"))
+	card.historyButton = T.Pill(c.body, W.L["History"], "dark", HISTORY_W, 34)
+	c:Add(card.historyButton)
+	T.Tip(card.historyButton, W.L["History"])
+	card.historyButton:SetScript("OnClick", function()
+		card.historyView = true
+		Eats.RefreshCard()
+	end)
 	for _, k in ipairs({ "shopHolder", "conHolder" }) do
 		card[k] = c:Add(CreateFrame("Frame", nil, c.body))
 		card[k]:SetSize(card.inner, 1)
 		card[k]:Hide()
 	end
-	card.historyHolder = c:Add(CreateFrame("Frame", nil, c.body), { gap = "gap.usual" })
+	card.historyHolder = c:Add(CreateFrame("Frame", nil, c.body))
 	card.historyHolder:SetSize(card.inner, 1)
 	card.historyHolder:Hide()
 	-- the courier, in the room that is left over the buttons: as big as it lets him be, and gone where there is too little
@@ -527,6 +534,29 @@ local function drawPage(card)
 	local d = Mod.Data(asked(card), card.data)
 	card.data = d
 	card.refused = nil
+	if card.historyView then
+		card.trouble:SetShown(false)
+		card.troubleTip:SetShown(false)
+		card.wait:SetShown(false)
+		card.shopHolder:Hide()
+		card.conHolder:Hide()
+		card.historyButton:Hide()
+		card.room:Hide()
+		for _, other in pairs({ card.shop, card.conHolder.wuberEatsConsole }) do
+			if other and type(other.low) == "table" then for _, low in ipairs(other.low) do low:Hide() end end
+		end
+		local history = W.modules["UI.Eats.History"] and W.Mod("UI.Eats.History") or nil
+		if type(history) == "table" and type(history.Draw) == "function" then
+			card.historyHolder:Show()
+			local ok, height = Eats.Safe("history", history.Draw, card.historyHolder, card.inner)
+			if ok then card.historyHolder:SetHeight(tonumber(height) or 1) end
+		end
+		page:Way(true)
+		card.column:Layout()
+		return
+	end
+	card.historyHolder:Hide()
+	card.room:Show()
 	if d.view == "order" then
 		Eats.ShopDraw(card, card.shopHolder, card.inner, d.ride)
 		footOf(card, card.shop)
@@ -535,13 +565,13 @@ local function drawPage(card)
 		local con = Eats.Console(card.conHolder, card.inner, card.column)
 		footOf(card, con)
 	end
-	local history = W.modules["UI.Eats.History"] and W.Mod("UI.Eats.History") or nil
-	if type(history) == "table" and type(history.Draw) == "function" then
-		local ok, height = Eats.Safe("history", history.Draw, card.historyHolder, card.inner)
-		if ok then card.historyHolder:SetHeight(tonumber(height) or 1) end
-	else
-		card.historyHolder:Hide()
+	local activeOrder = false
+	local mine = Eats.MyOrder()
+	if mine and (mine.state == "waiting" or mine.state == "accepted") then activeOrder = true end
+	for _, offer in ipairs(Eats.Offers()) do
+		if offer.state == "waiting" or offer.state == "accepted" then activeOrder = true break end
 	end
+	card.historyButton:SetShown(not activeOrder and d.view ~= "wait")
 	paintPage(card, d)
 end
 
@@ -642,7 +672,12 @@ Mod.Page = pageOf
 
 local function buildTab(body)
 	local page = UI.Page(body, { title = "Soulcab Eats", foot = true, root = true, onBack = function(self)
-		self.frame.shop.goBack()
+		if self.frame.historyView then
+			self.frame.historyView = false
+			Eats.RefreshCard()
+			return true
+		end
+		if self.frame.shop then self.frame.shop.goBack() end
 		Eats.RefreshCard()
 		return true
 	end })
