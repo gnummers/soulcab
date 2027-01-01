@@ -26,6 +26,7 @@ spec.loader.exec_module(bs)
 UPSTREAM = "https://wuber.io/"
 KEEP = re.compile(r"^(guides/.+|faq/)$")          # pages taken from Wuber's website
 ASSETS = ["site.css", "site.js", "js-boot.js", "fonts"]   # and the files they need
+NEW_YEAR = ["new-year.css", "new-year.js", "img/soulcab-hat.webp", "img/soulcab-og-new-year.png"]   # only with "new_year" in site.json
 NOTE = ('<div class="callout"><p>This %s was written for Wuber %s, the addon Soulcab is based on. '
         'Names and commands may change in Soulcab.</p></div>')
 COMMAND = re.compile(r"(?<![\w.}/-])/wuber(?![\w/-]|\.\w)")   # the chat command, not a web address
@@ -67,6 +68,8 @@ def main(argv):
     out = os.path.abspath(argv[argv.index("--out") + 1]) if "--out" in argv else os.path.join(ROOT, "_soulcab")
     cfg = json.loads(bs.read(os.path.join(OWN, "site.json")))
     base = cfg["base_url"]
+    if cfg.get("new_year"):
+        cfg["og_image"] = "assets/img/soulcab-og-new-year.png"
     cfg["version"], cfg["downloads_count"] = cfg["wuber_version"], "0"   # the pages name the Wuber version they describe
 
     pages = [adapt(m, cfg) for m in bs.load_pages() if KEEP.match(m["path"]) and not m.get("redirect")]
@@ -87,6 +90,9 @@ def main(argv):
     if os.path.isdir(out):
         shutil.rmtree(out)
     shutil.copytree(os.path.join(OWN, "assets"), os.path.join(out, "assets"))
+    if not cfg.get("new_year"):
+        for name in NEW_YEAR:
+            os.remove(os.path.join(out, "assets", name))
     for name in ASSETS:
         src, dst = os.path.join(wuber_assets, name), os.path.join(out, "assets", name)
         (shutil.copytree if os.path.isdir(src) else shutil.copyfile)(src, dst)

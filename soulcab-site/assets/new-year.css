@@ -1,0 +1,15 @@
+/* The New Year 2027 look. Everything hangs on html.ny, which new-year.js sets until 31 January 2027. */
+.ny-hello{display:none}
+.ny .ny-hello{display:block;margin:0;padding:9px 16px;text-align:center;font-weight:700;color:#17120a;background:linear-gradient(90deg,#FF7AC6,#FFD766 35%,#FFE08A 50%,#FFD766 65%,#5FE3D0)}
+
+/* the party hat: laid over the medal, as wide as it, its top edge 194/512 of that width above it */
+.brand-mark,.ny-medal{position:relative;display:block}
+.ny .brand-mark::before,.ny .ny-medal::before{content:"";position:absolute;z-index:1;left:0;top:-37.9%;width:100%;aspect-ratio:512/280;background:url("img/soulcab-hat.webp") center/100% 100% no-repeat}
+.ny .brand-mark{transform:translateY(5px) scale(.9)}
+
+.ny .home .hero{background:linear-gradient(180deg,#0B0718,#1d1038 62%,#321A66)}
+.ny .home .stage .glow{background:radial-gradient(circle,rgba(255,215,102,.34) 0%,rgba(255,122,198,.16) 42%,transparent 68%)}
+.ny-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (min-width:901px){.ny .ny-medal{top:36px}}
+@media (max-width:900px){.ny .home .stage{margin-top:48px}}
+@media print{.ny .ny-hello,.ny-sky{display:none}}

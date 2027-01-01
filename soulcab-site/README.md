@@ -29,6 +29,13 @@ Set `released` to `true` in `site.json`: the guides and FAQ then say `/soulcab` 
 both; the changelog keeps its history). The download, home and guides pages and `templates/install.html` are written by
 hand and need their "not out yet" text, their `/wuber` mentions and the CurseForge link changed at the same time.
 
+## The New Year look
+
+`new_year` in `site.json` adds the greeting, the party hats and the fireworks (`assets/new-year.css` and `.js`) and the New Year
+link preview. The page drops the look by itself on 1 February 2027, by the visitor's clock. The link preview does not: set
+`new_year` to `false` and deploy to change it back; that also leaves the New Year files out. The pictures are drawn by
+`brand/soulcab/make_soulcab_art.py --new-year 2027`.
+
 ## When the Helper is released
 
 `/helper/` is written but left out while `helper_version` in `site.json` is empty. The app's update notice opens that
