@@ -571,7 +571,7 @@ local function drawPage(card)
 	for _, offer in ipairs(Eats.Offers()) do
 		if offer.state == "waiting" or offer.state == "accepted" then activeOrder = true break end
 	end
-	card.historyButton:SetShown(not activeOrder and d.view ~= "wait")
+	card.historyButton:SetShown(not activeOrder and d.view ~= "wait" and d.view ~= "order")
 	paintPage(card, d)
 end
 
