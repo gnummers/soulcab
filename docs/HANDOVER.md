@@ -68,7 +68,7 @@ If your sandbox has no network, run fetch, push and `gh` outside it through its 
 | `claude/soulcab-site` | none | [soulcab.online](https://soulcab.online/) | Moving there from soulcab.muthur.us.in, which will forward to it. Details: "Addresses" in `soulcab-site/README.md` on that branch |
 | `claude/local-ci` in `wuber-helper` | [6](https://github.com/gnummers/wuber-helper/pull/6) | The Helper's local checks | Merged |
 
-The CurseForge project exists (id 1923603), is hidden, holds the 10 screenshots, and has no file yet. Project 1813140 is the original author's; never upload to it.
+The CurseForge project exists (id 1923603), holds the 10 screenshots and the 1.0.0 file, and goes public once a moderator approves it. Project 1813140 is the original author's; never upload to it.
 
 ## 5. What to do next, in order
 
