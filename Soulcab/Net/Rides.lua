@@ -2981,22 +2981,28 @@ do
 		return false
 	end
 
-	-- (2.9.6) The drivers of the plan brought nothing: up to three more who are open for the same place now, at or under
-	-- the same price limit, each asked once. Nobody more when no other is open, or when nothing at all was heard since the
-	-- booking began (then it is this player's own connection).
+	-- Before the next one is asked, the drivers not asked yet are put in the order that counts now: a fare may have been cut, or a cheaper
+	-- driver come, since the button was drawn. Who is no longer offered stays last, and is passed over there.
+	-- (2.9.6) Up to three more than the plan had may be asked who are open for the same place now, at or under the same price limit, each
+	-- asked once. Nobody more when no other is open, or when nothing at all was heard since the booking began (then it is this
+	-- player's own connection).
 	local function moreToAsk()
-		if booking.index < #booking.list then return true end
-		if W.net.heard <= (booking.heardCount or 0) then return false end
-		local asked = {}
-		for _, e in ipairs(booking.list) do asked[e.key] = true end
-		for _, d in ipairs(openNow()) do
-			if booking.more >= NETK.BOOK_MAX then break end
-			if not asked[d.key] then
-				booking.list[#booking.list + 1] = pickOf(d)
+		local list, index = booking.list, booking.index
+		if index == 0 then return #list > 0 end -- (the first is the one the button named)
+		local asked, waits, rest = {}, {}, {}
+		for i, e in ipairs(list) do if i <= index then asked[e.key] = true else waits[e.key] = e end end
+		local canAdd = W.net.heard > (booking.heardCount or 0)
+		for _, d in ipairs(openNow(true)) do
+			if waits[d.key] then
+				waits[d.key], rest[#rest + 1] = nil, pickOf(d)
+			elseif not asked[d.key] and canAdd and d.state == "open" and booking.more < NETK.BOOK_MAX then
+				rest[#rest + 1] = pickOf(d)
 				booking.more = booking.more + 1
 			end
 		end
-		return booking.index < #booking.list
+		for i = index + 1, #list do if waits[list[i].key] then rest[#rest + 1] = list[i] end end
+		for i, e in ipairs(rest) do list[index + i] = e end
+		return index < #list
 	end
 
 	local function askNext(token)

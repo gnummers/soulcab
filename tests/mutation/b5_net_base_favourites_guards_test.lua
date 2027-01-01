@@ -145,9 +145,8 @@ test("mutation b5 base: password-locked channel prints notice once after warned"
 	T.clean(w)
 end)
 
--- guards Soulcab/Net/Favourites.lua:46 (cmp ~=->==: byPrice sorts different prices cheapest first)
--- guards Soulcab/Net/Favourites.lua:47 (return -> nil: byPrice breaks price ties alphabetically by key)
-test("mutation b5 favs: FAV_ONLINE picks cheapest favourite driver and breaks ties by key", function()
+-- guards Soulcab/Net/Favourites.lua byPrice (W.PickBefore): the cheapest first, and at one price whom a booking asks first (W.TieRank)
+test("mutation b5 favs: FAV_ONLINE picks cheapest favourite driver and breaks ties as a booking does", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	local dZed = T.driver(w, "Zed Driver", { spot = "Orgrimmar" })
@@ -168,7 +167,7 @@ test("mutation b5 favs: FAV_ONLINE picks cheapest favourite driver and breaks ti
 	w:advance(6)
 	eq(firstKey, "zed driver", "cheapest favourite driver is chosen first")
 
-	-- Same price tie-break: "bob driver" < "cal driver" < "dan driver"
+	-- at one price: the rider's own steady number, as in a booking
 	firstKey, favList = nil, nil
 	r.W.db.toastAt = {}
 	r.W.ToggleFav("Bob Driver")
@@ -183,9 +182,10 @@ test("mutation b5 favs: FAV_ONLINE picks cheapest favourite driver and breaks ti
 	inCombat = false
 	r:fire("PLAYER_REGEN_ENABLED")
 	w:advance(1)
-	eq(firstKey, "bob driver", "equal-price favourite tie is broken alphabetically by key")
-	eq(favList and favList[2] and favList[2].key, "cal driver", "second equal-price favourite is cal driver")
-	eq(favList and favList[3] and favList[3].key, "dan driver", "third equal-price favourite is dan driver")
+	local want = { "bob driver", "cal driver", "dan driver" }
+	table.sort(want, function(a, b) return r.W.TieRank(a) < r.W.TieRank(b) end)
+	eq(firstKey, want[1], "the toast names the one a booking would ask first")
+	for i = 2, 3 do eq(favList and favList[i] and favList[i].key, want[i], "equal-price favourite " .. i) end
 	T.clean(w)
 end)
 

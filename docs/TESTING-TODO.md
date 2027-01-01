@@ -37,6 +37,9 @@ Close the game completely and start it again after installing; `/reload` is not 
   *Pass:* each side sees the other and can book. Write down what didn't work, for the proposal to the other authors.
 - [ ] **G11. "Send feedback" is hidden** in Help, also with the Helper installed.
 
+- [ ] **G12. The New Year 2027 pictures,** in a build that has `Soulcab/Media/newyear/` and before 1 February 2027. Restart the game, open the window, look at the opening picture, the Eats tab and the map page inside a dungeon.
+  Good: party hats and fireworks, nothing cut off or blank. From 1 February the everyday pictures are back.
+
 Older parts that are also still unproven in the real game are marked "not yet proven in the real game" in [PLAYER-GUIDE.md](PLAYER-GUIDE.md) (its section 11 sums them up). What a `/reload` in the middle of an update does: "What only the real game can show" in [RELOAD-PROOF.md](RELOAD-PROOF.md).
 
 ## 2. Soulcab Helper 1.2.0
@@ -76,10 +79,10 @@ On Windows, with the public download from [soulcab.online/helper](https://soulca
 
 The full ones take hours and run only when the maintainer asks ([LOCAL-CI.md](LOCAL-CI.md)).
 
-- [ ] **A1. Full check of pull request [82](https://github.com/gnummers/wuber/pull/82)** at `c8723f62`. Running since the evening of 31 December. *Pass:* all 90 jobs.
-- [ ] **A2. The whole suite on the 1.0.1 code** ([83](https://github.com/gnummers/wuber/pull/83)). The last full run was at `615a59ed`. Since then only the 452 test files that cover the changes ran.
-- [ ] **A3. The screen check in all ten languages on 1.0.1.** Since the last one, only Help was checked again.
-- [ ] **A4. `tools/local-ci.py check` on `claude/soulcab`.** It has never run there as one command. A full pass covers A2 and A3 too. `tools/pr-checks.sh` has also only run in parts.
+- [x] **A1. Full check of pull request [82](https://github.com/gnummers/soulcab/pull/82)** at `c8723f62`. All 90 jobs passed, 1 January 2027.
+- [x] **A2. The whole suite on the 1.0.1 code** ([83](https://github.com/gnummers/soulcab/pull/83)). Passed as part of A4.
+- [x] **A3. The screen check in all ten languages on 1.0.1.** Passed as part of A4.
+- [x] **A4. `tools/local-ci.py check` on `claude/soulcab`.** All 87 jobs passed on `da0d8120` merged into `main`, 1 January 2027, in 5 hours 44 minutes.
 - [ ] **A5. The rest of `tools/local-ci.py`:** `nightly`, `record-map`, `--status`, and the real `release` and `site --publish` have never run. The last two publish something, so they need the maintainer's yes.
 - [ ] **A6. Strangers' code when `gh` gives no answer.** After 82 is merged, a small change makes `check` ask for `--trust` then. Test it with `gh` signed out.
 - [ ] **A7. Seven Python tool tests fail, on `main` too:** `test_contract_check`, `test_gallery`, `test_make_media_click`, `test_make_media_gold_marks`, `test_make_media_soulshard`, `test_pr_checks_modes`, `test_version_two_digit`. No check runs them. Fix them, or retire them with the maintainer's yes.
@@ -87,13 +90,14 @@ The full ones take hours and run only when the maintainer asks ([LOCAL-CI.md](LO
 
 ## 5. Community pull requests and bugs
 
-The first three are drafts into `claude/soulcab`, and their light checks pass. What is missing is the game itself and the full check.
+These go into `main`. P2 and P3 are drafts. What is missing is the game itself and the full check.
 
-- [ ] **P1. [84](https://github.com/gnummers/wuber/pull/84), Mount Hyjal:** on a client in another language, Russian if possible, a driver on Mount Hyjal shows with the right place, also to others; inside an instance it isn't called Mount Hyjal. *(Game)*
-- [ ] **P2. [85](https://github.com/gnummers/wuber/pull/85), crew logout:** the runner of a full crew raid logs out. Who gets the lead, and what do riders see? *(Game)*
-- [ ] **P3. [86](https://github.com/gnummers/wuber/pull/86), "No player named":** whisper a player who is offline. Only the line that Soulcab caused is hidden; your own and another addon's stay. *(Game)*
-- [ ] **P4. [28](https://github.com/gnummers/wuber/pull/28), lowest fare first:** being worked on. Every older test it changes needs a reason in the pull request. Then, in the game, two drivers at one place with different fares: the cheaper one is asked first. *(Computer, then Game)*
-- [ ] **P5. The bugs players reported to Wuber,** each to be shown with a failing test in Soulcab first: [64](https://github.com/gnummers/wuber/issues/64) closed drivers still get requests, [67](https://github.com/gnummers/wuber/issues/67) a crash loses the summon count and earnings, [60](https://github.com/gnummers/wuber/issues/60) Lua errors in battlegrounds, [61](https://github.com/gnummers/wuber/issues/61) no Soul Shards doesn't pause the service, [49](https://github.com/gnummers/wuber/issues/49) repeated payment requests, [56](https://github.com/gnummers/wuber/issues/56) whole-zone rides never arrive, [63](https://github.com/gnummers/wuber/issues/63) booking without enough gold. *(Computer)*
+- [ ] **P1. [84](https://github.com/gnummers/soulcab/pull/84), Mount Hyjal:** on a client in another language, Russian if possible, a driver on Mount Hyjal shows with the right place, also to others; inside an instance it isn't called Mount Hyjal. *(Game)*
+- [ ] **P2. [85](https://github.com/gnummers/soulcab/pull/85), crew logout:** the runner of a full crew raid logs out. Who gets the lead, and what do riders see? *(Game)*
+- [ ] **P3. [86](https://github.com/gnummers/soulcab/pull/86), "No player named":** whisper a player who is offline. Only the line that Soulcab caused is hidden; your own and another addon's stay. *(Game)*
+- [ ] **P4. [28](https://github.com/gnummers/soulcab/pull/28), lowest fare first:** merged as [88](https://github.com/gnummers/soulcab/pull/88), and its checks pass. In the game: two drivers at one place with different fares: the cheaper one is asked first. *(Game)*
+- [ ] **P5. The bugs players reported to Wuber,** each to be shown with a failing test in Soulcab first: [64](https://github.com/gnummers/soulcab/issues/64) closed drivers still get requests, [67](https://github.com/gnummers/soulcab/issues/67) a crash loses the summon count and earnings, [60](https://github.com/gnummers/soulcab/issues/60) Lua errors in battlegrounds, [61](https://github.com/gnummers/soulcab/issues/61) no Soul Shards doesn't pause the service, [49](https://github.com/gnummers/soulcab/issues/49) repeated payment requests, [56](https://github.com/gnummers/soulcab/issues/56) whole-zone rides never arrive, [63](https://github.com/gnummers/soulcab/issues/63) booking without enough gold. *(Computer)*
+
 - [ ] **P6. [30](https://github.com/gnummers/wuber/pull/30), Riding SOS:** after a full game restart, enable the feature and choose each icon and a fare limit. On a second account, check that one click shows the driver, destination and exact fare; if that offer changes before the second click, a fresh review is shown; a later confirm sends one request and does not automatically accept an invite or resend. Drag the button outside combat and check that disabling the feature hides it. *(Game)*
 
 ## 6. Later

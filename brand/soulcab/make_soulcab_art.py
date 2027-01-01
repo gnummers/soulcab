@@ -1,6 +1,8 @@
 """Draws the Soulcab brand and the in-game pictures that carry it. Original work for Soulcab; no Wuber art is used.
 
-    python3 brand/soulcab/make_soulcab_art.py <out folder> [addon Media folder]
+    python3 brand/soulcab/make_soulcab_art.py <out folder> [addon Media folder] [--new-year 2027]
+
+--new-year draws the same pictures with a party hat, fireworks and a greeting: brand/soulcab/new-year-2027/ and Soulcab/Media/newyear/.
 
 Needs Pillow and Google Chrome or Chromium (named by CHROME, else google-chrome), which renders the SVG. The lettering is Bungee
 (SIL Open Font License, fonts/Bungee-OFL.txt); the small wordmark is Inter. With a Media folder the .tga files are written there too.
@@ -60,7 +62,45 @@ def medal():
             '<path d="M88 -84l6 -20 6 20 20 6 -20 6 -6 20 -6 -20 -20 -6Z" fill="#fff"/><path d="M-98 62l4 -13 4 13 13 4 -13 4 -4 13 -4 -13 -13 -4Z" fill="#F0DCFF"/>')
 
 
-def sign(word, small, w, size, h=118, space=9, tiny=30):
+PARTY = ("#FFD766", "#FF7AC6", "#5FE3D0", "#C58BFF", "#FFF6D6")
+
+
+def firework(x, y, size, colour, seed):
+    """one burst: rays that thin out towards the middle, with a spark at each end"""
+    r, s, n = random.Random(seed), "", 16
+    for i in range(n):
+        a, far = (i + r.uniform(-.15, .15)) * 2 * math.pi / n, size * r.uniform(.82, 1) * (1 if i % 2 else .68)
+        ca, sa = math.cos(a), math.sin(a)
+        s += (f'<path d="M{far*.3*ca:.1f} {far*.3*sa:.1f}L{far*.9*ca-far*.018*sa:.1f} {far*.9*sa+far*.018*ca:.1f}L{far*.9*ca+far*.018*sa:.1f} {far*.9*sa-far*.018*ca:.1f}Z" fill="{colour}"/>'
+              f'<circle cx="{far*ca:.1f}" cy="{far*sa:.1f}" r="{size*.034:.1f}" fill="#FFF6D6"/>')
+    return (f'<g transform="translate({x} {y})"><circle r="{size*.8}" fill="{colour}" opacity=".3" filter="url(#blur)"/>{s}'
+            f'<circle r="{size*.07:.1f}" fill="#FFF6D6"/></g>')
+
+
+def confetti(w, h, n, seed):
+    r, s = random.Random(seed), ""
+    for _ in range(n):
+        x, y, c = r.random() * w, r.random() * h, r.choice(PARTY)
+        s += f'<rect x="-4" y="-2.5" width="8" height="5" rx="1" fill="{c}" opacity="{r.uniform(.6,1):.2f}" transform="translate({x:.0f} {y:.0f}) rotate({r.randrange(180)}) scale({r.uniform(.8,1.5):.2f})"/>'
+    return s
+
+
+def hat():
+    """a striped party hat for the top of the medal: its brim is centred on 0,0 and its tip is 150 up"""
+    cone = "M-66 0L0 -146L66 0Q0 26 -66 0Z"
+    stripes = "".join(f'<path d="M-90 {y}L90 {y-52}V{y-26}L-90 {y+26}Z" fill="{c}"/>' for y, c in ((-96, "#FF7AC6"), (-44, "#5FE3D0"), (8, "#FF7AC6")))
+    pom = "".join(f'<circle cx="{16*math.cos(k*math.pi/4):.1f}" cy="{-148+16*math.sin(k*math.pi/4):.1f}" r="10" fill="{AMBER_LIGHT}"/>' for k in range(8))
+    return (f'<path d="{cone}" fill="{INK}" stroke="{INK}" stroke-width="18" stroke-linejoin="round"/><circle cy="-148" r="33" fill="{INK}"/>'
+            f'<clipPath id="cone"><path d="{cone}"/></clipPath><path d="{cone}" fill="#7A35E0"/><g clip-path="url(#cone)">{stripes}<path d="M0 -146L66 0V40H18Z" fill="{INK}" opacity=".22"/></g>'
+            f'{pom}<circle cy="-148" r="14" fill="#FFF6D6"/>')
+
+
+def partymedal():
+    """the mark in its party hat: 200 to each side and below the middle, about 345 above it"""
+    return medal() + '<g transform="rotate(-14) translate(0 -172)">' + hat() + "</g>"
+
+
+def sign(word, small, w, size, h=118, space=9, tiny=30, plate=.72):
     """a lit cab roof light with the name on it, centred on 0,0"""
     a, b = w / 2, w / 2 - 22
     box = f"M{-b} {-h/2}H{b}Q{b+10} {-h/2} {b+12} {-h/2+10}L{a} {h/2-8}Q{a} {h/2} {a-8} {h/2}H{-a+8}Q{-a} {h/2} {-a} {h/2-8}L{-b-12} {-h/2+10}Q{-b-10} {-h/2} {-b} {-h/2}Z"
@@ -68,7 +108,7 @@ def sign(word, small, w, size, h=118, space=9, tiny=30):
            f'<text text-anchor="middle" y="{size*.36:.1f}" font-family="Bungee" font-size="{size}" fill="{INK}">{word}</text>')
     if small:
         y = h / 2 + 6
-        out += (f'<rect x="{-w*.36}" y="{y}" width="{w*.72}" height="44" rx="6" fill="{INK}"/>'
+        out += (f'<rect x="{-w*plate/2}" y="{y}" width="{w*plate}" height="44" rx="6" fill="{INK}"/>'
                 f'<text text-anchor="middle" y="{y+22+tiny*.36:.1f}" dx="{space/2}" font-family="Bungee" font-size="{tiny}" letter-spacing="{space}" fill="{AMBER}">{small}</text>')
     return out
 
@@ -128,9 +168,8 @@ def rounded(w, h, r, body):
     return f'<clipPath id="card"><rect width="{w}" height="{h}" rx="{r}"/></clipPath><g clip-path="url(#card)">{body}</g>'
 
 
-def main():
-    out = sys.argv[1]
-    os.makedirs(out, exist_ok=True)
+def normal(out):
+    """the everyday artwork; returns the pictures the addon uses"""
     mark = render("soulcab-icon-512", 512, 512, at(256, 256, 1.27, medal()), out)
     square = night(512, 512, 4, .62) + at(256, 196, .86, medal()) + at(256, 400, .98, sign("SOULCAB", "SUMMONS", 440, 84))
     logo = render("soulcab-square-512", 512, 512, square, out)
@@ -141,10 +180,49 @@ def main():
     word = render("soulcab-wordmark", 1024, 256, '<text x="2" y="200" font-family="InterBold" font-size="200" textLength="704" lengthAdjust="spacingAndGlyphs" fill="#fff">Soulcab</text>', out)
     eats = render("soulcab-eats-sign", 512, 256, at(256, 108, .98, sign("SOULCAB", "EATS", 440, 84, space=16)), out)
     badge = render("badge", 512, 512, rounded(512, 512, 72, square), None)
-    if len(sys.argv) > 2:
-        media = sys.argv[2]
+    return mark, badge, header, word, eats
+
+
+def new_year(out, year):
+    """the same set for New Year; the wordmark stays as it is"""
+    hello = "HAPPY NEW YEAR " + year
+    greet = lambda: sign("SOULCAB", hello, 440, 84, space=1, tiny=25, plate=.86)
+    mark = render("soulcab-icon-512", 512, 512, at(256, 322, .92, partymedal()), out)
+    sky = firework(84, 96, 84, PARTY[1], 1) + firework(436, 84, 78, PARTY[2], 2) + firework(452, 236, 54, PARTY[0], 3) + firework(58, 250, 52, PARTY[3], 4)
+    square = night(512, 512, 4, .62) + sky + confetti(512, 340, 46, 5) + at(256, 246, .67, partymedal()) + at(256, 400, .98, greet())
+    logo = render("soulcab-square-512", 512, 512, square, out)
+    logo.resize((400, 400), Image.LANCZOS).convert("RGB").save(os.path.join(out, "soulcab-curseforge-400.png"))
+    sky = (firework(170, 130, 118, PARTY[1], 6) + firework(850, 120, 112, PARTY[2], 7) + firework(330, 236, 62, PARTY[3], 8) + firework(716, 250, 58, PARTY[0], 9)
+           + firework(60, 290, 58, PARTY[0], 10) + firework(966, 288, 62, PARTY[1], 11))
+    head = night(1024, 512, 9, .66) + sky + confetti(1024, 350, 80, 12) + at(512, 246, .67, partymedal()) + at(512, 400, 1.05, greet())
+    header = render("soulcab-wide-1024", 1024, 512, head, out)
+    sky = firework(92, 96, 84, PARTY[1], 13) + firework(1204, 92, 82, PARTY[2], 14) + firework(506, 64, 50, PARTY[3], 15) + firework(1206, 262, 50, PARTY[0], 16) + firework(64, 262, 48, PARTY[2], 17)
+    render("soulcab-banner-1280x400", 1280, 400, night(1280, 400, 21, .72) + sky + confetti(1280, 290, 80, 18) + at(300, 250, .69, partymedal()) + at(800, 180, 1.5, greet()), out)
+    eats = render("soulcab-eats-sign", 512, 256, at(256, 128, .9, sign("SOULCAB", "EATS", 440, 84, space=16)) + at(92, 84, .4, '<g transform="rotate(-16)">' + hat() + "</g>"), out)
+    badge = render("badge", 512, 512, rounded(512, 512, 72, square), None)
+    # for the website: its link preview, and the hat alone, to lay over soulcab-icon-512 (same width, its top edge 194 above the icon's)
+    sky = (firework(190, 150, 130, PARTY[1], 6) + firework(1010, 150, 130, PARTY[2], 7) + firework(376, 300, 66, PARTY[3], 8) + firework(834, 306, 62, PARTY[0], 9)
+           + firework(76, 356, 62, PARTY[0], 10) + firework(1130, 356, 64, PARTY[1], 11))
+    render("soulcab-og", 1200, 630, night(1200, 630, 9, .66) + sky + confetti(1200, 430, 90, 12) + at(600, 300, .82, partymedal()) + at(600, 496, 1.25, greet()), out)
+    render("soulcab-hat", 512, 280, at(256, 450, 1.27, '<g transform="rotate(-14) translate(0 -172)">' + hat() + "</g>"), out)
+    return mark, badge, header, None, eats
+
+
+def main():
+    args = sys.argv[1:]
+    year = args.pop(args.index("--new-year") + 1) if "--new-year" in args else None
+    if year:
+        args.remove("--new-year")
+    out = args[0]
+    os.makedirs(out, exist_ok=True)
+    mark, badge, header, word, eats = new_year(out, year) if year else normal(out)
+    if len(args) > 1:
+        media = args[1]
+        os.makedirs(media, exist_ok=True)
         for name, im, size, rle in (("crest", mark, (128, 128), False), ("icon", mark, (64, 64), True), ("badge", badge, (512, 512), True),
                                     ("header", header, (1024, 512), True), ("wordmark", word, (256, 64), True), ("eats_sign", eats, (256, 128), False)):
+            if im is None:
+                continue
             im = im.resize(size, Image.LANCZOS)
             path = os.path.join(media, name + ".tga")
             if rle:
