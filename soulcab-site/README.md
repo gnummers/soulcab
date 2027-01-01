@@ -36,8 +36,8 @@ address. Once the GitHub release in gnummers/soulcab-helper is public:
 
 1. Set `helper_version` (such as `1.2.0`). The download links expect the tag `v<version>` with `SoulcabHelper-<version>.zip`
    and its `.sha256`.
-2. Save the window picture as `assets/img/soulcab-helper.webp`, 960 px wide, then set `helper_picture` to `true` and
-   `helper_picture_height` to its height.
+2. Save the window picture as `assets/img/soulcab-helper.webp`, at most 960 px wide, then set `helper_picture` to `true` and
+   `helper_picture_width` and `helper_picture_height` to its size.
 3. Build, deploy, and try the download links before the list service announces the version (`HELPER_LATEST`).
 
 Compare the page with `app/DOWNLOAD.md` in that repository whenever what the app sends changes. It leaves out
