@@ -27,7 +27,7 @@ local function setup()
 end
 
 local function clickMinimap(w, a)
-	a:click(a.env.WuberMinimapButton) -- fails if anything else is on top there
+	a:clickOn(a.env.WuberMinimapButton) -- fails if anything else is on top there
 	w:advance(1.5)
 end
 

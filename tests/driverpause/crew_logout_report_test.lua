@@ -24,10 +24,10 @@ local function setup()
 	end
 	crew[#crew + 1] = { name = CLICK[1], role = "helper", app = false }
 	local a = w:addClient(RUN, { spot = SPOT, class = "WARLOCK", crewRule = true,
-		saved = { Wuber = { coach = true, chars = { [key(RUN)] = { wizard = true, captain = "", runner = true, summoners = summ, crew = crew } } } } })
+		saved = { Soulcab = { coach = true, chars = { [key(RUN)] = { wizard = true, captain = "", runner = true, summoners = summ, crew = crew } } } } })
 	for _, n in ipairs(LOCKS) do
 		w:addClient(n, { spot = SPOT, class = "WARLOCK", crewRule = true,
-			saved = { Wuber = { coach = true, chars = { [key(n)] = { wizard = true, captain = RUN, crew = { { name = RUN, role = "lock", app = true } } } } } } })
+			saved = { Soulcab = { coach = true, chars = { [key(n)] = { wizard = true, captain = RUN, crew = { { name = RUN, role = "lock", app = true } } } } } } })
 	end
 	for _, n in ipairs(CLICK) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	T.settle(w)
@@ -90,7 +90,9 @@ test("crew logout report 1: with 8 Warlocks and clickers, a clicker or a Warlock
 	eq(DR.CrewHere(), 7, "the Warlock who logged out no longer counts")
 	eq(DR.CrewShort(), false, "7 can still click: the crew is complete")
 	eq(DR.AutoPauseReason(), nil, "not paused")
-	eq(listed(w)[RUN], "open", "the runner is still listed as open")
+	ok(DR.IsOpen(), "the runner's service stays open")
+	eq(DR.FreeSeats(), 0, "the ten-person raid fills the default group size")
+	eq(listed(w)[RUN], "busy", "riders see busy because the raid has no free seats")
 	T.clean(w)
 end)
 
@@ -98,10 +100,10 @@ test("crew logout report 2: crew Warlocks in another group never count, as they 
 	local w = T.newWorld()
 	local crew = { { name = LOCKS[1], role = "lock", app = true }, { name = LOCKS[2], role = "lock", app = true } }
 	local a = w:addClient(RUN, { spot = SPOT, class = "WARLOCK", crewRule = true,
-		saved = { Wuber = { chars = { [key(RUN)] = { wizard = true, captain = "", runner = true, crew = crew } } } } })
+		saved = { Soulcab = { chars = { [key(RUN)] = { wizard = true, captain = "", runner = true, crew = crew } } } } })
 	for i = 1, 2 do
 		w:addClient(LOCKS[i], { spot = SPOT, class = "WARLOCK", crewRule = true,
-			saved = { Wuber = { chars = { [key(LOCKS[i])] = { wizard = true, captain = RUN, crew = { { name = RUN, role = "lock", app = true } } } } } } })
+			saved = { Soulcab = { chars = { [key(LOCKS[i])] = { wizard = true, captain = RUN, crew = { { name = RUN, role = "lock", app = true } } } } } } })
 	end
 	for _, n in ipairs(CLICK) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	T.settle(w)
@@ -123,8 +125,10 @@ test("crew logout report 3: the runner logs out and the game gives the lead to a
 	leadTo(w, g, LOCKS[1])
 	local on, n = listed(w)
 	eq(n, 1, "one window tells riders")
-	eq(on[LOCKS[1]], "open", "the crew Warlock who leads now is listed as open")
 	local DR = w:clientOf(LOCKS[1]).W.Drive
+	ok(DR.IsOpen(), "the crew Warlock's service stays open")
+	eq(DR.FreeSeats(), 0, "the current raid exceeds this window's default group size")
+	eq(on[LOCKS[1]], "busy", "riders see busy because the raid has no free seats")
 	eq(DR.CrewShort(), false, "the logged-out runner does not count, the 6 Warlocks and the clicker still do")
 	eq(DR.AutoPauseReason(), nil, "no crew pause")
 	T.clean(w)
