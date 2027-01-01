@@ -1,6 +1,6 @@
 # CurseForge page text
 
-The text of Soulcab's CurseForge page. The HTML to paste into the CurseForge editor (Source view) is `release/curseforge-page.html`, made from this file by `python3 brand/soulcab/make_page_html.py`. The changelog box text is in `docs/release-notes-1.0.0.md`.
+The text of Soulcab's CurseForge page. The HTML to paste into the CurseForge editor (Source view) is `release/curseforge-page.html`, made from this file by `python3 brand/soulcab/make_page_html.py`. The changelog box text is in `docs/release-notes-1.0.1.md`.
 
 Rules for this page: every claim matches the current release and the code; the original author is credited and linked near the top; what the fork changes is listed; outside links stand at the bottom; no picture shows a player's name.
 
@@ -92,5 +92,5 @@ Soulcab follows your game's language in nine languages besides English. The tran
 
 **Credits:** original addon by Anita Lift and the Wuber contributors. Parts of the translation system and travel data come from Polestar. Full credits are in the source.
 
-Licence: GPL-3.0-only · [Source code and bug reports](https://github.com/gnummers/wuber) · [Website](https://soulcab.muthur.us.in/)
+Licence: GPL-3.0-only · [Source code and bug reports](https://github.com/gnummers/wuber) · [Website](https://soulcab.online/)
 <!-- DESCRIPTION-END -->
