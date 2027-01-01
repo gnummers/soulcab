@@ -1066,7 +1066,7 @@ local function build(yields, restFirst)
 			for _, c in ipairs(sorted()) do
 				-- (paid, and the thanks are another window's, or still to come: a minute, unless their seat is needed now)
 				local over = c.state == "done" and not DR.JustRefused(c) or (c.state == "paid" and (thanking[c.key] or seat or t - (c.paidAt or c.at or t) > 60))
-					or (c.state == "arrived" and c.gifted and not c.giftHeld and not c.walked) -- (a gift: once it can no longer be taken back)
+					or (c.state == "arrived" and call("NoFare", c) and not c.giftHeld and not c.walked) -- (a gift: once it can no longer be taken back)
 				if over and kicks < 2 and units()[c.key] and not call("IsCrewKey", c.key) and not c.crewRide and (c.kicks or 0) < 3 and t - (c.kickedAt or -100) >= 8 then
 					if add({ "/uninvite " .. c.name }) then
 						marks[#marks + 1] = { kind = "kick", c = c }

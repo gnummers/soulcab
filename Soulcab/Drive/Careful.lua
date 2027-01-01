@@ -1332,6 +1332,10 @@ local function addonAdvert(text)
 	local entry = place and DR.PlaceEntry(place)
 	local price = entry and W.ParseMoney(fare)
 	if price then return entry, price end
+	-- (a place in brackets is the seller's own word, not an addon's name: "WTS summons 1g (Ratchet)")
+	local words = {}
+	for w in DR.Norm(tag):gmatch("%S+") do words[#words + 1] = w end
+	if onePlace(words) then return nil, rest .. " " .. tag end
 	-- (a tag that says something itself is read with the rest: "[WTB] summons to uc", "[WTS] summon to uc 1g")
 	for w in DR.Norm(tag):gmatch("%S+") do
 		if NOT_SELLER[w] or PORT_WORDS[w] or STRONG_SELL[w] or SELL_TAG[w] then return nil, tag .. " " .. rest end

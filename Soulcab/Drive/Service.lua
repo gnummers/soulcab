@@ -1221,7 +1221,7 @@ function DR.UnfinishedCount()
 	local n = 0
 	for _, c in pairs(type(DR.customers) == "table" and DR.customers or {}) do
 		if type(c) == "table" and c.state ~= "lead" and c.state ~= "done" and c.state ~= "paid"
-			and not (c.state == "arrived" and (c.gifted or c.walked)) then
+			and not (c.state == "arrived" and (c.walked or DR.NoFare(c))) then
 			n = n + 1
 		end
 	end
@@ -1243,7 +1243,7 @@ function DR.LastRideOwed()
 	local kick = opts.kickNow == true and opts.kickAfter ~= false and W.InGroup() and DR.IsLeader()
 	local n = 0
 	for key, c in pairs(type(DR.customers) == "table" and DR.customers or {}) do
-		local over = c.state == "done" or c.state == "paid" or (c.state == "arrived" and c.gifted and not c.walked)
+		local over = c.state == "done" or c.state == "paid" or (c.state == "arrived" and not c.walked and DR.NoFare(c))
 		if (c.state == "paid" and not c.thanked)
 			or (kick and over and DR.units[key] and not DR.IsCrewKey(key) and not c.crewRide and kickOwed(c, t)) then
 			n = n + 1

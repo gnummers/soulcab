@@ -616,6 +616,9 @@ end
 
 function DR.Due(c) if c and c.gifted then return 0 end return math.max(0, (c and c.price or 0) - (c and c.paid or 0)) end
 
+-- (Soulcab 1.0.0) A ride that costs nothing: a gift, or one at a fare of 0. Nothing is paid for it, so it is over once they landed.
+function DR.NoFare(c) return type(c) == "table" and (c.gifted or tonumber(c.price) == 0 and DR.Mode() ~= "raid") and true or false end
+
 -- (2.7.0) My crew or my alert character, who may be summoned too: a "crew ride" (no fare, counts for nothing).
 function DR.CrewRideKey(k)
 	return k ~= nil and k ~= myKey() and not DR.helpers[k] and (DR.IsCrewKey(k) or DR.IsBellKey(k)) and true or false
@@ -1129,7 +1132,7 @@ function onWhisper(text, sender)
 	-- (2.7.0) paid and still in the group, clearly asking again (not a thank-you, nor one word alone): a new ride
 	-- (3.0.0) or paid and gone from the group before the thanks; words that are not all clear make a row to decide on (DR.AsksAgain)
 	-- (3.0.0) or landed on a ride that was a gift: as over as a paid one, and they would be taken out of the group
-	local gift = c and c.state == "arrived" and c.gifted and not c.giftHeld and not c.walked and not c.crewRide and DR.units[key] ~= nil
+	local gift = c and c.state == "arrived" and DR.NoFare(c) and not c.giftHeld and not c.walked and not c.crewRide and DR.units[key] ~= nil
 	local again = c and (c.state == "paid" and (DR.units[key] or c.gone) or c.state == "done" or gift) and DR.AsksAgain(text, sender)
 	-- (2.9.25) once they have left, one word alone ("summon") counts too, and is judged below like anybody's
 	if c and (c.state == "paid" or gift) and (again or c.gone and DR.Classify(text) == "request" and DR.BareAsk(text)) then
@@ -1490,7 +1493,7 @@ function DR.AheadCount()
 	for _, c in pairs(DR.customers) do
 		local s = c.state
 		if s == "queued" and not DR.Later(c) or s == "invited" or s == "joined" or s == "summoning" or s == "waiting"
-			or (s == "arrived" and not c.walked and not c.gifted) then
+			or (s == "arrived" and not c.walked and not DR.NoFare(c)) then
 			n = n + 1
 		end
 	end
@@ -1501,7 +1504,7 @@ end
 function DR.Busy()
 	for _, c in pairs(DR.customers) do
 		local s = c.state
-		if s == "invited" or s == "joined" or s == "summoning" or s == "waiting" or (s == "arrived" and not c.walked and not c.gifted) then
+		if s == "invited" or s == "joined" or s == "summoning" or s == "waiting" or (s == "arrived" and not c.walked and not DR.NoFare(c)) then
 			return true
 		end
 	end
@@ -1977,7 +1980,7 @@ local function left(c)
 	else
 		local now = GetTime()
 		-- (AUD-20) this window left the group itself: the rider is still there, not a walk-out
-		if c.state == "arrived" and (c.tries or 0) > 0 and not c.walked and not c.gifted and not selfLeft and DR.DecidesNonPayer(c) then
+		if c.state == "arrived" and (c.tries or 0) > 0 and not c.walked and not DR.NoFare(c) and not selfLeft and DR.DecidesNonPayer(c) then
 			-- with crew windows about, a PAID may still be on its way: decided in a moment; a solo driver waits 2 s for the trade timers
 			DR.owing[c.key] = { c = c, at = now, grace = crewHere() and DR.OWING_GRACE or 2 }
 			W.Log("pay.owing", "left-after-landing", c.key, DR.Due(c))
@@ -1995,7 +1998,7 @@ local function left(c)
 		end
 		-- (2.9.6) another window of the crew decides (a hired Warlock who summoned them): the captain gets the row too, once
 		-- that window has decided and unless its block counts here
-		if c.state == "arrived" and (c.tries or 0) > 0 and not c.walked and not c.gifted and not selfLeft and not DR.owing[c.key]
+		if c.state == "arrived" and (c.tries or 0) > 0 and not c.walked and not DR.NoFare(c) and not selfLeft and not DR.owing[c.key]
 			and DR.IsCaptain() and o().autoBlock then
 			DR.owing[c.key] = { c = c, at = now, grace = DR.OWING_GRACE + 3, look = true }
 		end
@@ -2324,7 +2327,7 @@ function DR.SyncRoster()
 			-- (3.0.0) lost the connection with my summon taken, and is out of the group now: the driver decides about the fare
 			local lost = lostLine[key]
 			local c = lost and lost.took and lost.c
-			if c and not c.walked and not c.gifted and not selfLeft and DR.DecidesNonPayer(c) then listUnpaid(c, now) end
+			if c and not c.walked and not DR.NoFare(c) and not selfLeft and DR.DecidesNonPayer(c) then listUnpaid(c, now) end
 			DR.ignored[key], lostLine[key] = nil, nil
 		end
 	end
@@ -2594,7 +2597,7 @@ end
 -- A crew window's locked fare for a rider (ASK / ST, ): every window bills the same fare, whatever the price is now.
 local function lockPrice(c, price)
 	price = W.Int(price)
-	if not c or c.guildHouse or not price or price < 1 then return end -- (a guild ride has no fare; a window whose captain drives free has that price already)
+	if not c or c.guildHouse or not price or price < 0 then return end -- (a guild ride has no fare; 0: agreed as free, also when the fare here is another one by now)
 	price = math.min(99999999, price)
 	if c.price ~= price then
 		c.price = price
@@ -2607,7 +2610,7 @@ DR.LockPrice = lockPrice
 -- price): the deal is kept on my record too, so their ride stays at that price when it starts here.
 local function crewDeal(c, fare)
 	fare = W.Int(fare)
-	if not c or c.guildHouse or c.agreed or not fare or fare < 1 then return end
+	if not c or c.guildHouse or c.agreed or not fare or fare < 0 then return end
 	if fare >= (DR.PriceFor and DR.PriceFor(c.station) or tonumber(DR.char().price) or 0) then return end
 	c.agreed, c.agreedFor, c.agreedAt = fare, c.station, GetTime()
 	c.price = fare
