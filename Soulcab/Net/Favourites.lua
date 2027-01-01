@@ -149,14 +149,8 @@ local function favToastsOn(d0)
 	return d0.favOnline ~= false and not W.NewsHeldInside()
 end
 
--- the driver a toast names is the first: as a booking asks (W.PickBefore: a very low fare after the others), then the cheapest
-local function byPrice(a, b)
-	local first = W.PickBefore(a, b)
-	if first ~= nil then return first end
-	local pa, pb = W.OrderPrice(a), W.OrderPrice(b)
-	if pa ~= pb then return pa < pb end
-	return tostring(a.key) < tostring(b.key)
-end
+-- the driver a toast names is the first: as a booking asks (W.PickBefore: the cheapest)
+local byPrice = W.PickBefore
 
 -- The key a destination is watched under ("Booty Bay", "bb" -> "booty bay").
 function W.WatchKey(dest)

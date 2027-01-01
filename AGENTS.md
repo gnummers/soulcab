@@ -14,7 +14,7 @@ It is a community fork of Wuber 4.2.0 (GPL-3.0; the original author and contribu
 
 | Part | Where |
 |---|---|
-| The addon | this repository. Until pull request 83 is merged, Soulcab is on `claude/soulcab`, and `main` is still Wuber |
+| The addon | this repository, branch `main` |
 | The Windows Helper and its list service | [gnummers/soulcab-helper](https://github.com/gnummers/soulcab-helper), with its own `AGENTS.md` |
 | The website | the branch `claude/soulcab-site`, folder `soulcab-site/`; its README says how to build and deploy. It is deployed to **soulcab.online** only; the older addresses forward there |
 
@@ -114,7 +114,7 @@ Players read every Discord post or edit (bot, webhook, release feed, pinned and 
 Everything above applies. Only what differs:
 - Codex reads this file by itself only when it is started inside this repository. Started anywhere else, such as in a home folder, it does not: open the `AGENTS.md` of the worktree you work in and read it in full first.
 - Never add an `AGENTS.override.md` to this repository: Codex would read it **instead of** this file, and the hard rules would be gone.
-- Branch `codex/<topic>`, in a clone or worktree of your own, and a draft pull request into `claude/soulcab` (into `main` once pull request 83 is merged).
+- Branch `codex/<topic>`, in a clone or worktree of your own, and a draft pull request into `main`.
 - Commit under your own name, set for that clone only, never as the maintainer.
 - Without network in the sandbox, run `git fetch`, `git push` and `gh` outside it through the normal approval, one narrow command at a time.
 - `git cherry-pick` and `git commit` can drop a title that starts with `#`. Run `git config core.commentChar ";"` in the clone first, and compare the title afterwards.

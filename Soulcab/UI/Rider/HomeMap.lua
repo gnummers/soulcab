@@ -257,7 +257,7 @@ local function paintHero(m)
 	local v0, v1 = 0.04, 0.70
 	local w, h = m.mapW or WIN_W, m.visH or m.mapH
 	local cut = (1 - (512 * (v1 - v0) * w / h) / 1024) / 2
-	land(m, m.hero.pieces, m.hero, 1, function() return T.MEDIA .. "header", 0, 0, w, h, cut, 1 - cut, v0, v1 end)
+	land(m, m.hero.pieces, m.hero, 1, function() return T.MEDIA .. T.Art("header"), 0, 0, w, h, cut, 1 - cut, v0, v1 end)
 end
 
 -- buildMapPanel(parent, height, visible) -> m. height: how tall the panel is (nil: as tall as a side pane's); visible: how much of it

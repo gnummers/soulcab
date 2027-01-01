@@ -156,7 +156,7 @@ test("wuberhour: beacon field 33 emitted only when active, list ranking never pu
 	eq(#argsOn, 33, "SOULCAB HOUR beacon emits 33 fields")
 	eq(argsOn[33], "1", "field 33 is '1'")
 
-	-- Rider list ranking (clean world): WUBER HOUR first within same bucket, never paused above open
+	-- Rider list ranking (clean world): by the price within each state, WUBER HOUR or not; never paused above open
 	local w2 = T.newWorld()
 	local r = makeRider(w2, "Sort Rider")
 	setRealmClock(r, 16, 25) -- (2.9.6: the mark counts in the hour only, by the rider's own realm clock)
@@ -167,7 +167,7 @@ test("wuberhour: beacon field 33 emitted only when active, list ranking never pu
 	injectBeacon(w2, "Busy WH", { price = 6700, state = "busy", wuberHour = true })
 
 	local ds = r.W.DriversSorted()
-	eq(ds[1].name, "Open WH", "DriversSorted: open SOULCAB HOUR ranks first")
+	ok(ds[1].price == 5000 and ds[2].price == 5000, "DriversSorted: the cheapest first, SOULCAB HOUR or not")
 	-- Paused WH must NEVER rank above Open Cheap
 	local idxOpenCheap, idxPausedWH
 	for i, x in ipairs(ds) do
@@ -177,19 +177,19 @@ test("wuberhour: beacon field 33 emitted only when active, list ranking never pu
 	ok(idxOpenCheap < idxPausedWH, "DriversSorted: open driver ranks above paused SOULCAB HOUR")
 
 	local ready = r.W.DriverList.Sorted("ready")
-	eq(ready[1].name, "Open WH", "DL.Sorted(ready): open SOULCAB HOUR first")
-	eq(ready[2].name, "Open Cheap", "DL.Sorted(ready): open normal second")
-	eq(ready[3].name, "Busy WH", "DL.Sorted(ready): busy SOULCAB HOUR before busy normal")
-	eq(ready[4].name, "Busy Normal", "DL.Sorted(ready): busy normal fourth")
+	eq(ready[1].name, "Open Cheap", "DL.Sorted(ready): the cheaper open one first")
+	eq(ready[2].name, "Open WH", "DL.Sorted(ready): then open SOULCAB HOUR")
+	eq(ready[3].name, "Busy Normal", "DL.Sorted(ready): the cheaper busy one")
+	eq(ready[4].name, "Busy WH", "DL.Sorted(ready): then busy SOULCAB HOUR")
 	eq(ready[5].name, "Paused WH", "DL.Sorted(ready): paused SOULCAB HOUR last")
 
 	local best = r.W.DriverList.Sorted("best")
-	eq(best[1].name, "Open WH", "DL.Sorted(best): open SOULCAB HOUR first")
-	eq(best[2].name, "Open Cheap", "DL.Sorted(best): open normal second")
+	eq(best[1].name, "Open Cheap", "DL.Sorted(best): the cheaper open one first")
+	eq(best[2].name, "Open WH", "DL.Sorted(best): then open SOULCAB HOUR")
 	eq(best[5].name, "Paused WH", "DL.Sorted(best): paused SOULCAB HOUR never above open/busy")
 
 	local uiList = r.W.UI.Drivers()
-	eq(uiList[1].name, "Open WH", "UI.Drivers: open SOULCAB HOUR first")
+	eq(uiList[1].name, "Open Cheap", "UI.Drivers: the cheaper open one first")
 	eq(uiList[5].name, "Paused WH", "UI.Drivers: paused SOULCAB HOUR last")
 
 	T.clean(w2)

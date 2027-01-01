@@ -100,11 +100,14 @@ test("quiet price: from 1g on a cheap driver is picked like anyone else, however
 	beacon(w, "Low Lock", { price = 10000 })
 	eq(quiet(r), "", "1g, a fifth of the usual fare")
 	ok((offered(r)["Low Lock"] or 0) > 0.99, "is picked as well")
-	-- sharing within 1g: 2g and 2g 90s are close, whatever the others ask
+	-- 2g is before 2g 90s for every rider; at one fare the two share them
 	beacon(w, "Low Lock", { price = 20000 })
 	beacon(w, "Aye One", { price = 29000 })
+	ok((offered(r)["Low Lock"] or 0) > 0.99, "2g before 2g 90s for every rider")
+	beacon(w, "Aye One", { price = 20000 })
 	local share = offered(r)
-	ok(math.abs((share["Low Lock"] or 0) - 0.5) < 0.16 and math.abs((share["Aye One"] or 0) - 0.5) < 0.16, "2g and 2g 90s share the riders")
+	ok(math.abs((share["Low Lock"] or 0) - 0.5) < 0.16 and math.abs((share["Aye One"] or 0) - 0.5) < 0.16, "two at 2g share the riders")
+	beacon(w, "Aye One", { price = 29000 })
 	-- under 1g: last of those who are free, 99s as an older Wuber's 50s
 	for _, c in ipairs({ { 9900, "3.0.0" }, { 5000, "2.9.10" } }) do
 		beacon(w, "Low Lock", { price = c[1], ver = c[2] })
@@ -113,12 +116,14 @@ test("quiet price: from 1g on a cheap driver is picked like anyone else, however
 		eq(list[#list].name, "Low Lock", c[1] .. ": asked last")
 		eq(offered(r)["Low Lock"], nil, c[1] .. ": offered first to nobody")
 	end
-	-- one who let this player down is after the others, a cheap one too; a VIG mark changes nothing
+	-- one who let this player down is after the others at the same fare, and nowhere else; a VIG mark changes nothing
 	beacon(w, "Low Lock", { price = 20000 })
 	local was = r.W.LetDown
 	r.W.LetDown = function(key) return key == "low lock" end
-	eq(DL.OpenFor("Ratchet")[1].name, "Aye One", "let down: the next one")
-	eq(DL.OpenFor("Ratchet")[5].name, "Low Lock", "and they are last")
+	eq(DL.OpenFor("Ratchet")[1].name, "Low Lock", "let down: still the cheapest")
+	beacon(w, "Aye One", { price = 20000 })
+	eq(DL.OpenFor("Ratchet")[1].name, "Aye One", "at one fare the other one first")
+	eq(DL.OpenFor("Ratchet")[2].name, "Low Lock", "then they")
 	r.W.LetDown = was
 	r.W.IsVig = function(key) return key == "bee two" end
 	local marked = names(DL.OpenFor("Ratchet"))
@@ -147,25 +152,25 @@ test("quiet price: a free driver under 1g is before a dearer one who has riders 
 		eq(DL.PlaceGroups(DL.Sorted("price"))[1].minPrice, 5000, what .. "as the place's row does")
 		eq(DL.PriceRange("Ratchet"), 90000, what .. "but no driver is asked to go under it")
 		eq(DL.PlaceSummary()[1].lo, 90000, what .. "nor on the board")
-		-- both have riders: the fare and the line decide, as for everybody
+		-- both have riders: the fare decides, as for everybody
 		beacon(w, "Low Lock", { price = 5000, ver = "2.9.11", queue = line.queue, ahead = line.ahead })
 		all("Low Lock,Dear Lock", "both have riders")
-		-- another one who is free: last again, whatever that one asks
+		-- another one who is free: last again, whatever that one asks; the other two by the fare
 		beacon(w, "Low Lock", { price = 5000, ver = "2.9.11" })
 		beacon(w, "Fair Lock", { price = 95000 })
-		all("Fair Lock,Dear Lock,Low Lock", "somebody else is free")
+		all("Dear Lock,Fair Lock,Low Lock", "somebody else is free")
 		eq(quiet(r), "Low Lock", what .. "and is quiet again")
 		beacon(w, "Fair Lock", { price = 95000, state = "paused" })
 		beacon(w, "Dear Lock", { price = 90000, ver = "2.9.11" })
 		eq(names(DL.OpenFor("Ratchet")), "Dear Lock,Low Lock", what .. "the line is gone: both are free")
-		-- a favourite and a VIG stand where they stood
+		-- a favourite and a VIG stand where their fare puts them
 		beacon(w, "Dear Lock", { price = 90000, ver = "2.9.11", queue = line.queue, ahead = line.ahead })
 		r.W.ToggleFav("Dear Lock")
-		eq(names(DL.OpenFor("Ratchet")), "Dear Lock,Low Lock", what .. "the rider's favourite first")
+		eq(names(DL.OpenFor("Ratchet")), "Low Lock,Dear Lock", what .. "the cheapest before the rider's favourite")
 		r.W.ToggleFav("Dear Lock")
 		beacon(w, "Fair Lock", { price = 95000 })
 		r.W.IsVig = function(key) return key == "fair lock" end
-		eq(names(DL.OpenFor("Ratchet")), "Fair Lock,Dear Lock,Low Lock", what .. "a VIG who is free first")
+		eq(names(DL.OpenFor("Ratchet")), "Dear Lock,Fair Lock,Low Lock", what .. "a VIG who is free, by the fare")
 		T.clean(w)
 	end
 end)
@@ -257,12 +262,12 @@ test("quiet price: Best has the fare last, and a very low one behind everybody w
 	T.clean(w)
 end)
 
--- (2.9.8) fares close to the cheapest share the riders of a place, but a very low one is not the cheapest they are measured by
-test("quiet price: a very low fare neither sets the fare that others are close to nor shares with them", function()
+-- a very low fare stays last beside others, who stand by the copper
+test("quiet price: a very low fare is last for every rider, and the cheaper of the others first", function()
 	local LOW = "Low Lock"
-	-- low fare, two others, whether those two share (else the cheaper is first)
-	for _, c in ipairs({ { 5000, 10000, 15000, true }, { 9900, 10000, 15000, true }, { 9900, 10000, 15001, false }, { 6700, 15000, 22500, true },
-		{ 9900, 20000, 30000, true }, { 9900, 30000, 40000, true } }) do
+	-- low fare, two others
+	for _, c in ipairs({ { 5000, 10000, 15000 }, { 9900, 10000, 15000 }, { 9900, 10000, 10001 }, { 6700, 15000, 22500 },
+		{ 9900, 20000, 30000 }, { 9900, 30000, 40000 } }) do
 		local w, r, DL = rider()
 		beacon(w, "Aa Lock", { price = c[2] })
 		beacon(w, "Bb Lock", { price = c[3] })
@@ -277,8 +282,7 @@ test("quiet price: a very low fare neither sets the fare that others are close t
 		end
 		r.W.myKey = me
 		local aa = first["Aa Lock"] or 0
-		if c[4] then ok(aa > 0.35 and aa < 0.65, c[1] .. " beside " .. c[2] .. " and " .. c[3] .. ": the two share: " .. aa)
-		else eq(aa > 0.999, true, c[1] .. " beside " .. c[2] .. " and " .. c[3] .. ": the cheaper of the two first") end
+		eq(aa > 0.999, true, c[1] .. " beside " .. c[2] .. " and " .. c[3] .. ": the cheaper of the two first")
 		T.clean(w)
 	end
 end)

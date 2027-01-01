@@ -127,10 +127,16 @@ test("2911 waiting: a row says nobody waits while the rider waits in the driver'
 	local d = heard(s)
 	say("row", d.state, d.queue, d.ahead)
 	eq(r.W.DriverList.FreeOnly(d), false, "not one of the free drivers")
-	eq(order(r, "best"), DEE .. "," .. ANA, "a free driver who asks a little more is before them")
+	eq(order(r, "best"), ANA .. "," .. DEE, "the cheaper one stays first")
+	local dee = r.W.drivers[key(DEE)]
+	local was = dee.price
+	dee.price = d.price
+	eq(order(r, "best"), DEE .. "," .. ANA, "at one fare the free one is before them")
 	eq(order(r, "ready"), DEE .. "," .. ANA, "also among those ready now")
+	eq(r.W.UI.Drivers()[1].name, DEE, "and in the list")
+	dee.price = was
 	eq(r.W.UI.Drivers(nil, "price")[1].name, ANA, "the list by price stays cheapest first")
-	eq(r.W.UI.Drivers()[1].name, DEE, "the list by who can summon now has the free one first (3.0.0)")
+	eq(r.W.UI.Drivers()[1].name, ANA, "and so does the rider's own list")
 	eq(#r.W.UI.Drivers(), 2, "and nobody is gone from it")
 	T.clean(s.w)
 end)
@@ -150,14 +156,13 @@ test("2911 waiting: in line the driver told the rider their place, and the row s
 		eq(seen(s.r[1]), c[1] == 0 and 1 or 0, "seen by the first: only themselves")
 		local W = s.r[3].W
 		if c[2] > 0 then
-			-- the price stays what counts most: 45 % dearer for three, as for a driver who says so
+			-- the price decides; at one price the shorter line does, with the place the rider was told
 			local dee = W.drivers[key(DEE)]
-			dee.orderPrice, dee.price = 28900, 28900
-			local real = W.OrderPrice
-			W.OrderPrice = function(d) return d.key == key(DEE) and dee.price or real(d) end
-			eq(order(s.r[3], "best"), DEE .. "," .. ANA, "20 000 with three waiting is not before 28 900")
-			dee.price = 29100
-			eq(order(s.r[3], "best"), ANA .. "," .. DEE, "but before 29 100")
+			local ana = heard(s, 3).price
+			dee.price, dee.queue, dee.ahead = ana, 2, nil
+			eq(order(s.r[3], "best"), DEE .. "," .. ANA, "at one fare two waiting are before three")
+			dee.price = ana + 1
+			eq(order(s.r[3], "best"), ANA .. "," .. DEE, "but a copper less is before the shorter line")
 		end
 		T.clean(s.w)
 	end

@@ -149,21 +149,17 @@ test("v3 engine: an entry that is no driver is passed over: the others keep thei
 	T.clean(w)
 end)
 
--- The order W.DriversSorted has always had, written out here ((3.0.0) without VIG, which moves nobody): an open driver in WUBER HOUR, the fare, WUBER HOUR,
+-- The order of W.DriversSorted, written out here: the lowest present fare, whoever drives (#28: neither VIG nor WUBER HOUR moves anybody),
 -- then (2.9.6) this player's own steady number for each driver, where the name stood before.
 local function reference(number)
 	return function(a, b)
-		local woa, wob = (a.wuberHour == true and a.state == "open"), (b.wuberHour == true and b.state == "open")
-		if woa ~= wob then return woa end
 		if a.price ~= b.price then return a.price < b.price end
-		local wa, wb = a.wuberHour == true, b.wuberHour == true
-		if wa ~= wb then return wa end
 		if number(a.key) ~= number(b.key) then return number(a.key) < number(b.key) end
 		return a.key < b.key
 	end
 end
 
-test("v3 engine: W.DriversSorted has the order it had, with VIG drivers and without, and never asks who is one", function()
+test("v3 engine: W.DriversSorted has the lowest fare first, with VIG and WUBER HOUR drivers and without, and never asks who is VIG", function()
 	local w, W = world()
 	local vig, calls = {}, 0
 	W.IsVig = function(key) calls = calls + 1 return vig[key] == true end
