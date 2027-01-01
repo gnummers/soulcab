@@ -1034,7 +1034,7 @@ local function onRequest(ride)
 		-- when the driver has updated since and asks more now
 		local mine = not fresh and price and served and (not served.wuberRide or served.wuberRide == id) and tonumber(served.price)
 		local rank = mine and call("Rank", served.state) or 0
-		if mine and mine > 0 and mine <= price and rank >= (call("Rank", "queued") or 2) and rank < (call("Rank", "arrived") or 7) then
+		if mine and mine >= 0 and mine <= price and not served.crewRide and rank >= (call("Rank", "queued") or 2) and rank < (call("Rank", "arrived") or 7) then
 			fresh, price = true, mine
 		end
 		if not fresh then
@@ -1060,7 +1060,7 @@ local function onRequest(ride)
 	local oldRide = old and (old.wuberRide or old.rideId)
 	local newVer = W.VerAtLeast and W.VerAtLeast(str(ride.riderVer), "2.3.0")
 	-- (2.7.0) a gifted ride that has landed is as finished as a paid one
-	local finished = old and (old.state == "paid" or old.state == "done" or (old.state == "arrived" and old.gifted and not old.walked))
+	local finished = old and (old.state == "paid" or old.state == "done" or (old.state == "arrived" and not old.walked and call("NoFare", old)))
 	if old and not oldRide and finished then
 		call("Remove", old, "rebook") -- a finished whisper or manual ride: the new Wuber ride starts fresh
 	elseif oldRide and oldRide ~= id then

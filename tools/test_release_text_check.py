@@ -138,6 +138,11 @@ class Hooks(unittest.TestCase):
         line = "refs/heads/claude/x %s refs/heads/claude/x %s\n" % (head, base)
         r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, input=line)
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        g("commit", "-q", "--allow-empty", "-m", "Website from abc")
+        for branch, code_there in (("gh-pages", 0), ("pages", 1)):  # (the website's own branch is the one name that is let through)
+            line_there = "x %s refs/heads/%s %s\n" % (g("rev-parse", "HEAD"), branch, head)
+            r_there = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, input=line_there)
+            self.assertEqual(r_there.returncode, code_there, r_there.stdout + r_there.stderr)
         self.assertIn("prose-size", r.stdout)
         r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
                            input="refs/heads/claude/x %s refs/heads/claude/x %s\n" % (base, base))

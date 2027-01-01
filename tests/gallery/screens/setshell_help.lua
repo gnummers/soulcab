@@ -4,7 +4,7 @@ return {
 	files = { "UI/Settings/Panel.lua" },
 	data = function(g)
 		g.W.SetAdvanced(g.view == "unfolded")
-		g.env.WuberHelperData = {} -- (the row "Got an idea?" is there where the Helper runs)
+		g.env.WuberHelperData = { soulcabFeedback = true } -- (the row "Got an idea?" is there where the Helper runs)
 	end, -- (the simple window is never wide)
 	open = function(g)
 		if g.data == "settings" then g.UI.OpenSettings() g.wait(1) end

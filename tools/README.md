@@ -24,7 +24,8 @@ The gate every pull request needs is `pr-checks.sh` (AGENTS.md, "Testing gate").
 - `lua5.1 tools/affected/select.lua [--why]`: the test files the changes in this checkout can touch (`tools/affected/README.md`).
 - `python tools/safety-list-check.py --base <commit>`: fails when `tests/safety-tests.txt` lost a line, or a number in it fell, since that
   commit (part of `pr-checks.sh` and of the hosted checks). Tests: `python tools/test_safety_list_check.py`.
-- `python tools/pr-speed.py --since <day> --until <day>`: how quick small screen changes get green, and how often the checks go red.
+- `python tools/pr-speed.py --since <day> --until <day>`: how quick small screen changes get green, and how often the checks go red
+  (only for days when the checks still ran on GitHub).
   The definitions are in its header; the starting numbers are in `docs/pr-speed/`. Tests: `python tools/test_pr_speed.py`.
 - `python tools/log-digest.py <log>` (or `... | python tools/log-digest.py`): a long suite, quick-check, check.lua,
   layout, scrub or Python test log in about 10 lines: counts, the failing tests grouped by first error, the result lines.
