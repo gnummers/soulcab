@@ -405,6 +405,8 @@ end
 READERS["Net/Beacons.lua"] = READERS["Net/Beacons.lua"] + 4
 READERS["Net/Heard.lua"] = READERS["Net/Heard.lua"] - 1
 for _, rel in ipairs({ "Drive/AutoLines.lua", "Drive/Leads.lua", "Drive/Queue.lua", "Net/BusyZones.lua" }) do READERS[rel] = nil end
+-- (#23) The explicit tour browse reads first-hand notes only; a told row is skipped. Its note cleaner reads no row.
+READERS["Drive/Queue.lua"] = 2
 
 -- (2.9.6, Net/ChannelSlots.lua listsFew: how many drivers she heard herself, to look for more on the next channel names. Told rows
 -- are left out of the count, as hearsay proves nobody: no toast, save, count, auto-pick or booking.)

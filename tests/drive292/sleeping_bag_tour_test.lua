@@ -48,3 +48,15 @@ test("sleeping bag tour: only explicit captain commands advance and confirm a gr
 	eq(t.step, 2)
 	T.clean(w)
 end)
+
+
+test("sleeping bag tour browse skips tour notes from told rows", function()
+	local w, _, r = seller()
+	w:advance(90)
+	local key = r.W.Key("Tall Tale")
+	r.W.drivers[key] = { key = key, name = "Tall Tale", state = "open", price = 5000, told = true,
+		note = "Bag tour now. PST bagtour 5g", heard = r.env.GetTime() }
+	r:slash("/soulcab tour")
+	ok(not r:said("Tall Tale"), "the tour reader ignores hearsay rows")
+	T.clean(w)
+end)

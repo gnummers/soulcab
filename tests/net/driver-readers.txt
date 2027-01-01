@@ -8,7 +8,7 @@ Drive/AutoReply.lua	2	read it before 3.0
 Drive/Book.lua	1	read it before 3.0
 Drive/Leads.lua	1	read it before 3.0
 Drive/Log.lua	1	read it before 3.0
-Drive/Queue.lua	1	read it before 3.0
+Drive/Queue.lua	2	Sleeping Bag browse shows first-hand tour notes only; told rows are skipped, and note cleaning reads no row
 Eats/Order.lua	1	DriverList.Needs alone (a fee against the buyer's purse): no row of the table is read
 FX/Nameplates.lua	4	read it before 3.0
 Net/Base.lua	3	read it before 3.0
