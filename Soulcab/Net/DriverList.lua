@@ -157,8 +157,8 @@ end
 -- lead, before the price: whose own word was heard, (2.9.14) who is not known yet to be reached after the others, (3.0.0) a very low
 -- fare after the others (quietKeys; not in "ready"). "offer" has only who is paused last; the others put open before busy before paused (W.RowStanding),
 -- and "ready" the shorter queue first among the busy.
--- after, at one price only: ready before busy, who let this player down after the others, a favourite first, a full group after
--- the others, then the shorter line.
+-- after, at one price only: ready before busy, who let this player down after the others, a full group after the others,
+-- then the shorter line. No mark and no favourite.
 -- shown: "list" and "ready", what the player looks through: a ride on the house stands there by its price.
 local function look(d, kind)
 	local key, shown = d.key, kind == "list" or kind == "ready"
@@ -167,7 +167,7 @@ local function look(d, kind)
 	local first = kind == "offer" and (d.state == "paused" and 2 or d.told == true and 1 or 0) or W.RowStanding(d)
 	lead[d] = first * 4000 + (W.Unchecked(key) and 2000 or 0) + (kind ~= "ready" and quietKeys[key] and 1000 or 0)
 		+ (kind == "ready" and d.state == "busy" and math.min(queue, 999) or 0)
-	after[d] = readyRank(d) * 4000 + (W.LetDown(key) and 2000 or 0) + (W.IsFav and W.IsFav(key) and 0 or 1000) + (d.seats == 0 and 500 or 0) + math.min(ahead + queue, 499)
+	after[d] = readyRank(d) * 4000 + (W.LetDown(key) and 2000 or 0) + (d.seats == 0 and 500 or 0) + math.min(ahead + queue, 499)
 end
 local oneGroups -- (3.0.4, below "One group, one turn")
 local function lookAt(list, kind)
@@ -526,7 +526,7 @@ function DL.PlaceFirst(list, place)
 end
 
 -- Open drivers for `place` at or under `maxCopper` (optional; by the present price), the cheapest first ("offer"; nothing to pay for a
--- ride on the house). A favourite, a refusal and the line of riders decide at one price only.
+-- ride on the house). A refusal and the line of riders decide at one price only; a favourite has no advantage.
 -- (3.0.4) All this for the drivers in the place itself, then for those at an entrance in or near it (DL.PlaceFirst).
 -- Excludes self, hidden drivers (`W.DriversSorted` already drops them), and drivers when the rider is in another group.
 -- busyToo: busy drivers stay in (a booking already under way: a busy driver takes new riders into her line).
@@ -1094,7 +1094,7 @@ end
 --     quietCount = how many of the drivers are quiet,
 --     fastest = the driver first in the order "best" among the open (none open: the first given) }
 -- in this order: somebody open, WUBER HOUR, more open drivers, the lower fare, the name.
--- fastest is for the words of a row. Whom a request for a place asks is OpenFor's to say: it knows favourites, the limit, the
+-- fastest is for the words of a row. Whom a request for a place asks is OpenFor's to say: it knows the limit, the
 -- rider's own group and which drivers are only hearsay.
 function DL.PlaceGroups(list)
 	local byKey, groups = {}, {}

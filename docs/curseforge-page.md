@@ -27,8 +27,8 @@ Soulcab is a community fork of [Wuber](https://www.curseforge.com/wow/addons/wub
 
 - **Nobody can get ahead** by paying, by donating or by knowing the people who make Soulcab.
 - **No founder perks, no VIG status and no built-in list of favoured drivers.** That code has been removed.
-- **The order is simple:** the place you asked for, the fare, who is free now, and your own favourites and guild.
-- **Close fares take turns,** so the same driver isn't first for everyone.
+- **The order is simple:** drivers at the place you asked for come first, then the lowest fare. A free ride from your own guild counts as the lowest.
+- **Equal fares take turns,** so the same driver isn't first for everyone.
 - **You can check it.** The code that orders drivers is public.
 
 ## What is different from Wuber

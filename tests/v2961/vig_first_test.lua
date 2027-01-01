@@ -176,7 +176,7 @@ test("298 vig first: two VIGs go by the price between them, and after whoever is
 	T.clean(w)
 end)
 
-test("298 vig first: a favourite of the rider's own is asked first at the same fare, never before a cheaper driver", function()
+test("298 vig first: a favourite of the rider's own has no advantage: not before a cheaper driver, nor at the same fare", function()
 	local w, r = rider(5)
 	plain(w, r)
 	vig(w, r, VIG, 18000)
@@ -184,7 +184,9 @@ test("298 vig first: a favourite of the rider's own is asked first at the same f
 	eq(plan(r), "Plain Aa,Plain Bb,Plain Cc", "by the price")
 	eq(tile(r), 10000, "the tile")
 	say(w, r, "Plain Cc", 10000)
-	eq(plan(r), "Plain Cc,Plain Aa,Plain Bb", "at one fare the favourite first")
+	local marked = plan(r)
+	r.W.ToggleFav("Plain Cc")
+	eq(plan(r), marked, "at one fare the steady number alone: the same order without the heart")
 	T.clean(w)
 end)
 

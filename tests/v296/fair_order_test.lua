@@ -103,14 +103,18 @@ test("fair order: with nobody else open the booking ends when it did before, wit
 	T.clean(w)
 end)
 
--- For recovery tests, use tied fares and a favourite so the expected order
+local function leads(r, name)
+	local real, k = r.W.TieRank, r.W.Key(name)
+	r.W.TieRank = function(key) return key == k and -1 or real(key) end
+end
+-- For recovery tests, use tied fares and give one driver the better steady number, so the expected order
 -- changes only with missed requests. Price differences are tested below.
 test("fair order: who did not answer loses a tie for 15 minutes, stays listed and can be picked", function()
 	local w, r = rider(4)
-	r.W.ToggleFav("Quiet Aa")
+	leads(r, "Quiet Aa")
 	local function all() say(w, r, QUIET[1], { price = 5000 }) say(w, r, "Open Dd", { price = 5000 }) end
 	all()
-	eq(plan(r), "Quiet Aa,Open Dd", "setup: favourite wins the tie")
+	eq(plan(r), "Quiet Aa,Open Dd", "setup: the better number wins the tie")
 	r.W.RequestRide(r.W.Key(QUIET[1]))
 	for _ = 1, 5 do w:advance(9) all() end
 	eq(r.W.ride.state, "timeout", "setup: no answer")
@@ -130,7 +134,7 @@ end)
 test("fair order: one refusal lasts until they say open again a minute later; the second time it is 15 minutes", function()
 	for _, why in ipairs({ "busy", "full", "closed", "price", "hold", "blocked" }) do
 		local w, r = rider(5)
-		r.W.ToggleFav("Full Aa")
+		leads(r, "Full Aa")
 		local function all() say(w, r, "Full Aa", { price = 5000 }) say(w, r, "Open Dd", { price = 5000 }) end
 		all()
 		r.W.RequestRide(r.W.Key("Full Aa"))
@@ -161,7 +165,7 @@ test("fair order: a busy driver many riders ask at once is no worse off for any 
 	for _, r in ipairs(riders) do
 		say(w, r, "Full Aa", { price = 5000 })
 		say(w, r, "Open Dd", { price = 5000 })
-		r.W.ToggleFav("Full Aa")
+		leads(r, "Full Aa")
 		r.W.RequestRide(r.W.Key("Full Aa"))
 	end
 	w:advance(1)
@@ -178,7 +182,7 @@ end)
 
 test("fair order: a late answer is slow, not silent", function()
 	local w, r = rider(7)
-	r.W.ToggleFav("Quiet Aa")
+	leads(r, "Quiet Aa")
 	local function all() say(w, r, QUIET[1], { price = 5000 }) say(w, r, "Open Dd", { price = 5000 }) end
 	all()
 	r.W.RequestRide(r.W.Key(QUIET[1]))
@@ -207,7 +211,7 @@ test("fair order: the rider's own trouble is nobody's fault", function()
 	T.clean(w)
 	-- the request never left (the game's throttle, an account that cannot send)
 	w, r = rider(9)
-	r.W.ToggleFav("Quiet Aa")
+	leads(r, "Quiet Aa")
 	local function all() say(w, r, QUIET[1], { price = 5000 }) say(w, r, "Open Dd", { price = 5000 }) end
 	all()
 	local CI = r.env.C_ChatInfo
@@ -229,7 +233,8 @@ end)
 local function waiting(seed, minutes, o)
 	o = o or {}
 	local w, r = rider(seed)
-	r.W.ToggleFav("Slow Aa")
+	leads(r, "Slow Aa")
+	r.W.SeenWaiting = function() return 0 end -- (only the fault is asked about here; the line of riders: tests/v2911/waiting_seen_test.lua)
 	local function all() say(w, r, "Slow Aa", { price = 5000, state = o.state }) say(w, r, "Open Dd", { price = 5000 }) end
 	say(w, r, "Slow Aa", { price = 5000 })
 	say(w, r, "Open Dd", { price = 5000 })
@@ -283,7 +288,7 @@ end)
 
 test("fair order: a ride they invite for clears it", function()
 	local w, r = rider(15)
-	r.W.ToggleFav("Quiet Aa")
+	leads(r, "Quiet Aa")
 	local function all() say(w, r, QUIET[1], { price = 5000 }) say(w, r, "Open Dd", { price = 5000 }) end
 	all()
 	r.W.RequestRide(r.W.Key(QUIET[1]))
