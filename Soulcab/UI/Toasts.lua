@@ -260,11 +260,12 @@ TOAST.words = TOAST.at + TOAST.medal + 11
 -- (4); sticky: a lesser toast does not push it off
 local TOAST_KIND = {
 	found = { colour = "glow", glyph = "check", sound = "found" },
+	arrived = { colour = "glow", glyph = "check", sound = "found", moment = "arrived" },
 	-- (the same look: the driver said yes, whose sound UI.Moments plays, and the Mage did)
 	yes = { colour = "glow", glyph = "check" },
 	meal = { colour = "glow", glyph = "check", sound = "meal" },
-	summon = { colour = "magenta", glyph = "summon", portal = true, sound = "ready", stay = 4 },
-	request = { colour = "glow", glyph = "summon", sound = "request" },
+	summon = { colour = "magenta", glyph = "summon", portal = true, sound = "ready", moment = "summon_ready", stay = 4 },
+	request = { colour = "glow", glyph = "summon", sound = "request", moment = "ride_request" },
 	ask = { colour = "glow", glyph = "summon" },
 	info = { colour = "accent", glyph = "ride" },
 	fav = { colour = "magenta", glyph = "heart", sound = "found", stay = 6 },
@@ -970,7 +971,7 @@ function showToast(text, kind, onClick, button, news, silent)
 	end
 	local t = drawToast(text, kind or "info", spec, function(x) fillButtons(x, normalizeButtons(button)) end)
 	t.at, t.onClick, t.news = t0, onClick, news
-	if spec.sound and not silent then W.Sound(spec.sound) end
+	if spec.sound and not silent then W.Sound(spec.sound, nil, spec.moment) end
 	local token = (t.token or 0) + 1
 	t.token = token
 	W.After(spec.stay or 4, function()

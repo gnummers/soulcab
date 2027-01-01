@@ -4825,6 +4825,16 @@ L["thank you thanks thx alert alerts sound banner glow bell quiet mute"] = "감�
 L["Clicker"] = "클리커"
 L["They came to click the portal: off your rider list, nothing to pay, and in your crew. Wrong player? Click Undo, or Remove on the Crew page."] = "차원문을 클릭하러 온 플레이어입니다. 승객 목록에서 빠지고, 요금이 없으며, 내 크루에 들어갑니다. 잘못 골랐나요? 되돌리기를 클릭하거나 크루 페이지에서 제거를 클릭하세요."
 L["Takes them out of your crew and puts them back on your list."] = "크루에서 내보내고 다시 목록에 넣습니다."
+L["Sound pack"] = "소리 모음"
+L["Game: the game's own sounds. Calm: short, soft notes. Varied: a different sound for each moment. Fantasy: lutes, horns and magic. The rising notes on fares play with Game only."] = "게임: 게임 기본 소리. 차분한: 짧고 부드러운 음. 다채로운: 상황마다 다른 소리. 판타지: 류트, 뿔피리, 마법. 요금 수령 시 상승음은 게임을 선택했을 때만 재생됩니다."
+L["Game"] = "게임"
+L["The game's own sounds."] = "게임 기본 소리입니다."
+L["Short, soft notes."] = "짧고 부드러운 음입니다."
+L["Varied"] = "다채로운"
+L["A different sound for each moment."] = "상황마다 다른 소리입니다."
+L["Fantasy"] = "판타지"
+L["Lutes, horns and magic."] = "류트, 뿔피리, 마법의 소리입니다."
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Stop taking riders. If riders are still with you, Wuber asks first. You vanish from the map."] = "승객 받기를 중단합니다. 아직 승객이 있으면 Wuber가 먼저 묻습니다. 지도에서 사라집니다."
 -- L["%dm"] = "%d분"
@@ -5446,4 +5456,5 @@ L["Takes them out of your crew and puts them back on your list."] = "크루에�
 -- L["Click when you give this rider a ride as a gift: it stamps today's date, so you never gift the same person twice."] = "이 승객에게 탑승을 선물할 때 클릭하세요: 오늘 날짜가 찍혀 같은 사람에게 두 번 선물하지 않게 됩니다."
 -- L["A customer's note, rides and Gifted stamp show here."] = "고객의 메모, 탑승 기록, 선물 도장이 여기에 표시됩니다."
 -- L["Click: the note and the Gifted stamp."] = "클릭: 메모와 선물 도장."
+
 end

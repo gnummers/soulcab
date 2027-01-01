@@ -4825,6 +4825,16 @@ L["thank you thanks thx alert alerts sound banner glow bell quiet mute"] = "谢�
 L["Clicker"] = "点击者"
 L["They came to click the portal: off your rider list, nothing to pay, and in your crew. Wrong player? Click Undo, or Remove on the Crew page."] = "对方是来点击传送门的：移出你的乘客列表，不用付钱，并加入你的车队。点错人了？点击“撤销”，或在“车队”页面点击“移除”。"
 L["Takes them out of your crew and puts them back on your list."] = "将对方移出你的车队，并放回你的列表。"
+L["Sound pack"] = "音效包"
+L["Game: the game's own sounds. Calm: short, soft notes. Varied: a different sound for each moment. Fantasy: lutes, horns and magic. The rising notes on fares play with Game only."] = "游戏：游戏自带的声音。沉静：短促柔和的音符。多样：每种情况各有不同的声音。奇幻：鲁特琴、号角与魔法。收款时的上升音阶仅在选择“游戏”时播放。"
+L["Game"] = "游戏"
+L["The game's own sounds."] = "游戏自带的声音。"
+L["Short, soft notes."] = "短促柔和的音符。"
+L["Varied"] = "多样"
+L["A different sound for each moment."] = "每种情况各有不同的声音。"
+L["Fantasy"] = "奇幻"
+L["Lutes, horns and magic."] = "鲁特琴、号角与魔法。"
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Stop taking riders. If riders are still with you, Wuber asks first. You vanish from the map."] = "停止接客。如果还有乘客和你在一起，Wuber会先询问。你会从地图上消失。"
 -- L["%dm"] = "%d分"
@@ -5446,4 +5456,5 @@ L["Takes them out of your crew and puts them back on your list."] = "将对方�
 -- L["Click when you give this rider a ride as a gift: it stamps today's date, so you never gift the same person twice."] = "当你送这位乘客一次行程作为礼物时点击：它会盖上今天的日期，这样你就不会重复赠送给同一个人。"
 -- L["A customer's note, rides and Gifted stamp show here."] = "顾客的备注、行程和“已赠送”标记会显示在这里。"
 -- L["Click: the note and the Gifted stamp."] = "点击：备注和“已赠送”标记。"
+
 end

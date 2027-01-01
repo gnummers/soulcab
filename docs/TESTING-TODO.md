@@ -101,6 +101,7 @@ These go into `main`. P2 and P3 are drafts. What is missing is the game itself a
   *Pass:* each side shows the correct time, other player's name, item counts, fee and rating; today, seven-day and all-time totals are correct; no location or order ID is shown or stored.
 
 - [ ] **P6. [30](https://github.com/gnummers/wuber/pull/30), Riding SOS:** after a full game restart, enable the feature and choose each icon and a fare limit. On a second account, check that one click shows the driver, destination and exact fare; if that offer changes before the second click, a fresh review is shown; a later confirm sends one request and does not automatically accept an invite or resend. Drag the button outside combat and check that disabling the feature hides it. *(Game)*
+- [ ] **P6. Sound packs.** Fully exit and restart the game after installing. Confirm Game is selected by default; try Calm, Varied and Fantasy for a driver request, a summon and an arrival. Turn Sounds off and confirm the packs are silent; turn Sound Effects off and confirm the Master setting controls playback. *(Game)*
 
 ## 6. Later
 
