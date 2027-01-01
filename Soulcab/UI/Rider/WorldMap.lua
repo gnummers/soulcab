@@ -639,9 +639,27 @@ local STATE_RANK = { open = 1, busy = 2 } -- (paused, or not known: 3)
 local function driversOf(out)
 	local list = type(UI.Drivers) == "function" and call(UI.Drivers) or nil
 	if type(list) ~= "table" then list = {} end
-	local pinOf, groups, order = pinsOf(list), {}, {}
-	local quiet = type(W.DriverList) == "table" and W.DriverList.Quiet or nil -- (a very low fare leads nothing: no tag, no place's voice)
+	local views = {}
 	for _, d in ipairs(list) do
+		if type(d.mapSpots) == "table" and d.state ~= "paused" then
+			for _, place in ipairs(d.mapSpots) do
+				if d.mapOnly or place ~= d.dest then
+					local view = {}
+					for k, v in pairs(d) do view[k] = v end
+					view.dest, view.askPlace, view.state = place, place, "busy"
+					view.mapID, view.x, view.y = nil, nil, nil
+					views[#views + 1] = view
+				else
+					views[#views + 1] = d
+				end
+			end
+		else
+			views[#views + 1] = d
+		end
+	end
+	local pinOf, groups, order = pinsOf(views), {}, {}
+	local quiet = type(W.DriverList) == "table" and W.DriverList.Quiet or nil -- (a very low fare leads nothing: no tag, no place's voice)
+	for _, d in ipairs(views) do
 		local pin = pinOf[d]
 		if pin then
 			local g = groups[pin.id]
@@ -680,7 +698,7 @@ local function driversOf(out)
 		local g = order[i]
 		local e, d, open = UI.ItemAt(pins, i, g.id), g.best, g.best.state == "open"
 		at(e, g.cont, g.wx, g.wy)
-		e.key, e.place, e.state, e.price = d.key, d.dest, d.state, N(d.price) or 0
+		e.key, e.place, e.askPlace, e.state, e.price = d.key, d.dest, d.askPlace, d.state, N(d.price) or 0
 		e.tone, e.dim = d.creator and "gold" or open and "accent" or "muted", not open
 		e.crown = d.creator and "creator" or d.vig and "vig" or nil
 		e.count = #g > 1 and tostring(#g) or nil
@@ -690,12 +708,13 @@ local function driversOf(out)
 		for _, o in ipairs(g) do
 			local wait = o.state == "open" and waitLine(o)
 			lines[#lines + 1] = o.short .. " · " .. fare(o)
-				.. (o.state == "paused" and W.L[" · paused"] or o.state ~= "open" and W.L[" · busy"] or wait and " · " .. wait or "")
+				.. (o.askPlace and (" · " .. W.L["Busy · crew on call: a short extra wait"]) or o.state == "paused" and W.L[" · paused"] or o.state ~= "open" and W.L[" · busy"] or wait and " · " .. wait or "")
 		end
 		-- (3.0.2) several drivers: the click opens the place's list, never the page of the one who speaks for it
 		local many = #g > 1
-		lines[#lines + 1] = many and W.L["Click to see every driver here."] or open and W.Lf("Click to book %s.", d.short) or W.L["Click to see this driver."]
-		pinOffer(e, W.Lf("To %s", W.PlaceLabel(d.dest)), table.concat(lines, "\n"), many and "place" or "driver", many and d.dest or d.key)
+		lines[#lines + 1] = d.askPlace and W.L["Whisper"] or many and W.L["Click to see every driver here."] or open and W.Lf("Click to book %s.", d.short) or W.L["Click to see this driver."]
+		local act, arg = d.askPlace and "station" or many and "place" or "driver", d.askPlace and { key = d.key, place = d.askPlace } or many and d.dest or d.key
+		pinOffer(e, W.Lf("To %s", W.PlaceLabel(d.dest)), table.concat(lines, "\n"), act, arg)
 	end
 	UI.CutAfter(pins, n)
 end
@@ -903,6 +922,23 @@ Mod.Acts = {
 		if not S(place) then return false, "place" end
 		if UI.Show("book", place) == false then return false, "closed" end
 		return true
+	end,
+	-- A map station opens a draft whisper only after the rider clicks its pin; it never sends the line.
+	station = function(arg)
+		local key, place = type(arg) == "table" and arg.key or nil, type(arg) == "table" and arg.place or nil
+		if not S(key) or not S(place) then return false, "station" end
+		local d = UI.Driver(key)
+		if not d or d.state == "paused" or W.IsHidden(key) then return false, "driver" end
+		local listed = false
+		for _, name in ipairs(type(d.mapSpots) == "table" and d.mapSpots or {}) do if name == place then listed = true break end end
+		if not listed then return false, "station" end
+		local target = W.MacroName(d.name)
+		if not target then return false, "name" end
+		local util = W.Plain(rawget(_G, "ChatFrameUtil"))
+		local open = type(util) == "table" and W.Plain(util.OpenChat) or W.Plain(rawget(_G, "ChatFrame_OpenChat"))
+		if type(open) ~= "function" then return false, "chat" end
+		local fine = pcall(open, "/w " .. target .. " " .. place .. "?", rawget(_G, "DEFAULT_CHAT_FRAME"))
+		return fine or false, fine and nil or "chat"
 	end,
 	-- your own pin
 	drive = function()

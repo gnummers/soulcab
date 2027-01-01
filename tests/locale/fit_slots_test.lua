@@ -424,7 +424,12 @@ end
 test("text fit slots: the scan finds the kit's slots with their typed boxes (Stop 90x28, Reset to default 150x34, a main button)", function()
 	local sc = slotsOnce()
 	local by = {}
-	for _, s in ipairs(sc.slots) do by[slotKey(s)] = s end
+	local historySlot = false
+	for _, s in ipairs(sc.slots) do
+		by[slotKey(s)] = s
+		if s.key == "History" then historySlot = true end
+	end
+	ok(historySlot, "the Eats History control has a measured text slot")
 	-- (3.0.0: the pills of the guide and of the flight map card take their words from Mod.Data, so they are no typed slots)
 	local stop = by["UI/Settings/ThemePicker.lua | Stop"]
 	ok(stop, "the theme picker's Stop pill is a slot")

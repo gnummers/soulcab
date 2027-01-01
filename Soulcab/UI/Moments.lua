@@ -129,7 +129,7 @@ function Mod.RideNote(rv, due)
 		-- (3.0.0: "Trade Mia 3g" follows, and the window opens on the pay page; one that is open on something else stays there)
 		local away = UI.IsShown() and not UI.Closing() and (ui.tab ~= "Ride" or ui.settingsOpen == true)
 		if due and due > 0 and not away then return nil end
-		return W.Lf("You've arrived in %s", dest), "found"
+		return W.Lf("You've arrived in %s", dest), "arrived"
 	end
 	if rv.state == "paying" and due == 0 then return nil end -- (3.0.0: a trade, but nothing to pay in it)
 	if rv.state == "paying" then return W.Lf("Trade %s %s", rv.payto or who, due and due > 0 and money(due) or price), "info" end
@@ -628,7 +628,7 @@ local function hearYes(rv)
 	if rv.state == "requesting" then
 		asking = rv.id
 	elseif asking ~= nil then
-		if asking == rv.id and rideActive(rv) then W.Sound("yes") end
+		if asking == rv.id and rideActive(rv) then W.Sound("yes", nil, "driver_accepted") end
 		asking = nil
 	end
 end
@@ -900,7 +900,7 @@ function UI.HourBell()
 	if (only == "fares" or only == "off") and type(DR) == "table" and call(DR.IsOpen) == true then return end
 	if belledAt and now() - belledAt < 5 then return end
 	belledAt = now()
-	W.Sound("hour", true)
+	W.Sound("hour", true, "wuber_hour")
 end
 W.Listen("WUBER_HOUR_CHANGED", function(_, new) if new == "active" then UI.HourBell() end end)
 

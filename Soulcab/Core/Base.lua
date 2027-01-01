@@ -721,6 +721,7 @@ W.DEFAULTS = {
 	scale = nil,            -- nil: fits the screen (W.AutoScale)
 	sound = true,
 	soundMaster = false,    -- true: Wuber's sounds play on the Master channel
+	soundPack = "game",    -- "game" keeps the game's own sounds; otherwise an optional Soulcab pack
 	leadSound = true,       -- the sound for a new chat request
 	clickSound = true,      -- the soft pop of every button (3.0.1)
 	driverSounds = "all",   -- driver sounds: "all", "fares" (fares only), or "off"

@@ -622,6 +622,16 @@ W.SOUND = {
 -- What plays instead when the game will not play that number: the first that does
 W.SOUND_ELSE = { lead = { 3175 }, trade = { 891 } }
 
+-- Optional sound packs. Every moment maps to one Soulcab Ogg file; the default "game" keeps the old sound path.
+W.SOUND_PACKS = { calm = true, varied = true, fantasy = true }
+local function playPack(moment, master)
+	local pack, play = W.db and W.db.soundPack, rawget(_G, "PlaySoundFile")
+	if not (type(W.SOUND_PACKS[pack]) == "boolean" and type(moment) == "string" and type(play) == "function") then return false end
+	if not moment:match("^[a-z_]+$") then return false end
+	local ok, willPlay = pcall(play, "Interface\\AddOns\\Soulcab\\Media\\sound\\" .. pack .. "\\" .. moment .. ".ogg", master and "Master" or "SFX")
+	return ok and W.Plain(willPlay) == true
+end
+
 -- true when the game plays it
 local function playOne(id, master)
 	local ok, plays
@@ -656,11 +666,12 @@ function W.QuietWhy(buyer)
 end
 
 -- news (optional, true): this sound can wait, so it is not played at all while W.QuietWhy() has a reason.
-function W.Sound(which, news)
+function W.Sound(which, news, moment)
 	if not (W.db and W.db.sound and PlaySound) then return end
 	if which == "click" and W.db.clickSound == false then return end -- (3.0.1: "Button sounds" off)
 	if news and W.QuietWhy() then return end
 	local master = W.db.soundMaster == true
+	if playPack(moment, master) then return true end
 	if playOne(W.SOUND[which] or which, master) then return end
 	for _, id in ipairs(W.SOUND_ELSE[which] or {}) do
 		if playOne(id, master) then return end

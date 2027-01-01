@@ -197,10 +197,12 @@ Eats\Net.lua
 Eats\Mage.lua
 Eats\Order.lua
 Eats\Handover.lua
+Eats\Book.lua
 Eats\Track.lua
 Eats\Titles.lua
 Eats\Advert.lua
 UI\Eats\Card.lua
+UI\Eats\History.lua
 UI\Eats\Console.lua
 UI\Eats\Shop.lua
 UI\Eats\Handover.lua
