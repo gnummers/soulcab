@@ -32,6 +32,7 @@ Don't reopen these; ask if one gets in the way.
 | Fares | Every fare is shown, free ones too. A driver under 1g is told that Wuber riders won't see it |
 | Chat | Read every addon's ride adverts in the shared channels, and those players type by hand |
 | Checks | They run on our own computers with `tools/local-ci.py`, not on GitHub Actions |
+| Website and domain | soulcab.online, registered at Cloudflare, which also runs its DNS. soulcab.muthur.us.in forwards there for good, and wuber.muthur.us.in until the author has answered about the name. The driver list service will use helper.soulcab.online |
 | Other authors | Messages to them wait until Soulcab is public on CurseForge. Then Moose reads the drafts again before anything is sent |
 | Copied issues and pull requests | They stay as they are for now. Many of the pull requests have conflicts |
 
@@ -61,11 +62,11 @@ If your sandbox has no network, run fetch, push and `gh` outside it through its 
 
 | Branch | Pull request | What it is | State |
 | --- | --- | --- | --- |
-| `claude/soulcab` | [83](https://github.com/gnummers/wuber/pull/83) | The addon, 1.0.0 | Built and play-tested once by Moose with good results. The adverts, fares and chat reading came after that and have only run in the simulated game |
-| `claude/local-ci` | [82](https://github.com/gnummers/wuber/pull/82) | The local checks | Reviewed twice and fixed. A full check was running on Moose's PC at `2b7836bd`; a last review waits for it |
+| `claude/soulcab` | [83](https://github.com/gnummers/wuber/pull/83) | The addon, 1.0.1 | An early build was play-tested by Moose with good results. The adverts, fares, chat reading and the fixes of 1.0.1 have only run in the simulated game. 1.0.0 is uploaded to CurseForge and waits for a moderator |
+| `claude/local-ci` | [82](https://github.com/gnummers/wuber/pull/82) | The local checks | No open review findings. A full check runs on Moose's PC at `c8723f62`. One small change (`--trust` when GitHub gives no answer) follows after the merge |
 | `claude/soulcab-release` | none | CurseForge page text and 10 screenshots | Merged into `claude/soulcab`, where the texts now follow the fares and adverts |
-| `claude/soulcab-site` | none | [soulcab.muthur.us.in](https://soulcab.muthur.us.in/) | Live. Changes on release day |
-| `claude/local-ci` in `wuber-helper` | [6](https://github.com/gnummers/wuber-helper/pull/6) | The Helper's local checks | Reviewed, ready for Moose to merge |
+| `claude/soulcab-site` | none | [soulcab.online](https://soulcab.online/) | Moving there from soulcab.muthur.us.in, which will forward to it. Details: "Addresses" in `soulcab-site/README.md` on that branch |
+| `claude/local-ci` in `wuber-helper` | [6](https://github.com/gnummers/wuber-helper/pull/6) | The Helper's local checks | Merged |
 
 The CurseForge project exists (id 1923603), is hidden, holds the 10 screenshots, and has no file yet. Project 1813140 is the original author's; never upload to it.
 
