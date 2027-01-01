@@ -124,7 +124,7 @@ return {
 	words = { folded = 125, unfolded = 150 }, -- (a list of drivers is words: names, places, prices)
 	states = {
 		{ id = "few", title = "two drivers", data = { drivers = 2 }, after = look, shows = { ONLINE, "Undercity", "Ratchet" } },
-		{ id = "many", title = "twelve drivers: as many rows as the window holds", data = { drivers = 12 }, after = look, shows = { ONLINE, "Undercity", "Light's Hope Chapel" } },
+		{ id = "many", title = "twelve drivers: as many rows as the window holds", data = { drivers = 12 }, after = look, shows = { ONLINE, "Undercity", "Feathermoon Stronghold" } },
 		{ id = "scrolled", title = "twelve drivers, scrolled to the end", data = { drivers = 12, toEnd = true }, after = look, shows = { ONLINE } },
 		{ id = "usual", title = "drivers, one of them the rider's usual", data = { drivers = 6, usual = true }, after = look, shows = { ONLINE, { "Ride again · %s · %s", part = true } } },
 		{ id = "poor", title = "drivers, and too little gold for any of them, the usual one too", data = { drivers = 6, usual = true, purse = 500 }, after = look, shows = { ONLINE, "You need %s" } },
