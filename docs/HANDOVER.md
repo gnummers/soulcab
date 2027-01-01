@@ -2,7 +2,7 @@
 
 For the coding agent (Codex, or any other) that takes over when Claude stops, for example at a usage limit. It stands on its own: Claude's chats and shared files can't be read from outside, so what you need is here or on GitHub. "Moose" is the maintainer.
 
-**State written 31 December 2026, 11 PM (New York)**, with `claude/soulcab` at `8293dd1b`. It gets old quickly. The branches and pull requests are the truth; section 3 says how to refresh it.
+**State written 1 January 2027, 12:30 PM (New York)**, with `main` at `bfad3b34`. It gets old quickly. The branches and pull requests are the truth; section 3 says how to refresh it.
 
 ## 1. Rules that come first
 
@@ -10,7 +10,7 @@ For the coding agent (Codex, or any other) that takes over when Claude stops, fo
 
 - **Nothing is merged, tagged, uploaded, published or sent to anyone without Moose's yes** for that step. A yes for one step is not a yes for the next.
 - **No force pushes, and no pushes to `main`.** Never push to `WuberAddon/*`: it is the original author's, and archived.
-- **No safety test may go** beyond the 29 founder and VIG tests Moose approved. The label `fewer-safety-tests` on pull request 83 stands for those 29 only.
+- **No safety test may go** beyond the 29 founder and VIG tests Moose approved. They went with pull request 83.
 - **Never make a test pass by weakening it.** Change an expectation only when Moose decided the new behaviour (section 2), and say so in the commit.
 - **These repositories are public.** No tokens, server addresses, logins, e-mail addresses, home-folder paths, private messages or unsent drafts, in files, commits or pull requests.
 - **One agent writes to a branch at a time.** Do the check in section 3 before your first commit.
@@ -34,23 +34,21 @@ Don't reopen these; ask if one gets in the way.
 | Checks | They run on our own computers with `tools/local-ci.py`, not on GitHub Actions |
 | Website and domain | soulcab.online, registered at Cloudflare, which also runs its DNS. soulcab.muthur.us.in forwards there for good, and wuber.muthur.us.in until the author has answered about the name. All three are A records for the same server. Always deploy the site to soulcab.online. The driver list service runs at helper.soulcab.online, on Cloudflare |
 | Other authors | Messages to them wait until Soulcab is public on CurseForge. Then Moose reads the drafts again before anything is sent |
-| Copied issues and pull requests | The copies stay exact. Work on them goes in new `codex/...` branches and draft pull requests into `claude/soulcab`, with the contributors as authors of their commits |
+| Copied issues and pull requests | The copies stay exact. Work on them goes in new `codex/...` branches and draft pull requests into `main`, with the contributors as authors of their commits |
 
 ## 3. Before your first commit
 
 ```sh
-git clone https://github.com/gnummers/wuber && cd wuber     # or, in a clone you have: git fetch --all --prune
-git switch claude/soulcab && git pull --ff-only
+git clone https://github.com/gnummers/soulcab && cd soulcab     # or, in a clone you have: git fetch --all --prune
+git switch main && git pull --ff-only
 git log -8 --format='%h %ci %an %s'
-gh pr view 83 -R gnummers/wuber --comments
-gh pr view 82 -R gnummers/wuber --comments
-gh pr list -R gnummers/wuber --base claude/soulcab
+gh pr list -R gnummers/soulcab
 ```
 
-1. If `claude/soulcab` got a commit in the last hour, Claude may still be at work. Ask Moose before you write to it.
+1. If the branch you want to change got a commit in the last hour, Claude may still be at work. Ask Moose before you write to it. A clone from before 1 January 2027 still has the old address: `git remote set-url origin https://github.com/gnummers/soulcab`.
 2. Read `AGENTS.md`, `CODE-RULES.md` and `docs/COMPATIBILITY.md`, then the log in section 8.
 3. Commit under your own name, set for this clone only (`git config user.name` and `user.email`, with an address that may be public). Don't commit as Moose: a computer's global git settings may do that by themselves.
-4. Work in your own clone or worktree. Continue on `claude/soulcab` itself for what belongs in pull request 83, with ordinary commits. Use `codex/<topic>` for anything else.
+4. Work in your own clone or worktree. Start every piece of work from `main`, on a branch `codex/<topic>`. `claude/soulcab` and `claude/local-ci` are finished.
 
 ### Tools on Linux
 
@@ -62,30 +60,21 @@ If your sandbox has no network, run fetch, push and `gh` outside it through its 
 
 | Branch | Pull request | What it is | State |
 | --- | --- | --- | --- |
-| `claude/soulcab` | [83](https://github.com/gnummers/wuber/pull/83) | The addon, 1.0.1 | An early build was play-tested by Moose with good results. The adverts, fares, chat reading and the fixes of 1.0.1 have only run in the simulated game. 1.0.0 and 1.0.1 are uploaded to CurseForge and wait for a moderator |
-| `claude/local-ci` | [82](https://github.com/gnummers/wuber/pull/82) | The local checks | No open review findings. A full check runs on Moose's Linux server at `c8723f62`. One small change (`--trust` when GitHub gives no answer) follows after the merge |
-| `claude/soulcab-release` | none | CurseForge page text and 10 screenshots | Merged into `claude/soulcab`, where the texts now follow the fares and adverts |
+| `main` | [82](https://github.com/gnummers/soulcab/pull/82), [83](https://github.com/gnummers/soulcab/pull/83) and [89](https://github.com/gnummers/soulcab/pull/89), merged | The addon, 1.0.1, and the local checks | 82 and 83 each passed the full check before the merge. An early build was play-tested by Moose with good results. The adverts, fares, chat reading and the fixes of 1.0.1 have only run in the simulated game. 1.0.0 and 1.0.1 are uploaded to CurseForge and wait for a moderator |
+| `claude/soulcab-links` | [95](https://github.com/gnummers/soulcab/pull/95) | The links to this repository's new name | For the version after 1.0.1. GitHub forwards the old links |
+| `claude/soulcab-release` | none | CurseForge page text and 10 screenshots | In `main`, where the texts now follow the fares and adverts |
 | `claude/soulcab-site` | none | [soulcab.online](https://soulcab.online/) | Live on soulcab.online, and soulcab.muthur.us.in forwards to it. Details: "Addresses" and "Deploying" in `soulcab-site/README.md` on that branch |
-| `codex/...` | [84](https://github.com/gnummers/wuber/pull/84), [85](https://github.com/gnummers/wuber/pull/85), [86](https://github.com/gnummers/wuber/pull/86) | Community pull requests 24, 4 and 10, carried over by Codex | Drafts into `claude/soulcab`, waiting for Moose. 28 is being worked on |
+| `main` | [84](https://github.com/gnummers/soulcab/pull/84) (Mount Hyjal), [88](https://github.com/gnummers/soulcab/pull/88) (lowest fare first) and [90](https://github.com/gnummers/soulcab/pull/90) (New Year pictures), merged | For the version after 1.0.1 | Checked together before the merge: every job of the full check passed, some on `12a1b869` and the corrected ones on `8872c62a`. The New Year pictures show until 31 January 2027, so only a release before then brings them to players |
+| `codex/...` | [85](https://github.com/gnummers/soulcab/pull/85), [86](https://github.com/gnummers/soulcab/pull/86), [92](https://github.com/gnummers/soulcab/pull/92), [93](https://github.com/gnummers/soulcab/pull/93), [94](https://github.com/gnummers/soulcab/pull/94) | Work by Codex, from community pull requests and wishes | Drafts into `main`, waiting for Moose |
 | `main` in `soulcab-helper` | none open of ours | The Helper and the list service | Helper 1.2.0 is public, on [its page](https://soulcab.online/helper/), and uses the service at helper.soulcab.online. Nobody has tried it with a real character yet |
 
 The CurseForge project exists (id 1923603), holds the 10 screenshots and the files 1.0.0 and 1.0.1, and goes public once a moderator approves it. Project 1813140 is the original author's; never upload to it.
 
 ## 5. What to do next, in order
 
-### Step 1. Done: the full test run on `claude/soulcab`
+### Steps 1 to 3. Done: test, bring the branches together, merge
 
-Done. All 3,086 test files ran on commit `615a59ed`: 3,066 passed and 20 failed, 19 because they still expected the 1g floor and one because of a comment. All 20 are fixed and pass on `43c72e0b`. The screens were checked too: 3,944 pictures in English and 6,459 in the other nine languages. That led to three small fixes after the full run: a shorter German title, a long web address that didn't fit in a Chinese line (`Soulcab/Theme/Flow.lua`), and that comment. The tests of those files pass; the whole suite was not run again.
-
-### Step 2. Bring the branches together
-
-Done: `claude/local-ci` is merged into `claude/soulcab` up to `c8723f62`. Merge later commits of it the same way.
-
-The release branch is merged, the release texts are corrected, and the text of pull request 83 is up to date.
-
-### Step 3. Get the pull requests merged
-
-Ask Moose, with the check results: 82 first, then 83. After both, this repository is renamed to `soulcab`, and its links change. Uploads run the scripts of `main` as it is on GitHub, so Soulcab can't be released before 83 is merged.
+Pull request 82 and then 83 were merged on 1 January 2027. The full check of 83 ran on `da0d8120` merged into `main`: all 87 jobs passed in 5 hours 44 minutes, and what was merged is exactly what was tested. The repository was then renamed from `wuber` to `soulcab`.
 
 ### Step 4. Release 1.0.1
 
@@ -112,11 +101,11 @@ lua5.1 tests/run.lua "map pins"                         # tests with this text i
 lua5.1 tools/tests-for.lua --run Soulcab/Net/Beacons.lua  # the tests that cover a file
 lua5.1 tools/layout-check.lua --screen home             # one screen, a few minutes
 python3 scrub-check.py . --patterns scrub-patterns.public.txt   # must say 0 hits
-PR_LABELS=fewer-safety-tests bash tools/pr-checks.sh .  # the gate before a push to pull request 83
+bash tools/pr-checks.sh .                               # the gate before a push
 python3 tools/local-ci.py check                         # everything; hours, see docs/LOCAL-CI.md
 ```
 
-- `AGENTS.md` says not to run the whole check unless the maintainer asks. Moose has asked for it on `claude/local-ci`, and `claude/soulcab` has had its own (step 1). Rerun only what your change touches.
+- `AGENTS.md` says not to run the whole check unless the maintainer asks. Pull requests 82 and 83 have had theirs. Rerun only what your change touches.
 - The whole suite takes 8 to 12 hours of processor time, divided by `--jobs`. Run it in something that outlives your session, with the output in a file.
 - `check` tests committed work only. It also stops at commits by anyone but Moose or Claude. **That includes yours.** Read what the branch changes, then add `--trust`.
 
@@ -136,6 +125,7 @@ An entry says: date and time with time zone, who, branch and last commit, what i
 
 ### Log
 
+- **1 January 2027, 12:30 PM (New York), Claude.** Pull requests 82, 83, 84, 88, 89 and 90 are merged and the repository has its new name. Pull request 95 changes the links in the addon, its languages, the docs, the release texts and the tests. The lowest fare goes first now, and a favourite has no advantage; the older tests follow that rule. Waiting for Moose: the play-test of 1.0.1, the first real character in the Helper, and when the next version comes out.
 - **31 December 2026, 11 PM (New York), Claude.** Docs only: `docs/TESTING-TODO.md` is new and holds every open test. `AGENTS.md` speaks of Soulcab now and has a part for Codex, and sections 2, 4 and 5 here are brought up to date. No full check was run for it. Waiting for Moose: the play-test, the first real character in the Helper, and the yes to merge.
 - **31 December 2026, 10:20 PM (New York), Claude.** The website is live at soulcab.online, and Moose asked that every deploy goes there. Only this file changed on `claude/soulcab`. No tests were run for it.
 - **31 December 2026, 9:30 PM (New York), Claude.** `claude/soulcab` is 1.0.1 now: the review's fixes, with `docs/release-notes-1.0.1.md`. The release thread builds it for Moose's play-test. Uploading it needs Moose's yes. The CurseForge page text names the new website, soulcab.online; paste it only once that site answers.

@@ -1444,7 +1444,7 @@ L["Each page remembers whether you opened or closed it with the button at the to
 L["Driving: riders and notes"] = "駕駛：乘客與備註"
 L["Two words you and the rider both see."] = "你和乘客都看得到的兩個字。"
 L["Typed commands: /soulcab drive help"] = "輸入指令：/soulcab drive help"
-L["Soulcab %s · summons on demand · github.com/gnummers/wuber\n/soulcab opens this app."] = "Soulcab %s · 隨需召喚 · github.com/gnummers/wuber\n輸入 /soulcab 開啟此應用程式。"
+L["Soulcab %s · summons on demand · github.com/gnummers/soulcab\n/soulcab opens this app."] = "Soulcab %s · 隨需召喚 · github.com/gnummers/soulcab\n輸入 /soulcab 開啟此應用程式。"
 L["Look of the Soulcab window."] = "Soulcab 視窗的外觀。"
 L["Changes the colours of the Soulcab window at once."] = "立即變更 Soulcab 視窗的色彩。"
 

@@ -29,8 +29,8 @@ local Bug = {}
 UI.Bug = Bug
 
 -- Where a report goes, each in one place: another address needs no new translation. (The repository: its Issues are one click on, and a longer address does not fit in the steps' large letters.)
-Bug.PAGE = "github.com/gnummers/wuber"
-Bug.CLAIM_PAGE = "github.com/gnummers/wuber"
+Bug.PAGE = "github.com/gnummers/soulcab"
+Bug.CLAIM_PAGE = "github.com/gnummers/soulcab"
 
 -- Names leave a text by the engine's rule (W.NameScrubber, Core.Words); these two names of it stay for whoever uses them.
 function Bug.MakeNameScrubber(extra, extraSet) return W.NameScrubber(extra, extraSet) end

@@ -6,7 +6,7 @@ local test, ok = T.test, T.ok
 
 local REQUIRED_PILLS = {
 	"https://soulcab.online/",
-	"https://github.com/gnummers/wuber",
+	"https://github.com/gnummers/soulcab",
 	"https://www.curseforge.com/wow/addons/wuber",
 }
 
