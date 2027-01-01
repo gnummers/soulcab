@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, ANA, TESTCHAR = T.ANITA, T.ANA, T.TESTCHAR
 
--- guards Wuber/FX/Moments.lua:171, Wuber/FX/Effects.lua:307, Wuber/FX/Effects.lua:382, Wuber/FX/Effects.lua:384, Wuber/FX/Effects.lua:387
+-- guards Soulcab/FX/Moments.lua:171, Soulcab/FX/Effects.lua:307, Soulcab/FX/Effects.lua:382, Soulcab/FX/Effects.lua:384, Soulcab/FX/Effects.lua:387
 test("guards2 b20 motion 1: SETTINGS reduceMotion refreshes live books, overlays hide on Light and Off, and Light keeps non-fullOnly moving", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, {})
@@ -53,7 +53,7 @@ test("guards2 b20 motion 1: SETTINGS reduceMotion refreshes live books, overlays
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Effects.lua:111, Wuber/FX/Effects.lua:114, Wuber/FX/Effects.lua:116, Wuber/FX/Effects.lua:124, Wuber/FX/Effects.lua:129
+-- guards Soulcab/FX/Effects.lua:111, Soulcab/FX/Effects.lua:114, Soulcab/FX/Effects.lua:116, Soulcab/FX/Effects.lua:124, Soulcab/FX/Effects.lua:129
 test("guards2 b20 motion 2: TitleFirst, TitleForRung clamping and founder override, SheetInfo and BookInfo", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, {})
@@ -85,7 +85,7 @@ test("guards2 b20 motion 2: TitleFirst, TitleForRung clamping and founder overri
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Effects.lua:684, Wuber/FX/Effects.lua:685 (FX.Tether and its checks left with the tether in 2.6.0)
+-- guards Soulcab/FX/Effects.lua:684, Soulcab/FX/Effects.lua:685 (FX.Tether and its checks left with the tether in 2.6.0)
 test("guards2 b20 motion 3: FX.Clip", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, {})
@@ -107,35 +107,4 @@ test("guards2 b20 motion 3: FX.Clip", function()
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Effects.lua:700, Wuber/FX/Effects.lua:710, Wuber/FX/Effects.lua:732, Wuber/FX/Effects.lua:734
-test("guards2 b20 motion 4: FX.TitleEmblem SetTitle switching/hiding and FX.MyTitle founder vs needDriven", function()
-	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
-	local fClient = T.driver(w, ANITA, { spot = "Undercity" })
-	local nClient = T.driver(w, ANA, { spot = "Undercity" })
-	w:advance(5)
-
-	-- Founder character gets "founder" even with 0 driven rides and needDriven = true
-	fClient.W.Drive.RankInfo = function() return { rung = 1, n = 0, title = "Learner" } end
-	eq(fClient.W.FX.MyTitle(true), "founder", "founder gets founder crest even with 0 rides")
-
-	-- Non-founder with 0 rides gets nil when needDriven = true, and learner when needDriven = false
-	nClient.W.Drive.RankInfo = function() return { rung = 1, n = 0, title = "Learner" } end
-	eq(nClient.W.FX.MyTitle(true), nil, "non-founder with 0 rides has no rider-side title")
-	eq(nClient.W.FX.MyTitle(false), "learner", "non-founder with needDriven=false gets learner")
-	nClient.W.Drive.RankInfo = function() return { rung = 2, n = 5, title = "Cabbie" } end
-	eq(nClient.W.FX.MyTitle(true), "cabbie", "non-founder with verified rides gets cabbie")
-
-	local parent = nClient.env.CreateFrame("Frame", nil, nClient.env.UIParent)
-	parent:SetSize(100, 100)
-	parent:SetPoint("CENTER")
-	parent:Show()
-	local host = nClient.W.FX.TitleEmblem(parent, 30, 52)
-	host:SetTitle("learner")
-	ok(host:IsShown() and host.emblem ~= nil, "TitleEmblem shown for learner")
-	eq(host.emblem.name, "title_learner", "initial book is title_learner")
-	host:SetTitle("chauffeur")
-	eq(host.emblem.name, "title_chauffeur", "SetTitle updates existing emblem book")
-	host:SetTitle("bogus_id")
-	ok(not host:IsShown(), "invalid title id hides TitleEmblem")
-	T.clean(w)
-end)
+-- guards Soulcab/FX/Effects.lua:700, Soulcab/FX/Effects.lua:710, Soulcab/FX/Effects.lua:732, Soulcab/FX/Effects.lua:734

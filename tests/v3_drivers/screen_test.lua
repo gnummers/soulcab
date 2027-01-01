@@ -149,6 +149,7 @@ end)
 
 test("v3 drivers rows: a very cheap driver is last of those as ready as they are, and lower, readable, and opens like any other", function()
 	local w, r, W, hear, show = rider()
+	W.QUIET_UNDER = W.WUBER_SHOWS -- (the quiet switch: off as shipped)
 	local DL = W.DriverList
 	if not DL.Quiet then -- (the engine's rule, until it is on this branch: a quiet driver comes behind all who are as ready: open, then busy)
 		local sorted = DL.Sorted
@@ -331,7 +332,7 @@ end)
 
 -- how strong a picture is drawn now
 local function strength(t) return math.min(t:GetAlpha(), (select(4, t:GetVertexColor())) or 1) end
-test("v3 drivers rows: Wuber opens on the list: every letter's circle is as faint as the others, also in the rows made while the window fades in", function()
+test("v3 drivers rows: Soulcab opens on the list: every letter's circle is as faint as the others, also in the rows made while the window fades in", function()
 	local w, r, W, hear = rider()
 	W.UI.Toggle(false)
 	w:advance(1)

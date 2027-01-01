@@ -35,7 +35,7 @@ local function green(o)
 	ok(good, "the copy that asks first goes through: " .. tostring(err))
 end
 
-local LOAD = { "Drive/Queue.lua", "local _, W = ...\n", "local _, W = ...\nUSE\n" }
+local LOAD = { "Drive/Queue.lua", "local _, W = ... if W.OFF then return end\n", "local _, W = ... if W.OFF then return end\nUSE\n" }
 local LATE = { "UI/Rider/Done.lua", "\tdone = away,\n", "\tdone = function(...) USE return away(...) end,\n" } -- (the last click of the ride)
 local BACK = { "UI/Settings/Panel.lua", "safeScript(back, \"OnClick\", function() UI.Act(Mod, act) end)", "safeScript(back, \"OnClick\", function() USE UI.Act(Mod, act) end)" }
 

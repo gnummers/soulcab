@@ -72,7 +72,7 @@ local function scene(seed)
 	eq(rs[1].W.drivers[key(d)].realm, HERE, "setup: the row names the driver's realm")
 	return v
 end
-local OTHER = { faction = { [10] = "A" }, ["realm type"] = { [29] = "B" }, ["fare too low"] = { [5] = "1" } }
+local OTHER = { faction = { [10] = "A" }, ["realm type"] = { [29] = "B" }, ["no fare in it"] = { [5] = "x" } }
 
 test("lists 300: a player of the same name on another server, of the other faction or realm type, takes no driver off the list", function()
 	for what, fields in pairs(OTHER) do

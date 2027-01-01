@@ -53,8 +53,8 @@ X.same("the rider cancels before the driver answers, in the queue, with the invi
 	r.env.DeclineGroup()
 	P.over(w, d, r)
 end, "R 3, C 3, A 2, P, S:invited", nil, {
-	{ "from 3.0.0 on no driver hears a cancel", "Net/Rides.lua", 'W.SendTo(r.addr, "C", r.id)\n\tlocal begun',
-		'if not W.VerAtLeast(W.VERSION, "3.0.0") then W.SendTo(r.addr, "C", r.id) end\n\tlocal begun' },
+	{ "from 3.0.0 on no driver hears a cancel", "Net/Rides.lua", 'W.SendTo(r.addr, "C", r.id)\n\treturn finish(r, "cancelled")',
+		'if not W.VerAtLeast(W.VERSION, "3.0.0") then W.SendTo(r.addr, "C", r.id) end\n\treturn finish(r, "cancelled")' },
 })
 
 X.same("the rider cancels in the group, during the cast, at the portal", function(w)
@@ -84,23 +84,13 @@ X.same("the rider wants out with the summon box up", function(w)
 	P.portal(w, P.CLICK1, P.CLICK2)
 	P.wait(w, 20, "the summon box", function() return r.player.pendingSummon end)
 	-- (3.0.0) with the box up there is no Cancel on the page: taken after a cancel the summon would end with no pay page and a fare owed. The way
-	-- out is Decline in the box: at the same moment the driver hears the same C, with an "n" for the no (allowed.lua)
-	if r.addonDirs and r.addonDirs.Wuber == T.H.ADDONS.WuberBefore then
-		-- (what its button does, without the whisper "Sorry, I have to cancel" that went with the click: Decline is the game's own button and carries none)
-		if not r.W.UI.IsShown() then r.W.UI.Toggle(true) end
-		w:advance(1)
-		r.W.CancelRide()
-		r.env.C_SummonInfo.CancelSummon()
-		w:advance(1)
-		ok(not r.W.RideActive(), "the cancel ended the ride: " .. tostring(P.state(r)))
-	else
-		if not r.W.UI.IsShown() then r.W.UI.Toggle(true) end
-		w:advance(1)
-		ok(not P.sees(r, "Cancel request", "Cancel ride"), "no Cancel beside the summon box")
-		r.env.C_SummonInfo.CancelSummon()
-		w:advance(1)
-		ok(not r.W.RideActive(), "Decline ended the ride: " .. tostring(P.state(r)))
-	end
+	-- out is Decline in the box: at the same moment the driver hears the same C, with an "n" for the no
+	if not r.W.UI.IsShown() then r.W.UI.Toggle(true) end
+	w:advance(1)
+	ok(not P.sees(r, "Cancel request", "Cancel ride"), "no Cancel beside the summon box")
+	r.env.C_SummonInfo.CancelSummon()
+	w:advance(1)
+	ok(not r.W.RideActive(), "Decline ended the ride: " .. tostring(P.state(r)))
 	P.over(w, d, r)
 	eq(r.player.money, 500000, "nothing was paid")
 end, "R, C, A, S:invited, S:summoning, S:portal, WUBERT.CAST, WUBERT.END")

@@ -102,7 +102,7 @@ test("r31 b console: a long list on a 1920x1080 screen at size 2.2: the whole co
 	local rows = shownRows(mini)
 	ok(rows >= 1, "it still shows riders (" .. rows .. ")")
 	ok(mini.more:IsShown(), "the more line shows")
-	eq(mini.more:GetText(), "+" .. (n - rows) .. " more in Wuber's Drive tab", "it counts the riders left out")
+	eq(mini.more:GetText(), "+" .. (n - rows) .. " more in Soulcab's Drive tab", "it counts the riders left out")
 	T.clean(w)
 	-- a taller screen: all four rows
 	w, d, W = sizedDriver({ 1365, 1365, 1920, 1920 })
@@ -111,7 +111,7 @@ test("r31 b console: a long list on a 1920x1080 screen at size 2.2: the whole co
 	mini = env.WuberDriveMini
 	ok(mini and mini:IsVisible(), "tall screen: the console shows")
 	eq(shownRows(mini), 4, "tall screen: four rows")
-	eq(mini.more:GetText(), "+" .. (n - 4) .. " more in Wuber's Drive tab", "tall screen: the rest in the Drive tab")
+	eq(mini.more:GetText(), "+" .. (n - 4) .. " more in Soulcab's Drive tab", "tall screen: the rest in the Drive tab")
 	T.clean(w)
 end)
 
@@ -135,7 +135,7 @@ test("r31 b console: little room beside the opened-out phone: a shorter console 
 	local mini = env.WuberDriveMini
 	local rows = shownRows(mini)
 	ok(rows >= 1 and rows < 4, "fewer rows (" .. rows .. ")")
-	eq(mini.more:GetText(), "+" .. (n - rows) .. " more in Wuber's Drive tab", "it counts the riders left out")
+	eq(mini.more:GetText(), "+" .. (n - rows) .. " more in Soulcab's Drive tab", "it counts the riders left out")
 	-- the window shut: four rows again
 	W.UI.Toggle(false)
 	w:advance(3)

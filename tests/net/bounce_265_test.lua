@@ -139,21 +139,22 @@ test("bounce 2.6.5 guard: a whisper Leylines hands over still goes to a name tha
 	T.clean(w)
 end)
 
--- A founder's client that cannot hear the channel (another copy of it): it knows a driver only from her whispers.
-local function founderAndDriver(w)
-	local a = T.rider(w, ANITA)
+-- A rider's client that cannot hear the channel (another copy of it): it knows a driver only from her whispers.
+local function favouriteAndDriver(w)
+	local a = T.rider(w, ANITA, { saved = { Soulcab = { favs = { ["bob stone"] = true } } } })
 	local d = T.driver(w, BOB, { spot = "Ratchet" })
 	w:splitChannel(d, "elsewhere")
 	T.settle(w)
 	T.goOnline(d)
+	a.W.Ping()
 	w:advance(10)
 	return a, d, a.W.Key(BOB)
 end
 
-test("flicker 2.6.5: a driver who stays open stays on a founder's list (no drop at 11 min and return at 15)", function()
+test("flicker 2.6.5: a driver who stays open stays on the list of a rider whose favourite she is (no drop at 11 min and return at 15)", function()
 	local w = T.newWorld({ realm = H.FOUNDER_REALM, seed = SEED })
-	local a, d, key = founderAndDriver(w)
-	ok(a.W.drivers[key] ~= nil, "the founder's client lists the driver from her announce")
+	local a, d, key = favouriteAndDriver(w)
+	ok(a.W.drivers[key] ~= nil, "the rider's client lists the driver")
 	eq(a.W.drivers[key].via, "WHISPER", "heard by whisper only")
 	local mark = #w.addonLog
 	local gone, firstGone = 0, nil
@@ -173,7 +174,7 @@ end)
 
 test("flicker 2.6.5: guard - a driver who closed without a word still leaves the list when she always did", function()
 	local w = T.newWorld({ realm = H.FOUNDER_REALM, seed = SEED })
-	local a, d, key = founderAndDriver(w)
+	local a, d, key = favouriteAndDriver(w)
 	ok(a.W.drivers[key] ~= nil, "listed")
 	local heardAt = a.W.drivers[key].whisperAt
 	ok(type(heardAt) == "number", "from a whisper")
@@ -238,7 +239,7 @@ end)
 
 local SIGNS = {
 	{ "a chat whisper", function(_, a) a:fire("CHAT_MSG_WHISPER", "hi", "Gone Driver") end },
-	{ "a public line that names Wuber", function(_, a) a:fire("CHAT_MSG_SAY", "wuber is up", "Gone Driver") end },
+	{ "a public line that names Soulcab", function(_, a) a:fire("CHAT_MSG_SAY", "wuber is up", "Gone Driver") end },
 	{ "a D over the channel", function(w, a) w:inject("Gone Driver", "D~1~Gadgetzan~1446~515~285~5000~Rides~open~1~1~H~2.6.4", "CHANNEL", a) end },
 	{ "a Q over the channel", function(w, a) w:inject("Gone Driver", "Q~1~0", "CHANNEL", a) end },
 	{ "a guild message", function(w, a) w:inject("Gone Driver", "Q~1~0", "GUILD", a) end },

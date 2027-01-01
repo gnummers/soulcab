@@ -239,7 +239,7 @@ function Shift.run(o)
 			for i, n in ipairs(names) do
 				if n ~= me then crew[#crew + 1] = { name = n, role = i <= nLocks and "lock" or "helper", app = true } end
 			end
-			return { Wuber = { chars = { [key(me)] = { crew = crew, captain = me == LOCKS[1] and "" or LOCKS[1], wizard = true, price = PRICE,
+			return { Soulcab = { chars = { [key(me)] = { crew = crew, captain = me == LOCKS[1] and "" or LOCKS[1], wizard = true, price = PRICE,
 				caster = me == LOCKS[1] and o.caster or nil } } } }
 		end
 		local humans = {}

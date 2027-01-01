@@ -32,12 +32,12 @@ local function setupDriver(opts)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Driver/Draw.lua guards
+-- Soulcab/UI/Driver/Draw.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Driver/Draw.lua:365 (drop statement: readiness line lacks Fix pill)
--- guards Wuber/UI/Driver/Draw.lua:429 (swap and->or: PvP level 2 tooltip omits minutes ago)
--- guards Wuber/UI/Driver/Draw.lua:552 (drop statement: empty queue when closed: the big button says Closed, the place under Riders does not repeat it)
+-- guards Soulcab/UI/Driver/Draw.lua:365 (drop statement: readiness line lacks Fix pill)
+-- guards Soulcab/UI/Driver/Draw.lua:429 (swap and->or: PvP level 2 tooltip omits minutes ago)
+-- guards Soulcab/UI/Driver/Draw.lua:552 (drop statement: empty queue when closed: the big button says Closed, the place under Riders does not repeat it)
 test("mutation b5 ui driver draw: console shows Fix pill, closed said once, and PvP level 2 tooltip", function()
 	local w, a, W, D, DR = setupDriver()
 	local v = D.ui.console
@@ -59,9 +59,9 @@ test("mutation b5 ui driver draw: console shows Fix pill, closed said once, and 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Draw.lua:459 (drop statement: clicking station filter chip does not refresh)
--- guards Wuber/UI/Driver/Draw.lua:489 (drop statement: filter chip missing .place/.ready)
--- guards Wuber/UI/Driver/Draw.lua:490 (cmp ==->~=: active filter chip highlight inverted)
+-- guards Soulcab/UI/Driver/Draw.lua:459 (drop statement: clicking station filter chip does not refresh)
+-- guards Soulcab/UI/Driver/Draw.lua:489 (drop statement: filter chip missing .place/.ready)
+-- guards Soulcab/UI/Driver/Draw.lua:490 (cmp ==->~=: active filter chip highlight inverted)
 test("mutation b5 ui driver draw: station filter chip sets filter, refreshes, and highlights active chip", function()
 	local w, a, W, D, DR = setupDriver()
 	local origStations, origReady = DR.Stations, D.StationReady
@@ -95,7 +95,6 @@ test("mutation b5 ui driver draw: the console has no community card and no tip a
 	W.CommunityAvailable = function() return true end
 	W.CommunityMember = function() return false end
 	W.CommunityInvite = function() return 42 end
-	W.OnFounderRuleset = function() return true end
 	W.SetAdvanced(true)
 	D.RefreshNow()
 	eq(D.ui.console.comm, nil, "no card")

@@ -37,25 +37,11 @@ test("speed: idle on Home makes under 30 SetPoint and 20 SetText calls a second"
 	T.clean(w)
 end)
 
-test("speed: with the window shut and nothing animating no Wuber OnUpdate runs", function()
+test("speed: with the window shut and nothing animating no Soulcab OnUpdate runs", function()
 	local w, c, sess = upTo("idle_closed", { name = "Plain Rider" })
 	local m = sess:measure(function() end, { settle = 5 })
 	sess:close()
 	eq(m.idleUpdates, 0, "OnUpdate scripts running: " .. table.concat(m.idleSrc, " "))
-	T.clean(w)
-end)
-
-test("speed: with the window shut the founder's own crown is the only OnUpdate, and it still turns", function()
-	local w, c, sess = upTo("idle_closed")
-	local m = sess:measure(function() end, { settle = 1 })
-	eq(m.idleUpdates, 1, "OnUpdate scripts running: " .. table.concat(m.idleSrc, " "))
-	ok(m.idleSrc[1]:find("FX/Effects.lua", 1, true), "it is the FX driver: " .. tostring(m.idleSrc[1]))
-	local book = crownBook(c)
-	ok(book, "the crown over the player's head is on screen")
-	local m2 = sess:measure(function() end, { settle = 2 })
-	sess:close()
-	-- its glint and motes are placed again each step: the crown is alive, not frozen
-	ok((m2.calls.setPoint or 0) >= 20, "the crown's motes still move: SetPoint calls in 2 s: " .. tostring(m2.calls.setPoint))
 	T.clean(w)
 end)
 
@@ -93,7 +79,7 @@ end)
 
 -- guard: the late font (Theme.Tokens WatchFont -> T.RefreshText) must still re-set every row's words: the idle row cache
 -- (rowLayout) and the refresh's layout hold together must not leave a row title laid out with the fallback font ("tap Res...")
-test("speed: when the font arrives late, no shown Wuber text stays laid out in the fallback font (list rows included)", function()
+test("speed: when the font arrives late, no shown Soulcab text stays laid out in the fallback font (list rows included)", function()
 	local w = T.newWorld()
 	w.fontReadyAt = (w.time or 0) + 25
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, screenW = 1920, screenH = 1080 })

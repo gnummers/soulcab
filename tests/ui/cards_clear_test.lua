@@ -20,7 +20,7 @@ end
 -- a Warlock driver gone online, with one open driver to Tarren Mill; settle: seconds after going online
 local function driver(sw, settle)
 	local w = T.newWorld()
-	local d = w:addClient("D1", { spot = "Orgrimmar", class = "WARLOCK", screenW = sw, screenH = 768, saved = { Wuber = { tipsOn = false } } })
+	local d = w:addClient("D1", { spot = "Orgrimmar", class = "WARLOCK", screenW = sw, screenH = 768, saved = { Soulcab = { tipsOn = false } } })
 	d.W.Char().frontDoor = true
 	w:advance(15)
 	d.W.Driver.SetOnline(true)

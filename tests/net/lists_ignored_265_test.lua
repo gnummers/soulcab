@@ -79,16 +79,6 @@ test("lists 2.6.5: a known driver named in a whispered list as seen 4 min ago is
 	T.clean(w)
 end)
 
-test("lists 2.6.5: the same for a founder on the founders' ruleset (the steps' driver)", function()
-	local w, _, r, key, name = scene(true)
-	local mark = #w.addonLog
-	w:inject(PEER, "K~1~" .. name .. ":4~Bungus Enjoyer:671", "WHISPER", r)
-	w:advance(20)
-	ok(whispersTo(w, TESTCHAR, name, mark, "Q") >= 1, "the rider asked the founder after the list")
-	ok(r.W.drivers[key] ~= nil, "and lists her from her own answer")
-	T.clean(w)
-end)
-
 test("lists 2.6.5: the 2.6.3/2.6.4 list (names without an age) works the same", function()
 	local w, _, r, key, name = scene()
 	local mark = #w.addonLog

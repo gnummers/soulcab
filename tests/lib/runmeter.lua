@@ -30,7 +30,7 @@ function M.cost(r) return r.ops / 1000 + r.api + 10 * r.new end
 local function addonPath(src)
 	src = tostring(src or ""):gsub("\\", "/")
 	if src:find("WuberLab", 1, true) then return nil end
-	return src:match("(Wuber/.*)$")
+	return src:match("(Soulcab/.*)$")
 end
 
 local kinds = setmetatable({}, { __mode = "k" })

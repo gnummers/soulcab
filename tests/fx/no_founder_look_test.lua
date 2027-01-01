@@ -1,5 +1,5 @@
 -- tests/fx/no_founder_look_test.lua (3.0.0): the founder's characters look like every other driver: no crown over the head or a pin, no
--- "Founder" tag or tooltip line, no gold, no place before others at the same fare. The network still knows them (W.IsFounder).
+-- "Founder" tag or tooltip line, no gold, no place before others at the same fare. Nor does the network know them (Soulcab).
 -- Run through tests/run.lua.
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
@@ -16,15 +16,15 @@ test("no founder look: over the head, on a rider's screen and in the order a fou
 	local W, key = r.W, r.W.Key("Anita Lift")
 	local row = W.drivers[key]
 	ok(row, "setup: the rider lists them")
-	eq(W.IsFounder(key), true, "the network knows them")
+	eq(W.IsFounder, nil, "nor does the network know them")
 	eq(W.IsCreator(key), false, "the screens do not")
-	eq(row.creator, false, "no mark on the row")
+	ok(not row.creator, "no mark on the row")
 	ok(W.Plates.LookFor(key) ~= "crown", "no crown over the head")
 	eq(d.W.Plates.SelfCrown(), nil, "none over their own")
 	local tip = W.Plates.TooltipLine(key)
 	ok(not tostring(tip):lower():find("founder", 1, true), "the tooltip: " .. tostring(tip))
-	eq(select(2, W.Prominence(row)), false, "no pin of their own")
-	eq(W.FounderSummon({ own = true }), false, "no gold portal")
+	ok(not select(2, W.Prominence(row)), "no pin of their own")
+	eq(W.GoldSummon({ own = true }), false, "no gold portal")
 	for _, tab in ipairs({ "Ride", "Drive", "Trips", "Settings" }) do
 		for _, c in ipairs({ r, d }) do
 			c.W.UI.Show()

@@ -4,7 +4,7 @@
 --                       (job 2880) A screenshot is taken only of a screen with a "look", of a screen new to the
 --                       WuberLabDB.autoSeen list, or of every screen when /lab auto shots asks: the checks run on every screen.
 --   L.AutoStart(opts)   /lab auto, the Lab bar's "Auto check" button. Runs the photo tour's machinery (Photo.lua:
---                       nothing is sent, WuberDB is put back exactly, a fight stops it, clicks and keys don't) over
+--                       nothing is sent, SoulcabDB is put back exactly, a fight stops it, clicks and keys don't) over
 --                       every tour screen (PhotoShots.lua: demo data, folded and unfolded, at the window's own
 --                       size) and the Auto check's extra screens (AutoSteps.lua: every Settings section and the
 --                       checks that stand in for a manual step). On each settled screen, before its screenshot:
@@ -87,7 +87,7 @@ local function recordSessionErr(kind, text)
 	local msg = tostring(text or "")
 	if kind == "err" and fn(L, "ErrorAddon") then
 		local from = L.ErrorAddon(msg)
-		if from and from ~= "Wuber" and from ~= "WuberLab" then return end
+		if from and from ~= "Soulcab" and from ~= "WuberLab" then return end
 	end
 	if sessionErrSeen[msg] then return end
 	sessionErrSeen[msg] = true
@@ -1081,7 +1081,7 @@ local function savedErrors(db)
 		end
 		msg = tostring(msg)
 		local from = fn(L, "ErrorAddon") and L.ErrorAddon(msg) or nil
-		if from and from ~= "Wuber" and from ~= "WuberLab" then return end
+		if from and from ~= "Soulcab" and from ~= "WuberLab" then return end
 		if at and at >= sessionStart and (v == nil or v == ver) then now[#now + 1] = msg else old = old + 1 end
 	end
 	local dbe = type(db) == "table" and db.errors or nil
@@ -1116,7 +1116,7 @@ local function checkLoginClean(db)
 			local kind, text = tail[i]:match("^%d+%.?%d*|[^|]*|([^|]*)|(.*)$")
 			if ERR_KINDS[kind] then
 				local from = (kind == "err" and fn(L, "ErrorAddon")) and L.ErrorAddon(text) or nil
-				if not (from and from ~= "Wuber" and from ~= "WuberLab") then addErr(text) end
+				if not (from and from ~= "Soulcab" and from ~= "WuberLab") then addErr(text) end
 			end
 		end
 	end

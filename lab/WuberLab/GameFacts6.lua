@@ -771,10 +771,10 @@ do
 		if type(tip) ~= "table" then return end
 		local itemId = extractTooltipItemId(tip, data)
 		if type(tip.AddLine) == "function" then
-			pcall(tip.AddLine, tip, "Wuber Lab: tooltip line")
+			pcall(tip.AddLine, tip, "Soulcab Lab: tooltip line")
 		end
 		local lastLine = readLastTooltipLine(tip)
-		local added = (lastLine == "Wuber Lab: tooltip line")
+		local added = (lastLine == "Soulcab Lab: tooltip line")
 		if type(S.hearthLast) == "table" then
 			S.hearthLast.tooltipLineAdded = added
 			S.hearthLast.tooltipLastLine = lastLine
@@ -1219,11 +1219,11 @@ do
 		local dcf = gfn("DEFAULT_CHAT_FRAME")
 		local addMsg = type(dcf) == "table" and dcf.AddMessage or nil
 		if type(addMsg) == "function" then
-			local r1, why1 = call(addMsg, dcf, "Wuber Lab link test: click |Hwuberlab:book|h[Book]|h")
+			local r1, why1 = call(addMsg, dcf, "Soulcab Lab link test: click |Hwuberlab:book|h[Book]|h")
 			if r1 then
 				rec.printed = true
 				if type(gfn("EventRegistry")) == "table" then
-					local r2 = call(addMsg, dcf, "Wuber Lab addon link test: click |Haddon:wuberlab:book|h[Book]|h")
+					local r2 = call(addMsg, dcf, "Soulcab Lab addon link test: click |Haddon:wuberlab:book|h[Book]|h")
 					if r2 then rec.addonLinkPrinted = true end
 				end
 			else
@@ -1235,7 +1235,7 @@ do
 
 		local function filterFn(_, _, text, ...)
 			if LT.gen ~= gen then return false, text, ... end
-			if not secret(text) and type(text) == "string" and text:find("[Wuber]", 1, true) then
+			if not secret(text) and type(text) == "string" and (text:find("[Soulcab]", 1, true) or text:find("[Wuber]", 1, true)) then
 				rec.firedTotal = rec.firedTotal + 1
 				if L.InCombat() then rec.firedCombat = rec.firedCombat + 1 end
 				updateLinkRec(rec)
@@ -1268,7 +1268,7 @@ do
 
 		updateLinkRec(rec)
 		G.Put("LINK", linkLine(rec), rec)
-		say("Link test: click [Book] in chat, wait for a [Wuber] advert, and fight a monster within 5 min.")
+		say("Link test: click [Book] in chat, wait for a [Soulcab] or [Wuber] advert, and fight a monster within 5 min.")
 		return rec
 	end
 end
@@ -1968,7 +1968,7 @@ do
 	end
 
 	local function blockedLeaveFlag(build)
-		local db = gfn("WuberDB")
+		local db = gfn("SoulcabDB")
 		if type(db) ~= "table" then return false end
 		local bb = db.blockedBuild
 		if type(bb) ~= "table" then return false end
@@ -2470,9 +2470,9 @@ if type(G.PANEL) == "table" then
 		{ "Flight facts", "At a flight master with the map open (and optionally on a dock/tower). Reads every taxi node type and your map position. Never flies or clicks a node.", function() G.Flight262Press() end },
 		{ "Sound test", "Any character, sound on. Checks pitch calls, plays a coin sound then 8 built-in sounds 1 s apart, and asks Rising or Not rising. Sends nothing.", function() G.SoundTestPress() end },
 		{ "Lead sound", "Any character. Plays sound 278769 on the Master channel and records whether the client will play it and its handle. Sends nothing.", function() G.LeadSoundPress() end },
-		{ "Link test", "Needs a [Wuber] advert in chat. Prints a local [Book] link, checks click hooks, and for 5 min adds [Book] to [Wuber] channel lines while watching for blocks. Sends nothing.", function() G.LinkTestPress() end },
+		{ "Link test", "Needs a [Soulcab] or [Wuber] advert in chat. Prints a local [Book] link, checks click hooks, and for 5 min adds [Book] to those channel lines while watching for blocks. Sends nothing.", function() G.LinkTestPress() end },
 		{ "Polestar check", "Out of combat (and once in combat). Checks Polestar presence, API.version, quest turn-in agreement, and Codex hand-in places only when already loaded. Never loads Polestar data.", function() G.PolestarPress() end },
-		{ "Leave test", "In a group with a second account or friend (ask them to invite you once more before pressing). Checks WuberDB.blockedBuild, calls DeclineGroup from code, then leaves after 5 s from a timer.", function() G.LeaveTestPress() end },
+		{ "Leave test", "In a group with a second account or friend (ask them to invite you once more before pressing). Checks SoulcabDB.blockedBuild, calls DeclineGroup from code, then leaves after 5 s from a timer.", function() G.LeaveTestPress() end },
 		{ "Crew invite test", "Second account online and NOT in your group: type its name in the Lab bar box, press once to send ONE invite from the click, then answer Yes or No.", function() G.CrewInvitePress() end },
 		{ "Group summon facts", "In a party of 3+ with a Warlock, 2 clickers, and someone outside: for 10 min records party '123' lines and spell 698 casts (open world and dungeon). Never casts or sends.", function() G.GroupSummonPress() end },
 		{ "Helper file test", "Needs the Wuber Helper installed. Reads WuberHelperData.v, .made, and name counts per realm type and faction (counts only). Press once, let the Helper fetch a newer list, /reload, and press again. Sends nothing.", function() return G.HelperFilePress() end },

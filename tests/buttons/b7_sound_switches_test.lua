@@ -34,10 +34,10 @@ test("sound switches: fresh Sound page shows Master channel off and Zensunim pin
 	ok(lCtl ~= nil, "Zensunim ping switch exists")
 	ok(fCtl ~= nil, "Effects control exists")
 
-	eq(mCtl.on, false, "Play Wuber sounds on the Master channel starts OFF")
+	eq(mCtl.on, false, "Play Soulcab sounds on the Master channel starts OFF")
 	eq(lCtl.on, true, "Zensunim ping starts ON")
 
-	eq(mCtl.row.title:GetText(), "Play Wuber sounds on the Master channel", "Master switch title matches approved words")
+	eq(mCtl.row.title:GetText(), "Play Soulcab sounds on the Master channel", "Master switch title matches approved words")
 	eq(mCtl.row.sub:GetText(), "Heard with the game's Sound Effects off.", "Master switch subline matches approved words")
 	eq(lCtl.row.title:GetText(), "Zensunim ping", "Zensunim ping title matches approved words")
 	eq(lCtl.row.sub:GetText(), "A sound for each new chat request.", "Zensunim ping subline matches approved words")
@@ -55,9 +55,9 @@ test("sound switches: fresh Sound page shows Master channel off and Zensunim pin
 	-- Hovers (both row and switch carry the tooltip)
 	local function tipStr(v) return type(v) == "function" and v() or v end
 	ok(type(mCtl.row.wuberTip) == "table", "Master row has hover tooltip")
-	eq(tipStr(mCtl.row.wuberTip.title), "Play Wuber sounds on the Master channel", "Master hover has title")
-	eq(tipStr(mCtl.row.wuberTip.text), "Wuber's sounds then follow the game's Master volume.", "Master hover has approved body")
-	ok(type(mCtl.wuberTip) == "table" and tipStr(mCtl.wuberTip.text) == "Wuber's sounds then follow the game's Master volume.", "Master switch carries hover too")
+	eq(tipStr(mCtl.row.wuberTip.title), "Play Soulcab sounds on the Master channel", "Master hover has title")
+	eq(tipStr(mCtl.row.wuberTip.text), "Soulcab's sounds then follow the game's Master volume.", "Master hover has approved body")
+	ok(type(mCtl.wuberTip) == "table" and tipStr(mCtl.wuberTip.text) == "Soulcab's sounds then follow the game's Master volume.", "Master switch carries hover too")
 
 	ok(type(lCtl.row.wuberTip) == "table", "Zensunim ping row has hover tooltip")
 	eq(tipStr(lCtl.row.wuberTip.title), "Zensunim ping", "Zensunim ping hover has title")
@@ -78,7 +78,7 @@ test("sound switches: clicking Master channel switch toggles W.db.soundMaster an
 	local n0 = #c.sounds
 	W.Sound("click")
 	eq(#c.sounds, n0 + 1, "initial click sound played")
-	eq(c.soundChannels and c.soundChannels[n0 + 1], "SFX", "soundMaster off: the sound effects channel")
+	eq(c.soundChannels and c.soundChannels[n0 + 1], nil, "soundMaster off: no channel passed")
 
 	-- Click ON
 	c:scrollIntoView(ctl)
@@ -102,7 +102,7 @@ test("sound switches: clicking Master channel switch toggles W.db.soundMaster an
 	local n2 = #c.sounds
 	W.Sound("click")
 	eq(#c.sounds, n2 + 1, "click sound played with Master off again")
-	eq(c.soundChannels and c.soundChannels[n2 + 1], "SFX", "soundMaster off again: the sound effects channel")
+	eq(c.soundChannels and c.soundChannels[n2 + 1], nil, "soundMaster off again: no channel passed")
 	eq(#w.errors, 0, "no Lua errors")
 end)
 

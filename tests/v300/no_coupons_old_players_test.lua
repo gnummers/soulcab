@@ -2,7 +2,7 @@
 -- game (tests/lib/twin.lua), each as it was built: what an old window asks, gives or tells about them is not read, the ride has the
 -- driver's fare, the rider is told that fare as anybody is, and nobody is shown as owing or blocked because of it.
 local T = ...
-local X = dofile(T.dir .. "/lib/twin.lua")(T)
+local X = dofile(T.dir .. "/lib/twin.lua")(T, { sha = "a1b3587b44090f3b7825f683deebe15678ef25da" }) -- (Wuber 2.9.33: the last with coupons)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local test, ok, eq = T.test, T.ok, T.eq
 local ID, DAY = "rcmix001", 86400
@@ -37,7 +37,7 @@ test("v300 no coupons: a rider on 2.9 books with a raincheck: the usual fare, to
 		P.knows(w, r, P.DRIVER)
 		P.request(w, r, P.DRIVER)
 		local id = r.W.ride.id
-		eq(r.W.ride.voucher, ID, "control: their Wuber named it")
+		eq(r.W.ride.voucher, ID, "control: their Soulcab named it")
 		local asked = T.fields(X.sent(w, P.RIDER, "WUBER", "R")[1])
 		eq(asked[9], ID, "control: in field 7 of the request")
 		P.reach(w, r, "ingroup")
@@ -110,7 +110,7 @@ test("v300 no coupons: a driver on 2.9 gives this tree's rider a raincheck: no c
 		ok(r.W.CancelRide(), "the rider gives up")
 		w:leave(P.RIDER)
 		w:advance(5)
-		ok(d.W.Drive.GiveRaincheck(id), "control: their Wuber gives one")
+		ok(d.W.Drive.GiveRaincheck(id), "control: their Soulcab gives one")
 		w:advance(5)
 		eq(#X.sent(w, P.DRIVER, "WUBER", "V"), 1, "control: it was sent")
 		eq(#r:findText("raincheck", false, true), 0, "nothing on the rider's screen")

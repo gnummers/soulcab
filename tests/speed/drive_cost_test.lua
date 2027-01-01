@@ -34,7 +34,7 @@ end
 -- an open driver, the whole addon; the askers are players without a client
 local function openDriver(n)
 	local w = T.newWorld()
-	local d = T.driver(w, T.ANITA, { addonDirs = OTHER and { Wuber = OTHER } or nil })
+	local d = T.driver(w, T.ANITA, { addonDirs = OTHER and { Soulcab = OTHER } or nil })
 	local who = names(n or ASKERS)
 	for _, name in ipairs(who) do w:addBot(name) end
 	T.settle(w)
@@ -103,7 +103,7 @@ test("drive cost: inside a read-only pass the driver's settings are the same tab
 		local inner = DR.CharOnce(function() return DR.char() end)
 		eq(inner, c1, "a pass inside a pass: the same table")
 		eq(DR.char(), c1, "and the outer pass goes on")
-		c1.price = 1 -- (unsound: under the lowest price)
+		c1.price = -1 -- (unsound: no fare)
 		c1.mode = "nonsense"
 		return x + y, "two", nil
 	end, 2, 3)
@@ -111,13 +111,13 @@ test("drive cost: inside a read-only pass the driver's settings are the same tab
 	local after = DR.char()
 	eq(after, outside, "after the pass: the same table")
 	eq(after.dest, "Ratchet", "the value written inside is kept")
-	eq(after.price, W.MIN_PRICE or 5000, "the unsound price is made sound by the first ask after the pass")
+	eq(after.price, W.USUAL_PRICE, "the unsound price is made sound by the first ask after the pass")
 	eq(after.mode, "sell", "and the unsound mode")
 	-- an error inside is passed on, and the pass is over
-	local okE, err = pcall(DR.CharOnce, function() DR.char().price = 2 error("boom") end)
+	local okE, err = pcall(DR.CharOnce, function() DR.char().price = -2 error("boom") end)
 	eq(okE, false, "an error inside the pass is passed on")
 	ok(tostring(err):find("boom", 1, true) ~= nil, "with its text (" .. tostring(err) .. ")")
-	eq(DR.char().price, W.MIN_PRICE or 5000, "and the pass is over: the next ask makes the settings sound")
+	eq(DR.char().price, W.USUAL_PRICE, "and the pass is over: the next ask makes the settings sound")
 	-- a default taken away outside a pass comes back at the next ask, as ever
 	after.caster = nil
 	eq(DR.char().caster, "", "a default taken away comes back at the next ask")

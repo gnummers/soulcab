@@ -93,13 +93,13 @@ test("v24 f3 e summon guard: the next rider is summoned instead", function()
 	T.clean(w)
 end)
 
-test("v24 f3 e summon guard: a rider with Wuber is guarded too, and so is the call to a Warlock without Wuber", function()
+test("v24 f3 e summon guard: a rider with Soulcab is guarded too, and so is the call to a Warlock without Soulcab", function()
 	local w, lock, DR, c, b = setup()
 	c.source, c.wuberRide = "wuber", "abcdef"
 	w:summon(w:player("Wes Other"), "Dan Moss")
 	w:advance(2)
 	eq(DR.Plan().title, TITLE, "the game's answer holds the cast for any rider")
-	eq((lock.W.Driver.Describe(c)), "ready to summon", "(their row is Wuber's own, as before)")
+	eq((lock.W.Driver.Describe(c)), "ready to summon", "(their row is Soulcab's own, as before)")
 	eq(DR.SummonPending(c), true, "DR.SummonPending: what the plan's call step asks before it asks a Warlock in chat")
 	T.clean(w)
 end)
@@ -139,9 +139,9 @@ end)
 test("v24 f3 e summon guard: raid summons hold the cast too, and keep the raider with their summoner", function()
 	local DRU, ANA = "Dru Oak", "Ana Smith"
 	local w = T.newWorld({ incomingSummon = true })
-	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Wuber = { chars = { [key(DRU)] = {
+	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Soulcab = { chars = { [key(DRU)] = {
 		crew = { { name = ANA, role = "lock", app = true } }, captain = "", wizard = true, runner = true, summoners = { ANA } } } } } })
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Soulcab = { chars = { [key(ANA)] = {
 		crew = { { name = DRU, role = "lock", app = true } }, captain = DRU, wizard = true } } } } })
 	w:addBot("Rex Lead", { spot = SPOT, class = "WARRIOR" })
 	w:addBot("Cid Click", { spot = SPOT })

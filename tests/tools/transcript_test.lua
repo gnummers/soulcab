@@ -6,12 +6,13 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local path = T.dir .. "/lib/transcript.lua"
 
-test("transcript: the build's version is read from Core/Base.lua and agrees with the TOC", function()
+test("transcript: the build's version is read from Core/Base.lua and the TOC carries Soulcab's own", function()
 	local TR = dofile(path)
 	local ver = TR.buildVersion(T.dir .. "/..")
 	ok(type(ver) == "string" and ver ~= "", "W.VERSION found")
-	local toc = T.readFile(T.dir .. "/../Wuber/Wuber.toc")
-	eq(toc:match("## Version: *([^\r\n]+)"), ver, "the TOC says the same")
+	local toc = T.readFile(T.dir .. "/../Soulcab/Soulcab.toc")
+	local own = T.readFile(T.dir .. "/../Soulcab/Core/Base.lua"):match('\nW%.SOULCAB_VERSION = "([^"]+)"')
+	eq(toc:match("## Version: *([^\r\n]+)"), own, "the TOC says Soulcab's own version")
 end)
 
 test("transcript: a.b.c-dev stays itself, a stamped a.b.c runs as a.b.c-dev, a test's rc is left alone", function()
@@ -28,7 +29,7 @@ test("transcript: the build's -dev version is written as <ver>, other versions a
 	local TR = dofile(path)
 	TR.useVersion("2.3.2")
 	eq(TR.str("D~1~Ratchet~H~2.3.2-dev~~0~1"), '"D~1~Ratchet~H~<ver>~~0~1"', "in a message")
-	eq(TR.str("Wuber 2.3.2-dev, /wuber\n2.3.2-dev"), '"Wuber <ver>, /wuber\\n<ver>"', "in a text, every time")
+	eq(TR.str("Soulcab 2.3.2-dev, /soulcab\n2.3.2-dev"), '"Soulcab <ver>, /soulcab\\n<ver>"', "in a text, every time")
 	eq(TR.str("2.3.2"), '"2.3.2"', "a plain number a test sets is kept")
 	eq(TR.str("2.3.0-dev"), '"2.3.0-dev"', "another -dev is kept")
 	eq(TR.str("2x3x2-dev"), '"2x3x2-dev"', "dots are dots")

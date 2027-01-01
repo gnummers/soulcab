@@ -2,7 +2,7 @@
 local T = ...
 local test, eq, ok, H, S = T.test, T.eq, T.ok, T.H, T.S
 
-local MEDIA = T.dir .. "/../Wuber/Media"
+local MEDIA = T.dir .. "/../Soulcab/Media"
 
 local function tgaFull(t, idLen, kind, wd, ht)
 	local off, want = 18 + idLen, wd * ht * 4
@@ -63,7 +63,7 @@ test("new media: fold 64x32, dash 32x8, shield 64x64; 32-bit power of two", func
 		eq(g.h, want[2], name .. " height")
 		ok(pow2(g.w) and pow2(g.h), name .. " power of two")
 	end
-	local tokens = assert(io.open(T.dir .. "/../Wuber/Theme/Tokens.lua", "rb")):read("*a")
+	local tokens = assert(io.open(T.dir .. "/../Soulcab/Theme/Tokens.lua", "rb")):read("*a")
 	local atlas = assert(loadstring("return " .. assert(tokens:match("T%.ATLAS%s*=%s*(%b{})"))))()
 	local sc = atlas.shield
 	ok(sc, "shield is in T.ATLAS")
@@ -149,7 +149,7 @@ test("gold moments: genuine founder summon plays gold; anything else violet; fx 
 	local FX, W = r.W.FX, r.W
 	local seen = spy(FX)
 	local function ride(id, genuine)
-		W.FounderSummon = function() return genuine end
+		W.GoldSummon = function() return genuine end
 		FX.OnRide({ id = id, state = "portal" })
 		FX.OnRide({ id = id, state = "arrived" })
 		w:advance(0.5)
@@ -160,51 +160,23 @@ test("gold moments: genuine founder summon plays gold; anything else violet; fx 
 	ride("v1", false)
 	eq(table.concat(seen, ","), "portal_open,arrival", "non-founder ride: violet names")
 	seen[1], seen[2] = nil, nil
-	W.FounderSummon = nil
+	W.GoldSummon = nil
 	FX.OnRide({ id = "n1", state = "portal" })
 	eq(seen[1], "portal_open", "no check available: violet")
-	W.FounderSummon = function() return "yes" end
+	W.GoldSummon = function() return "yes" end
 	FX.OnRide({ id = "t1", state = "portal" })
 	eq(seen[2], "portal_open", "only exactly true counts as genuine")
-	W.FounderSummon = function() error("boom") end
+	W.GoldSummon = function() error("boom") end
 	FX.OnRide({ id = "e1", state = "portal" })
 	eq(seen[3], "portal_open", "a failing check: violet")
 	-- fx off: nothing is drawn, gold or violet
 	W.db.fx = "off"
 	W.Fire("SETTINGS", "fx")
-	W.FounderSummon = function() return true end
+	W.GoldSummon = function() return true end
 	local before = textures(r, "_gold")
 	FX.OnRide({ id = "o1", state = "portal" })
 	w:advance(0.3)
 	eq(textures(r, "_gold"), before, "fx off: no gold textures")
-	T.clean(w)
-end)
-
-test("gold moments: the founder's own cast (DRIVE_RITUAL c) plays gold once, only for a founder, only for me", function()
-	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
-	local d = T.driver(w, T.ANITA)
-	local r = T.rider(w)
-	T.settle(w)
-	-- Tester is no founder: his window never plays it
-	local rseen = spy(r.W.FX)
-	r.W.FX.OnDriveRitual("Bob", "c", { caster = "me" })
-	eq(#rseen, 0, "not a founder: nothing")
-	local FX = d.W.FX
-	local seen = spy(FX)
-	FX.OnDriveRitual("Bob", "t", {})
-	eq(#seen, 0, "only the cast phase")
-	FX.OnDriveRitual("Bob", "c", { caster = "Someone-Else" })
-	eq(#seen, 0, "another caster: nothing")
-	FX.OnDriveRitual("Bob", "c", { caster = "me" })
-	eq(seen[1], "portal_open_gold", "the founder's own cast: gold")
-	FX.OnDriveRitual("Bob", "c", { caster = "anita lift" })
-	eq(#seen, 1, "once per rider")
-	FX.OnDriveRitual("Bob", "c", { caster = "anita lift", ride = "R2" })
-	eq(seen[2], "portal_open_gold", "her own key, a new ride: again")
-	-- off the founders' ruleset her own name is no founder (Net.Portal's check)
-	d.W.FounderSummon = function() return false end
-	FX.OnDriveRitual("Cy", "c", {})
-	eq(#seen, 2, "Net.Portal says no: nothing")
 	T.clean(w)
 end)
 
@@ -219,7 +191,7 @@ test("gold moments: hooks on FX.Fullscreen see the moment's own name; gold costs
 		names[#names + 1] = name .. (h and "+" or "-")
 		return h
 	end
-	W.FounderSummon = function() return true end
+	W.GoldSummon = function() return true end
 	FX.OnRide({ id = "h1", state = "portal" })
 	FX.OnRide({ id = "h1", state = "arrived" })
 	w:advance(0.5)
@@ -239,7 +211,7 @@ test("gold moments: hooks on FX.Fullscreen see the moment's own name; gold costs
 		eq(g, v, n .. ": gold draws as many randoms as violet")
 	end
 	-- the founder's own cast is new in 2.3.0: it plays, but leaves math.random alone
-	W.FounderSummon = function() return true end
+	W.GoldSummon = function() return true end
 	local h
 	eq(randoms(function() h = FX.OnDriveRitual("Zed", "c", { caster = "me" }) end), 0, "own cast: no shared randoms")
 	ok(h, "own cast: the gold portal plays")
@@ -248,7 +220,7 @@ test("gold moments: hooks on FX.Fullscreen see the moment's own name; gold costs
 end)
 
 ---------------------------------------------------------------------------
--- End to end: a real ride on the harness, Net.Portal's check (W.FounderSummon), the rider's
+-- End to end: a real ride on the harness, Net.Portal's check (W.GoldSummon), the rider's
 -- Found screen ring (UI.Rider.Ride) and the driver's own cast (Drive.Queue's DRIVE_RITUAL "c")
 ---------------------------------------------------------------------------
 
@@ -311,29 +283,6 @@ local function goldRide(opts)
 	ok(r.W.RIDE_RANK[r.W.ride.state] >= r.W.RIDE_RANK.arrived, "Tester arrived")
 	return out
 end
-
-test("gold end to end: a founder's summon is gold on both windows (portal, ring, arrival, the founder's own cast)", function()
-	local o = goldRide()
-	local w, d, r = o.w, o.d, o.r
-	eq(r.W.ride.summonedBy, "anita lift", "the game named Anita in the summon box")
-	-- (2.3.0 riders hear G: its caster must reach FounderSummon as Anita's key, not her short name)
-	local gk = type(r.W.ride.ritual) == "table" and r.W.ride.ritual.casterKey or nil
-	ok(gk == nil or gk == "anita lift", "G's caster believed as 'anita lift', got " .. tostring(gk)
-		.. " (Drive.Kitchen sends W.Short(caster); Net.Portal keys it as is)")
-	ok(has(o.phases, "c"), "the driver's window heard its own cast (DRIVE_RITUAL c): " .. table.concat(o.phases, ","))
-	-- the founder's own screen: the gold portal on her own cast
-	ok(has(o.dlog, "portal_open(gold)+"), "Anita's own cast: gold portal (" .. table.concat(o.dlog, " ") .. ")")
-	ok(textures(d, "portal_open_gold") > 0, "Anita's window drew the gold flipbook")
-	-- the rider: gold portal, gold ring, gold arrival; never a violet one
-	ok(has(o.rlog, "portal_open(gold)+"), "Tester: gold portal (" .. table.concat(o.rlog, " ") .. ")")
-	ok(has(o.rlog, "arrival(gold)+"), "Tester: gold arrival")
-	ok(not has(o.rlog, "portal_open+") and not has(o.rlog, "arrival+"), "Tester: no violet portal or arrival")
-	eq(o.ringGold, true, "Tester's Found screen: the gold portal, ring and runes")
-	-- (the portal's sheet turns into its loop sheet once it is open)
-	ok(textures(r, "portal_open_gold") + textures(r, "portal_loop_gold") > 0, "the gold portal drawn on Tester's window")
-	ok(textures(r, "arrival_gold") > 0, "arrival_gold drawn on Tester's window")
-	T.clean(w)
-end)
 
 test("gold end to end: a non-founder's summon is violet everywhere; his own cast plays nothing new", function()
 	local o = goldRide({ driver = T.BOB })

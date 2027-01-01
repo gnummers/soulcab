@@ -68,7 +68,7 @@ T.test("free rides: a guild ride on the house ends as with main: one yes, one su
 	X.withOld(function()
 		local rec = {}
 		for _, side in ipairs({ "old", "new" }) do
-			local w = X.world({ all = side }) -- (X.play would keep these rules quiet: X.LATER)
+			local w = X.world({ all = side })
 			X.act(w, function(w)
 				local d, r, DR = open(w)
 				w:setGuild(P.DRIVER, "Portal Works")

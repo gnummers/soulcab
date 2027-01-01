@@ -42,7 +42,7 @@ test("v3 typed name: a driver types it, a rider reads it, 2.9.12 does what it do
 		local w = T.newWorld()
 		local d = T.driver(w, "Ana Smith")
 		local r = T.rider(w, T.TESTCHAR)
-		local old = dir and Swarm.addClient(w, "Olda Rider", { light = true, addonDirs = { Wuber = dir } })
+		local old = dir and Swarm.addClient(w, "Olda Rider", { light = true, addonDirs = { Soulcab = dir } })
 		T.settle(w)
 		eq(d.W.Drive.SetService(p[1]), true, "saved")
 		eq(d.W.Char().service, p[1], "as typed")
@@ -93,25 +93,19 @@ test("v3 typed name: a gold seller's word in other letters is refused, honest on
 	T.clean(w)
 end)
 
-test("v3 typed name: not another driver's name, a founder's or a VIG's by letters that look like it", function()
+test("v3 typed name: not another driver's name by letters that look like it", function()
 	local W, w, r = rider()
 	hear(w, r, "Björn Halvard", "")
 	hear(w, r, "Mila Stone", "")
 	hear(w, r, "Метелица Гринвальд", "")
 	V.online(w, "Bob Marlow")
-	V.mark(W, "Bob Marlow")
-	ok(W.VigProven("Bob Marlow"), "setup: a VIG")
-	local ruleset = W.IsFounder
-	W.IsFounder = function(k) return W.CREATOR[W.Key(k)] == true end
-	local maker = next(W.CREATOR)
-	ok(maker and maker:find("a", 1, true), "setup: a founder")
+	hear(w, r, "Bob Marlow", "")
 	for i, s in ipairs({ "Bjorn Halvard", "BJÖRN HALVARD", "Bjørn-Halvard", "Вjörn Наlvаrd", "MiIa Stone", "Мilа Stоnе", "Mi1a St0ne", "МЕТЕЛИЦА ГРИНВАЛЬД", "Bоb Marlow", "Bob Mаrlow", "Böb Marlów",
-		(maker:gsub("a", "а")), (maker:gsub("a", "á", 1)), "Метелица Гринвал", "Mетелица Гpинвaль" }) do
+		"Метелица Гринвал", "Mетелица Гpинвaль" }) do
 		local own = "Sly Fox" .. string.char(96 + i)
 		local d = hear(w, r, own, s)
 		eq(d and d.service, own, "refused: " .. s)
 	end
-	W.IsFounder = ruleset
 	eq(hear(w, r, "Sly Foxy", "Björn's Friend").service, "Björn's Friend", "a name in more words is no pose")
 	eq(hear(w, r, "Björn Halvard", "Björn Halvard").service, "Björn Halvard", "their own")
 	eq(hear(w, r, "Метелица Гринвальд", "").service, "Метелица Гринвальд", "and theirs, longer than a typed one may be")

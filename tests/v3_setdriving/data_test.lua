@@ -41,6 +41,7 @@ local SWITCHES = {
 	{ "drive.guildHouse", false, { "opts", "guildHouse" } },
 	{ "advertOnline", true, { "db", "advertOnline" } },
 	{ "ridersWaiting", true, { "db", "ridersWaiting" } },
+	{ "drive.thanksAlerts", true, { "opts", "thanksAlerts" } },
 	{ "bgAlerts", false, { "db", "bgAlerts" }, true, "none" },
 	{ "drive.autoReply", true, { "opts", "autoReply" } },
 	{ "drive.answerPortals", true, { "opts", "answerPortals" } },
@@ -168,15 +169,15 @@ test("setdriving data: the lowest price is one box: empty skips lower offers, a 
 	local o = W.Drive.opts()
 	local function put(v) return UI.Act(Pages, "set", { id = "drive.lowestPrice", value = v }) end
 	local r = rowsOf(Pages)["drive.lowestPrice"]
-	ok(not r.locked, "it can be used as Wuber comes")
+	ok(not r.locked, "it can be used as Soulcab comes")
 	eq(r.sub, "Empty: lower offers are skipped.", "and says what empty does")
-	eq(r.note, "Wuber's lowest fare is " .. W.Money(W.MIN_PRICE) .. ", except during WUBER HOUR.", "the lowest fare stands under the box")
+	eq(r.note, nil, "no lowest fare to tell")
 	eq(o.skipLowOffers, true)
 	put("1g 50s") eq(W.Char().lowestPrice, 15000) eq(o.skipLowOffers, false, "a price is taken down to")
 	eq(rowsOf(Pages)["drive.skipLowOffers"].hidden, true, "no second row for it")
 	local fine, _, why = put("cheap")
 	eq(fine, false) ok(tostring(why):find("isn't a price", 1, true), "it says so: " .. tostring(why)) eq(W.Char().lowestPrice, 15000, "the saved one stays")
-	put("50s") eq(W.Char().lowestPrice, W.MIN_PRICE, "never under the lowest fare")
+	put("50s") eq(W.Char().lowestPrice, 5000, "any price")
 	put("") eq(W.Char().lowestPrice, nil, "emptied") eq(o.skipLowOffers, true, "lower offers are skipped again")
 	-- the setup's other answer, "Tell them my price": its switch is there, and the box says what empty means then
 	W.Drive.SetOpt("skipLowOffers", false)

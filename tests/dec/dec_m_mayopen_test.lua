@@ -6,12 +6,12 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local FAKE = {
-	{ id = "fly_or_summon", text = "Fly or summon? Wuber shows what flying costs and how long, before you book.", driver = false, screen = "home" },
+	{ id = "fly_or_summon", text = "Fly or summon? Soulcab shows what flying costs and how long, before you book.", driver = false, screen = "home" },
 	{ id = "passphrase", text = "Drivers can show a two-word passphrase, so you know you've got the right Warlock.", driver = false, screen = "ride" },
 }
 
 local function login(w, saved)
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } }, screenW = 1365, screenH = 768 })
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Soulcab = { coach = true } }, screenW = 1365, screenH = 768 })
 	w:advance(3)
 	local m = c.W.Mod("UI.TipTexts")
 	m.list = FAKE
@@ -34,7 +34,7 @@ end
 
 test("dec m: UI.MayOpen answers the common rules once: login delay, combat, a cinematic or movie, one thing at a time", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Soulcab = { coach = true } } })
 	local W, UI = c.W, c.W.UI
 	eq(type(UI.MayOpen), "function", "UI.MayOpen is there")
 	local okNow, why = UI.MayOpen("weekly")

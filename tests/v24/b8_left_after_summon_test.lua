@@ -156,7 +156,7 @@ test("b8-e: rider leaves at waiting AFTER 30s unaccepted -> no owing card", func
 	T.clean(w)
 end)
 
-test("b8-e: Wuber rider with summonAccepted=true leaves before arrival -> non-payer path runs, no double entry", function()
+test("b8-e: Soulcab rider with summonAccepted=true leaves before arrival -> non-payer path runs, no double entry", function()
 	local w = T.newWorld({ incomingSummon = true })
 	local d = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK" })
 	w:addBot("Bob Helper", { spot = SPOT })

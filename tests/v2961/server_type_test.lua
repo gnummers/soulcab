@@ -11,7 +11,7 @@ local Row = assert(loadfile(T.dir .. "/ruleset/realm_row.lua"))()(T)
 
 -- a new rider on server id `server`, past the first minute, the window still shut
 local function add(w, name, server, db, seeds)
-	local c = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", money = 100000, realm = "", saved = db and { Wuber = db } or nil, allowMissing = true, seeds = seeds })
+	local c = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", money = 100000, realm = "", saved = db and { Soulcab = db } or nil, allowMissing = true, seeds = seeds })
 	local old = c.env.UnitGUID
 	c.env.UnitGUID = function(unit)
 		if unit == "player" then return "Player-" .. server .. "-0A1B2C3D" end
@@ -106,23 +106,6 @@ test("2961 server type: players who do not agree light nothing", function()
 	say(c, 7913, "G", "Dorna Vale", "Elsbet Moor", "Mirelle Thorn")
 	local region, types = lit(open(w, c))
 	eq(region, nil, "no region is lit") eq(types, "", "no type is marked")
-	clean(w)
-end)
-
-test("2961 server type: a new rider keeps her starter names, whatever other players say, now and after the next login", function()
-	local w = newWorld({ realm = "" })
-	local c = add(w, "Fresh Rider", 7921, nil, true)
-	local before = starters(c)
-	ok(before >= 5, "setup: starter names on a server nobody knows (" .. before .. ")")
-	say(c, 7921, "G", "Dorna Vale", "Elsbet Moor", "Mirelle Thorn")
-	eq(c.W.Ruleset(), "US-PvP", "setup: their word is the guess")
-	eq(starters(c), before, "as many starter names as before")
-	local db = c.W.db
-	w:logout(c)
-	c = add(w, "Fresh Rider", 7921, db, true)
-	eq(c.W.RulesetSource(), "peers", "setup: the guess is still there at the next login")
-	eq(starters(c), before, "and so are the starter names")
-	open(w, c)
 	clean(w)
 end)
 

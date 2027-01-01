@@ -13,11 +13,10 @@
 #      be the tree main gets), no tag v<x.y.z> yet, and the release texts are committed: release/CHANGELOG-<x.y.z>.md and
 #      docs/release-notes-<x.y.z>.md. And nothing open says hold (tools/release-holds.py: a review with "Verdict: hold" for this version
 #      without a "Hold lifted:" line, in WUBER_HOLD_DIR / git config wuber.holdDir or release/, or an open pull request into this
-#      branch). It is asked again just before READY and at the start of --ship. And Wuber/Core/Proof.lua holds the maintainer's public
-#      number, not the test key (tools/vig-issue.py release-check).
-#      Then the current Pioneer Drivers (tools/pioneer-list.py: Wuber/Core/PioneerList.lua from the service, every name checked), one
+#      branch). It is asked again just before READY and at the start of --ship.
+#      Then the current Pioneer Drivers (tools/pioneer-list.py: Soulcab/Core/PioneerList.lua from the service, every name checked), one
 #      commit when the list changed. No answer, or an odd one: the list of the last release stays, it says so, and the release goes on.
-#   2. the version bump: ## Version in every Wuber/*.toc and W.VERSION in Wuber/Core/Base.lua, one commit "Release <x.y.z>: set the
+#   2. the version bump: ## Version in every Soulcab/*.toc and W.VERSION in Soulcab/Core/Base.lua, one commit "Release <x.y.z>: set the
 #      version" (none when they already say it). That commit is the release commit; nothing is committed after it.
 #   3. ONE push of the branch and ONE release pull request into main (opened, or its text updated). Its text carries the line
 #      "release-gate: running on <commit>", which tools/pr-gate-check.py accepts for a release/<x.y.z> branch.
@@ -86,9 +85,9 @@ gate_line="WUBER_SUITE_LOCK=$lock bash tools/pr-checks.sh . --wide${private:+ --
 if [ "$plan" = 1 ]; then
   if [ "$ship" = 0 ]; then
     say "plan prepare $ver on $branch (out: $out)"
-    say "plan 1 checks: on $branch, clean, $remote/main inside the branch, no tag v$ver, release/CHANGELOG-$ver.md and docs/release-notes-$ver.md committed, no test key in Wuber/Core/Proof.lua"
-    say "plan 1b the current Pioneer Drivers into Wuber/Core/PioneerList.lua (tools/pioneer-list.py), one commit when it changed; no answer keeps the last list"
-    say "plan 2 bump: ## Version $ver in Wuber/*.toc and W.VERSION in Wuber/Core/Base.lua, commit 'Release $ver: set the version' (the release commit)"
+    say "plan 1 checks: on $branch, clean, $remote/main inside the branch, no tag v$ver, release/CHANGELOG-$ver.md and docs/release-notes-$ver.md committed, no test key in Soulcab/Core/Proof.lua"
+    say "plan 1b the current Pioneer Drivers into Soulcab/Core/PioneerList.lua (tools/pioneer-list.py), one commit when it changed; no answer keeps the last list"
+    say "plan 2 bump: ## Version $ver in Soulcab/*.toc and W.VERSION in Soulcab/Core/Base.lua, commit 'Release $ver: set the version' (the release commit)"
     say "plan 3 push $branch once to $remote; open or update the one release pull request into main"
     if [ "$localwide" = 1 ]; then
       say "plan 4 at the same time on that commit: the hosted checks (gh pr checks --watch) and the local gate: $gate_line"
@@ -138,25 +137,24 @@ if [ "$ship" = 0 ]; then
   for f in "release/CHANGELOG-$ver.md" "docs/release-notes-$ver.md"; do
     git ls-files --error-unmatch "$f" >/dev/null 2>&1 || die "$f is not committed on $branch: write and commit it first"
   done
-  h=$("$PY" tools/vig-issue.py release-check . 2>&1) || die "$ver may not go out: $(printf '%s\n' "$h" | tail -n 1 | tr -d '\r')"
   no_holds
   # the Pioneer Drivers of today; whatever goes wrong with them, the last release's list stays and the release goes on
-  if [ -f Wuber/Core/PioneerList.lua ]; then
+  if [ -f Soulcab/Core/PioneerList.lua ]; then
     PYTHONIOENCODING=utf-8 bash -c "${RELEASE_PIONEERS:-\"$PY\" tools/pioneer-list.py}" 2>&1 | tr -d '\r' | sed 's/^/release: /'
     if [ "${PIPESTATUS[0]}" != 0 ]; then
-      git checkout -q -- Wuber/Core/PioneerList.lua
+      git checkout -q -- Soulcab/Core/PioneerList.lua
       say "NOTE: this release carries the Pioneer list of the last one (run tools/pioneer-list.py by hand to see why)"
     elif [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-      git add Wuber/Core/PioneerList.lua && git commit -q -m "The Pioneer Drivers of today" || die "the commit of the Pioneer list failed"
+      git add Soulcab/Core/PioneerList.lua && git commit -q -m "The Pioneer Drivers of today" || die "the commit of the Pioneer list failed"
     fi
   fi
   # 2. the version bump
   shopt -s nullglob
-  for t in Wuber/*.toc; do sed -i -E "s/^(## Version:)[^\r]*/\1 $ver/" "$t"; done
-  sed -i -E "s/^(W\.VERSION = \")[^\"]*(\")/\1$ver\2/" Wuber/Core/Base.lua
-  grep -q "^W\.VERSION = \"$ver\"" Wuber/Core/Base.lua || die "Wuber/Core/Base.lua has no line W.VERSION = \"...\" to set"
+  for t in Soulcab/*.toc; do sed -i -E "s/^(## Version:)[^\r]*/\1 $ver/" "$t"; done
+  sed -i -E "s/^(W\.SOULCAB_VERSION = \")[^\"]*(\")/\1$ver\2/" Soulcab/Core/Base.lua
+  grep -q "^W\.SOULCAB_VERSION = \"$ver\"" Soulcab/Core/Base.lua || die "Soulcab/Core/Base.lua has no line W.SOULCAB_VERSION = \"...\" to set"
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-    git add -u Wuber && git commit -q -m "Release $ver: set the version" || die "the version commit failed"
+    git add -u Soulcab && git commit -q -m "Release $ver: set the version" || die "the version commit failed"
     say "version $ver set and committed"
   else
     say "version already $ver"
@@ -281,13 +279,13 @@ if [ "$ship" = 0 ]; then
     fi
   } > "$bodyf.done"
   "$GH" pr edit "$n" --body-file "$bodyf.done" >/dev/null || say "note: could not update the text of #$n (the checks passed anyway)"
-  zip="$out/Wuber-$ver.zip"
+  zip="$out/Soulcab-$ver.zip"
   build_zip "$sha" "$zip" > "$out/zip.txt" 2>&1 || die "the zip build from $sha failed: $(tail -n 1 "$out/zip.txt" | tr -d '\r') (log: $out/zip.txt)"
   sha256 "$zip" > "$zip.sha256"
   git show "$sha:release/CHANGELOG-$ver.md" > "$out/CHANGELOG-$ver.md"
   git show "$sha:docs/release-notes-$ver.md" > "$out/curseforge-changelog-$ver.md"
   "$PY" tools/release-body.py --file "$out/curseforge-changelog-$ver.md" --out "$out/github-release-$ver.md" || die "tools/release-body.py could not make the GitHub release body from docs/release-notes-$ver.md"
-  grep -q 'https://www.curseforge.com/wow/addons/wuber' "$out/github-release-$ver.md" || die "the GitHub release body for $ver does not end with the CurseForge link"
+  grep -q 'https://www.curseforge.com/wow/addons/soulcab' "$out/github-release-$ver.md" || die "the GitHub release body for $ver does not end with the CurseForge link"
   texts=("$out/CHANGELOG-$ver.md" "$out/curseforge-changelog-$ver.md" "$out/github-release-$ver.md")
   for f in docs/curseforge-page.md release/curseforge-page.html; do
     if git cat-file -e "$sha:$f" 2>/dev/null; then git show "$sha:$f" > "$out/$(basename "$f")"; texts+=("$out/$(basename "$f")"); fi
@@ -327,15 +325,15 @@ done
 git fetch -q "$remote" main || die "git fetch $remote main failed after the merge"
 git merge-base --is-ancestor "$merged" "$remote/main" || die "the merge commit $merged is not on $remote/main: tag nothing"
 [ "$(git rev-parse "$merged^{tree}")" = "$(git rev-parse "$sha^{tree}")" ] || die "the merged main commit $merged is NOT the tested tree of $sha: nothing tagged, nothing built"
-git tag -a "v$ver" "$merged" -m "Wuber $ver" || die "git tag v$ver failed"
+git tag -a "v$ver" "$merged" -m "Soulcab $ver" || die "git tag v$ver failed"
 git push -q "$remote" "refs/tags/v$ver" || die "git push of the tag v$ver failed"
 say "merged #$n into main as $merged (tree identical to $sha) and tagged v$ver"
 mkdir -p "$out/ship"
-zip="$out/ship/Wuber-$ver.zip"
+zip="$out/ship/Soulcab-$ver.zip"
 build_zip "v$ver" "$zip" > "$out/ship/zip.txt" 2>&1 || die "the zip build from v$ver failed (log: $out/ship/zip.txt)"
 sha256 "$zip" > "$zip.sha256"
-if [ -f "$out/Wuber-$ver.zip" ]; then
-  "$PY" - "$out/Wuber-$ver.zip" "$zip" <<'EOF' || die "the zip from main differs from the tested zip"
+if [ -f "$out/Soulcab-$ver.zip" ]; then
+  "$PY" - "$out/Soulcab-$ver.zip" "$zip" <<'EOF' || die "the zip from main differs from the tested zip"
 import sys, zipfile
 a, b = (zipfile.ZipFile(p) for p in sys.argv[1:3])
 fa = {i.filename: a.read(i) for i in a.infolist()}

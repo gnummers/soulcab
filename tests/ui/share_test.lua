@@ -3,7 +3,7 @@
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
-local LINE = "Summoned to Undercity by Anita with Wuber - 9 min saved."
+local LINE = "Summoned to Undercity by Anita with Soulcab - 9 min saved."
 
 -- (3.0.0) in a group the empty Ride page has a share button of its own, "Tell a Warlock": with a driver on the list it has none, so the
 -- pill of these tests is the only one there
@@ -152,13 +152,13 @@ test("ui.share: the line is one line of at most 240 characters; spam, links and 
 	st.line = "Cheap gold at our site"
 	eq(S.Macro(pill), nil, "'gold' refused")
 	-- (round 9, C1) the whole word only, and no letters rule over Wuber's own sentences
-	st.line = "Summoned to Goldshire by Marigold with Wuber - about 1 h 5 min saved."
+	st.line = "Summoned to Goldshire by Marigold with Soulcab - about 1 h 5 min saved."
 	m, line = S.Macro(pill)
 	eq(line, st.line, "Goldshire, Marigold and '1 h 5 min' pass")
 	st.line = "Buy GOLD here"
 	eq(S.Macro(pill), nil, "'GOLD' refused")
-	eq(W.SentenceSpam("My October on Wuber: 14 summons, 3 h 20 min saved."), nil, "SentenceSpam: short words fine")
-	eq(W.SpamReason("My October on Wuber: 14 summons, 3 h 20 min saved."), "letters", "SpamReason keeps its letters rule (service names)")
+	eq(W.SentenceSpam("My October on Soulcab: 14 summons, 3 h 20 min saved."), nil, "SentenceSpam: short words fine")
+	eq(W.SpamReason("My October on Soulcab: 14 summons, 3 h 20 min saved."), "letters", "SpamReason keeps its letters rule (service names)")
 	eq(W.SentenceSpam("g o l d for you"), "word", "SentenceSpam: split spam words still caught")
 	st.line = "Visit www.example.com now"
 	eq(S.Macro(pill), nil, "a link refused")

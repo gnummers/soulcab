@@ -2,7 +2,7 @@
 -- and the one soft click on mouse down; no click handler adds a second; A.Tap scales nothing.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local CLICK = "Interface\\AddOns\\Wuber\\Media\\sound\\tap.ogg"
+local CLICK = 856 -- (W.SOUND.click)
 
 local function clicks(c, from)
 	local n = 0
@@ -349,7 +349,7 @@ end
 local function tour(w, c, steps, site)
 	local res = { silent = {}, double = {}, still = {}, second = {}, skipped = {}, reached = {}, checked = 0, clicked = 0 }
 	local root = c.env.WuberFrame
-	ok(root, "the Wuber window exists")
+	ok(root, "the Soulcab window exists")
 	local known = {}
 	local function id(step, e) return step .. ": " .. (site[e.f] or "?") .. " \"" .. textOf(e.f) .. "\"" end
 	-- A button that raised a sheet (Pick summoners, the price sheet) leaves it over the page: the player lets it finish rising, then
@@ -467,8 +467,8 @@ local function sites()
 			local info = debug.getinfo(level, "Sl")
 			if not info then break end
 			local src = tostring(info.short_src):gsub("\\", "/")
-			if src:find("Wuber/") and not src:find("Wuber/Theme/") then
-				site[f] = src:match("Wuber/(.+)$") .. ":" .. tostring(info.currentline)
+			if src:find("Soulcab/") and not src:find("Soulcab/Theme/") then
+				site[f] = src:match("Soulcab/(.+)$") .. ":" .. tostring(info.currentline)
 				break
 			end
 		end
@@ -510,7 +510,7 @@ test("d1 l walk: every rider and settings control answers a mouse down with one 
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Ratchet" })
 	local site, prepare = sites()
-	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wuber = { coach = true } }, prepare = prepare })
+	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Soulcab = { coach = true } }, prepare = prepare })
 	T.settle(w)
 	T.goOnline(d)
 	w:advance(5)
@@ -604,11 +604,11 @@ test("d1 l: the hand-written clicks that stay are the map's, Enter in the price 
 		local n = 0
 		for line in io.lines(path) do
 			n = n + 1
-			if line:find('W.Sound("click")', 1, true) and not line:match("^%s*%-%-") then kept[#kept + 1] = path:match("Wuber/(.+)$") .. ":" .. n end
+			if line:find('W.Sound("click")', 1, true) and not line:match("^%s*%-%-") then kept[#kept + 1] = path:match("Soulcab/(.+)$") .. ":" .. n end
 		end
 	end
-	local root = T.dir .. "/../Wuber/"
-	for line in io.lines(root .. "Wuber.toc") do
+	local root = T.dir .. "/../Soulcab/"
+	for line in io.lines(root .. "Soulcab.toc") do
 		local rel = line:match("^%s*([%w_\\/]+%.lua)%s*$")
 		if rel then scan(root .. rel:gsub("\\", "/")) end
 	end

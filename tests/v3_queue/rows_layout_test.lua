@@ -27,6 +27,9 @@ local function world(locale)
 	DR.GiftDue = function(c) if c.name == "Eve Night" then return 12, false end end
 	DR.RideCount = function(name) return name == "Eve Night" and 11 or name == "Zep Ashrender" and 1 or 0 end
 	W.Driver.Stations = function() return { "Undercity", "Orgrimmar" } end
+	-- (3.0.4) "Clicker" and "Add rider", on the rows that say so
+	DR.CanBeClicker = function(c) return c.clicks == true end
+	W.Driver.CanAddRider = function(c) return c.adds == true end
 	local parent = a.env.CreateFrame("Frame", nil, a.env.UIParent)
 	parent:SetSize(500, 700)
 	parent:SetPoint("CENTER")
@@ -47,8 +50,11 @@ local RIDERS = {
 	{ name = "Dan Rider", state = "waiting", source = "wuber", gifted = true, giftHeld = {}, price = 25000 },
 	{ name = "Zep Ashrender", state = "joined", source = "wuber", gifted = true, price = 25000, station = "Undercity" },
 	{ name = "Eve Night", state = "paid", paid = 5000 },
+	{ name = "Gus Hill", state = "joined", source = "group", clicks = true },
+	{ name = "Averylongnam Hill", state = "joined", source = "group", station = "Undercity", clicks = true },
+	{ name = "Eve Night", state = "arrived", walked = true, source = "group", clicks = true },
 }
-local PARTS = { "disc", "name", "what", "right", "more", "give", "given", "heard", "reply", "station", "again", "pass", "addBtn", "replyBtn", "getapp" }
+local PARTS = { "disc", "name", "what", "right", "more", "give", "given", "heard", "reply", "station", "again", "pass", "addBtn", "clickBtn", "replyBtn", "getapp" }
 
 local function shown(r)
 	local out = {}
@@ -115,7 +121,8 @@ test("v3 queue rows: with two places every rider's row says theirs, whole, at an
 							{ state = "queued" }, { state = "invited" }, { state = "joined" }, { state = "joined", ask = "ok" }, { state = "summoning", caster = "bea jones" },
 							{ state = "waiting" }, { state = "arrived", price = 125000 }, { state = "arrived", price = 125000, name = "Averylongnam Hill" },
 							{ state = "arrived", price = 125000, gifted = true, giftHeld = {} }, { state = "joined", price = 125000, gifted = true, giftHeld = {} },
-							{ state = "lead", helperOf = "Eve Night", source = "group" },
+							{ state = "lead", helperOf = "Eve Night", source = "group" }, { state = "lead", helperOf = "Eve Night", source = "group", clicks = true, adds = true },
+							{ state = "joined", source = "group", clicks = true },
 						}) do
 							local c = { name = "Eve Night", source = "whisper", at = 955, price = 5000, paid = 0, order = 1, station = station }
 							for k, v in pairs(o) do c[k] = v end
@@ -342,7 +349,7 @@ test("v3 queue rows: the buttons keep clear of the words above them, of each oth
 				r:SetHeight(size[2])
 				D.PaintRow(r, c, 1000)
 				local where = locale .. ", rider " .. i .. ", " .. size[1] .. ": "
-				for _, field in ipairs({ "addBtn", "replyBtn", "getapp" }) do
+				for _, field in ipairs({ "addBtn", "clickBtn", "replyBtn", "getapp" }) do
 					local b = r[field]
 					if b and b:IsShown() then
 						ok(b:GetBottom() - r:GetBottom() >= 2.9, where .. field .. " over the edge by " .. (b:GetBottom() - r:GetBottom()))
@@ -357,7 +364,7 @@ test("v3 queue rows: the buttons keep clear of the words above them, of each oth
 end) end)
 
 -- (3.0.0) "Get Wuber" is asked for in Options. The row has a button for it only while it waits for the next click, to take it back
-test("v3 queue rows: no Invite to Wuber on a row; Next click sends stands beside the words where it fits, clear of every other part", function() measured(function()
+test("v3 queue rows: no Invite to Soulcab on a row; Next click sends stands beside the words where it fits, clear of every other part", function() measured(function()
 	for _, locale in ipairs({ "enUS", "deDE", "koKR", "ruRU" }) do
 		local w, _, W, DR, parent = world(locale)
 		local beside, under = 0, 0
@@ -389,7 +396,7 @@ test("v3 queue rows: no Invite to Wuber on a row; Next click sends stands beside
 	end
 end) end)
 
-test("v3 queue rows: the click that takes Get Wuber back does nothing else, a double click neither", function()
+test("v3 queue rows: the click that takes Get Soulcab back does nothing else, a double click neither", function()
 	local w, a, W, DR, parent = world()
 	local asked = true
 	DR.GetAppState = function() return asked and "queued" or "ok" end
@@ -408,7 +415,7 @@ test("v3 queue rows: the click that takes Get Wuber back does nothing else, a do
 	T.clean(w)
 end)
 
-test("v3 queue rows: a rider seen before who has no Wuber: Options is clear of every word and button, on the page and in the small console", function() measured(function()
+test("v3 queue rows: a rider seen before who has no Soulcab: Options is clear of every word and button, on the page and in the small console", function() measured(function()
 	for _, locale in ipairs({ "enUS", "deDE", "ruRU" }) do
 		local w, _, W, DR, parent = world(locale)
 		DR.GetAppState = function() return "queued" end
@@ -480,7 +487,7 @@ test("v3 queue rows: on the page the buttons end where Options ends, in every ro
 			r:SetHeight(52)
 			W.Driver.PaintRow(r, c, 1000)
 			local last = nil
-			for _, key in ipairs({ "addBtn", "replyBtn", "getapp" }) do
+			for _, key in ipairs({ "addBtn", "clickBtn", "replyBtn", "getapp" }) do
 				local b = r[key]
 				if b and b:IsShown() and (not last or b:GetRight() > last:GetRight()) then last = b end
 			end

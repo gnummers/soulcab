@@ -93,7 +93,7 @@ test("v24 simple shell: a crew offer that comes and goes leaves a Mage's Drive t
 	T.clean(w)
 end)
 
-test("v24 simple shell: Simple stays phone-sized without Wide button and preserves WuberDB.fold", function()
+test("v24 simple shell: Simple stays phone-sized without Wide button and preserves SoulcabDB.fold", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { simple = true })
 	r.wide = true
@@ -107,13 +107,13 @@ test("v24 simple shell: Simple stays phone-sized without Wide button and preserv
 	eq(wf:GetWidth(), 360, "Simple window stays 360 wide on a wide screen")
 	eq(W.UI.Fold.IsUnfolded(), false, "not unfolded in Simple")
 	ok(not foldBtn:IsShown(), "Wide button hidden in Simple")
-	eq(r.env.WuberDB.fold, nil, "WuberDB.fold stays nil in Simple")
+	eq(r.env.SoulcabDB.fold, nil, "SoulcabDB.fold stays nil in Simple")
 
 	W.SetAdvanced(true)
 	w:advance(1)
 	eq(wf:GetWidth(), 720, "unfolds to 720 in Advanced")
 	ok(foldBtn:IsVisible(), "Wide/Narrow button shows in Advanced")
-	eq(r.env.WuberDB.fold, nil, "WuberDB.fold still nil after SetAdvanced(true)")
+	eq(r.env.SoulcabDB.fold, nil, "SoulcabDB.fold still nil after SetAdvanced(true)")
 
 	W.db.fold = { v = 1, pages = { trips = "closed" }, narrow = false }
 	W.SetAdvanced(false)
@@ -121,14 +121,14 @@ test("v24 simple shell: Simple stays phone-sized without Wide button and preserv
 	eq(wf:GetWidth(), 360, "folds back to 360 in Simple")
 	ok(not foldBtn:IsShown(), "Wide button hidden again in Simple")
 	eq(W.UI.WindowWide(), true, "saved Wide pages choice still reads true")
-	eq(r.env.WuberDB.fold.narrow, false, "fold.narrow untouched after SetAdvanced(false)")
-	eq(r.env.WuberDB.fold.pages.trips, "closed", "fold.pages untouched after SetAdvanced(false)")
+	eq(r.env.SoulcabDB.fold.narrow, false, "fold.narrow untouched after SetAdvanced(false)")
+	eq(r.env.SoulcabDB.fold.pages.trips, "closed", "fold.pages untouched after SetAdvanced(false)")
 
 	W.SetAdvanced(true)
 	w:advance(1)
 	eq(wf:GetWidth(), 720, "wide again after returning to Advanced")
-	eq(r.env.WuberDB.fold.narrow, false, "fold.narrow untouched after returning to Advanced")
-	eq(r.env.WuberDB.fold.pages.trips, "closed", "fold.pages untouched after returning to Advanced")
+	eq(r.env.SoulcabDB.fold.narrow, false, "fold.narrow untouched after returning to Advanced")
+	eq(r.env.SoulcabDB.fold.pages.trips, "closed", "fold.pages untouched after returning to Advanced")
 	T.clean(w)
 end)
 
@@ -139,7 +139,7 @@ test("v24 simple shell: the minimap tooltip says what a right-click does, in Sim
 	local btn = r.W.UI.state.minimap
 	local simpleTip = tipOf(r, btn)
 	ok(simpleTip:find("Left-click: open or close. Drag: move.", 1, true) ~= nil, "Simple tooltip has open/close and drag")
-	ok(simpleTip:find("Right-click: sell summons with Wuber", 1, true) ~= nil, "Simple tooltip has Right-click")
+	ok(simpleTip:find("Right-click: sell summons with Soulcab", 1, true) ~= nil, "Simple tooltip has Right-click")
 
 	r.W.SetAdvanced(true)
 	local advTip = tipOf(r, btn)
@@ -170,7 +170,7 @@ end)
 
 test("v24 simple shell: the guide in Simple for a Mage counts all 5 tips, the one at the Drive tab too (3.0.0)", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { simple = true, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { simple = true, saved = { Soulcab = { coach = false } } })
 	T.settle(w)
 	r.W.UI.Toggle(true)
 	w:advance(3)

@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "leads.c022_bug_escape_closes",
 	promise = "leads.c022_bug_escape_closes",
 	seed = 845268684,
-	seen = "You type /wuber bug and press Escape once: the report window stays open (the first Escape only lets go of the keyboard).",
+	seen = "You type /soulcab bug and press Escape once: the report window stays open (the first Escape only lets go of the keyboard).",
 	situation = {},
-	text = "Pressing Escape once closes the bug report window you just opened with /wuber bug.",
+	text = "Pressing Escape once closes the bug report window you just opened with /soulcab bug.",
 }))

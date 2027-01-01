@@ -17,7 +17,7 @@ Commands: AGENTS.md, "Build and test". The gate before a pull request, and what 
 - **Sync and check first:** run `git fetch origin && git merge origin/main` (no rebase, no force), `lua5.1 tools/check.lua` and your changed tests. If `main` itself fails `check.lua`, do not push; say so on the board and wait.
 - **One push when green:** push a branch once, after its local gate passes. Do not push again while that pull request's GitHub run is in progress unless the run already failed; batch follow-up fixes into one push.
 - **No close/reopen or manual re-runs:** never close and reopen a pull request to re-test, and never re-run jobs on an old merge commit. The description is read when the check runs, so say on the board that a retest is needed; Claude's retest tool handles it one pull request at a time.
-- **Keep docs pull requests pure:** docs only (`docs/**`, `*.md` outside `Wuber/` and `lab/`, `.agents/**`, `GEMINI.md`) runs just the quick hosted checks (the local gate still decides for itself), in minutes. Never mix a test, tool or addon file into one; put tests in their own pull request.
+- **Keep docs pull requests pure:** docs only (`docs/**`, `*.md` outside `Soulcab/` and `lab/`, `.agents/**`, `GEMINI.md`) runs just the quick hosted checks (the local gate still decides for itself), in minutes. Never mix a test, tool or addon file into one; put tests in their own pull request.
 - **Leave out what you do not need:** the heavy suite starts only after the quick checks pass, and the layout jobs only when screens or words changed. Do not touch UI, Theme, Locales or layout files in a pull request that does not need them.
 - **Check runner load before a batch:** `gh api repos/WuberAddon/wuber/actions/runs?status=queued --jq .total_count`; above 6 queued runs, hold non-urgent pushes.
 - **Working on CI itself:** keep it fast (about 4 to 5 minutes) by rebalancing slow jobs within GitHub's concurrent runner limit, never by dropping test or layout coverage.
@@ -28,8 +28,8 @@ AGENTS.md, "Hard rules", and CODE-RULES.md, "Hard rules for code". They hold for
 - Say in the pull request whether players need a full restart (new files) or only a `/reload`.
 
 ## 2b. Safe parallelism
-- Before a multi-step job or wave, check the file lists: run disjoint `Wuber/` modules in parallel, and start read-only previews and Lab probes early.
-- Never have two Lua writers on the same files, and only one `Wuber/Locales/` writer at a time. When steps collide on locales, build their code and tests first without touching `Wuber/Locales/*.lua`, then add the nine languages and open the pull request once that folder is free.
+- Before a multi-step job or wave, check the file lists: run disjoint `Soulcab/` modules in parallel, and start read-only previews and Lab probes early.
+- Never have two Lua writers on the same files, and only one `Soulcab/Locales/` writer at a time. When steps collide on locales, build their code and tests first without touching `Soulcab/Locales/*.lua`, then add the nine languages and open the pull request once that folder is free.
 - Pacing for a swarm's pull requests: `GEMINI.md`, "Swarm pacing".
 - **Swarm models:** Use **Gemini Helium** (`gemini-helium-medium`) for smaller tasks (running tests, writing small code changes, or very small tasks); **Gemini 4 Neon** (`gemini-4-neon-medium`) otherwise; and **Carbon** only when the maintainer specifically names it for a job.
 

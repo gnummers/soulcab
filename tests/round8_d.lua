@@ -417,7 +417,7 @@ test("r8 driver e2e: a rider's bounty reaches the console: the line folded, Want
 	local d = T.driver(w, T.ANITA, { spot = "Undercity" })
 	local r = T.rider(w)
 	T.settle(w)
-	eq(r.W.Bounty.Pin("Gadgetzan", 7500), true, "Wuber pins a bounty for Gadgetzan")
+	eq(r.W.Bounty.Pin("Gadgetzan", 7500), true, "Soulcab pins a bounty for Gadgetzan")
 	w:advance(2)
 	openConsole(d)
 	local D = d.W.Driver

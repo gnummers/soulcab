@@ -54,7 +54,7 @@ end
 
 local function scripts(f) return f:GetScript("OnClick"), f:GetScript("OnMouseDown"), f:GetScript("OnMouseUp") end
 
-test("pstd gamepad on: pins and Wuber's map buttons carry no click or mouse script, and the map's scroll container no click hook", function()
+test("pstd gamepad on: pins and Soulcab's map buttons carry no click or mouse script, and the map's scroll container no click hook", function()
 	local w, r, map = drive(true)
 	eq(r.W.GamepadUI(), true, "the fake style is on")
 	local pin = pinOf(map)
@@ -75,7 +75,7 @@ test("pstd gamepad on: pins and Wuber's map buttons carry no click or mouse scri
 			end
 		end
 	end
-	ok(n >= 2, "the pin and the Wuber-only pill were checked: " .. n)
+	ok(n >= 2, "the pin and the Soulcab-only pill were checked: " .. n)
 	local sc = map.ScrollContainer
 	local d1, d2 = sc:GetScript("OnMouseDown"), sc:GetScript("OnMouseUp")
 	eq(d1, nil, "no OnMouseDown hook on the scroll container") eq(d2, nil, "no OnMouseUp hook on the scroll container")
@@ -93,11 +93,11 @@ test("pstd gamepad off: pins and buttons have their click scripts; the map itsel
 	for _, f in ipairs(r.frames) do
 		if f:GetObjectType() == "Button" and f:GetScript("OnClick") and f:GetParent() == sc then pills = pills + 1 end
 	end
-	ok(pills >= 1, "a Wuber map button has OnClick: " .. pills)
+	ok(pills >= 1, "a Soulcab map button has OnClick: " .. pills)
 	T.clean(w)
 end)
 
-test("pstd gamepad on: a pin click (GLOBAL_MOUSE_DOWN then UP over the topmost frame at the pin) opens Wuber on that driver; elsewhere nothing happens", function()
+test("pstd gamepad on: a pin click (GLOBAL_MOUSE_DOWN then UP over the topmost frame at the pin) opens Soulcab on that driver; elsewhere nothing happens", function()
 	local w, r, map = drive(true)
 	local pin = pinOf(map)
 	ok(pin, "Bob's pin is on the map")
@@ -119,7 +119,7 @@ test("pstd gamepad on: a pin click (GLOBAL_MOUSE_DOWN then UP over the topmost f
 	-- a real click at the pin's point goes through whatever is topmost there
 	r:clickOn(pin)
 	w:advance(0.2)
-	eq(shown[1], "confirm:bob stone", "the click opens Wuber on Confirm for that driver")
+	eq(shown[1], "confirm:bob stone", "the click opens Soulcab on Confirm for that driver")
 	eq(#shown, 1, "once")
 	T.clean(w)
 end)
@@ -139,17 +139,17 @@ test("pstd gamepad on: a pin the pointer is over but another frame covers takes 
 	T.clean(w)
 end)
 
-test("pstd gamepad on: the Wuber-only pill and the Ride here button work from the global mouse events", function()
+test("pstd gamepad on: the Soulcab-only pill and the Ride here button work from the global mouse events", function()
 	local w, r, map = drive(true)
 	local pill
 	for _, f in ipairs(r.frames) do
-		if f:GetObjectType() == "Button" and f.text and f.text.GetText and f.text:GetText() == "Wuber only" then pill = f end
+		if f:GetObjectType() == "Button" and f.text and f.text.GetText and f.text:GetText() == "Soulcab only" then pill = f end
 	end
 	ok(pill and H.visible(pill), "the pill is shown")
 	local before = r.W.db.mapOnly
 	r:clickOn(pill)
 	w:advance(0.2)
-	ok(r.W.db.mapOnly ~= before, "the click toggled Wuber only")
+	ok(r.W.db.mapOnly ~= before, "the click toggled Soulcab only")
 	local btn
 	for _, f in ipairs(r.frames) do
 		if f:GetObjectType() == "Button" and f.place and H.visible(f) then btn = f end
@@ -162,7 +162,7 @@ test("pstd gamepad on: the Wuber-only pill and the Ride here button work from th
 	T.clean(w)
 end)
 
-test("pstd gamepad off: a pin click still goes by OnClick and opens Wuber on that driver", function()
+test("pstd gamepad off: a pin click still goes by OnClick and opens Soulcab on that driver", function()
 	local w, r, map = drive(false)
 	local pin = pinOf(map)
 	ok(pin, "Bob's pin")
@@ -179,35 +179,35 @@ test("pstd gamepad off: a pin click still goes by OnClick and opens Wuber on tha
 	T.clean(w)
 end)
 
-test("pstd gamepad on: no /wuber or /ride slash command; the key binding and the minimap button still open Wuber", function()
+test("pstd gamepad on: no /soulcab or /ride slash command; the key binding and the minimap button still open Soulcab", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { prepare = pad(true) })
 	T.settle(w)
 	eq(r.env.SLASH_WUBER1, nil, "SLASH_WUBER1") eq(r.env.SLASH_WUBER2, nil, "SLASH_WUBER2")
-	local okc = pcall(r.slash, r, "/wuber")
-	eq(okc, false, "/wuber is not a command")
+	local okc = pcall(r.slash, r, "/soulcab")
+	eq(okc, false, "/soulcab is not a command")
 	-- Bindings.xml's "Open or close Wuber" key calls SlashCmdList["WUBER"](""): the handler stays (no SLASH_ name: the chat box never runs it)
 	ok(type(r.env.SlashCmdList.WUBER) == "function", "SlashCmdList.WUBER stays for the key binding")
 	r.env.SlashCmdList.WUBER("")
 	w:advance(0.2)
-	ok(r.env.WuberFrame and r.env.WuberFrame:IsShown(), "the key binding opens Wuber")
+	ok(r.env.WuberFrame and r.env.WuberFrame:IsShown(), "the key binding opens Soulcab")
 	r.env.SlashCmdList.WUBER("")
 	w:advance(0.2)
 	local btn = r.env.WuberMinimapButton
 	ok(btn, "the minimap button exists")
 	r:click(btn)
 	w:advance(0.2)
-	ok(r.env.WuberFrame:IsShown(), "the minimap button opens Wuber")
+	ok(r.env.WuberFrame:IsShown(), "the minimap button opens Soulcab")
 	T.clean(w)
 end)
 
-test("pstd gamepad off: /wuber and /ride are registered and work", function()
+test("pstd gamepad off: /soulcab and /ride are registered and work", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { prepare = pad(false) })
 	T.settle(w)
-	eq(r.env.SLASH_WUBER1, "/wuber") eq(r.env.SLASH_WUBER2, "/ride")
+	eq(r.env.SLASH_WUBER1, "/soulcab") eq(r.env.SLASH_WUBER2, "/ride")
 	ok(type(r.env.SlashCmdList.WUBER) == "function", "SlashCmdList.WUBER")
-	ok(r:slash("/wuber") ~= nil or true)
+	ok(r:slash("/soulcab") ~= nil or true)
 	T.clean(w)
 end)
 

@@ -769,7 +769,7 @@ end
 
 function L.TrailStatus()
 	if not isOn() then
-		return "usage trail is off (/lab trail on: every Wuber window, tab, screen, click, hover and setting with the clock time, for the report's Struggles)"
+		return "usage trail is off (/lab trail on: every Soulcab window, tab, screen, click, hover and setting with the clock time, for the report's Struggles)"
 	end
 	local t = tdb()
 	return ("usage trail is on: %d lines since it started (%d clicks, %d hovers), %d controls watched, %d Huh; window %s; %d lines kept%s"):format(
@@ -807,7 +807,7 @@ end
 local function summary(back)
 	if not TR.wired then
 		local scr = screenNow()
-		return "trail off; " .. (scr and ("screen " .. scr) or "Wuber's window shut")
+		return "trail off; " .. (scr and ("screen " .. scr) or "Soulcab's window shut")
 	end
 	local now = L.Now()
 	local clicks, hovers, tabs, screens, sets, opens = {}, 0, {}, {}, {}, {}

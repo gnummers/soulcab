@@ -197,7 +197,7 @@ local function bands(c, panel)
 end
 
 -- (the lead turned this into a test once Screens.lua got its small lift) The band across every Settings picture is the soft bottom edge and the
--- scroll bar of the driver's pushed screen underneath (Wuber/UI/Driver/Screens.lua:163, T.Scroll(f) with the default
+-- scroll bar of the driver's pushed screen underneath (Soulcab/UI/Driver/Screens.lua:163, T.Scroll(f) with the default
 -- lift of 40: its holder is 23 to 28 levels ABOVE the Settings panel). Nothing in Settings/* draws it, and Driver/*
 -- is not this group's. When that scroll has a lift that keeps its holder under the Settings panel (the window's
 -- level + 40), turn T.pending into test: it fails on today's code ("holder level 64 over panel 41").

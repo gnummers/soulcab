@@ -123,7 +123,7 @@ end)
 
 test("room: never removes unpaid, summoning, or crew; combat empties button", function()
 	local w, a, DR = makeDriver({
-		saved = { Wuber = { chars = { ["ana smith"] = { crew = { { name = "Bob Two", role = "lock", app = true } }, wizard = true } } } }
+		saved = { Soulcab = { chars = { ["ana smith"] = { crew = { { name = "Bob Two", role = "lock", app = true } }, wizard = true } } } }
 	})
 	addGroupBots(w, a, { "Bob Two", "Cal Three", "Dan Four", "Eve Five" })
 	local t0 = a.W.Now()

@@ -1,5 +1,5 @@
--- Wuber Eats 2.9.2, finding the buyer (Wuber/Eats/Track.lua "Finding each other", Wuber/UI/Eats/Tracker.lua,
--- Wuber/UI/Eats/Handover.lua, Wuber/UI/Eats/Console.lua, Wuber/UI/Secure.lua WuberEatsTargetButton):
+-- Wuber Eats 2.9.2, finding the buyer (Soulcab/Eats/Track.lua "Finding each other", Soulcab/UI/Eats/Tracker.lua,
+-- Soulcab/UI/Eats/Handover.lua, Soulcab/UI/Eats/Console.lua, Soulcab/UI/Secure.lua WuberEatsTargetButton):
 -- the Mage's Wuber invites the buyer once on Accept (solo or party leader with room; never raid, full party, non-leader,
 -- already in group, instance/BG, combat, Decline, setting off, or blocked); the buyer's Wuber auto-accepts only its own
 -- live order's Mage (waiting or accepted; never third party, ended order, already grouped, combat, instance, active ride,
@@ -695,8 +695,8 @@ test("eats find buyer: auto-invited delivery still earns Mage title credit; pre-
 	local id = order(w, m, b)
 	m.W.Eats.AcceptOrder(id)
 	w:advance(2)
-	ok(together(w), "grouped by Wuber auto-invite")
-	ok(m.W.Eats.Invited(id), "order recorded as Wuber-invited")
+	ok(together(w), "grouped by Soulcab auto-invite")
+	ok(m.W.Eats.Invited(id), "order recorded as Soulcab-invited")
 	m.W.Eats.MarkDelivered(id, "trade")
 	b.W.Eats.MarkDelivered(id, "trade")
 	w:advance(1)

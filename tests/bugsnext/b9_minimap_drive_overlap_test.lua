@@ -13,14 +13,14 @@ local function overlapArea(a, b)
 	return 0, 0
 end
 
-test("bugsnext: b9_minimap_drive_overlap #215 minimap button stays clear of WuberDriveButton after /wuber help", function()
+test("bugsnext: b9_minimap_drive_overlap #215 minimap button stays clear of WuberDriveButton after /soulcab help", function()
 	local w = T.newWorld()
 	local unitH = 768
 	local unitW = 1920 / 1080 * unitH
 	local a = w:addClient(T.ANITA, {
 		spot = "Ratchet",
 		class = "WARLOCK",
-		addons = { "Wuber" },
+		addons = { "Soulcab" },
 		screenW = unitW,
 		screenH = unitH,
 		physW = 1920,
@@ -51,7 +51,7 @@ test("bugsnext: b9_minimap_drive_overlap #215 minimap button stays clear of Wube
 	w:advance(1)
 	DR.Do("PAID", "Dan", 5000, "m")
 	w:advance(2)
-	a:slash("/wuber help")
+	a:slash("/soulcab help")
 	w:advance(2)
 
 	local mm = a.env.WuberMinimapButton

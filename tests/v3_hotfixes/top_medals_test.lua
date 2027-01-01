@@ -43,13 +43,13 @@ test("top medals 300: the driver's own Drive page", function()
 end)
 
 test("top medals 300: what a rider sees: the driver's card, the booking page and the game's tooltip", function()
-	for _, how in ipairs({ "no mark", "claimed", "proven" }) do
+	for _, how in ipairs({ "no mark", "proven" }) do
 		local w = T.newWorld()
 		local r = T.rider(w)
 		T.settle(w)
 		local W = r.W
 		local key = W.Key("Bob Stone")
-		if how == "claimed" then W.VigHeard("Bob Stone", "1") elseif how == "proven" then V.mark(W, "Bob Stone") end
+		if how == "proven" then V.mark(W, "Bob Stone") end
 		W.db.coach = true
 		W.UI.Toggle(true)
 		w:advance(2)

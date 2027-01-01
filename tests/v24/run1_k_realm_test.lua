@@ -20,30 +20,13 @@ local function fullNameRealm(c, realm)
 	end
 end
 
-test("run1 k: no GetRealmName, UnitFullName names the EU PvE realm: the ruleset is found, the founder crowned, the seeds listed", function()
-	local w = T.newWorld()
-	local d = make(w, T.ANITA, { driver = true })
-	local r = make(w, T.TESTCHAR)
-	fullNameRealm(d, "CAMWOWEU5Realm5PvE")
-	fullNameRealm(r, "CAMWOWEU5Realm5PvE")
-	T.settle(w)
-	w:group({ T.ANITA, T.TESTCHAR })
-	eq(r.env.GetRealmName(), nil, "the game names no realm")
-	eq(r.W.Ruleset(), "EU-PvE", "from the full name")
-	eq(r.W.IsFounder(T.ANITA), true, "crowned")
-	eq(r.W.FounderSummon({ id = "AbCdEf", driverKey = T.ANITA:lower(), driver = T.ANITA, state = "portal" }), true, "gold")
-	eq(r.W.SeedList()[1], T.ANITA, "the founders first")
-	T.clean(w)
-end)
-
-test("run1 k: UnitFullName gives no realm Wuber can read (empty, a bare 'Forever'): the ruleset stays unknown, nothing assumed", function()
+test("run1 k: UnitFullName gives no realm Soulcab can read (empty, a bare 'Forever'): the ruleset stays unknown, nothing assumed", function()
 	for _, realm in ipairs({ "", "Forever", false }) do
 		local w = T.newWorld()
 		local r = make(w, T.TESTCHAR)
 		if realm ~= false then fullNameRealm(r, realm) end
 		T.settle(w)
 		eq(r.W.Ruleset(), nil, "ruleset for " .. tostring(realm))
-		eq(r.W.OnFounderRuleset(), false, "not on the founders' ruleset")
 		T.clean(w)
 	end
 end)
@@ -54,6 +37,5 @@ test("run1 k: another ruleset in UnitFullName is read as that ruleset (a PvP rea
 	fullNameRealm(r, "CAMWOWEU4Realm7PvP")
 	T.settle(w)
 	eq(r.W.Ruleset(), "EU-PvP", "ruleset")
-	eq(r.W.OnFounderRuleset(), false, "not the founders'")
 	T.clean(w)
 end)

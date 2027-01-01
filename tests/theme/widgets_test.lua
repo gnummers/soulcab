@@ -45,7 +45,7 @@ end)
 -- mixing with what was behind ('Gifted on 17 Nov.' ran into 'Crew · 12 shards'). (design 4) A Wuber tip is
 -- Wuber's own card (the frame WuberTip): solid and on the tooltip layer every time, and the game's own
 -- tooltip is left exactly as the game (or another addon) had it. More in tests/d4/d4_d_tip_test.lua.
-test("Theme.Widgets r13 I5: a Wuber tooltip is solid and on the tooltip layer, every time, and the game's tooltip keeps its look", function()
+test("Theme.Widgets r13 I5: a Soulcab tooltip is solid and on the tooltip layer, every time, and the game's tooltip keeps its look", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
 	w:advance(5)
@@ -73,7 +73,7 @@ test("Theme.Widgets r13 I5: a Wuber tooltip is solid and on the tooltip layer, e
 		eq(gt:GetAlpha(), 0.6, round .. ": and its alpha")
 		local _, _, _, a = gt.NineSlice:GetCenterColor()
 		eq(a, 0.8, round .. ": and its background")
-		eq(gt.wuberSolid, nil, round .. ": nothing of Wuber's is put on it")
+		eq(gt.wuberSolid, nil, round .. ": nothing of Soulcab's is put on it")
 		S[f].scripts.OnLeave(f)
 		ok(not H.visible(card), round .. ": hidden again")
 	end

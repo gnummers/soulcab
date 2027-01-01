@@ -49,7 +49,7 @@ stand in for a manual step), and on each asks the real game: is any text cut (`F
 screen, on top of another text or half under a card; are two buttons half over each other; does a scroll bar or soft
 edge run over something outside its list; is every tooltip (the owner's own `OnEnter`) whole and on the screen.
 It presses only a named handful of local buttons (Reset, Replay tips, a switch it puts back), never a secure button,
-and nothing that reaches another player; it runs on the photo tour's machinery, so nothing is sent and `WuberDB` is
+and nothing that reaches another player; it runs on the photo tour's machinery, so nothing is sent and `SoulcabDB` is
 put back. One screenshot per screen. In chat: "Auto check: 1124 passed, 3 need a look"; after a Reload
 `tools\labreport.cmd` prints **== Auto check** (what needs a look, the manual steps it stood in for, each screen's
 screenshot file). `python tools\steps2lua.py --auto STEPS-x-SOLO.md` writes the Lab bar's Steps note with only what
@@ -213,7 +213,7 @@ round. The per-screen keep/skip table with timings is in the job report.
     (`WuberLabDB.photoTour.stopped`). Passive play's own tour still stops on any input. The demo
     data is never sent (Wuber's senders, invites and engine tick do nothing meanwhile, its
     outgoing queues wait, incoming chat and addon messages are not passed to it) and never saved
-    (WuberDB is put back exactly as it was). No "DEMO" banner is drawn. The rest of the game UI
+    (SoulcabDB is put back exactly as it was). No "DEMO" banner is drawn. The rest of the game UI
     is not hidden (Wuber's phone is a child of the game's UI): close other windows first.
     If the game ever refuses a screenshot from the lab, the tour learns it and asks for a click on
     a "Snap n/69" button (top right) per shot; `/lab tour click` forces that. Shots land in
@@ -291,8 +291,8 @@ visibility, saved settings sane (price, size, refused features), Wuber's self-te
 "Wuber channel (optional)" runs it again 60 s after login before it counts), no Lua errors,
 the same Wuber/lab/protocol versions as the other windows, Sound in Background (rider), F1 (it may stay bound: it is the multibox swap key; `/lab f1 require` insists it is unbound) -
 and **saved settings survived a restart**: at every logout or /reload the lab writes a marker and a
-fingerprint of `WuberDB` (trips, lifetime rides, characters, time value, effects) into `WuberLabDB`;
-at the next login both must come back. `WuberDB` coming back different is a fail; `WuberLabDB`
+fingerprint of `SoulcabDB` (trips, lifetime rides, characters, time value, effects) into `WuberLabDB`;
+at the next login both must come back. `SoulcabDB` coming back different is a fail; `WuberLabDB`
 coming back empty is a fail when another window's lab remembers this one (it answers the version
 message with when it last saw it), else a skip ("first start here").
 
@@ -315,11 +315,11 @@ to see. Joining the group, the summon and the trade need a real second player: m
 "needs the rider account". Refused on any window but Anita's, unless selling, in combat, during the
 photo tour, with raid summons on, or while a real ride, rider, request, raid row, ritual or trade is
 going on; a real player asking meanwhile stops it at once. Afterwards the fakes leave every list and
-`WuberDB` is put back exactly as it was (checked for leftovers; a logout or combat does the same).
+`SoulcabDB` is put back exactly as it was (checked for leftovers; a logout or combat does the same).
 
 **Pretend confirmed summons** (Tools: *Pretend confirmed summons*, `/lab pioneer <n>` / `/lab pioneer stop`):
 in this window only, wraps `DR.RankInfo()` at runtime to report `<n>` confirmed summons (417 from
-the Tools button) so the Pioneer race line and claim card can be checked without touching `WuberDB`.
+the Tools button) so the Pioneer race line and claim card can be checked without touching `SoulcabDB`.
 Gone on `/reload`, logout, or `stop`.
 
 ## Passive play - the lab checks normal play by itself

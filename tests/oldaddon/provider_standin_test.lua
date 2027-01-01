@@ -28,16 +28,16 @@ local function senders(w, kind, since)
 	return s, n
 end
 
-test("old driver addon: it is the driver, Wuber's own driving stays off, only the leader's window beacons", function()
+test("old driver addon: it is the driver, Soulcab's own driving stays off, only the leader's window beacons", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r = T.rider(w)
 	T.settle(w)
 	for _, c in ipairs(cs) do
-		eq(c.W.Drive.Lock(), "rr", c.player.name .. " Wuber's engine is locked while the old addon is loaded")
+		eq(c.W.Drive.Lock(), "rr", c.player.name .. " Soulcab's engine is locked while the old addon is loaded")
 		eq(c.W.Provider(), "Ritual Rides", c.player.name .. " provider set")
 		eq(c.env.WuberAPI.Driving(), "provider")
-		eq(c.W.Driver and c.W.Driver.SetOnline(true), false, "Wuber's own driver mode stays off with a provider")
+		eq(c.W.Driver and c.W.Driver.SetOnline(true), false, "Soulcab's own driver mode stays off with a provider")
 	end
 	w:advance(10)
 	local s, n = senders(w, "D")
@@ -64,7 +64,7 @@ test("old driver addon: a beacon that is nil (closed window) sends nothing and t
 	T.clean(w)
 end)
 
-test("old driver addon: a request reaches onRequest once, is accepted through WuberAPI, and a Wuber cancel reaches onCancel", function()
+test("old driver addon: a request reaches onRequest once, is accepted through WuberAPI, and a Soulcab cancel reaches onCancel", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r = T.rider(w)
@@ -113,7 +113,7 @@ test("old driver addon: a decline travels as N with its reason: closed, price, b
 	T.clean(w)
 end)
 
-test("old driver addon: a queued Wuber rider is told their place (P through WuberAPI.Queue)", function()
+test("old driver addon: a queued Soulcab rider is told their place (P through WuberAPI.Queue)", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r1 = T.rider(w)
@@ -134,7 +134,7 @@ test("old driver addon: a queued Wuber rider is told their place (P through Wube
 	T.clean(w)
 end)
 
-test("old driver addon: a price under 50s never goes out under 50s", function()
+test("old driver addon: a price under 50s goes out as it is (Soulcab 1.0.0: no lowest fare)", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r = T.rider(w)
@@ -146,11 +146,11 @@ test("old driver addon: a price under 50s never goes out under 50s", function()
 	for _, e in ipairs(T.msgs(w, "D", T.ANA)) do
 		if e.at > w.time - 60 then
 			late = late + 1
-			ok(tonumber(T.fields(e)[7]) >= 5000, "no beacon under 50s: " .. e.text)
+			eq(tonumber(T.fields(e)[7]), 1000, "the beacon has the addon's own fare: " .. e.text)
 		end
 	end
-	ok(late >= 1, "the team still beacons, at the 50s floor")
-	ok(r.W.drivers["ana smith"] and r.W.drivers["ana smith"].price >= 5000, "listed at 50s or more")
+	ok(late >= 1, "the team still beacons")
+	ok(r.W.drivers["ana smith"] and r.W.drivers["ana smith"].price == 1000, "listed at 10s")
 	T.clean(w)
 end)
 
@@ -164,6 +164,7 @@ test("old driver addon: with a provider, a whispered Q is answered by the leader
 	w:advance(1)
 	for i = 2, 3 do cs[i].env.RitualRides.cfg.lead = false end
 	local r = T.rider(w, "Wuber Rocks", { copy = "other" })
+	r.W.db.favs["anita lift"], r.W.db.favs["farra way"] = true, true -- (drivers he knows: he asks them by whisper)
 	w:splitChannel(r, "other")
 	T.settle(w, 20)
 	r.W.Ping()

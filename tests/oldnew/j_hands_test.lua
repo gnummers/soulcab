@@ -6,7 +6,7 @@ local X = dofile(T.dir .. "/lib/twin.lua")(T)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local ok, eq = T.ok, T.eq
 
-X.same("a ride by the buttons only: Open, Pause, Resume, Accept invite, Accept summon, BALLER MODE, the stars, Close", function(w)
+X.same("a ride by the buttons only: Open, Pause, Resume, Accept invite, Accept summon, BALLER MODE, no stars, Close", function(w)
 	local d, r = P.driver(w), P.rider(w)
 	T.settle(w)
 	P.noEats(d, r)
@@ -47,9 +47,8 @@ X.same("a ride by the buttons only: Open, Pause, Resume, Accept invite, Accept s
 	eq(d.W.Drive.IsOpen(), false, "closed by the button")
 end, "R, A, S:invited, S:arrived, S:paid, U, X, WUBERT.PAU 2, WUBERT.PAID", nil, {
 	{ "Accept invite does nothing", "UI/Rider/Ride.lua", "local ok, line = call(W.AcceptInvite)", "local ok, line = true" },
-	{ "the stars the wrong way round", "UI/Rider/Done.lua", "local ok = call(W.Rate, i)", "local ok = call(W.Rate, 6 - i)" },
-	{ "BALLER MODE does nothing", "UI/Rider/Ride.lua", "local ok, on = UI.ToggleBaller()", "local ok, on = true, true" },
+	{ "BALLER MODE does nothing", "UI/Rider/Ride.lua", "return UI.ToggleBaller()", "return true" },
 	{ "Pause does nothing", "UI/Driver/State.lua", "call(DR.SetPaused, on and true or false)", "" },
-	{ "Open posts its advert and opens nothing", "UI/Driver/State.lua", "if not IsOpen() then D.SetOnline(true) end", "" },
-	{ "Close does nothing", "UI/Driver/Build.lua", "D.SetOnline(not wasOpen)", "D.SetOnline(wasOpen)" },
+	{ "Open posts its advert and opens nothing", "UI/Driver/State.lua", "return D.SetOnline(true)", "return true" },
+	{ "Close does nothing", "UI/Driver/State.lua", "		D.SetOnline(false)\n		if IsOpen() then return false, \"refused\" end\n", "" },
 })

@@ -28,7 +28,7 @@ end
 local function paired()
 	local w = T.newWorld()
 	local c = T.rider(w, WUB, { spot = "Orgrimmar", class = "MAGE",
-		saved = { Wuber = { drive = { bell = { name = "", team = { key(T.ANA) }, lead = "Ana Smith", service = "Taxi", count = 0 } } } } })
+		saved = { Soulcab = { drive = { bell = { name = "", team = { key(T.ANA) }, lead = "Ana Smith", service = "Taxi", count = 0 } } } } })
 	c.answersAlert = false
 	T.settle(w)
 	return w, c
@@ -51,7 +51,7 @@ test("298 alert question: Escape does not end a saved pair, with the alert windo
 	end
 end)
 
-test("298 alert question: a card of Wuber's or the map left open does not hold it back", function()
+test("298 alert question: a card of Soulcab's or the map left open does not hold it back", function()
 	for _, name in ipairs({ "WuberTipCard", "WuberRealmAskCard", "WorldMapFrame" }) do
 		local w, c = paired()
 		local f = c.env[name] or c.env.CreateFrame("Frame", name, c.env.UIParent)

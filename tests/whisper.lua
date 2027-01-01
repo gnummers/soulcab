@@ -64,93 +64,28 @@ end
 
 ---------------------------------------------------------------------------
 
-test("whisper: a rider in another channel copy sees the founder by whisper, gets her changes, books end to end", function()
-	local w = ringsOff(newWorld())
-	local d = client(w, ANITA, { warlock = true, realm = "CAMWOW EU4 Realm 7 PvE", netOnly = true }) -- accepts by hand below
-	local r = client(w, TESTCHAR, { copy = "realm5", realm = "CAMWOW EU5 Realm 5 PvE" })
-	settle(w)
-	ok(d.W.OnNetwork() and r.W.OnNetwork(), "both joined their own WuberNet")
-	eq(r.W.fallback.chanHeard["anita lift"], nil, "the channel doesn't connect them")
-	ok(#whispered(w, "Q", TESTCHAR, ANITA) == 1, "login round: Wuber asked Anita by whisper (not driving yet)")
-	goOnline(d)
-	w:advance(2)
-	ok(r.W.drivers["anita lift"], "going online: her D whispered to the rider who asked")
-	eq(r.W.fallback.chanHeard["anita lift"], nil, "still nothing over the channel")
-	-- the rider asks again (Ping drivers): Q on the channel and by whisper to the founder's team
-	w:advance(20)
-	ok(r.W.Ping(), "ping")
-	w:advance(4)
-	local x = r.W.drivers["anita lift"]
-	ok(x, "Anita listed by whisper")
-	eq(x.via, "WHISPER", "heard by whisper")
-	eq(x.price, 10000, "her own price")
-	eq(x.realm, "CAMWOW EU4 Realm 7 PvE", "her internal realm")
-	ok(x.creator, "the founder's crown (checked locally)")
-	ok(#whispered(w, "D", ANITA, TESTCHAR) >= 1, "D by whisper to Wuber")
-	eq(r.W.net.byWhisper, 1, "one driver by whisper")
-	local lines = table.concat(r.W.NetStatusLines(), " / ")
-	ok(lines:find("channel joined, 1 driver by whisper", 1, true), "status: " .. lines)
-	ok(lines:find("Drivers online: 1 (Anita Lift: CAMWOW EU4 Realm 7 PvE, by whisper).", 1, true), "status realm line: " .. lines)
-	eq(#r.W.NetStatusLines(), 2, "as many status lines as before")
-	-- a change of price is not pushed (2.6.5): the whisper-only rider hears it on asking again
-	d.W.Char().price = 17000
-	d.env.WuberAPI.Beacon()
-	w:advance(25)
-	eq(r.W.drivers["anita lift"].price, 10000, "the new price is not pushed")
-	ok(r.W.Ping(), "ping again")
-	w:advance(7)
-	eq(r.W.drivers["anita lift"].price, 17000, "new price heard by whisper")
-	-- paused and back
-	T.goOffline(d)
-	w:advance(3)
-	eq(r.W.drivers["anita lift"], nil, "X by whisper drops her")
-	goOnline(d)
-	w:advance(4)
-	ok(r.W.drivers["anita lift"], "online again, pushed by whisper")
-	-- booking: R, A and S go by whisper anyway
-	local ride = r.W.RequestRide("anita lift")
-	ok(ride, "requested")
-	w:advance(1)
-	eq(#d.W.incoming, 1, "the driver has the request")
-	ok(d.W.AcceptRequest(d.W.incoming[1].id, 5, d.W.incoming[1].buyer), "accepted")
-	w:advance(1)
-	eq(r.W.ride.state, "accepted", "the rider sees the accept")
-	d.W.SendStage(r.W.ride.id, "summoning", TESTCHAR)
-	w:advance(1)
-	eq(r.W.ride.state, "summoning", "stage by whisper")
-	-- 2 min of the window "open" (pings): she stays listed, no storm
-	for _ = 1, 4 do
-		w:advance(30)
-		r.W.Ping()
-	end
-	ok(r.W.drivers["anita lift"], "still listed")
-	local perMin = qPeaks(w, TESTCHAR)
-	ok(perMin <= 16, "whispered Qs per minute: " .. perMin)
-	noChatSpam(w)
-	clean(w)
-end)
-
-test("whisper: offline founders and favourites: 'No player named' hidden, not asked again for 5 min", function()
+test("whisper: offline favourites: 'No player named' hidden, not asked again for 5 min", function()
 	local w = ringsOff(newWorld({ realm = T.H.FOUNDER_REALM }))
 	w:addBot("Bob Stone").online = false
-	local r = client(w, TESTCHAR, { saved = { Wuber = { favs = { ["bob stone"] = true } } } })
+	w:addBot(ANITA).online = false
+	local r = client(w, TESTCHAR, { saved = { Soulcab = { favs = { ["bob stone"] = true, ["anita lift"] = true } } } })
 	settle(w, 15)
 	local fb = r.W.fallback
-	ok((w.failedAddonWhispers or 0) >= 5, "whispered the four founders and Bob: " .. tostring(w.failedAddonWhispers))
+	ok((w.failedAddonWhispers or 0) >= 2, "whispered both favourites: " .. tostring(w.failedAddonWhispers))
 	eq(notFoundShown(r), 0, "no 'No player named' in chat")
-	for _, k in ipairs({ "anita lift", "farra way", "hayley cab", "wuber rocks" }) do
+	for _, k in ipairs({ "anita lift" }) do
 		local left = (fb.offlineUntil[k] or 0) - w.time
 		ok(left > 250 and left <= 300, k .. " offline for 5 min, like anybody: " .. left)
 	end
 	local left = (fb.offlineUntil["bob stone"] or 0) - w.time
 	ok(left > 250 and left <= 300, "a favourite offline for 5 min: " .. left)
 	eq(r.W.drivers["bob stone"], nil, "nobody listed")
-	-- seven minutes of pings: Bob and the founders are asked again after 5 min
+	-- seven minutes of pings: Bob and Anita are asked again after 5 min
 	for _ = 1, 7 do
 		w:advance(60)
 		r.W.Ping()
 	end
-	eq(#whispered(w, "Q", TESTCHAR, FARRA), 2, "Farra asked again after 5 min")
+	eq(#whispered(w, "Q", TESTCHAR, ANITA), 2, "Anita asked again after 5 min")
 	eq(#whispered(w, "Q", TESTCHAR, "Bob Stone"), 2, "Bob asked again after 5 min")
 	eq(notFoundShown(r), 0, "still nothing in chat")
 	clean(w)
@@ -166,7 +101,7 @@ test("whisper: 30 known drivers and a saved list of 40: capped, rotated, never a
 		seen[H.key(name)] = { name = name, addr = name, at = stamp - i * 60 }
 	end
 	seen["old lock"] = { name = "Old Lock", addr = "Old Lock", at = stamp - 15 * 86400 }
-	local r = client(w, TESTCHAR, { saved = { Wuber = { seenDrivers = seen } } })
+	local r = client(w, TESTCHAR, { saved = { Soulcab = { seenDrivers = seen } } })
 	settle(w, 12)
 	local list_ = r.W.KnownDrivers()
 	eq(count(r.W.db.seenDrivers), 40, "saved list capped at 60: all 40 kept (SPEC5 gossip: SEEN_MAX 30 -> 60)")
@@ -248,19 +183,19 @@ end)
 -- Gossip
 ---------------------------------------------------------------------------
 
-test("gossip: a stranger who only whispered a founder learns a driver from her K and confirms him directly", function()
+test("gossip: a stranger who only whispered a favourite learns a driver from her K and confirms him directly", function()
 	local w = ringsOff(newWorld())
-	-- internal realm 7: the founder Hayley (not driving) hears Dan on the channel
+	-- internal realm 7: Hayley (not driving) hears Dan on the channel
 	local hub = client(w, HAYLEY, { realm = "CAMWOW EU4 Realm 7 PvE" })
 	local dan = client(w, "Dan Driver", { warlock = true, realm = "CAMWOW EU4 Realm 7 PvE" })
 	settle(w)
 	goOnline(dan)
 	w:advance(5)
 	ok(hub.W.drivers["dan driver"], "Hayley hears Dan on the channel")
-	-- internal realm 5: a stranger who knows nobody but the founder's names
-	local s = client(w, "Sam Stranger", { copy = "realm5", realm = "CAMWOW EU5 Realm 5 PvE" })
-	w:advance(16) -- login round: Q to the founders; Hayley answers with a K
-	ok(#whispered(w, "K", HAYLEY, "Sam Stranger") == 1, "K from the founder")
+	-- internal realm 5: a stranger who knows nobody but Hayley (a favourite)
+	local s = client(w, "Sam Stranger", { copy = "realm5", realm = "CAMWOW EU5 Realm 5 PvE", saved = { Soulcab = { favs = { ["hayley cab"] = true } } } })
+	w:advance(16) -- login round: Q to the favourite; Hayley answers with a K
+	ok(#whispered(w, "K", HAYLEY, "Sam Stranger") == 1, "K from the favourite")
 	local k = fields(whispered(w, "K", HAYLEY, "Sam Stranger")[1])
 	eq(k[3], "Dan Driver", "Dan's name in it")
 	w:advance(8) -- the confirm round: Q to Dan, Dan's own D
@@ -269,7 +204,7 @@ test("gossip: a stranger who only whispered a founder learns a driver from her K
 	eq(x.via, "WHISPER", "confirmed by Dan's own whispered D")
 	eq(x.price, 10000, "the price from Dan himself")
 	eq(s.W.fallback.unconfirmed["dan driver"], nil, "no longer unconfirmed")
-	eq(s.W.drivers["hayley cab"], nil, "a founder who isn't driving isn't listed")
+	eq(s.W.drivers["hayley cab"], nil, "a favourite who isn't driving isn't listed")
 	-- Sam books Dan across the realms
 	ok(s.W.RequestRide("dan driver"), "request")
 	w:advance(1)
@@ -284,12 +219,12 @@ test("gossip: spoofed K names never show a driver unless that character answers;
 	local r = client(w, TESTCHAR)
 	settle(w)
 	local fb = r.W.fallback
-	-- a liar suggests a made-up name, a real non-driver, junk, our own name and a founder
+	-- a liar suggests a made-up name, a real non-driver, junk, our own name
 	w:addBot("Evil Guy")
-	w:inject("Evil Guy", "K~1~Fake Driver~Bob Stone~|cffff0000Bad~Wuber TestCharacter~Anita Lift~x", "WHISPER", r)
+	w:inject("Evil Guy", "K~1~Fake Driver~Bob Stone~|cffff0000Bad~Wuber TestCharacter~x", "WHISPER", r)
 	w:advance(0.1)
 	ok(fb.unconfirmed["fake driver"] and fb.unconfirmed["bob stone"], "two names to ask")
-	eq(count(fb.unconfirmed), 2, "junk, ourselves and founders not taken")
+	eq(count(fb.unconfirmed), 2, "junk and ourselves not taken")
 	w:advance(10)
 	eq(count(r.W.drivers), 0, "nobody shown")
 	ok(#whispered(w, "Q", TESTCHAR, "Fake Driver") == 1 and #whispered(w, "Q", TESTCHAR, "Bob Stone") == 1, "each asked")
@@ -336,7 +271,7 @@ test("gossip: no founder online at all - a new rider who met one other rider fin
 	local w = ringsOff(newWorld())
 	-- realm 7: a driver and a rider who hears him; realm 5: a new rider
 	local dan = client(w, "Dan Driver", { warlock = true })
-	local olive = client(w, "Olive Rider", { saved = { Wuber = { favs = { ["newt rider"] = true } } } })
+	local olive = client(w, "Olive Rider", { saved = { Soulcab = { favs = { ["newt rider"] = true } } } })
 	local newt = client(w, "Newt Rider", { copy = "realm5" })
 	-- Olive's login round asks Newt (her favourite): Newt now knows Olive runs Wuber
 	settle(w)
@@ -361,10 +296,10 @@ end)
 -- Accounts that can't send, old peers, the channel's health
 ---------------------------------------------------------------------------
 
-test("trial account: every addon message refused - Wuber listens, books by the chat whisper", function()
+test("trial account: every addon message refused - Soulcab listens, books by the chat whisper", function()
 	local w = ringsOff(newWorld({ realm = T.H.FOUNDER_REALM }))
 	local d = client(w, ANITA, { warlock = true, netOnly = true }) -- Net's chat-only request list (the engine reads whispers itself)
-	local t = client(w, "Tina Trial", { addonFails = true })
+	local t = client(w, "Tina Trial", { addonFails = true, saved = { Soulcab = { favs = { ["anita lift"] = true, ["bob stone"] = true, ["cal lock"] = true, ["dan driver"] = true } } } })
 	settle(w, 20)
 	goOnline(d)
 	w:advance(3)
@@ -388,7 +323,7 @@ test("trial account: every addon message refused - Wuber listens, books by the c
 	eq(text, "WTB summon to Ratchet for 1g")
 	w:whisper(t, ANITA, text, "macro")
 	w:advance(3)
-	eq(#d.W.incoming, 1, "Wuber's driver mode lists the chat request")
+	eq(#d.W.incoming, 1, "Soulcab's driver mode lists the chat request")
 	ok(d.W.incoming[1].chat, "marked as by chat")
 	ok(d.W.AcceptRequest(d.W.incoming[1].id, 5, d.W.incoming[1].buyer), "accept")
 	w:advance(1)
@@ -414,13 +349,13 @@ end)
 
 test("whisper: round-one peers ignore whispered D, Q and K; ours ignore nothing they need", function()
 	local w = newWorld()
-	local old = client(w, ANITA, { warlock = true, copy = "b", addonDirs = { Wuber = H.ADDONS.Wuber1 }, roundOne = true })
+	local old = client(w, ANITA, { warlock = true, copy = "b", addonDirs = { Soulcab = H.ADDONS.Wuber1 }, roundOne = true })
 	local r = client(w, TESTCHAR)
 	settle(w)
 	goOnline(old)
 	r.W.Ping()
 	w:inject(TESTCHAR, "K~1~Dan Driver", "WHISPER", old)
-	w:inject(TESTCHAR, "D~1~Ratchet~1413~627~370~5000~Wuber~open~1~0~H~1.1.0~~~1~Forever", "WHISPER", old)
+	w:inject(TESTCHAR, "D~1~Ratchet~1413~627~370~5000~Soulcab~open~1~0~H~1.1.0~~~1~Forever", "WHISPER", old)
 	w:advance(5)
 	eq(#whispered(w, "D", ANITA), 0, "the old driver doesn't answer by whisper")
 	eq(old.W.drivers["wuber testcharacter"], nil, "a whispered D isn't a beacon for it")
@@ -432,7 +367,7 @@ test("channel health: whisper-only after 3 min; a client that hears its own echo
 	local d = client(w, ANITA, { warlock = true, copy = "lonely" })
 	w:splitChannel(d, "lonely", { healOnRejoin = true })
 	local dan = client(w, "Dan Driver", { warlock = true })
-	local r = client(w, TESTCHAR)
+	local r = client(w, TESTCHAR, { saved = { Soulcab = { favs = { ["anita lift"] = true } } } })
 	settle(w)
 	goOnline(d)
 	goOnline(dan)
@@ -441,9 +376,9 @@ test("channel health: whisper-only after 3 min; a client that hears its own echo
 		r.W.Ping()
 		w:advance(60)
 	end
-	ok(r.W.drivers["anita lift"] and r.W.drivers["anita lift"].via == "WHISPER", "Wuber hears Anita by whisper")
+	ok(r.W.drivers["anita lift"] and r.W.drivers["anita lift"].via == "WHISPER", "Soulcab hears Anita by whisper")
 	ok(r.W.drivers["dan driver"] and r.W.drivers["dan driver"].via == "CHANNEL", "and Dan on the channel")
-	eq(r.W.net.whisperOnly, false, "Wuber's channel is fine")
+	eq(r.W.net.whisperOnly, false, "Soulcab's channel is fine")
 	eq(d.leftChannels, nil, "not yet")
 	for _ = 1, 3 do
 		r.W.Ping()
@@ -451,7 +386,7 @@ test("channel health: whisper-only after 3 min; a client that hears its own echo
 	end
 	eq(d.leftChannels, nil, "Anita never left WuberNet")
 	eq(d.W.net.rejoined, false, "and rejoined stays false")
-	eq(r.leftChannels, nil, "Wuber never left")
+	eq(r.leftChannels, nil, "Soulcab never left")
 	-- never again this session
 	for _ = 1, 6 do w:advance(60) end
 	eq(d.leftChannels, nil, "still never left")
@@ -474,14 +409,14 @@ end)
 test("whisper: whisper-only flag while riders answer by whisper only", function()
 	local w = newWorld({ realm = T.H.FOUNDER_REALM })
 	local d = client(w, ANITA, { warlock = true, copy = "b" })
-	local r = client(w, TESTCHAR)
+	local r = client(w, TESTCHAR, { saved = { Soulcab = { favs = { ["anita lift"] = true } } } })
 	settle(w)
 	goOnline(d)
 	for _ = 1, 4 do
 		r.W.Ping()
 		w:advance(60)
 	end
-	eq(r.W.net.whisperOnly, true, "Wuber hears only his echo on the channel, Anita by whisper")
+	eq(r.W.net.whisperOnly, true, "Soulcab hears only his echo on the channel, Anita by whisper")
 	ok(r.W.NetStatus():find("1 driver by whisper", 1, true), r.W.NetStatus())
 	eq(#r.chatLines, 0, "nothing said in chat: " .. list(r.chatLines, " / "))
 	clean(w)

@@ -1,4 +1,4 @@
--- Tests for W.LabStranger in Wuber/Core/Base.lua.
+-- Tests for W.LabStranger in Soulcab/Core/Base.lua.
 local T = ...
 local test, eq = T.test, T.eq
 

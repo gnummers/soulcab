@@ -3,7 +3,7 @@ local test, ok = T.test, T.ok
 
 test("v292 pi bestPlacesLine picks the cheapest open driver per place", function()
 	local w = T.newWorld()
-	local a = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber" } })
+	local a = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Soulcab" } })
 	w:advance(2)
 
 	local b = a.env.WuberMinimapButton

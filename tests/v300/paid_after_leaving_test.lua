@@ -380,7 +380,7 @@ end)
 
 -- an older Wuber in the crew
 for _, old in ipairs({ BEA, CAL }) do
-	test("v300 paid after leaving: " .. old .. " of the crew still has the Wuber before this one: nobody blocks the rider who paid", function()
+	test("v300 paid after leaving: " .. old .. " of the crew still has the Soulcab before this one: nobody blocks the rider who paid", function()
 		X.withOld(function()
 			local s = crew("warlocks", { all = "new", [old] = "old" })
 			eq(s.w:clientOf(old).side, "old", "control: the older window")

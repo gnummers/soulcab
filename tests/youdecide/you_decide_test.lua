@@ -18,12 +18,12 @@ local function setup(o)
 	local w = T.newWorld()
 	local char = { captain = "", wizard = true, frontDoor = true }
 	for k, v in pairs(o.char or {}) do char[k] = v end
-	local opts = { spot = "Undercity", class = "WARLOCK", youDecide = true, saved = { Wuber = { drive = o.drive and { opts = o.drive }, chars = { [key(ANA)] = char } } } }
+	local opts = { spot = "Undercity", class = "WARLOCK", youDecide = true, saved = { Soulcab = { drive = o.drive and { opts = o.drive }, chars = { [key(ANA)] = char } } } }
 	if o.screen then opts.screenW, opts.screenH = o.screen[1], o.screen[2] end
 	if o.locale then
 		w:setLocale(o.locale)
 		opts.locale = o.locale
-		opts.saved.Wuber.languageTest = true
+		opts.saved.Soulcab.languageTest = true
 		opts.prepare = function(env) env.GetLocale = function() return o.locale end end
 	end
 	local a = w:addClient(ANA, opts)
@@ -538,7 +538,7 @@ for _, loc in ipairs(NINE) do
 			for _, r in ipairs(card(a).rows) do
 				if card(a).wide == 440 then eq(r.seg.stacked, false, loc .. ": the answers stand side by side: " .. r.id) end
 			end
-			ok(card(a).intro:GetText() ~= "Click what you want Wuber to do.", loc .. ": translated")
+			ok(card(a).intro:GetText() ~= "Click what you want Soulcab to do.", loc .. ": translated")
 			T.clean(w)
 		end
 	end) end)
@@ -559,8 +559,8 @@ end)
 test("you decide: every row has its picture; a row without one leaves no gap", function()
 	local w, a, DR, D = setup()
 	for _, id in ipairs({ "reply", "invite", "price", "leavers", "clickers-none" }) do
-		eq(D.SETUP_ART[id], "Interface\\AddOns\\Wuber\\Media\\drive\\" .. id, "the picture of " .. id)
-		local f = io.open(T.dir .. "/../Wuber/Media/drive/" .. id .. ".tga", "rb")
+		eq(D.SETUP_ART[id], "Interface\\AddOns\\Soulcab\\Media\\drive\\" .. id, "the picture of " .. id)
+		local f = io.open(T.dir .. "/../Soulcab/Media/drive/" .. id .. ".tga", "rb")
 		ok(f ~= nil, "its file is there: " .. id)
 		if f then f:close() end
 	end

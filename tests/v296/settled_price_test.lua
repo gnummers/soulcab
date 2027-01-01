@@ -131,7 +131,7 @@ test("296 settled: a raise counts at once", function()
 end)
 
 test("296 settled: time alone moves the driver when it is over: one redraw then, none before", function()
-	local s = scene(3, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local s = scene(3, { screenW = 1365, screenH = 768, saved = { Soulcab = { coach = false } } })
 	local w, r = s.w, s.r
 	r.W.UI.Toggle(true)
 	w:advance(3)
@@ -281,9 +281,9 @@ test("296 settled: closing and opening, pausing, a loading screen or a new sessi
 	eq(s.place(), 3, "eight minutes away: still")
 	s.play(180, 60, function() return 5000 end)
 	eq(s.place(), 1, "ten minutes after the lower price was first heard")
-	-- below the network's lowest fare: no price at all
+	-- no price at all
 	s.play(180, 60, function() return 12000 end) -- (longer than a slip)
-	s.say(10)
+	s.say({ price = "" })
 	eq(row(r, MOVER), nil, "setup: not shown")
 	s.say(5000)
 	eq(s.place(), 3, "back with a price that counts: last")
@@ -560,7 +560,7 @@ test("296 settled: a rider who has just logged in goes by the present prices, an
 		for k, v in pairs(t) do out[#out + 1] = tostring(k) .. "=" .. (type(v) == "table" and dump(v, seen) or tostring(v)) end
 		return table.concat(out, ";")
 	end
-	local saved = dump(s.r.env.WuberDB)
+	local saved = dump(s.r.env.SoulcabDB)
 	for _, word in ipairs({ "orderPrice", "hourPrices", "calm", "till" }) do eq(saved:find(word .. "=", 1, true), nil, word .. " in the saved data") end
 	local w, r = rider(46)
 	say(w, r, FAIR[1], 8000)
@@ -828,7 +828,7 @@ end)
 
 test("296 settled: at version 3's fares, a very low one among them: the lowered price waits its ten minutes too", function()
 	local w, r = rider(61)
-	r.W.MIN_PRICE = 10000
+	r.W.QUIET_UNDER = 10000
 	local W, price = r.W, 24000
 	local function all() say(w, r, FAIR[1], 16000) say(w, r, FAIR[2], 18000) say(w, r, "Low Ll", 9000) say(w, r, MOVER, price) end
 	local function play(mins) for _ = 1, mins do w:advance(60) all() end end

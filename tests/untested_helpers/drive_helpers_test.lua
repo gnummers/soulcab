@@ -69,7 +69,7 @@ end)
 end
 
 do
--- Tests for DR.OopsMigrate in Wuber/Drive/Book.lua.
+-- Tests for DR.OopsMigrate in Soulcab/Drive/Book.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -151,7 +151,7 @@ end)
 end
 
 do
--- Tests for DR.DefaultAdvertLine in Wuber/Drive/Service.lua.
+-- Tests for DR.DefaultAdvertLine in Soulcab/Drive/Service.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

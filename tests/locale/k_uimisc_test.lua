@@ -25,7 +25,7 @@ local function germanClient(w)
 	local r = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000, locale = "deDE", languageOn = true,
 		allowMissing = not T.HAVE_UI,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Soulcab" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end })
 	T.settle(w)

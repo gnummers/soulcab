@@ -308,7 +308,7 @@ return function(Hunt)
 			free(ctx, "Sam Seller", "Ada Advert")
 			openDrive(ctx)
 			publicLine(ctx, "Sam Seller", "wts summon to ratchet 70s, whisper me")
-			publicLine(ctx, "Ada Advert", "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver, get the Wuber addon on CurseForge")
+			publicLine(ctx, "Ada Advert", "[Wuber] Summons to Ratchet 50s - I'm a Soulcab driver, get the Soulcab addon on CurseForge")
 			ctx:advance(3)
 			for _, n in ipairs({ "Sam Seller", "Ada Advert" }) do
 				if stateOf(ctx, n) then
@@ -575,7 +575,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "queue.away_guard_pauses",
 		area = "Queue",
-		text = "If a rider sits in your group for 4 minutes with no summon, Wuber pauses you and rings, so nobody waits for nothing.",
+		text = "If a rider sits in your group for 4 minutes with no summon, Soulcab pauses you and rings, so nobody waits for nothing.",
 		source = "Settings tooltip (Pause me if I'm away)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
@@ -589,7 +589,7 @@ return function(Hunt)
 			ctx:advance(270)
 			if not inGroup(ctx, "Zed Quick") then ctx:na("the rider left") end
 			if not DR(ctx).IsPaused() then
-				ctx:fail("A rider sat in your group for over four minutes and you never summoned them: with 'Pause me if I'm away' on, Wuber has not paused you.", allText(ctx))
+				ctx:fail("A rider sat in your group for over four minutes and you never summoned them: with 'Pause me if I'm away' on, Soulcab has not paused you.", allText(ctx))
 			end
 		end,
 	}
@@ -641,7 +641,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "queue.careful_auto",
 		area = "Queue",
-		text = "Wuber never invites a seller by itself: every rider it invited by itself asked in words the careful rule calls a clear request when it invited them. (job 146: a rider who carries the Oops mark was invited before the Oops taught Wuber those words as a wrong invite, so they are skipped.)",
+		text = "Soulcab never invites a seller by itself: every rider it invited by itself asked in words the careful rule calls a clear request when it invited them. (job 146: a rider who carries the Oops mark was invited before the Oops taught Soulcab those words as a wrong invite, so they are skipped.)",
 		source = "Drive.Careful (DR.Careful)",
 		kind = "always",
 		check = function(ctx)

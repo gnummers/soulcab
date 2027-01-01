@@ -175,7 +175,7 @@ end)
 test("v300 small lines: who chose English on a German client gets the first thank-you line in English", function()
 	for _, english in ipairs({ true, false }) do
 		local w = T.newWorld()
-		local c = w:addClient("Lockale", { spot = "Orgrimmar", class = "MAGE", money = 100000, saved = { Wuber = { showEnglish = english or nil } },
+		local c = w:addClient("Lockale", { spot = "Orgrimmar", class = "MAGE", money = 100000, saved = { Soulcab = { showEnglish = english or nil } },
 			prepare = function(env) env.GetLocale = function() return "deDE" end end })
 		T.settle(w)
 		eq(c.W.Locale.Code(), english and "enUS" or "deDE")

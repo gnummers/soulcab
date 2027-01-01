@@ -40,5 +40,5 @@ end end
 
 X.same("Where to?: a driver known only from another driver's list is asked, then booked by Summon me", whereTo(false), "D 4, Q 4, Z 2, R, A, S:arrived, S:paid")
 X.same("Where to?: the same, and the driver's first answer is lost: the page asks again", whereTo(true), "D 4, Q 4, Z 2, R, A, S:arrived, S:paid", nil, {
-	{ "the search does not see that Where to? is up", "Net/RingRider.lua", "if shown and shown(f) then out = ui end", "" },
+	{ "the search does not see that Where to? is up", "Net/RingRider.lua", "if not places.tiles then return end", "if true then return end" },
 })

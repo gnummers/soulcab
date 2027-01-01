@@ -23,7 +23,7 @@ local function printed(W)
 end
 
 -- AU24-27: the "raid" command's answer when no raid exists yet.
-proof("AU24-27", "/wuber drive raid with no raid yet: the answer has no doubled full stop", function()
+proof("AU24-27", "/soulcab drive raid with no raid yet: the answer has no doubled full stop", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)
@@ -109,7 +109,7 @@ proof("AU24-06", "a group member channelling another spell for 3 s is not credit
 end)
 
 -- AU24-22: a size typed above the biggest is never read as a tiny percentage.
-proof("AU24-22", "/wuber drive scale with a number just above 3 does not shrink the big button to its smallest", function()
+proof("AU24-22", "/soulcab drive scale with a number just above 3 does not shrink the big button to its smallest", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)
@@ -124,7 +124,7 @@ proof("AU24-22", "/wuber drive scale with a number just above 3 does not shrink 
 end)
 
 -- AU24-28: every typed command that needs a name says what to type when none is given.
-proof("AU24-28", "/wuber drive unblock with no name says how to use it, like block does", function()
+proof("AU24-28", "/soulcab drive unblock with no name says how to use it, like block does", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)
@@ -168,7 +168,7 @@ test("AU24-11: an auto-reply the game blocked does not silence the asker for an 
 	local ci = a.env.C_ChatInfo
 	local real = ci.SendChatMessage
 	-- the client refuses the call, as it does for any addon chat ("only available to the Blizzard UI")
-	ci.SendChatMessage = function() a:fire("ADDON_ACTION_BLOCKED", "Wuber", "SendChatMessage()") end
+	ci.SendChatMessage = function() a:fire("ADDON_ACTION_BLOCKED", "Soulcab", "SendChatMessage()") end
 	sayInTrade(w, faction, "Dan Miller", "WTB summon to Orgrimmar")
 	assert(#w:whispersTo("Dan Miller", "reply") == 0, "control: nothing was whispered while blocked")
 	assert(a.W.IsBlocked("chat"), "control: the refusal was noted")

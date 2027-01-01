@@ -5,7 +5,7 @@
                                 [--scratch <dir>] [--timeout <secs>] [--keep]
 
 Added tests = test names (test("..", T.test("..", testOutside(, pending("..) found in the target's tests/ folder
-that are not found in BASE's tests/ folder. They are run in a scratch copy of the target tree whose Wuber/ is
+that are not found in BASE's tests/ folder. They are run in a scratch copy of the target tree whose Soulcab/ is
 replaced by 'git archive <base> Wuber', so the target's tests and helpers run on the old addon.
   - passes on base       -> the gate FAILS, unless the test is a guard: a line "name<TAB>reason" in
                             tests/fixtures/guards.txt (reason required), or a comment line "-- guard: <reason>"
@@ -185,12 +185,12 @@ def make_scratch(target, repo, base, scratch, base_tools=False):
         rel = os.path.relpath(d, target).replace("\\", "/")
         skip = {".git", "node_modules"}
         if rel == ".":
-            skip |= {"Wuber", "release", "failing-first-out"}  # the default --out sits in the target: never copy it into itself
+            skip |= {"Soulcab", "release", "failing-first-out"}  # the default --out sits in the target: never copy it into itself
         if rel == "tests":
             skip |= {"out"}
         return [n for n in names if n in skip]
     shutil.copytree(target, scratch, ignore=ign)
-    r = subprocess.run(["git", "-C", repo, "archive", base, "Wuber"], capture_output=True)
+    r = subprocess.run(["git", "-C", repo, "archive", base, "Soulcab"], capture_output=True)
     if r.returncode != 0:
         raise RuntimeError("git archive %s Wuber failed: %s" % (base, r.stderr.decode(errors="replace")[:300]))
     with tarfile.open(fileobj=io.BytesIO(r.stdout)) as tf:

@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "bell.crewmate_refused--role-friend",
 	promise = "bell.crewmate_refused",
 	seed = 1,
-	seen = "You type /wuber drive bell with your own crew mate's name, Wuber refuses it, and the chat line still says: Your alert character is Bea Jones.",
+	seen = "You type /soulcab drive bell with your own crew mate's name, Soulcab refuses it, and the chat line still says: Your alert character is Bea Jones.",
 	situation = { role = "friend" },
 	text = "Naming one of your own crew as the alert character does not work, and you are not told it did: the alert character has to be on another account.",
 }))

@@ -37,7 +37,7 @@ function X.install(L, W)
 			for _, m in ipairs(w.Drive.Crew() or {}) do
 				if not m.me and m.app ~= false and m.here ~= false and not who then who = m.key end
 			end
-			if not who then return "nobody in the crew has Wuber" end
+			if not who then return "nobody in the crew has Soulcab" end
 			if shotStub(w.Drive, "Unlinked", function(k) return k == who end) == false then return "no shot stub (L.PhotoKit)" end
 			shotStub(w.Drive, "IsCaptain", function() return true end)
 			shotStub(w.Drive, "NoWord", function(k) return k == who and state == "noapp" end)

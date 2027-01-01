@@ -90,7 +90,7 @@ end)
 
 -- the buttons stay clickable with the sheet up: the x hides Wuber, the sheet with it
 -- guard: the x already closed Wuber with the sheet up (the dim's header strip took no mouse); it must still, now that the x is lifted over the dim
-test("r49 b: the x pressed with the bug sheet up closes Wuber and the sheet", function()
+test("r49 b: the x pressed with the bug sheet up closes Soulcab and the sheet", function()
 	local w, c, W, UI = setup(false)
 	UI.Bug.Open()
 	w:advance(1)

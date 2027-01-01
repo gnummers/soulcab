@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.FlightPins (Wuber/UI/FlightPins.lua).
+-- Bug hunt wave 4 promises for UI.FlightPins (Soulcab/UI/FlightPins.lua).
 -- Prefix: b7flightpins.
 return function(Hunt)
 	local function fp(ctx)
@@ -45,7 +45,7 @@ return function(Hunt)
 		id = "b7flightpins.hidden_when_map_closed",
 		area = "FlightPins",
 		text = "When no flight map is open, no flight map pins are active and WuberFlightPins is hidden.",
-		source = "Wuber/UI/FlightPins.lua:315-336",
+		source = "Soulcab/UI/FlightPins.lua:315-336",
 		kind = "scenario",
 		check = function(ctx)
 			local FP = fp(ctx)
@@ -69,7 +69,7 @@ return function(Hunt)
 		id = "b7flightpins.off_when_setting_disabled",
 		area = "FlightPins",
 		text = "When Flight offers is off in Settings, opening the flight map shows no price tags and Why explains it.",
-		source = "Wuber/UI/FlightPins.lua:328-331,577-579",
+		source = "Soulcab/UI/FlightPins.lua:328-331,577-579",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "before" and sit.net ~= "none" end,
 		check = function(ctx)
@@ -92,7 +92,7 @@ return function(Hunt)
 		id = "b7flightpins.shows_tag_for_open_driver",
 		area = "FlightPins",
 		text = "When an open driver summons to a reachable flight point, opening the flight map shows a price tag for that point.",
-		source = "Wuber/UI/FlightPins.lua:349-427,468-527",
+		source = "Soulcab/UI/FlightPins.lua:349-427,468-527",
 		kind = "scenario",
 		needs = { place = "town", role = "rider", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.net ~= "none" and sit.ride == "none" end,
@@ -123,7 +123,7 @@ return function(Hunt)
 		id = "b7flightpins.cheapest_driver_wins",
 		area = "FlightPins",
 		text = "When two open drivers summon to the same flight point at different prices, the pin shows the cheaper price.",
-		source = "Wuber/UI/FlightPins.lua:350-363",
+		source = "Soulcab/UI/FlightPins.lua:350-363",
 		kind = "scenario",
 		needs = { place = "town", role = "rider" },
 		when = function(sit) return sit.combat ~= "before" and sit.net ~= "none" and sit.ride == "none" end,
@@ -155,7 +155,7 @@ return function(Hunt)
 		id = "b7flightpins.closed_driver_not_shown",
 		area = "FlightPins",
 		text = "A driver who goes offline no longer has a price tag on the flight map after refresh.",
-		source = "Wuber/UI/FlightPins.lua:353",
+		source = "Soulcab/UI/FlightPins.lua:353",
 		kind = "scenario",
 		needs = { place = "town", role = "rider" },
 		when = function(sit) return sit.combat ~= "before" and sit.net ~= "none" and sit.ride == "none" end,
@@ -181,7 +181,7 @@ return function(Hunt)
 		id = "b7flightpins.hides_on_taximap_closed",
 		area = "FlightPins",
 		text = "Closing the flight map hides all flight pins and WuberFlightPins.",
-		source = "Wuber/UI/FlightPins.lua:693-696",
+		source = "Soulcab/UI/FlightPins.lua:693-696",
 		kind = "scenario",
 		needs = { place = "town", role = "rider" },
 		when = function(sit) return sit.combat ~= "before" and sit.net ~= "none" and sit.ride == "none" end,
@@ -208,8 +208,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b7flightpins.click_tag_opens_confirm",
 		area = "FlightPins",
-		text = "Clicking a flight pin price tag opens Wuber on that driver's Confirm view.",
-		source = "Wuber/UI/FlightPins.lua:187-191,240",
+		text = "Clicking a flight pin price tag opens Soulcab on that driver's Confirm view.",
+		source = "Soulcab/UI/FlightPins.lua:187-191,240",
 		kind = "scenario",
 		needs = { place = "town", role = "rider", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.net ~= "none" and sit.ride == "none" end,
@@ -238,7 +238,7 @@ return function(Hunt)
 		id = "b7flightpins.why_explains_no_driver",
 		area = "FlightPins",
 		text = "When the flight map is open and no open driver summons to any node on it, FlightPins.Why explains why.",
-		source = "Wuber/UI/FlightPins.lua:580-585",
+		source = "Soulcab/UI/FlightPins.lua:580-585",
 		kind = "scenario",
 		needs = { place = "town", role = "rider" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -262,7 +262,7 @@ return function(Hunt)
 		id = "b7flightpins.tag_has_tooltip",
 		area = "FlightPins",
 		text = "Each shown flight pin price tag carries a tooltip line naming the driver and destination.",
-		source = "Wuber/UI/FlightPins.lua:171-184,506-510",
+		source = "Soulcab/UI/FlightPins.lua:171-184,506-510",
 		kind = "scenario",
 		needs = { place = "town", role = "rider" },
 		when = function(sit) return sit.combat ~= "before" and sit.net ~= "none" and sit.ride == "none" end,
@@ -289,7 +289,7 @@ return function(Hunt)
 		id = "b7flightpins.refresh_returns_tag_count",
 		area = "FlightPins",
 		text = "FlightPins.Refresh returns the number of shown price tags matching the active pins with tags.",
-		source = "Wuber/UI/FlightPins.lua:327,549",
+		source = "Soulcab/UI/FlightPins.lua:327,549",
 		kind = "scenario",
 		needs = { place = "town", role = "rider" },
 		when = function(sit) return sit.combat ~= "before" and sit.net ~= "none" and sit.ride == "none" end,

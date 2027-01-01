@@ -5,10 +5,9 @@ local T = ...
 local test, ok = T.test, T.ok
 
 local REQUIRED_PILLS = {
-	"https://wuber.io/",
-	"https://www.youtube.com/@WuberAddon/live",
-	"https://github.com/WuberAddon/wuber",
-	"https://ko-fi.com/wuber",
+	"https://soulcab.online/",
+	"https://github.com/gnummers/wuber",
+	"https://www.curseforge.com/wow/addons/wuber",
 }
 
 local SAFE_TAGS = {
@@ -179,7 +178,7 @@ test("curseforge page sync: CurseForge-safe HTML and players-only text", functio
 	-- Players-only text: no repo file paths, PR numbers, or maintainer notes.
 	local forbidden = {
 		{ pat = "contributing%.md", label = "CONTRIBUTING.md" },
-		{ pat = "wuber/license", label = "Wuber/LICENSE" },
+		{ pat = "wuber/license", label = "Soulcab/LICENSE" },
 		{ pat = "docs/", label = "docs/ path" },
 		{ pat = "release/", label = "release/ path" },
 		{ pat = "tests/", label = "tests/ path" },

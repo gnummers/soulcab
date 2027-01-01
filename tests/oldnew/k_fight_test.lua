@@ -42,7 +42,7 @@ X.same("the rider asks in a fight, is invited in it, and in a second fight takes
 	P.stars(w, r, 5)
 	P.idle(w, 20)
 end, "R, A, S:invited, S:summoning, S:arrived, S:paid", nil, {
-	{ "Request in a fight asks nobody", "UI/Rider/Confirm.lua", "local ride, no = call(W.RequestRide, ui.confirmKey)", "local ride, no = nil, nil" },
+	{ "Request in a fight asks nobody", "UI/Secure.lua", "ride, why = call(W.RequestRide, o.key, o.house and 0 or nil)", "ride, why = nil" },
 })
 
 X.same("the rider asks on a page that was up before the fight, and cancels on one that came up in it", function(w)
@@ -70,7 +70,7 @@ X.same("the rider asks on a page that was up before the fight, and cancels on on
 	P.idle(w, 30)
 	eq(P.rowState(d, P.RIDER), nil, "the driver knows")
 end, "R, A, C", nil, {
-	{ "Cancel in a fight cancels nothing", "UI/Rider/Ride.lua", "safeScript(s.cancel, \"OnClick\", function() doCancel(false) end)", "" },
+	{ "Cancel in a fight cancels nothing", "UI/Secure.lua", "	if not cancellable(rv) then", "	if true then" },
 })
 
 X.same("the driver's big button in a fight: three clicks do nothing, after it the ride goes on", function(w)
@@ -106,5 +106,5 @@ X.same("the driver's big button in a fight: three clicks do nothing, after it th
 	eq(r.player.money, 490000, "paid once")
 	P.idle(w, 20)
 end, "R, A, S:arrived, S:paid, WUBERT.PAID", nil, {
-	{ "the big button keeps its last macro in a fight", "Drive/Button.lua", "	apply(b, paused)\n	paint(b, paused, true)", "	paint(b, paused, true)" },
+	{ "the big button keeps its last macro in a fight", "Drive/Button.lua", "	apply(b, paused)\n	b.shown = nil\n	paint(b, paused, true)", "	b.shown = nil\n	paint(b, paused, true)" },
 })

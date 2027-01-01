@@ -153,7 +153,7 @@ test("picked place: it stays while the window is shut and opened again, and goes
 end)
 
 -- "the game locks first": the lockdown is on before Wuber hears of the fight, so the invisible button stays, with nothing in it
-for _, fight in ipairs({ { "Wuber hears of it first", function(c) c.w:enterCombat(c.r) end },
+for _, fight in ipairs({ { "Soulcab hears of it first", function(c) c.w:enterCombat(c.r) end },
 	{ "the game locks first", function(c) c.r.player.combat = true c.r:fire("PLAYER_REGEN_DISABLED") end } }) do
 	test("picked place: in a fight (" .. fight[1] .. ") the place tapped stays too, and nothing protected is touched", function()
 		local c = setup(FEW)

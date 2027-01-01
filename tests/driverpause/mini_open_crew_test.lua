@@ -15,7 +15,7 @@ local function setup(group)
 	local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
 	local w = T.newWorld()
 	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } } } } })
+		saved = { Soulcab = { chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } } } } })
 	a.crewRule = true
 	w:addBot(BEA, { spot = SPOT, class = "MAGE" })
 	w:addBot(CAL, { spot = SPOT, class = "MAGE" })

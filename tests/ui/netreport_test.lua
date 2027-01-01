@@ -59,7 +59,7 @@ local function noNamesInAll(text, words)
 	end
 end
 
-test("ui.netreport: /wuber netreport opens the one report, the figures in it; nothing is sent", function()
+test("ui.netreport: /soulcab netreport opens the one report, the figures in it; nothing is sent", function()
 	local w, r = session()
 	local W, UI = r.W, r.W.UI
 	local before = sent(w)
@@ -70,10 +70,10 @@ test("ui.netreport: /wuber netreport opens the one report, the figures in it; no
 	local f = UI.Bug.frame
 	ok(f and H.visible(f), "the window shows")
 	local text = f.copy:Text()
-	ok(has(text, "\nNetwork figures:\nWNR1 v=" .. W.VERSION), "the copy box holds the figures: " .. text)
+	ok(has(text, "\nNetwork figures:\nWNR1 v=" .. W.SOULCAB_VERSION), "the copy box holds the figures: " .. text)
 	local t, why = reader.parse(text)
 	ok(t, "tools/netreport-read.lua reads them out of the whole report: " .. tostring(why))
-	eq(t.version, W.VERSION)
+	eq(t.version, W.SOULCAB_VERSION)
 	ok(f.copy.edit:HasFocus(), "selected, ready for Ctrl+C")
 	r:type(f.copy.edit, "rubbish", false)
 	ok(not has(f.copy:Text(), "rubbish"), "read-only")
@@ -132,7 +132,7 @@ test("ui.netreport: median and peak a minute, dropped, failed, bounces and the c
 	local text = W.UI.Bug.NetReport()
 	local t, why = reader.parse("look at this\n```\n" .. text .. "\n```")
 	ok(t, tostring(why) .. "\n" .. text)
-	eq(t.version, W.VERSION)
+	eq(t.version, W.SOULCAB_VERSION)
 	eq(t.minutes, 2)
 	eq(t.sent, 13)
 	eq(t.received, 3)

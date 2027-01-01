@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local function login(w, saved)
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } }, screenW = 1365, screenH = 768 })
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Soulcab = { coach = true } }, screenW = 1365, screenH = 768 })
 	w:advance(3)
 	local Fold = c.W.UI and c.W.UI.Fold
 	if Fold then Fold.Fits = function() return true end end
@@ -31,7 +31,7 @@ test("fr m3 HR-1: the minimap's Drive click stays on Drive, and so does the next
 	T.clean(w)
 end)
 
-test("fr m3 HR-1: /wuber drive stays on Drive too", function()
+test("fr m3 HR-1: /soulcab drive stays on Drive too", function()
 	local w = T.newWorld()
 	local c, W = login(w)
 	local Mod = W.Mod("UI.Tips")
@@ -110,7 +110,7 @@ end)
 
 test("fr m3 HUNT-144: unfolding the wide pane then folding it leaves the saved place as it was", function()
 	local w = T.newWorld()
-	local c, W = login(w, { Wuber = { coach = true, pos = { "TOPLEFT", "TOPLEFT", 1100, -44 } } })
+	local c, W = login(w, { Soulcab = { coach = true, pos = { "TOPLEFT", "TOPLEFT", 1100, -44 } } })
 	W.UI.Toggle(true)
 	w:advance(4)
 	local Fold = W.UI.Fold

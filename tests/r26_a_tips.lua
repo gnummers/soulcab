@@ -15,7 +15,7 @@ end
 
 local function login(w, saved, opts)
 	opts = opts or {}
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } }, class = opts.class, prepare = opts.prepare })
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Soulcab = { coach = true } }, class = opts.class, prepare = opts.prepare })
 	w:advance(2)
 	return c, c.W, c.W.Mod("UI.Tips")
 end
@@ -48,9 +48,9 @@ local function onHome(W)
 	return ui.tab == "Ride" and ui.screen == "home"
 end
 
-test("r26 A: a tip an older Wuber had saved as due comes neither at the login nor after a /reload, and the window stays on its tab", function()
+test("r26 A: a tip an older Soulcab had saved as due comes neither at the login nor after a /reload, and the window stays on its tab", function()
 	local w = T.newWorld()
-	local c, W, Mod = login(w, { Wuber = { coach = true, tipsPending = true } }, { class = "WARLOCK" })
+	local c, W, Mod = login(w, { Soulcab = { coach = true, tipsPending = true } }, { class = "WARLOCK" })
 	open(w, W, "Drive")
 	ok(not cardUp(Mod), "none at the login")
 	eq(W.Mod("UI.Kit").ui.tab, "Drive", "and nothing moves the window to Ride")
@@ -122,7 +122,7 @@ test("r26 A: Show me rings the tip's target for about 3 s; ShowAgain brings the 
 	ok(not cardUp(Mod), "closed")
 	W.SlashCommand("tips")
 	w:advance(1)
-	ok(cardUp(Mod), "/wuber tips brings it back")
+	ok(cardUp(Mod), "/soulcab tips brings it back")
 	eq(Mod.state.current.id, id, "the same tip")
 	T.clean(w)
 end)

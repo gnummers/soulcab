@@ -100,7 +100,7 @@ local OWN = { WuberRequestButton = true, WuberEatsAdvertButton = true, WuberGoBu
 local SOON = { 0.02, 0.1, 0.16, 0.22, 0.3 }
 local function through(scene, name, fight)
 	local lay, clicked = 0, nil
-	for i, sheet in ipairs({ "Report a bug", "Send feedback", "Improve Wuber", "Network report" }) do
+	for i, sheet in ipairs({ "Report a bug", "Send feedback", "Improve Soulcab", "Network report" }) do
 		do
 			-- (a new scene for each: a ride that waits too long ends by itself)
 			local S = scene[2]({})

@@ -6,7 +6,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local MIA = "mia runner"
 
 local function login(w, saved)
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Soulcab = { coach = true } } })
 	w:advance(15)
 	local W = c.W
 	W.drivers = W.drivers or {}
@@ -22,7 +22,7 @@ end
 
 test("r32 f2: REV-r28-2 a tip asked for by a player who never saw the guide: the tip alone; Replay asked for while it is up: the guide waits until it has gone", function()
 	local w = T.newWorld()
-	local _, W, Mod, ui = login(w, { Wuber = {} })
+	local _, W, Mod, ui = login(w, { Soulcab = {} })
 	local shown, why = Mod.ShowNow()
 	w:advance(3)
 	eq(shown, true, "it says it showed")

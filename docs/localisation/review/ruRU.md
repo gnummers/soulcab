@@ -1,6 +1,6 @@
 # Russian (`ruRU`) Localisation Review
 
-- **Locale file:** `Wuber/Locales/ruRU.lua`
+- **Locale file:** `Soulcab/Locales/ruRU.lua`
 - **Changed keys:** 78
 - **Keys added / removed / renamed:** 0
 

@@ -438,7 +438,7 @@ test("fake assumption: fontReadyAt is nil by default so fonts are ready at login
 	local f = env.CreateFrame("Frame", nil, env.UIParent)
 	f:SetSize(200, 20)
 	local fs = f:CreateFontString(nil, "OVERLAY")
-	fs:SetFont("Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Regular.ttf", 11)
+	fs:SetFont("Interface\\AddOns\\Soulcab\\Media\\fonts\\Inter-Regular.ttf", 11)
 	fs:SetText("Orgrimmar")
 	fs:SetWidth(200)
 	eq(H.truncation(fs), nil, "no stale font reported when fontReadyAt is nil")

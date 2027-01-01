@@ -10,14 +10,14 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local SKIP = {
 	"Skip this rider",
 	"Takes Wuber off your list.",
-	"No whisper, no charge. If they use Wuber, they see you can't take the ride. They can ask again.",
+	"No whisper, no charge. If they use Soulcab, they see you can't take the ride. They can ask again.",
 	"Shift-click: skip and block them.",
 }
 local GIFT = {
 	"Gift this ride",
 	"Wuber pays no fare for this ride.",
-	"No pay reminder, nobody is blocked. If they use Wuber, they're told you gifted it.",
-	"Adds no earnings. If they use Wuber, it can still count toward your rank.",
+	"No pay reminder, nobody is blocked. They're told you gifted it: in Soulcab if they booked there, or by whisper if they whispered you.",
+	"Adds no earnings. If they use Soulcab, it can still count toward your rank.",
 }
 
 local TL = dofile(T.dir .. "/../tools/preview/textlayout.lua")
@@ -38,7 +38,7 @@ local function scene(scale)
 	w:advance(2)
 	local DR = d.W.Drive
 	local c = DR.customers[key(RIDER)]
-	ok(c and c.wuberRide, "the driver took the Wuber ride")
+	ok(c and c.wuberRide, "the driver took the Soulcab ride")
 	H.textMetrics = TL -- the shipped fonts' widths, so the card wraps as in game (put back by done)
 	return { w = w, d = d, r = r, DR = DR, c = c }
 end
@@ -114,7 +114,7 @@ for _, scale in ipairs({ 1.0, 2.2 }) do
 	end)
 end
 
-test("pill tip: a gifted ride adds no earnings and no ride count, and a Wuber rider's arrival counts for the rank", function()
+test("pill tip: a gifted ride adds no earnings and no ride count, and a Soulcab rider's arrival counts for the rank", function()
 	local s = scene(1)
 	local n = s.d.W.Drive.RankCount()
 	s.DR.SetState(s.c, "summoning")

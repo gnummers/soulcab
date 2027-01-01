@@ -19,7 +19,7 @@ local DIR = (debug.getinfo(1, "S").source or ""):gsub("^@", ""):gsub("\\", "/"):
 Old.DIR = DIR .. "/fixtures/reload"
 
 -- the packs that must be there: a missing one is an error, never a skipped proof
-Old.versions = { "2.9.0", "2.9.5", "2.9.6", "2.9.33", "3.0.0", "3.0.1", "3.0.2" }
+Old.versions = { "2.9.0", "2.9.5", "2.9.6", "2.9.33", "3.0.0", "3.0.1", "3.0.2", "3.0.3" }
 
 local function split(text)
 	local out = {}
@@ -31,7 +31,7 @@ end
 H.oldWubers = H.oldWubers or { packs = {}, lists = {} }
 local cache, lists = H.oldWubers.packs, H.oldWubers.lists
 
-local function dirOf(version) return H.ADDONS.Wuber .. "@" .. version .. "/Wuber" end -- (the folder's name starts as this tree's does, so the fake game takes the old code for Wuber's too)
+local function dirOf(version) return H.ADDONS.Soulcab .. "@" .. version .. "/Soulcab" end -- (the folder's name starts as this tree's does, so the fake game takes the old code for Wuber's too)
 local function openPack(version)
 	local path = Old.DIR .. "/wuber-" .. version .. ".pack"
 	local f = io.open(path, "rb")
@@ -50,9 +50,9 @@ local function listed(version)
 	local toc = {}
 	for i = 1, n do toc[i] = f:read("*l") end
 	f:close()
-	H.memFiles[dirOf(version) .. "/Wuber.toc"] = table.concat(toc, "\n") .. "\n"
+	H.memFiles[dirOf(version) .. "/Soulcab.toc"] = (table.concat(toc, "\n") .. "\n"):gsub("WuberDB", "SoulcabDB")
 	local set = {}
-	for _, file in ipairs(H.tocFiles("Wuber", dirOf(version))) do set[file:lower()] = true end
+	for _, file in ipairs(H.tocFiles("Soulcab", dirOf(version))) do set[file:lower()] = true end
 	lists[version] = set
 	return set
 end
@@ -60,7 +60,9 @@ end
 function Old.get(version)
 	if cache[version] then return cache[version] end
 	local f, path = openPack(version)
-	local lines = split(f:read("*a"))
+	-- (Soulcab) the packs are releases of Wuber. They stand in this addon's folder here, with its saved global, so that a /reload into
+	-- this tree's files still proves that saved data of every older version is read well (Core.Import brings such data in)
+	local lines = split((f:read("*a"):gsub("%f[%w_]WuberDB%f[^%w_]", "SoulcabDB"):gsub("\ntext (%d+) Wuber%.toc\n", "\ntext %1 Soulcab.toc\n")))
 	f:close()
 	if lines[1] ~= "wuber-pack 1" or lines[2] ~= "version " .. version then error("not a pack of " .. version .. ": " .. path, 0) end
 	local o = { version = version, dir = dirOf(version), code = {}, media = {}, known = {}, list = {} }
@@ -83,7 +85,7 @@ function Old.get(version)
 			error("a line the pack reader does not know in " .. path .. ": " .. tostring(lines[i - 1]):sub(1, 80), 0)
 		end
 	end
-	o.list = H.tocFiles("Wuber", o.dir)
+	o.list = H.tocFiles("Soulcab", o.dir)
 	for _, file in ipairs(o.list) do
 		o.code[file] = true
 		if H.memFiles[o.dir .. "/" .. file] == nil then error("the pack of " .. version .. " lists " .. file .. " and does not hold it", 0) end
@@ -95,8 +97,8 @@ end
 function Old.opts(version, opts)
 	local o = Old.get(version)
 	opts = opts or {}
-	opts.addonDirs = { Wuber = o.dir }
-	opts.knownFiles = { Wuber = o.known }
+	opts.addonDirs = { Soulcab = o.dir }
+	opts.knownFiles = { Soulcab = o.known }
 	opts.savedAfterFiles = true
 	return opts
 end
@@ -107,8 +109,8 @@ end
 -- or the second plays with files the first left there)
 function Old.copy(files, after)
 	H.memCopies = (H.memCopies or 0) + 1
-	local dir = H.ADDONS.Wuber .. "@copy" .. H.memCopies .. "/Wuber"
-	local f = assert(io.open(H.ADDONS.Wuber .. "/Wuber.toc", "rb"))
+	local dir = H.ADDONS.Soulcab .. "@copy" .. H.memCopies .. "/Soulcab"
+	local f = assert(io.open(H.ADDONS.Soulcab .. "/Soulcab.toc", "rb"))
 	local toc = f:read("*a"):gsub("\r\n", "\n")
 	f:close()
 	for new, at in pairs(after or {}) do
@@ -117,14 +119,14 @@ function Old.copy(files, after)
 		assert(s, "Old.copy: the .toc has no " .. at)
 		toc = toc:sub(1, e) .. new:gsub("/", "\\") .. "\n" .. toc:sub(e + 1)
 	end
-	H.memBase[dir] = H.ADDONS.Wuber
-	H.memFiles[dir .. "/Wuber.toc"] = toc
+	H.memBase[dir] = H.ADDONS.Soulcab
+	H.memFiles[dir .. "/Soulcab.toc"] = toc
 	for path, text in pairs(files) do H.memFiles[dir .. "/" .. path] = text end
 	return dir
 end
 -- the text of one of this tree's files with one place changed (it must be there exactly once)
 function Old.changed(path, from, to)
-	local f = assert(io.open(H.ADDONS.Wuber .. "/" .. path, "rb"))
+	local f = assert(io.open(H.ADDONS.Soulcab .. "/" .. path, "rb"))
 	local text = f:read("*a")
 	f:close()
 	local s, e = text:find(from, 1, true)
@@ -166,7 +168,7 @@ function Old.missing(version, dir, extra)
 	local known, out = listed(version), {}
 	local more = {}
 	for _, k in ipairs(extra or {}) do more[k:lower()] = true end
-	for _, file in ipairs(H.tocFiles("Wuber", dir)) do
+	for _, file in ipairs(H.tocFiles("Soulcab", dir)) do
 		if not known[file:lower()] and not more[file:lower()] then out[#out + 1] = file end
 	end
 	return out
@@ -175,18 +177,18 @@ end
 function Old.update(w, client, how)
 	how = how or {}
 	local known = {}
-	for k in pairs(client.knownFiles and client.knownFiles.Wuber or error("Old.update: this window's game knows every file (make it with Old.opts)", 2)) do known[k] = true end
+	for k in pairs(client.knownFiles and client.knownFiles.Soulcab or error("Old.update: this window's game knows every file (make it with Old.opts)", 2)) do known[k] = true end
 	for _, k in ipairs(how.extra or {}) do known[k:lower()] = true end
 	local order
 	if how.order == "old" then
 		order = {}
 		for _, file in ipairs(Old.get(how.from).list) do
-			if H.exists((how.dir or H.ADDONS.Wuber) .. "/" .. file) then order[#order + 1] = file end
+			if H.exists((how.dir or H.ADDONS.Soulcab) .. "/" .. file) then order[#order + 1] = file end
 		end
 	end
 	return w:reload(client, {
-		addonDirs = { Wuber = how.dir or H.ADDONS.Wuber }, knownFiles = { Wuber = known }, rewrite = how.rewrite,
-		tocOrder = order and { Wuber = order } or nil, savedAfterFiles = true, throughDisk = Old.throughDisk, simple = true, gap = how.gap,
+		addonDirs = { Soulcab = how.dir or H.ADDONS.Soulcab }, knownFiles = { Soulcab = known }, rewrite = how.rewrite,
+		tocOrder = order and { Soulcab = order } or nil, savedAfterFiles = true, throughDisk = Old.throughDisk, simple = true, gap = how.gap,
 	})
 end
 

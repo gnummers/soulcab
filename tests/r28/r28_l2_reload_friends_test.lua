@@ -29,7 +29,7 @@ local function reloadWith(w, client, between, edit)
 	client:fire("PLAYER_LOGOUT")
 	local saved = {}
 	for _, addon in ipairs(client.allAddons or client.addons) do
-		local sv = addon == "Wuber" and "WuberDB" or (addon .. "DB")
+		local sv = addon == "Soulcab" and "SoulcabDB" or (addon .. "DB")
 		local v = rawget(client.env, sv)
 		if v == nil then v = client.saved[addon] end
 		saved[addon] = v
@@ -116,7 +116,7 @@ test("r28 AUD-49b: a saved queue from before (no came-with list) still brings th
 	local w, lock = story(true)
 	local had
 	lock = reloadWith(w, lock, nil, function(saved)
-		for _, ch in pairs(saved.Wuber.chars or {}) do
+		for _, ch in pairs(saved.Soulcab.chars or {}) do
 			if type(ch) == "table" and type(ch.queue) == "table" then had = true; ch.queue.with = nil end
 		end
 	end)

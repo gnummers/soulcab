@@ -35,17 +35,15 @@ test("allowed changes: every line of tests/oldnew/allowed.lua is about a script 
 	end
 end)
 
-test("allowed changes: what is kept quiet for the comparison (X.LATER in tests/lib/twin.lua) is not in main yet", function()
-	eq(#X.LATER, table.maxn(X.LATER), "a list without holes (it may be empty)")
-	for _, l in ipairs(X.LATER) do
-		local main = X.Base.dir() .. "/" .. l[1]
-		if l.rule then
-			ok(T.H.exists(main), l[1] .. " is not in main: a new file needs no rule = true in X.LATER")
-			ok(not (T.readFile(main) or ""):find(l[2], 1, true), "main has this rule of " .. l[1] .. " now: take its line out of X.LATER: " .. l[2])
-		else
-			ok(not T.H.exists(main), "main has " .. l[1] .. " now: take its line out of X.LATER, and its messages are compared like all others")
-		end
+test("allowed changes: beside this list only the founders and the starter names are taken out of Wuber's side (X.FAIR), and Soulcab has none", function()
+	eq(#X.FAIR, 3, "nothing else")
+	local was, is = T.readFile(X.Near.dir() .. "/Core/Base.lua"), T.readFile(T.H.ADDONS.Soulcab .. "/Core/Base.lua")
+	for _, l in ipairs(X.FAIR) do
+		eq(l[1], "Core/Base.lua", "one file")
+		ok(was:find(l[2], 1, true), "Wuber has it: " .. l[2])
+		ok(not is:find(l[2], 1, true), "Soulcab has not: " .. l[2])
 	end
+	for _, word in ipairs({ "W.CREATOR =", "W.SEEDS =", "W.SEED_FOUNDERS =" }) do ok(not is:find(word, 1, true), "Soulcab has no " .. word) end
 end)
 
 -- a message changed on purpose (tests/oldnew/allowed.lua): with its line the runs are the same, without it, or with another
@@ -54,21 +52,17 @@ test("allowed changes: a change on the allowed list, and only that change, is le
 	X.withOld(function()
 		local function run(more)
 			local w = X.world({ all = "old" }, { rewrite = function(addon, name, text)
-				if addon ~= "Wuber" or name:gsub("\\", "/") ~= "Net/Rides.lua" then return text end
-				local n, m
-				text, n = text:gsub('W%.SendTo%(r%.addr, "T", r%.id, stars%)', 'W.SendTo(r.addr, "T", r.id, stars, "x")')
-				eq(n, 1, "the stars' message is there")
-				if more then
-					text, m = text:gsub('W%.SendTo%(r%.addr, "L", r%.id%)', 'W.SendTo(r.addr, "L", r.id, "y")')
-					ok(m >= 1, "the landing's message is there")
-				end
+				if addon ~= "Soulcab" or name:gsub("\\", "/") ~= "Net/Rides.lua" then return text end
+				local n
+				text, n = text:gsub('W%.SendTo%(r%.addr, "L", r%.id%)', 'W.SendTo(r.addr, "L", r.id, "x")' .. (more and ' W.SendTo(r.addr, "L", r.id, "y")' or ""))
+				eq(n, 1, "the landing's message is there")
 				return text
 			end })
 			script(w)
 			return X.record(w)
 		end
 		local function main() local w = X.world({ all = "old" }) script(w) return X.record(w) end
-		local list = { { script = "one", side = "old", road = "addon messages", words = "(| T~1~[^~]+~%d)$", to = "%1~x", why = "a test of the list" } }
+		local list = { { script = "one", side = "old", road = "addon messages", words = "(| L~1~[^~]+)$", to = "%1~x", why = "a test of the list" } }
 		local rec = { old = main(), new = run() }
 		ok(X.differ(rec.old, rec.new), "without the line")
 		X.allow("another script", rec, list)
@@ -78,7 +72,7 @@ test("allowed changes: a change on the allowed list, and only that change, is le
 		eq(pcall(X.allow, "one", rec, list), false, "the line used up: nothing left to change is an error")
 		rec = { old = main(), new = run(true) }
 		X.allow("one", rec, list)
-		ok((X.differ(rec.old, rec.new) or ""):find("| L~1~", 1, true), "another change beside it is still seen")
+		ok((X.differ(rec.old, rec.new) or ""):find("~y", 1, true), "another change beside it is still seen")
 		-- a message only this tree sends, taken out
 		rec = { old = main(), new = main() }
 		local rows = rec.new.rows[P.RIDER .. ", addon messages"]

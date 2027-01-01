@@ -4,7 +4,7 @@
 
 Wuber talks to the game through hundreds of API calls (frames, chat, groups, trades, maps). We cannot start the game for
 every change, so `tests/harness.lua` is a **fake game**: a small model of the client that the addon is loaded into, file by
-file, exactly as the game loads it from `Wuber/Wuber.toc`. A test builds a world, adds one or more game windows
+file, exactly as the game loads it from `Soulcab/Soulcab.toc`. A test builds a world, adds one or more game windows
 ("clients": a rider, a driver), moves the clock, clicks things where they are drawn, and asserts on what the addon did.
 
 The mental model:
@@ -133,7 +133,7 @@ a throttled addon message, a missing media file or an addon message over 255 byt
   error naming it) and is listed in the report. Arguments are checked like the client does
   (anchor points, strata, draw layers, blend modes, smoothing, looping, font flags, script
   names, event names, `SetScale(0)`, anchoring loops, `SetText` without a font...).
-  Textures, fonts and sounds under `Interface\AddOns\Wuber\...` must exist on disk.
+  Textures, fonts and sounds under `Interface\AddOns\Soulcab\...` must exist on disk.
 - **Layout.** Positions follow anchors, sizes and scales, so `GetLeft/GetBottom/GetCenter`
   are real, and `client:clickOn(region)` / `client:clickText(text)` click where a thing is
   drawn: the topmost mouse-enabled frame there (strata, level) gets the click, as in the game.
@@ -253,7 +253,6 @@ a throttled addon message, a missing media file or an addon message over 255 byt
   and no founder). A test that needs a realm names it: the world (`newWorld({ realm = H.FOUNDER_REALM })`,
   "CAMWOW EU5 Realm 5 PvE", the founders' ruleset) or one client (`realm = "CAMWOW US2 Realm 1 PvP"`;
   `false`: nil). `UnitFullName` gives the first name and the surname.
-- `node tests/build-seeds.test.js` tests tools/build-seeds.js on `tests/fixtures/seeds/WTF`.
 - `node tests/build-flights.test.js` tests tools/build-flights.js on `ref/flightdata` (Forever's TaxiNodes/TaxiPath export) and checks Places.lua's W.TAXI is up to date.
 
 ## The report
@@ -322,7 +321,7 @@ The fake game is a model. Each line: a thing it does not simulate (or models fro
 - Animation facts beyond the four measured (PF-059, PF-116): the fake keeps GetAlpha at the from value, moves nothing under a Translation, plays on a hidden frame and runs no OnUpdate there, as measured; it does not draw, so Scale on text (never do it) and the real look of an Alpha fade are not shown. In game: the Lab Auto check row a_anim.
 - The API census (PF-060) beyond WOW_PROJECT_ID 18, no SetGradientAlpha and nothing from the edge getters of an unplaced frame: the other 295 answers are not compared. In game: the Lab Auto check row a_census.
 - The ride's network timings (fact ride.network.stages): the fake's whispers and channel messages arrive on its own clock, not the real 0.4 to 12 s stages. In game step: a two-account ride, reading the ride lines of the Lab.
-- A new file needs a full restart (PF-115), frames made in combat (PF-122) and a real emote from a timer (PF-124): the fake reloads any file and has no combat lockdown of frames or emote engine. In game: restart after a new file; click each secure button in and out of combat; use /wuber emote steps by hand.
+- A new file needs a full restart (PF-115), frames made in combat (PF-122) and a real emote from a timer (PF-124): the fake reloads any file and has no combat lockdown of frames or emote engine. In game: restart after a new file; click each secure button in and out of combat; use /soulcab emote steps by hand.
 - Font load after login (PF-117) is off by default in the fake (opt-in world.fontReadyAt); the real Inter font loads after about 0.6 s (PF-063). In game: the Lab Auto check row a_font.
 - HasAccessConstraints: the fake answers false for every frame; only TradeFrameTradeButton is proven (PF-065). In game: the Lab's Game facts row TRADEBTN at a trade window, and a click on each secure button by hand.
 - GetTime beside time() (docs/FIELD-NOTES-WOW-FOREVER.md 8.6): in the fake both run on the world's clock; the real GetTime counts from start-up, so a time saved with it means nothing after a restart. In game: close the game for a few minutes and start it again; what Wuber saved before (a ride in Trips, a blocked name) still shows its true age.

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Wuber earnings heatmap: reads the driver's earnings log (WuberDB.drive.log) from every
+// Wuber earnings heatmap: reads the driver's earnings log (SoulcabDB.drive.log) from every
 // account's saved variables - and the old summon log (RitualRidesDB.log) if it is still
 // there - and writes report\wuber-report.html (and report\rides.csv), then opens the report.
 //
@@ -26,7 +26,7 @@ const { exec } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_WTF = 'C:\\Program Files (x86)\\World of Warcraft\\_forever_\\WTF';
 
-// The game's WTF folder: when the tool runs from inside the game (Interface\AddOns\Wuber\tools
+// The game's WTF folder: when the tool runs from inside the game (Interface\AddOns\Soulcab\tools
 // or any folder under the game's _forever_), the WTF beside that Interface folder; else the
 // usual install place. --wtf always wins.
 function findWtf(start) {
@@ -214,9 +214,9 @@ function readLicences(wtf) {
 	const out = [];
 	for (const name of fs.readdirSync(accounts)) {
 		const dir = path.join(accounts, name, 'SavedVariables');
-		const wFile = path.join(dir, 'Wuber.lua');
+		const wFile = path.join(dir, 'Soulcab.lua');
 		const rFile = path.join(dir, 'RitualRides.lua');
-		const wdb = readFile(wFile, 'WuberDB', name);
+		const wdb = readFile(wFile, 'SoulcabDB', name);
 		const rdb = readFile(rFile, 'RitualRidesDB', name);
 		if (wdb === undefined && rdb === undefined) continue;
 		const wlog = wdb && wdb.drive && isHourMap(wdb.drive.log) ? wdb.drive.log : null;

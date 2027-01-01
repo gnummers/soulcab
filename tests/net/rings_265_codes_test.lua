@@ -132,11 +132,11 @@ test("rings codes: a code item is 3 to 11 bytes, round trips, and refuses what a
 	eq(RL.unpackCode("a-100A", 1), nil, "a code with a sign") eq(RL.unpackCode("ab-00A", 1), nil, "a first character that is no digit")
 	eq(RL.unpackCode("abu00A", 1), nil, "a first character above 55") eq(RL.unpackCode("ab10", 1), nil, "too short")
 	eq(RL.unpackCode("ab1-0A", 1), nil, "a bad place") eq(RL.unpackCode("ab10-A", 1), nil, "a bad age")
-	eq(RL.unpackCode("abH00A0A", 1), nil, "a price that starts with 0") eq(RL.unpackCode("ab900A5", 1), nil, "a price below the lowest fare")
+	eq(RL.unpackCode("abH00A0A", 1), nil, "a price that starts with 0") eq(RL.unpackCode("ab900A5", 1).price, 5, "five copper") eq(RL.unpackCode("ab900A0", 1).price, 0, "free")
 	eq(RL.unpackCode("abf00Azzzzz", 1), nil, "a price above the highest") eq(RL.unpackCode("abF", 1), nil, "a gone item with a price")
 	eq(RL.unpackCode("abP00AD0", 1), nil, "a price cut short")
 	-- sending
-	eq(RL.packCode(row("Anita Lift", "z", 6000), held, 0), nil, "a bad state") eq(RL.packCode(row("Anita Lift", "o", 4999), held, 0), nil, "below the lowest fare")
+	eq(RL.packCode(row("Anita Lift", "z", 6000), held, 0), nil, "a bad state") eq(RL.packCode(row("Anita Lift", "o", 4999), held, 0), nil, "below what the original Wuber reads")
 	eq(RL.packCode(row("Anita Lift", "o", 100000000), held, 0), nil, "above the highest price") eq(RL.packCode(row("Anita Lift", "o", 6000.5), held, 0), nil, "a fraction")
 	eq(RL.packCode(row("Anita Lift", "o", 6000), held, -1), nil, "place -1") eq(RL.packCode(row("Anita Lift", "o", 6000), held, 62), nil, "place 62")
 	eq(RL.packCode(row("Anita Lift", "o", 6000), held, 1.5), nil, "half a place") eq(RL.packCode(row("Anita Lift", "o", 6000), nil, 0), nil, "no entry")

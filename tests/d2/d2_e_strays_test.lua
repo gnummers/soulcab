@@ -15,7 +15,7 @@ end
 
 -- the tip
 local FAKE = {
-	{ id = "fly_or_summon", text = "Fly or summon? Wuber shows what flying costs and how long, before you book.", driver = false, screen = "home" },
+	{ id = "fly_or_summon", text = "Fly or summon? Soulcab shows what flying costs and how long, before you book.", driver = false, screen = "home" },
 	{ id = "world_view", text = "Tap World to see every driver on the whole map.", driver = false, screen = "world" },
 }
 
@@ -24,7 +24,7 @@ local function sheetColour(W, beside) return W.Theme.GlassWindow() and W.Theme.L
 
 test("d2 e: the tip is a card beside the phone: grey sentence-case caption, one main button and a second one", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Soulcab = { coach = true } } })
 	w:advance(2)
 	local W = c.W
 	local m = W.Mod("UI.TipTexts")

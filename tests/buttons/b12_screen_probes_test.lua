@@ -1,5 +1,5 @@
 -- Real-click probes (via Client:clickOn) for Demand, Bird, Mini, FlightPins, Pins, and WorldMap.
--- Note: Wuber/UI/Rider/Booking.lua has no clickable controls of its own; UI/Driver/State.lua's (the fare, today's take, the Sell / Raid
+-- Note: Soulcab/UI/Rider/Booking.lua has no clickable controls of its own; UI/Driver/State.lua's (the fare, today's take, the Sell / Raid
 -- switch) are probed with the console's in b17_screen_probes_test.lua and probes/driver.lua.
 local T = ...
 local H, test, ok, eq = T.H, T.test, T.ok, T.eq
@@ -33,7 +33,7 @@ local function openDriveConsole(ctx)
 end
 
 ---------------------------------------------------------------------------
--- 1. Wuber/UI/Driver/Demand.lua
+-- 1. Soulcab/UI/Driver/Demand.lua
 ---------------------------------------------------------------------------
 
 test("buttons b12 Demand: console demand banner opens demand sheet", function()
@@ -112,7 +112,7 @@ test("buttons b12 Mini: WuberDriveMini Pause and Close pills toggle paused and o
 end)
 
 ---------------------------------------------------------------------------
--- 5. Wuber/UI/Map/Pins.lua
+-- 5. Soulcab/UI/Map/Pins.lua
 ---------------------------------------------------------------------------
 
 test("buttons b12 Pins: clicking WorldMapFrame driver pin opens confirm screen", function()

@@ -34,8 +34,8 @@ local function setup(o)
 		local char = { crew = crew, captain = i == 1 and "" or ANA, wizard = true }
 		for k, v in pairs(o.saved and o.saved[me] or {}) do char[k] = v end
 		c[i] = w:addClient(me, { spot = SPOT, class = "WARLOCK", shards = o.shards and o.shards[me] or 10,
-			addonDirs = o.old and o.old[i] and { Wuber = assert(release("v2.9.12")) } or nil,
-			knowsRitual = not (o.can and o.can[me] == false), saved = { Wuber = { chars = { [key(me)] = char } } } })
+			addonDirs = o.old and o.old[i] and { Soulcab = assert(release("v2.9.12")) } or nil,
+			knowsRitual = not (o.can and o.can[me] == false), saved = { Soulcab = { chars = { [key(me)] = char } } } })
 		all[i] = me
 	end
 	for k = 1, o.helpers or 0 do w:addBot(HELPERS[k], { spot = SPOT, class = "MAGE" }) all[#all + 1] = HELPERS[k] end

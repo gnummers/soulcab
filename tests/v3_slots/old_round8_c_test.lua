@@ -106,18 +106,18 @@ test("r8 c: found and done - the arrival share once per ride, grouped only; its 
 	r.W.UI.Refresh(true)
 	w:advance(1)
 	ok(not H.visible(s.tier) and H.visible(s.share), "the tier chip steps aside for Share")
-	eq(s.shareLine, "Summoned to Undercity by Mia with Wuber - about 9 min saved.", "the line")
+	eq(s.shareLine, "Summoned to Undercity by Mia with Soulcab - about 9 min saved.", "the line")
 	r.W.ride.savedHow = "own"
-	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Wuber - 9 min saved.", "measured: no about")
+	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Soulcab - 9 min saved.", "measured: no about")
 	-- (round 9, C1) an hour or more ("1 h 5 min") still gives a line; Goldshire is a place, not "gold"
 	r.W.ride.saved = 3900
-	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Wuber - 1 h 5 min saved.", "an hour: still a line")
+	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Soulcab - 1 h 5 min saved.", "an hour: still a line")
 	r.W.ride.dest = "Goldshire"
-	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Goldshire by Mia with Wuber - 1 h 5 min saved.", "Goldshire passes")
+	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Goldshire by Mia with Soulcab - 1 h 5 min saved.", "Goldshire passes")
 	r.W.ride.dest = "Undercity"
 	r.W.ride.saved = 540
 	r.W.ride.saved = nil
-	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Wuber.", "no time known: no time")
+	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Soulcab.", "no time known: no time")
 	ok(#s.shareLine <= 240 and not s.shareLine:lower():find("gold") and not s.shareLine:find("%d+[gs]%f[%s%p]"), "no price, no gold")
 	-- once per ride
 	r.W.UI.state.flexShared = { r8 = true }
@@ -316,7 +316,7 @@ test("r8 c e2e: a hot drop on the driver's beacon warns on Confirm; Request is s
 	eq(s.danger.head.wuberText, "Danger at the landing spot", "its head")
 	ok(tostring(s.danger.body.wuberText):match("^Anita's crew fought enemy players %d+ min ago%. You may land in a fight%.$"),
 		"its words: " .. tostring(s.danger.body.wuberText))
-	ok(has(r, "Summon me · 1g", true), "a warning, never a block: " .. texts(r))
+	ok(has(r, "Summon me · 50s", true), "a warning, never a block: " .. texts(r))
 	forgiveArt(w)
 	clean(w)
 end)

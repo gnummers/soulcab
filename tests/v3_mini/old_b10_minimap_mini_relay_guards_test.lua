@@ -3,10 +3,10 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
--- guards Wuber/UI/Driver/Mini.lua:302 (return -> nil: mapShown returns nil when WorldMapFrame shown)
--- guards Wuber/UI/Driver/Mini.lua:307 (if mapShown() then return nil end)
--- guards Wuber/UI/Driver/Mini.lua:634 (cmp ==->~=: WorldMapFrame OnShow/OnHide hooks not attached)
--- guards Wuber/UI/Driver/Mini.lua:635 (drop statement: hookedMap = true)
+-- guards Soulcab/UI/Driver/Mini.lua:302 (return -> nil: mapShown returns nil when WorldMapFrame shown)
+-- guards Soulcab/UI/Driver/Mini.lua:307 (if mapShown() then return nil end)
+-- guards Soulcab/UI/Driver/Mini.lua:634 (cmp ==->~=: WorldMapFrame OnShow/OnHide hooks not attached)
+-- guards Soulcab/UI/Driver/Mini.lua:635 (drop statement: hookedMap = true)
 test("mutation b10 mini: WuberDriveMini hides on WorldMapFrame Show and returns on Hide", function()
 	local w = T.newWorld()
 	local lead = T.driver(w, T.BOB, { spot = "Orgrimmar" })

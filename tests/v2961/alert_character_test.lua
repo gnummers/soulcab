@@ -32,7 +32,7 @@ local function alert(c, from, text) c:fire("CHAT_MSG_ADDON", "WUBERT", "BE~1~Swa
 local function window(saved, opts)
 	local w = T.newWorld()
 	local c = T.rider(w, WUB, { spot = "Orgrimmar", class = "MAGE", locale = opts and opts.locale, languageOn = opts and opts.locale and true or nil,
-		saved = saved and { Wuber = { drive = { bell = saved } } } or nil })
+		saved = saved and { Soulcab = { drive = { bell = saved } } } or nil })
 	c.answersAlert = false -- (these tests press Yes and No themselves)
 	T.settle(w)
 	return w, c

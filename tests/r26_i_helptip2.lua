@@ -5,12 +5,12 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local function open()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local r = T.rider(w, T.TESTCHAR, { saved = { Soulcab = { coach = true } } })
 	w:advance(15)
 	return w, r.W, r
 end
 
-test("r26 I: /wuber tips shows the tip card on the Ride tab, Settings closed", function()
+test("r26 I: /soulcab tips shows the tip card on the Ride tab, Settings closed", function()
 	local w, W, r = open()
 	local ui = W.Mod("UI.Kit").ui
 	W.UI.Toggle(true)
@@ -25,7 +25,7 @@ test("r26 I: /wuber tips shows the tip card on the Ride tab, Settings closed", f
 	ok(not ui.settingsOpen, "Settings closed")
 end)
 
-test("r26 I: with a ride active /wuber tips says why and no card shows", function()
+test("r26 I: with a ride active /soulcab tips says why and no card shows", function()
 	local w, W, r = open()
 	W.UI.Toggle(true)
 	w:advance(5)

@@ -9,7 +9,7 @@ local HAVE_UI, HAVE_RR = T.HAVE_UI, T.HAVE_RR
 
 local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 if not H.exists(LAB_DIR .. "/WuberLab.toc") then
-	test("lab: Wuber Lab not found (skipped)", function() end)
+	test("lab: Soulcab Lab not found (skipped)", function() end)
 	return
 end
 H.ADDONS.WuberLab = LAB_DIR
@@ -88,13 +88,13 @@ end
 local function labRider(w, opts)
 	opts = opts or {}
 	return w:addClient(opts.name or ROCKS, { spot = opts.spot or "Orgrimmar", class = "MAGE", money = opts.money or 100000,
-		addons = opts.addons or { "Wuber", "WuberLab" }, allowMissing = not HAVE_UI, prepare = opts.prepare, saved = opts.saved })
+		addons = opts.addons or { "Soulcab", "WuberLab" }, allowMissing = not HAVE_UI, prepare = opts.prepare, saved = opts.saved })
 end
 
 local function labTeam(w)
 	local cs = {}
 	for i, n in ipairs({ ANITA, FARRA, HAYLEY }) do
-		cs[i] = w:addClient(n, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber", "RitualRides", "WuberLab" }, allowMissing = not HAVE_UI })
+		cs[i] = w:addClient(n, { spot = "Ratchet", class = "WARLOCK", addons = { "Soulcab", "RitualRides", "WuberLab" }, allowMissing = not HAVE_UI })
 	end
 	w:group({ ANITA, FARRA, HAYLEY })
 	w:advance(1)
@@ -106,20 +106,20 @@ end
 
 ---------------------------------------------------------------------------
 
-test("lab: loads and logs with neither Wuber nor Ritual Rides", function()
+test("lab: loads and logs with neither Soulcab nor Ritual Rides", function()
 	local w = newWorld()
 	local c = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", money = 5000, addons = { "WuberLab" }, allowMissing = true })
 	local L = labOf(c)
 	ok(L and L.Log, "the lab loaded")
 	w:advance(10)
 	ok(#find(c, "login", "char=Wuber Rocks") == 1, "login line: " .. list(lines(c), "\n"))
-	ok(#find(c, "login", "Wuber=off") == 1, "Wuber shown as not loaded")
+	ok(#find(c, "login", "Soulcab=off") == 1, "Soulcab shown as not loaded")
 	eq(L.Role(), "rider", "role by name")
 	-- game events still logged
 	c:fire("PARTY_INVITE_REQUEST", "Anita")
 	c:fire("CHAT_MSG_WHISPER", "WTB summon to Ratchet", "Bob Stone")
 	c:fire("CHAT_MSG_SYSTEM", "No player named 'Bob Stone' is currently playing.")
-	c:fire("ADDON_ACTION_BLOCKED", "Wuber", "AcceptTrade()")
+	c:fire("ADDON_ACTION_BLOCKED", "Soulcab", "AcceptTrade()")
 	w:advance(1)
 	ok(#find(c, "ev", "inviter='Anita'") == 1, "raw inviter name logged")
 	ok(#find(c, "probe", "invite 0.6s later") == 1, "invite probe")
@@ -130,15 +130,15 @@ test("lab: loads and logs with neither Wuber nor Ritual Rides", function()
 	for _, line in ipairs({ "/lab", "/lab fakes on", "/lab fx", "/lab check", "/lab mark hello there", "/lab book cheap", "/lab role driver", "/lab", "/lab nonsense" }) do
 		c:slash(line)
 	end
-	eq(L.FreshRiderNow(), false, "no fresh rider without Wuber")
-	eq(L.fakesOn, false, "no fakes without Wuber")
+	eq(L.FreshRiderNow(), false, "no fresh rider without Soulcab")
+	eq(L.fakesOn, false, "no fakes without Soulcab")
 	ok(#find(c, "mark", "hello there") == 1, "mark line")
 	eq(L.Role(), "driver", "role override")
 	ok(#find(c, "laberr") == 0, "no lab faults: " .. list(find(c, "laberr"), "\n"))
 	clean(w)
 end)
 
-test("lab: Wuber without Ritual Rides, panel, tabs, pass/fail and notes", function()
+test("lab: Soulcab without Ritual Rides, panel, tabs, pass/fail and notes", function()
 	local w = newWorld()
 	local c = labRider(w)
 	local L = labOf(c)
@@ -233,7 +233,7 @@ test("lab: fake drivers stay inside the rider's window and answer locally", func
 	local n = 0
 	for k in pairs(r.W.drivers) do if k:match(" labfake$") then n = n + 1 end end
 	eq(n, 5, "five fakes listed")
-	ok(r.W.drivers["spam labfake"].serviceRefused, "spammy service refused by Wuber's filter")
+	ok(r.W.drivers["spam labfake"].serviceRefused, "spammy service refused by Soulcab's filter")
 	eq(checked(r, "r_spam"), "auto", "spam step ticked")
 	eq(r.W.drivers["busy labfake"].state, "busy")
 	-- the real Request button: no macro (so no whisper), the lab books it locally
@@ -469,8 +469,8 @@ test("lab plan: the data loads, every auto-tick names a signal the lab sends, th
 	-- a note on the selected plan step
 	for _, r in ipairs(P.planRows) do if r.pstep and r.pstep.id == "s5_2" then c:clickOn(r) end end
 	eq(P.planSel, "s5_2")
-	c:type(P.note, "tooltip says Wuber founder twice")
-	eq(L.PlanRec("s5_2").note, "tooltip says Wuber founder twice")
+	c:type(P.note, "tooltip says Soulcab founder twice")
+	eq(L.PlanRec("s5_2").note, "tooltip says Soulcab founder twice")
 	-- the Now strip's Done ticks the next step
 	local nxt = L.PlanNext()
 	c:clickOn(P.now.done)
@@ -578,8 +578,8 @@ end)
 test("lab: the community is logged as found and used for whisper seeds only (SPEC5: no community transport)", function()
 	local w = newWorld({ clubs = true })
 	w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1, [ROCKS] = 4 } })
-	local d = w:addClient(ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber", "WuberLab" }, allowMissing = not HAVE_UI })
-	local r = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber", "WuberLab" }, allowMissing = not HAVE_UI,
+	local d = w:addClient(ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Soulcab", "WuberLab" }, allowMissing = not HAVE_UI })
+	local r = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", addons = { "Soulcab", "WuberLab" }, allowMissing = not HAVE_UI,
 		channelCopy = "realm5" })
 	settle(w, 25)
 	ok(#find(r, "comm", "found: club 77") == 1, "found logged: " .. list(lines(r), "\n"))
@@ -599,8 +599,8 @@ end)
 
 test("lab: adverts are logged (posted with channel and text, tagged lines heard, the sender confirmed)", function()
 	local w = newWorld()
-	local d = w:addClient("Bob Stone", { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber", "WuberLab" }, allowMissing = not HAVE_UI })
-	local r = w:addClient("Wuber TestCharacter", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber", "WuberLab" }, allowMissing = not HAVE_UI })
+	local d = w:addClient("Bob Stone", { spot = "Ratchet", class = "WARLOCK", addons = { "Soulcab", "WuberLab" }, allowMissing = not HAVE_UI })
+	local r = w:addClient("Wuber TestCharacter", { spot = "Orgrimmar", class = "MAGE", addons = { "Soulcab", "WuberLab" }, allowMissing = not HAVE_UI })
 	w:splitChannel(d, "other")
 	settle(w, 20)
 	ok(d.W.Driver.SetOnline(true), "online")
@@ -608,10 +608,10 @@ test("lab: adverts are logged (posted with channel and text, tagged lines heard,
 	local plan = d.W.AdvertPlan("Ratchet", 5000)
 	ok(plan, "a plan")
 	d.W.AdvertPosted(plan) -- (the click itself is tested in discovery.lua)
-	ok(#find(d, "advert", "posted in Trade: [Wuber] Selling summons to Ratchet, 50s") == 1, "posted logged: " .. list(lines(d), "\n"))
+	ok(#find(d, "advert", "posted in Trade: [Soulcab] Selling summons to Ratchet, 50s") == 1, "posted logged: " .. list(lines(d), "\n"))
 	w:chatFrom("Bob Stone", plan.text, "CHANNEL", "Trade")
 	w:advance(8)
-	ok(#find(r, "advert", "heard from Bob Stone in Trade: [Wuber]") == 1, "heard logged")
+	ok(#find(r, "advert", "heard from Bob Stone in Trade: [Soulcab]") == 1, "heard logged")
 	ok(#find(r, "advert", "confirmed Bob Stone") == 1, "confirmed logged: " .. list(find(r, "advert"), "\n"))
 	clean(w)
 end)
@@ -644,7 +644,7 @@ local function simSaved(me, names, captain)
 	for _, n in ipairs(names) do
 		if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end
 	end
-	return { Wuber = { chars = { [lkey(me)] = { crew = crew, captain = (me == captain) and "" or captain, wizard = true } } } }
+	return { Soulcab = { chars = { [lkey(me)] = { crew = crew, captain = (me == captain) and "" or captain, wizard = true } } } }
 end
 
 local function bigClick(c)
@@ -666,7 +666,7 @@ local function noShardsTeam(simOn)
 	local names = { ANITA, FARRA, HAYLEY }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = SIM_SPOT, class = "WARLOCK", shards = 0, addons = { "Wuber", "WuberLab" },
+		cs[i] = w:addClient(n, { spot = SIM_SPOT, class = "WARLOCK", shards = 0, addons = { "Soulcab", "WuberLab" },
 			allowMissing = not HAVE_UI, saved = simSaved(n, names, ANITA) })
 	end
 	local r = labRider(w, { spot = "Orgrimmar" })
@@ -685,7 +685,7 @@ test("lab sim: a full paid ride with zero Soul Shards - the fake cast flows to t
 	local w, cs, r = noShardsTeam(true)
 	local an, fa, ha = cs[1], cs[2], cs[3]
 	eq(w:player(ANITA).shards, 0, "no shards at all")
-	ok(DRof(an).SimHooks, "Wuber's hook table is set while on")
+	ok(DRof(an).SimHooks, "Soulcab's hook table is set while on")
 	eq(DRof(an).Shards(), 20, "shard checks pass")
 	ok(an.env.WuberLabSimBanner:IsShown() and r.env.WuberLabSimBanner:IsShown(), "banner on both windows")
 	ok(H.visible(an.env.WuberLabSimBanner), "banner drawn")
@@ -721,7 +721,7 @@ test("lab sim: a full paid ride with zero Soul Shards - the fake cast flows to t
 	r:clickOn(card.accept)
 	w:advance(4)
 	ok(simWlab(w, "accept") >= 1, "accept sent (whisper, relayed to the group)")
-	eq(cust(an, ROCKS).state, "arrived", "Wuber treats the rider as arrived")
+	eq(cust(an, ROCKS).state, "arrived", "Soulcab treats the rider as arrived")
 	-- pay by trade as normal (real gold). The game only trades next to each other: the player walks up.
 	w:move(ROCKS, SIM_SPOT)
 	w:advance(2)
@@ -800,9 +800,9 @@ local function raidWorld()
 	local w = simWorld()
 	local lead = "Lea Dorn"
 	w:addBot(lead, { spot = "Blackrock Mountain", class = "WARRIOR" })
-	local dru = w:addClient("Dru Oak", { spot = "Blackrock Mountain", class = "DRUID", addons = { "Wuber", "WuberLab" }, allowMissing = not HAVE_UI })
-	local cal = w:addClient("Cal Brown", { spot = "Blackrock Mountain", class = "WARLOCK", shards = 0, addons = { "Wuber", "WuberLab" }, allowMissing = not HAVE_UI })
-	local ray = w:addClient("Ray Ash", { spot = "Orgrimmar", class = "ROGUE", addons = { "Wuber", "WuberLab" }, allowMissing = not HAVE_UI })
+	local dru = w:addClient("Dru Oak", { spot = "Blackrock Mountain", class = "DRUID", addons = { "Soulcab", "WuberLab" }, allowMissing = not HAVE_UI })
+	local cal = w:addClient("Cal Brown", { spot = "Blackrock Mountain", class = "WARLOCK", shards = 0, addons = { "Soulcab", "WuberLab" }, allowMissing = not HAVE_UI })
+	local ray = w:addClient("Ray Ash", { spot = "Orgrimmar", class = "ROGUE", addons = { "Soulcab", "WuberLab" }, allowMissing = not HAVE_UI })
 	local names = { lead, "Dru Oak", "Cal Brown", "Ray Ash" }
 	for i = 1, 12 do
 		local n = "Raider R" .. string.char(96 + i)
@@ -1039,7 +1039,7 @@ local function testcharRaid(simOn)
 	local names = { ANITA, FARRA, HAYLEY }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = SIM_SPOT, class = "WARLOCK", shards = i == 1 and 20 or 0, addons = { "Wuber", "WuberLab" },
+		cs[i] = w:addClient(n, { spot = SIM_SPOT, class = "WARLOCK", shards = i == 1 and 20 or 0, addons = { "Soulcab", "WuberLab" },
 			allowMissing = not HAVE_UI, saved = simSaved(n, names, ANITA) })
 	end
 	local r = labRider(w, { spot = "Orgrimmar" })
@@ -1175,7 +1175,7 @@ do
 	local chunk = loadfile(here .. "/lab_run.lua")
 	if chunk and not H.exists(LAB_DIR .. "/Run.lua") then
 		chunk = nil -- (an older lab, without the test run: WUBER_LAB_DIR names the newer one)
-		test("lab run: this Wuber Lab has no test run (Run.lua) - skipped", function() end)
+		test("lab run: this Soulcab Lab has no test run (Run.lua) - skipped", function() end)
 	end
 	if chunk then
 		chunk({ T = T, LAB_DIR = LAB_DIR, labOf = labOf, find = find, lines = lines, labRider = labRider, simWorld = simWorld,

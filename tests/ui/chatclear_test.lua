@@ -130,7 +130,7 @@ for _, size in ipairs(SIZES) do
 			w:advance(1.5)
 			clear(where .. ", window closed: the big button and its console", buttonBox(d), chat, sw, sh)
 			clear(where .. ", window closed: a toast", toastBox(W, sw, sh), chat, sw, sh)
-			W.UI.Toast("Wuber 9.9.9 is out", "update")
+			W.UI.Toast("Soulcab 9.9.9 is out", "update")
 			w:advance(0.5)
 			clear(where .. ": the update notice", toastBox(W, sw, sh), chat, sw, sh)
 			W.UI.CrewOffer("Vexember-Realm", "Vex's portals")
@@ -491,7 +491,7 @@ for _, size in ipairs(HUD_SIZES) do
 		if W.UI.IsShown() then W.UI.Toggle(false) end
 		w:advance(1.5)
 		clearHud(size[1] .. ", window closed: the big button and its console", buttonBox(d), hud, sw, sh)
-		W.UI.Toast("Wuber 9.9.9 is out", "update")
+		W.UI.Toast("Soulcab 9.9.9 is out", "update")
 		w:advance(0.5)
 		clearHud(size[1] .. ": a toast", toastBox(W, sw, sh), hud, sw, sh)
 		W.UI.CrewOffer("Vexember-Realm", "Vex's portals")
@@ -649,7 +649,7 @@ test("UI HUD clear B4: hidden bars do not count, faded-out ones do (alpha never 
 	T.clean(w)
 end)
 
-test("UI HUD clear B4 review: the default place is never saved: unfolding there (sliding left off the screen's edge) leaves WuberDB.pos unset", function()
+test("UI HUD clear B4 review: the default place is never saved: unfolding there (sliding left off the screen's edge) leaves SoulcabDB.pos unset", function()
 	for _, size in ipairs({ SQUARE, HUD_SIZES[1], HUD_SIZES[5] }) do
 		local w, d, W = setup(size)
 		if size ~= SQUARE then placeHud(d) else placeChat(d, CHATS[1]) end

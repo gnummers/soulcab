@@ -37,11 +37,11 @@ return function(Hunt)
 		ctx.clientOpts.simple = true
 		local s = ctx.saved
 		if type(s) ~= "table" then s = {} ctx.saved = s end
-		s.Wuber = s.Wuber or {}
-		s.Wuber.chars = s.Wuber.chars or {}
+		s.Soulcab = s.Soulcab or {}
+		s.Soulcab.chars = s.Soulcab.chars or {}
 		local k = key(ctx.name)
-		s.Wuber.chars[k] = s.Wuber.chars[k] or {}
-		s.Wuber.chars[k].rank = { n = 9, seen = {} }
+		s.Soulcab.chars[k] = s.Soulcab.chars[k] or {}
+		s.Soulcab.chars[k].rank = { n = 9, seen = {} }
 	end
 
 	Hunt.promise{

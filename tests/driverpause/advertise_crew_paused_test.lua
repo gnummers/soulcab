@@ -17,7 +17,7 @@ local function setup()
 	local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Soulcab = { chars = chars } } })
 	a.crewRule = true
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	T.settle(w)
@@ -76,20 +76,20 @@ test("advertise crew paused 1: paused for the crew, Advertise is greyed with a t
 	T.clean(w)
 end)
 
-test("advertise crew paused 2: the typed /wuber drive ad posts nothing while paused for the crew", function()
+test("advertise crew paused 2: the typed /soulcab drive ad posts nothing while paused for the crew", function()
 	local w, a, DR = setup()
 	w:leave(CAL)
 	w:advance(1.5)
 	eq(DR.AutoPauseReason(), "crew", "paused: crew not complete")
 	a.chatBox = nil
-	a:slash("/wuber drive ad")
+	a:slash("/soulcab drive ad")
 	w:advance(0.5)
 	eq(a.chatBox, nil, "no advert line in the chat box")
 	eq(a.W.db.advertAt, nil, "no advert recorded")
 	ok(a:said(TIP), "it says why")
 	w:join(w:player(ANA), w:player(CAL))
 	w:advance(1.5)
-	a:slash("/wuber drive ad")
+	a:slash("/soulcab drive ad")
 	w:advance(0.5)
 	ok(type(a.chatBox) == "string" and a.chatBox ~= "", "crew back: the advert line is in the chat box")
 	T.clean(w)

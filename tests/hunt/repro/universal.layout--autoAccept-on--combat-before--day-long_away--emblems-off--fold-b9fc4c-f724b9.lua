@@ -81,7 +81,7 @@ os.exit(Hunt.repro({
 		{ args = { key = "|Options|Rows.lua:348 more", ord = 1 }, id = "click" },
 		{ args = { secs = 10 }, id = "wait" },
 		{ args = { key = "|Options|Rows.lua:348 more", ord = 2 }, id = "click" },
-		{ args = { key = "Invite to Wuber|Invite to Wuber|Rows.lua:502 getapp", ord = 1 }, id = "click" },
+		{ args = { key = "Invite to Soulcab|Invite to Soulcab|Rows.lua:502 getapp", ord = 1 }, id = "click" },
 		{ args = { n = 8 }, id = "slash" },
 		{ args = { key = "|Options|Rows.lua:348 more", ord = 3 }, id = "click" },
 		{ args = { price = 120 }, id = "driver_price" },
@@ -117,10 +117,10 @@ os.exit(Hunt.repro({
 		{ args = { key = "|Options|Rows.lua:348 more", ord = 1 }, id = "click" },
 		{ args = { key = "|Options|Rows.lua:348 more", ord = 2 }, id = "click" },
 		{ args = { secs = 1 }, id = "wait" },
-		{ args = { key = "Invite to Wuber|Invite to Wuber|Rows.lua:502 getapp", ord = 1 }, id = "click" },
+		{ args = { key = "Invite to Soulcab|Invite to Soulcab|Rows.lua:502 getapp", ord = 1 }, id = "click" },
 		{
 			args = {
-				key = "Your next big-button click tells Alder how to get Wuber|Wuber|Toasts.lua:314 Button",
+				key = "Your next big-button click tells Alder how to get Soulcab|Soulcab|Toasts.lua:314 Button",
 				ord = 1,
 			},
 			id = "click",
@@ -134,7 +134,7 @@ os.exit(Hunt.repro({
 		},
 		{ args = { key = "Next click sends|Next click sends|Rows.lua:502 getapp", ord = 1 }, id = "click" },
 		{ args = { price = 60 }, id = "driver_price" },
-		{ args = { key = "Invite to Wuber|Invite to Wuber|Rows.lua:502 getapp", ord = 1 }, id = "click" },
+		{ args = { key = "Invite to Soulcab|Invite to Soulcab|Rows.lua:502 getapp", ord = 1 }, id = "click" },
 		{ args = { price = 60 }, id = "driver_price" },
 		{ args = {}, id = "reload" },
 		{ args = { secs = 10 }, id = "wait" },
@@ -178,7 +178,7 @@ os.exit(Hunt.repro({
 		{ args = { secs = 1 }, id = "wait" },
 		{
 			args = {
-				key = "Kit is a favourite. We'll tell you when they're online.|Wuber|Toasts.lua:314 Button",
+				key = "Kit is a favourite. We'll tell you when they're online.|Soulcab|Toasts.lua:314 Button",
 				ord = 1,
 			},
 			id = "click",
@@ -190,7 +190,7 @@ os.exit(Hunt.repro({
 		{ args = { secs = 1 }, id = "wait" },
 		{ args = { scale = 2 }, id = "scale" },
 		{ args = { secs = 1 }, id = "wait" },
-		{ args = { key = "|Close Wuber|Phone.lua:432 Button", ord = 1 }, id = "click" },
+		{ args = { key = "|Close Soulcab|Phone.lua:432 Button", ord = 1 }, id = "click" },
 		{ args = { secs = 10 }, id = "wait" },
 		{
 			args = { key = "Paused nobody new is invited: tap Resume|The big button|WuberDriveButton", ord = 1 },
@@ -313,5 +313,5 @@ os.exit(Hunt.repro({
 		{ args = { key = "2|To Ratchet|WorldMap.lua:734 Button", ord = 1 }, id = "click" },
 		{ args = { secs = 1 }, id = "wait" },
 	},
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Soulcab is off the screen, cut off or on top of something else.",
 }))

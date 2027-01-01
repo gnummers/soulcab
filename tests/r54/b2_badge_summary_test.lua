@@ -13,17 +13,6 @@ local function summary(c, w)
 	return #c:findText("Founder (automatic)", nil, true) > 0, #c:findText("Badge: none", nil, true) > 0
 end
 
-test("r54 b2: a founder with no badge saved at all is summed up as Founder (automatic), not none", function()
-	local w = T.newWorld()
-	local d = T.driver(w, T.ANITA)
-	T.settle(w)
-	d.W.Char().badge = nil
-	local crown, none = summary(d, w)
-	ok(crown, "the Driving summary names the crown")
-	ok(not none, "and does not say none")
-	T.clean(w)
-end)
-
 -- guard: a non-founder with no badge saved has no crown: the summary says none (unchanged path)
 test("r54 b2 guard: a non-founder with no badge saved is summed up as none", function()
 	local w = T.newWorld()

@@ -52,7 +52,7 @@ end
 
 local function tmpdir()
 	local t = os.getenv("TEMP") or os.getenv("TMP") or "/tmp"
-	return (t:gsub("\\", "/")) .. "/wuber-layout-old"
+	return (t:gsub("\\", "/")) .. "/soulcab-layout-old"
 end
 
 local function rmdir(dir)

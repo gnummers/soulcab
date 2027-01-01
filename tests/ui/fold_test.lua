@@ -237,7 +237,7 @@ test("ui.fold 3: too small: never unfolds, the button is dimmed with its tip; a 
 	ok(b:IsVisible(), "the button stays visible")
 	eq(b:GetAlpha(), 0.7, "dimmed") -- (2.9.0) 0.7, not 0.4: its word keeps 4.5:1 (tests/theme/living_contrast_test.lua)
 	local tip = tipOf(r, b)
-	ok(tip:find("Not enough room to unfold. Make the game window wider or Wuber smaller (Settings > Look and size).", 1, true), "tip: " .. tip)
+	ok(tip:find("Not enough room to unfold. Make the game window wider or Soulcab smaller (Settings > Look and size).", 1, true), "tip: " .. tip)
 	r:click(b) w:advance(1)
 	eq(win(r):GetWidth(), 360, "clicking does nothing")
 	eq(W.db.fold, nil, "nothing saved")
@@ -468,7 +468,7 @@ do
 		end
 	end)
 
-	test("ui.fold 14: Wuber's own place, never saved: back there as well", function()
+	test("ui.fold 14: Soulcab's own place, never saved: back there as well", function()
 		local w, r, W, UI = scene(nil)
 		setScreen(r, 1000)
 		w:advance(1)
@@ -480,7 +480,7 @@ do
 			eq(W.db.pos, nil, "not saved")
 			settings(w, r, false)
 			same(r, x, y, "back")
-			eq(W.db.pos, nil, "still Wuber's own")
+			eq(W.db.pos, nil, "still Soulcab's own")
 		end
 		-- another size picked while it is wide: Wuber's own place at that size
 		settings(w, r, true)
@@ -612,7 +612,7 @@ test("ui.fold 9: unfolding and folding twice makes no new frames the second time
 	T.clean(w)
 end)
 
-test("ui.fold 10: an unfold that doesn't move the window saves no position (WuberDB stays as it was)", function()
+test("ui.fold 10: an unfold that doesn't move the window saves no position (SoulcabDB stays as it was)", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w)

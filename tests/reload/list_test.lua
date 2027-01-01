@@ -102,12 +102,12 @@ test("reload list: no saved variable is new since any packed release", function(
 	local function saved(version)
 		local out = {}
 		for _, field in ipairs({ "SavedVariables", "SavedVariablesPerCharacter" }) do
-			for _, name in ipairs(H.tocField("Wuber", field, version and Old.get(version).dir)) do out[field .. " " .. name] = true end
+			for _, name in ipairs(H.tocField("Soulcab", field, version and Old.get(version).dir)) do out[field .. " " .. name] = true end
 		end
 		return out
 	end
 	local now = saved()
-	ok(now["SavedVariables WuberDB"], "control: WuberDB is saved")
+	ok(now["SavedVariables SoulcabDB"], "control: SoulcabDB is saved")
 	for _, version in ipairs(Old.versions) do
 		local old = saved(version)
 		for name in pairs(now) do ok(old[name], name .. " is new since " .. version .. ": a player who types /reload may lose it") end

@@ -70,8 +70,8 @@
    - *Design impact:* Mana Gems must be excluded from the delivery menu entirely; only Water, Food, and (if present on 16001) Refreshment Table biscuits are deliverable.
    - *Source:* `01-mage-facts.md` §5 (`classicdb.ch/?spell=759`, `3552`, `10053`, `10054`).
 5. **Customer map pins are new PII/stalking surface area; `Trust only the event sender` + opt-in pin scoping are mandatory.**
-   - *Design impact:* `mapId, x, y` must require explicit per-order opt-in, be sent only via whisper (`O`) to the chosen Mage, stop immediately on cancel/timeout/delivery, and never be written to SavedVariables. All addon messages must stay `<= 250` bytes through `Wuber/Net/Transport.lua` (`NETK.BURST = 4`, `NETK.RATE = 1/s`).
-   - *Source:* `04-voice-and-redteam.md` Part (b) #4, #8, #10; `Wuber/Net/Transport.lua`; `CODE-RULES.md`.
+   - *Design impact:* `mapId, x, y` must require explicit per-order opt-in, be sent only via whisper (`O`) to the chosen Mage, stop immediately on cancel/timeout/delivery, and never be written to SavedVariables. All addon messages must stay `<= 250` bytes through `Soulcab/Net/Transport.lua` (`NETK.BURST = 4`, `NETK.RATE = 1/s`).
+   - *Source:* `04-voice-and-redteam.md` Part (b) #4, #8, #10; `Soulcab/Net/Transport.lua`; `CODE-RULES.md`.
 
 ---
 
@@ -105,6 +105,6 @@
 4. **How should customer map-pin privacy be enforced?**
    - **Recommended answer:** **Strict per-order opt-in:** pin is sent only in the `O` whisper to the selected Mage, cleared immediately on cancel/timeout/`TRADE_CLOSED`, and never written to SavedVariables (`04-voice-and-redteam.md` Red-Team #8).
 5. **Should Wuber Eats reuse the existing `Net.Beacons` / `Net.Transport` channel and outbox, or open a separate channel?**
-   - **Recommended answer:** **Reuse the exact same channel and `Wuber/Net/Transport.lua` outbox** (`E` beacon kind, `NETK.BEACON_EVERY = 60s`, `NETK.BEACON_GAP = 5s`, `NETK.BURST = 4`, `NETK.RATE = 1/s`) so total addon traffic stays within `docs/POLITE-SENDING.md` budgets.
+   - **Recommended answer:** **Reuse the exact same channel and `Soulcab/Net/Transport.lua` outbox** (`E` beacon kind, `NETK.BEACON_EVERY = 60s`, `NETK.BEACON_GAP = 5s`, `NETK.BURST = 4`, `NETK.RATE = 1/s`) so total addon traffic stays within `docs/POLITE-SENDING.md` budgets.
 6. **What new anti-abuse rules from L4 should be baked into the first slice?**
    - **Recommended answer:** Add the 4 `NEW RULE NEEDED` guards from L4: (1) max 1 active Eats order per customer + 30s cancel cooldown, (2) same-continent check + reject orders while customer is inside an instance, (3) strict ephemeral opt-in map pin, and (4) increment Served/rating counters only once per unique `orderId` after `TRADE_CLOSED`.

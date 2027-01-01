@@ -19,7 +19,7 @@ local function setupDriver(w)
 	return d, d.W, d.W.Drive
 end
 
--- Verifies Wuber/UI/Minimap.lua combat lockdown guard and PLAYER_REGEN_ENABLED reposition
+-- Verifies Soulcab/UI/Minimap.lua combat lockdown guard and PLAYER_REGEN_ENABLED reposition
 test("mutation b10 minimap: skips dodging in combat and repositions on PLAYER_REGEN_ENABLED", function()
 	local w = T.newWorld()
 	local d, W = setupDriver(w)
@@ -57,9 +57,9 @@ test("mutation b10 minimap: skips dodging in combat and repositions on PLAYER_RE
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:52 (avoid WuberDriveMini as well as WuberDriveButton)
--- guards Wuber/UI/Minimap.lua:67 (checkScreen keeps button inside screen bounds)
--- guards Wuber/UI/Minimap.lua:76 (swap and->or: negative step baseDeg - step used when +step is blocked)
+-- guards Soulcab/UI/Minimap.lua:52 (avoid WuberDriveMini as well as WuberDriveButton)
+-- guards Soulcab/UI/Minimap.lua:67 (checkScreen keeps button inside screen bounds)
+-- guards Soulcab/UI/Minimap.lua:76 (swap and->or: negative step baseDeg - step used when +step is blocked)
 test("mutation b10 minimap: dodges WuberDriveMini and picks negative step when positive step is off-screen", function()
 	local w = T.newWorld()
 	local d, W = setupDriver(w)
@@ -94,10 +94,10 @@ test("mutation b10 minimap: dodges WuberDriveMini and picks negative step when p
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:90 (swap and->or: dragging uses baseDeg instead of dodgeAngle)
--- guards Wuber/UI/Minimap.lua:146 (drop statement: OnDragStart sets self.dragging = true)
--- guards Wuber/UI/Minimap.lua:164 (drop statement: OnDragStop clears self.dragging = nil)
--- guards Wuber/UI/Minimap.lua:166 (drop statement: OnDragStop calls placeMinimap)
+-- guards Soulcab/UI/Minimap.lua:90 (swap and->or: dragging uses baseDeg instead of dodgeAngle)
+-- guards Soulcab/UI/Minimap.lua:146 (drop statement: OnDragStart sets self.dragging = true)
+-- guards Soulcab/UI/Minimap.lua:164 (drop statement: OnDragStop clears self.dragging = nil)
+-- guards Soulcab/UI/Minimap.lua:166 (drop statement: OnDragStop calls placeMinimap)
 test("mutation b10 minimap: drag ignores dodge while dragging and dodges on drop", function()
 	local w = T.newWorld()
 	local d, W = setupDriver(w)

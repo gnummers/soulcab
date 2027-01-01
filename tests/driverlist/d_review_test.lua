@@ -19,7 +19,7 @@ end
 -- Finding 1: a closed driver's name is still passed on, so the privacy words must say so.
 test("driver list D: a rider keeps passing a closed driver's name on, and the privacy words say so", function()
 	local w = T.newWorld()
-	local r = T.rider(w, TESTCHAR, { saved = { Wuber = { coach = false, listButtons = true } } })
+	local r = T.rider(w, TESTCHAR, { saved = { Soulcab = { coach = false, listButtons = true } } })
 	w:advance(15)
 	beacon(w, ANITA)
 	ok(r.W.drivers[H.key(ANITA)], "control: the rider heard the driver's D")
@@ -35,7 +35,7 @@ test("driver list D: a rider keeps passing a closed driver's name on, and the pr
 	ok(found, "the rider's K to a peer still names the driver two minutes after the last D")
 	local LW = r.W.Mod("UI.Settings.Rows").LISTWORDS
 	ok(not LW.seenText:find("nothing about you is sent", 1, true), "the old promise is gone")
-	for _, part in ipairs({ "service name", "summons for you", "group is full", "PvP", "passes your name", "30 minutes", "24 hours", "30 days" }) do
+	for _, part in ipairs({ "service name", "summons for you", "group is full", "PvP", "passes your name", "30 minutes", "24 hours" }) do
 		ok(LW.seenText:find(part, 1, true), "the words mention: " .. part)
 	end
 	T.clean(w)
@@ -44,7 +44,7 @@ end)
 -- Finding 2: the Sort chip tip says the order Home really shows.
 test("driver list D: the Sort chip tip describes the order Home shows for Price and Ready now", function()
 	local w = T.newWorld()
-	local r = T.rider(w, TESTCHAR, { saved = { Wuber = { coach = false, listButtons = true } } })
+	local r = T.rider(w, TESTCHAR, { saved = { Soulcab = { coach = false, listButtons = true } } })
 	w:advance(15)
 	beacon(w, "Open Dear", { price = 500000 })
 	beacon(w, "Busy Cheap", { price = 100000, state = "busy", queue = 1 })

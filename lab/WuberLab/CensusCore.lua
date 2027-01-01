@@ -90,7 +90,7 @@ local function keysOf(t, withValues)
 	return short(text, 400)
 end
 
--- the events Wuber registers (a grep of Wuber/ for W.On("EVENT") and RegisterEvent("EVENT"); regenerate when Wuber's list changes)
+-- the events Wuber registers (a grep of Soulcab/ for W.On("EVENT") and RegisterEvent("EVENT"); regenerate when Wuber's list changes)
 M.EVENTS = { "ADDON_ACTION_BLOCKED", "ADDON_ACTION_FORBIDDEN", "ADDON_LOADED", "BAG_UPDATE_DELAYED", "CANCEL_SUMMON", "CHANNEL_UI_UPDATE",
 	"CHAT_MSG_ADDON", "CHAT_MSG_CHANNEL", "CHAT_MSG_CHANNEL_NOTICE", "CHAT_MSG_CHANNEL_NOTICE_USER", "CHAT_MSG_SAY", "CHAT_MSG_SYSTEM",
 	"CHAT_MSG_WHISPER", "CHAT_MSG_WHISPER_INFORM", "CHAT_MSG_YELL", "CONFIRM_SUMMON", "DISPLAY_SIZE_CHANGED", "ENCOUNTER_END", "ENCOUNTER_START",
@@ -300,7 +300,7 @@ local function section5(env, a, s, opts)
 	a["text.GetText.afterNil"] = sig .. (r and r.n >= 1 and (":" .. typ(r[1])) or "")
 	-- SetFont: return values for Wuber's files, a missing file, and the game's own
 	local fonts = opts.fonts or {}
-	local files = { arial = "Fonts\\ARIALN.TTF", missing = "Interface\\AddOns\\Wuber\\Media\\fonts\\NoSuchFileForTheCensus.ttf",
+	local files = { arial = "Fonts\\ARIALN.TTF", missing = "Interface\\AddOns\\Soulcab\\Media\\fonts\\NoSuchFileForTheCensus.ttf",
 		regular = fonts.regular, medium = fonts.medium, bold = fonts.bold }
 	for _, key in ipairs({ "arial", "regular", "medium", "bold", "missing" }) do
 		local file = files[key]

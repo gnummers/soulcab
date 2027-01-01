@@ -64,7 +64,7 @@ test("AUD-103: dragging the big button while the phone is open keeps its place w
 end)
 
 
-test("AUD-104: after a fight with the window closed in it, a closed Wuber's big button does not flash up floating", function()
+test("AUD-104: after a fight with the window closed in it, a closed Soulcab's big button does not flash up floating", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)

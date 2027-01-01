@@ -1,6 +1,6 @@
 # CODE-RULES.md: code and test rules for Wuber
 
-Read AGENTS.md first. Its "Hard rules" (personal data, player text, secure clicks, addon messages, forbidden calls, payment, drivers, founders, Mages, public names) come before everything here and are not repeated.
+Read AGENTS.md first. Its "Hard rules" (personal data, player text, secure clicks, addon messages, forbidden calls, payment, drivers, equal treatment, Mages, public names) come before everything here and are not repeated.
 
 ## Find the module for a task
 
@@ -36,14 +36,14 @@ You almost never need to read more than one or two modules.
 
 ## Add a new feature
 
-One folder, `Wuber/Features/<Name>/`, that declares itself once: `docs/FEATURES.md`. `lua5.1 tools/features.lua --write` puts it in the load order and in the list behind the restart notice. The steps below are for a part of Wuber itself.
+One folder, `Soulcab/Features/<Name>/`, that declares itself once: `docs/FEATURES.md`. `lua5.1 tools/features.lua --write` puts it in the load order and in the list behind the restart notice. The steps below are for a part of Wuber itself.
 
 ## Add a new module
 
-1. Create `Wuber/<Folder>/<Name>.lua` starting with the header block (copy one: Module, Purpose, API, Internals, Uses, Later, Events, Standalone, Test, From), then `local _, W = ...` and `local Mod = W.Module("<Folder.Name>", { ...deps })`. The module name is the path with dots.
-2. Add it to `Wuber/Wuber.toc` after every module it uses (Windows `\` separators), and to `tests/fixtures/toc-order.txt` in the same commit (a test compares the TOC to it). If it adds event handlers, mind handler order.
+1. Create `Soulcab/<Folder>/<Name>.lua` starting with the header block (copy one: Module, Purpose, API, Internals, Uses, Later, Events, Standalone, Test, From), then `local _, W = ...` and `local Mod = W.Module("<Folder.Name>", { ...deps })`. The module name is the path with dots.
+2. Add it to `Soulcab/Soulcab.toc` after every module it uses (Windows `\` separators), and to `tests/fixtures/toc-order.txt` in the same commit (a test compares the TOC to it). If it adds event handlers, mind handler order.
 3. Write its test (the file named by `Test:`, `tests/<area>/<name>_test.lua`) and wire it like the others.
-4. Give it a nil-safe fallback for a `/reload` with the old file list, its entry in `W.MissingParts` (`Wuber/UI/Commands.lua`) and a `docs/MODULE-GUIDE.md` entry.
+4. Give it a nil-safe fallback for a `/reload` with the old file list, its entry in `W.MissingParts` (`Soulcab/UI/Commands.lua`) and a `docs/MODULE-GUIDE.md` entry.
 5. Run `tools/check.lua`. The maintainer or lead regenerates `ARCHITECTURE.md` after the last merge (`lua5.1 tools/map.lua --write`).
 6. Say in the pull request that players must restart the game once.
 
@@ -55,7 +55,7 @@ One folder, `Wuber/Features/<Name>/`, that declares itself once: `docs/FEATURES.
 - The fake game is a guess: a UI fix is not proven until it has been seen in the real game (the workflow skill, section 3).
 - Tests that cover shared helpers or the fake game go in first, before the tests that depend on them.
 - `lua5.1 tools/map.lua --check` fails if `ARCHITECTURE.md` is stale.
-- The generated seed and flight blocks in `Core/Base.lua`, `Core/Flights.lua` and `Core/FlightPaths.lua` are never edited by hand between their markers. `tools/build-seeds.js` writes the seeds (test: `node tests/build-seeds.test.js`); the flight tool is not in this repository.
+- The generated flight blocks in `Core/Flights.lua` and `Core/FlightPaths.lua` are never edited by hand between their markers. The flight tool is not in this repository.
 - The behaviour transcript (`tests/lib/transcript.lua`, `--compare-transcript`) is optional: the baseline file is not stored in this repository, so a comparison only runs where one has been made locally. A restructure must leave a transcript byte-identical.
 
 ## Commands and git

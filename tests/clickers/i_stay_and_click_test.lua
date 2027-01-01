@@ -47,9 +47,9 @@ local function setupCrew()
 	local charsA = { [key(ANA)] = { captain = "", wizard = true, crew = crewA } }
 	local charsB = { [key(BEA)] = { captain = ANA, wizard = true, crew = {} } }
 	local charsC = { [key(CAL)] = { captain = ANA, wizard = true, crew = {} } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = charsA } } })
-	local b = w:addClient(BEA, { spot = SPOT, class = "MAGE", saved = { Wuber = { chars = charsB } } })
-	local c = w:addClient(CAL, { spot = SPOT, class = "PRIEST", saved = { Wuber = { chars = charsC } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Soulcab = { chars = charsA } } })
+	local b = w:addClient(BEA, { spot = SPOT, class = "MAGE", saved = { Soulcab = { chars = charsB } } })
+	local c = w:addClient(CAL, { spot = SPOT, class = "PRIEST", saved = { Soulcab = { chars = charsC } } })
 	local r1 = w:addBot(R1, { spot = "Orgrimmar", class = "WARRIOR" })
 	local r2 = w:addBot(R2, { spot = "Orgrimmar", class = "ROGUE" })
 	T.settle(w)
@@ -300,7 +300,7 @@ end)
 test("05b stay: 120s Stay timer is cancelled when leaving for a new crew", function()
 	local ZED = "Zed Driver"
 	local w, a, b = setupCrew()
-	local z = w:addClient(ZED, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ZED)] = { captain = "", wizard = true, crew = {} } } } } })
+	local z = w:addClient(ZED, { spot = SPOT, class = "WARLOCK", saved = { Soulcab = { chars = { [key(ZED)] = { captain = "", wizard = true, crew = {} } } } } })
 	T.settle(w)
 	local DRb = b.W.Drive
 	b.W.Fire("DRIVE_RITUAL", R1, "h", { key = key(R1), rider = R1, caster = key(ANA), helper = key(BEA), tapped = 1 })

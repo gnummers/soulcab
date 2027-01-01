@@ -14,7 +14,7 @@ local function capturePrints(W)
 	return out
 end
 
-test("fx easy off: /wuber fx off blocks FX.OnRide and FX.OnPaid full-screen effects and persists", function()
+test("fx easy off: /soulcab fx off blocks FX.OnRide and FX.OnPaid full-screen effects and persists", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	local W = r.W
@@ -22,8 +22,8 @@ test("fx easy off: /wuber fx off blocks FX.OnRide and FX.OnPaid full-screen effe
 
 	local out = capturePrints(W)
 	eq(W.FX.Mode(), "full", "default effects mode is full")
-	r:slash("/wuber fx off")
-	eq(W.db.fx, "off", "/wuber fx off saves W.db.fx = off")
+	r:slash("/soulcab fx off")
+	eq(W.db.fx, "off", "/soulcab fx off saves W.db.fx = off")
 	eq(W.FX.Mode(), "off", "FX.Mode() reads off")
 	eq(W.Theme.FxLevel(), "off", "T.FxLevel() reads off")
 	ok(table.concat(out, "\n"):find("Effects: off.", 1, true) ~= nil, "prints Effects: off.")
@@ -34,10 +34,10 @@ test("fx easy off: /wuber fx off blocks FX.OnRide and FX.OnPaid full-screen effe
 	eq(W.FX.Stats().playing, 0, "FX.OnPaid plays nothing full-screen when fx is off")
 
 	-- saved value persists across a fresh load (/reload)
-	local dbSaved = r.env.WuberDB
-	eq(dbSaved and dbSaved.fx, "off", "WuberDB.fx saved as off")
+	local dbSaved = r.env.SoulcabDB
+	eq(dbSaved and dbSaved.fx, "off", "SoulcabDB.fx saved as off")
 	local w2 = T.newWorld()
-	local r2 = T.rider(w2, T.TESTCHAR, { saved = { Wuber = dbSaved } })
+	local r2 = T.rider(w2, T.TESTCHAR, { saved = { Soulcab = dbSaved } })
 	T.settle(w2)
 	eq(r2.W.db.fx, "off", "W.db.fx persists as off after /reload")
 	eq(r2.W.FX.Mode(), "off", "FX.Mode() stays off after /reload")
@@ -47,7 +47,7 @@ test("fx easy off: /wuber fx off blocks FX.OnRide and FX.OnPaid full-screen effe
 	T.clean(w)
 end)
 
-test("fx easy off: /wuber fx light stops running fullscreen and allows in-window; /wuber fx on restores full", function()
+test("fx easy off: /soulcab fx light stops running fullscreen and allows in-window; /soulcab fx on restores full", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	local W = r.W
@@ -59,8 +59,8 @@ test("fx easy off: /wuber fx light stops running fullscreen and allows in-window
 	ok(W.FX.Stats().playing > 0, "at least one effect playing")
 
 	-- /wuber fx light stops running fullscreen effects and blocks new fullscreen moments
-	r:slash("/wuber fx light")
-	eq(W.db.fx, "light", "/wuber fx light saves W.db.fx = light")
+	r:slash("/soulcab fx light")
+	eq(W.db.fx, "light", "/soulcab fx light saves W.db.fx = light")
 	eq(W.FX.Mode(), "light", "FX.Mode() reads light")
 	eq(W.FX.Stats().playing, 0, "running fullscreen effect stopped on light")
 	W.FX.OnRide({ id = "fx-light-ride", state = "portal", driver = T.ANITA })
@@ -75,25 +75,25 @@ test("fx easy off: /wuber fx light stops running fullscreen and allows in-window
 
 	-- /wuber fx on restores full
 	w:advance(6)
-	r:slash("/wuber fx on")
-	eq(W.db.fx, "full", "/wuber fx on saves W.db.fx = full")
+	r:slash("/soulcab fx on")
+	eq(W.db.fx, "full", "/soulcab fx on saves W.db.fx = full")
 	eq(W.FX.Mode(), "full", "FX.Mode() reads full")
 	W.FX.OnPaid("fx-on-paid", T.TESTCHAR)
-	ok(W.FX.Stats().playing > 0, "FX.OnPaid plays fullscreen again after /wuber fx on")
+	ok(W.FX.Stats().playing > 0, "FX.OnPaid plays fullscreen again after /soulcab fx on")
 
 	-- /wuber fx alone prints current state without changing it; invalid arg leaves it unchanged
 	local out = capturePrints(W)
-	r:slash("/wuber fx")
-	ok(table.concat(out, "\n"):find("Effects: full.", 1, true) ~= nil, "/wuber fx prints current setting")
+	r:slash("/soulcab fx")
+	ok(table.concat(out, "\n"):find("Effects: full.", 1, true) ~= nil, "/soulcab fx prints current setting")
 	out = capturePrints(W)
-	r:slash("/wuber fx bogus")
+	r:slash("/soulcab fx bogus")
 	eq(W.db.fx, "full", "invalid arg does not change W.db.fx")
-	ok(table.concat(out, "\n"):find("/wuber fx off, light or on", 1, true) ~= nil, "invalid arg prints usage")
+	ok(table.concat(out, "\n"):find("/soulcab fx off, light or on", 1, true) ~= nil, "invalid arg prints usage")
 	eq(#w.errors, 0, "no Lua errors: " .. table.concat(w.errors, "; "))
 	T.clean(w)
 end)
 
-test("fx easy off: Settings > Sound and effects has the one Effects row, and /wuber fx moves it", function()
+test("fx easy off: Settings > Sound and effects has the one Effects row, and /soulcab fx moves it", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	local W = r.W
@@ -113,10 +113,10 @@ test("fx easy off: Settings > Sound and effects has the one Effects row, and /wu
 	eq(W.db.fx, "off", "clicking Off writes W.db.fx = off")
 	eq(fx.value, "off", "and shows it")
 
-	r:slash("/wuber fx light")
+	r:slash("/soulcab fx light")
 	w:advance(0.2)
-	eq(W.db.fx, "light", "/wuber fx light updates W.db.fx")
-	eq(fx.value, "light", "the row follows /wuber fx light")
+	eq(W.db.fx, "light", "/soulcab fx light updates W.db.fx")
+	eq(fx.value, "light", "the row follows /soulcab fx light")
 
 	r:scrollIntoView(fx.buttons[1])
 	r:clickOn(fx.buttons[1])

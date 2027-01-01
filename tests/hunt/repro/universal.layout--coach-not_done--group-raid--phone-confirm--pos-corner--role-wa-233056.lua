@@ -23,5 +23,5 @@ os.exit(Hunt.repro({
 		saved = "acct4_main",
 		size = "2662x2089@2.2",
 	},
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Soulcab is off the screen, cut off or on top of something else.",
 }))

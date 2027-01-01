@@ -2,7 +2,7 @@
 
 The normal suite checks the situations somebody thought of. The hunt checks what Wuber PROMISES the player in
 thousands of situations nobody thought of, and hands back real bugs, each with the exact situation that breaks it.
-It only FINDS bugs: nothing here ever changes addon code (`Wuber/`). It is not part of the normal suite.
+It only FINDS bugs: nothing here ever changes addon code (`Soulcab/`). It is not part of the normal suite.
 
 ## Files and who owns them (while the hunt is being built, several agents write at once: edit only your own)
 

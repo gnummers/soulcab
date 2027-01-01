@@ -46,10 +46,10 @@ return function(Hunt)
 	local function atHome(ctx)
 		if not shown(ctx) then
 			if ctx.me.player.combat then ctx:na("in combat: the phone does not open") end
-			ctx.me:slash("/wuber")
-			ctx:note("/wuber")
+			ctx.me:slash("/soulcab")
+			ctx:note("/soulcab")
 			ctx:advance(0.3)
-			if not shown(ctx) then ctx:cannot("the phone did not open on /wuber") end
+			if not shown(ctx) then ctx:cannot("the phone did not open on /soulcab") end
 			ctx:advance(2.2)
 		end
 		leaveOverlays(ctx, "Ride")
@@ -67,7 +67,7 @@ return function(Hunt)
 	end
 	local function worldMod(ctx)
 		local m = ctx:mod("UI.Rider.WorldMap")
-		if not (m and m.cache and m.cache.maps) then ctx:cannot("this Wuber has no World view (UI.Rider.WorldMap)") end
+		if not (m and m.cache and m.cache.maps) then ctx:cannot("this Soulcab has no World view (UI.Rider.WorldMap)") end
 		return m
 	end
 	-- the world view that is on screen now (nil when none)
@@ -394,7 +394,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "maps.world_choice_kept",
 		area = "Maps",
-		text = "Tap Here, close Wuber, even /reload and open it again: it opens on Here, not World.",
+		text = "Tap Here, close Soulcab, even /reload and open it again: it opens on Here, not World.",
 		source = "WorldMap header (your Here/World choice is remembered)",
 		kind = "scenario",
 		needs = { fold = "unfolded" },
@@ -415,7 +415,7 @@ return function(Hunt)
 			ctx:advance(1)
 			if not unfolded(ctx) then ctx:na("the phone is folded after the reload") end
 			if shownWorld(ctx) then
-				ctx:fail("You tap Here, /reload, open Wuber and it shows the World view again.", onScreen(ctx))
+				ctx:fail("You tap Here, /reload, open Soulcab and it shows the World view again.", onScreen(ctx))
 			end
 		end,
 	}
@@ -643,16 +643,16 @@ return function(Hunt)
 	Hunt.promise{
 		id = "maps.game_map_pins_off",
 		area = "Maps",
-		text = "With Drivers on the world map switched off, the game's world map shows no Wuber pins.",
-		source = "Settings > Map (Drivers on the world map); /wuber map",
+		text = "With Drivers on the world map switched off, the game's world map shows no Soulcab pins.",
+		source = "Settings > Map (Drivers on the world map); /soulcab map",
 		kind = "scenario",
 		needs = { mapPins = "off" },
 		when = function(sit) return sit.net ~= "none" and sit.session ~= "first" end,
 		check = function(ctx)
-			if not (ctx.W.db and ctx.W.db.mapPins == false) then ctx:cannot("the saved mapPins = false did not reach Wuber") end
+			if not (ctx.W.db and ctx.W.db.mapPins == false) then ctx:cannot("the saved mapPins = false did not reach Soulcab") end
 			local d, pins = gameMapAt(ctx)
 			if #pins > 0 then
-				ctx:fail("You switched Drivers on the world map off and the game's world map still shows Wuber pins.", "pins shown: " .. #pins)
+				ctx:fail("You switched Drivers on the world map off and the game's world map still shows Soulcab pins.", "pins shown: " .. #pins)
 			end
 		end,
 	}

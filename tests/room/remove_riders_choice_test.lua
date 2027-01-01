@@ -68,7 +68,7 @@ end)
 
 test("17e: At once removes rider paid 61s ago unthanked, caps at 2 per click, respects 8s cooldown, never removes crew", function()
 	local w, a, DR = makeDriver({
-		saved = { Wuber = { chars = { ["ana smith"] = { crew = { { name = "Crew One", role = "lock", app = true } }, wizard = true } } } }
+		saved = { Soulcab = { chars = { ["ana smith"] = { crew = { { name = "Crew One", role = "lock", app = true } }, wizard = true } } } }
 	})
 	addGroupBots(w, a, { "Crew One", "Bob Two", "Cal Three", "Dan Four" })
 	DR.opts().kickAfter = true
@@ -128,7 +128,7 @@ end)
 
 test("17e: saved kickAfter = true with no kickNow shows At once in Settings (3.0.0)", function()
 	local w, a, DR = makeDriver({
-		saved = { Wuber = { drive = { opts = { kickAfter = true } } } }
+		saved = { Soulcab = { drive = { opts = { kickAfter = true } } } }
 	})
 	local st = openDriving(w, a)
 	local seg = st.controls["drive.kickAfter"]
@@ -140,7 +140,7 @@ test("17e: saved kickAfter = true with no kickNow shows At once in Settings (3.0
 	T.clean(w)
 end)
 
-test("17e: clicking the three real segments sets, saves, and sends one CFG per click; /wuber drive kick syncs control", function()
+test("17e: clicking the three real segments sets, saves, and sends one CFG per click; /soulcab drive kick syncs control", function()
 	local w, a, DR = makeDriver()
 	local st = openDriving(w, a)
 	local seg = st.controls["drive.kickAfter"]
@@ -187,17 +187,17 @@ test("17e: clicking the three real segments sets, saves, and sends one CFG per c
 	eq(cfgCount, 1, "one click on When full sends exactly ONE CFG")
 
 	-- /wuber drive kick off updates control to Off; /wuber drive kick on returns to When full
-	a:slash("/wuber drive kick off")
+	a:slash("/soulcab drive kick off")
 	w:advance(0.5)
 	a.W.UI.UpdateSettings()
-	eq(DR.opts().kickAfter, false, "/wuber drive kick off sets kickAfter=false")
-	eq(seg.value, "off", "control reflects /wuber drive kick off")
+	eq(DR.opts().kickAfter, false, "/soulcab drive kick off sets kickAfter=false")
+	eq(seg.value, "off", "control reflects /soulcab drive kick off")
 
-	a:slash("/wuber drive kick on")
+	a:slash("/soulcab drive kick on")
 	w:advance(0.5)
 	a.W.UI.UpdateSettings()
-	eq(DR.opts().kickAfter, true, "/wuber drive kick on sets kickAfter=true")
-	eq(seg.value, "full", "control reflects /wuber drive kick on")
+	eq(DR.opts().kickAfter, true, "/soulcab drive kick on sets kickAfter=true")
+	eq(seg.value, "full", "control reflects /soulcab drive kick on")
 
 	T.clean(w)
 end)
@@ -205,9 +205,9 @@ end)
 test("17e: crew follows captain At once/When full/Off via CFG (2/1/0), crew click changes nothing, leaving restores own", function()
 	local w = H.NewWorld({ restricted = true })
 	local cap = w:addClient("Cap One", { spot = SPOT, class = "WARLOCK", shards = 10,
-		saved = { Wuber = { chars = { ["cap one"] = { crew = { { name = "Crew Two", role = "click", app = true } }, wizard = true } } } } })
+		saved = { Soulcab = { chars = { ["cap one"] = { crew = { { name = "Crew Two", role = "click", app = true } }, wizard = true } } } } })
 	local crew = w:addClient("Crew Two", { spot = SPOT, class = "MAGE",
-		saved = { Wuber = { chars = { ["crew two"] = { captain = "Cap One", wizard = true } }, drive = { opts = { kickAfter = false, kickNow = false } } } } })
+		saved = { Soulcab = { chars = { ["crew two"] = { captain = "Cap One", wizard = true } }, drive = { opts = { kickAfter = false, kickNow = false } } } } })
 	w:group({ "Cap One", "Crew Two" })
 	w:advance(15)
 

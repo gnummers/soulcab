@@ -5,7 +5,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local FAKE = {
-	{ id = "fly_or_summon", text = "Fly or summon? Wuber shows what flying costs and how long, before you book.", driver = false, screen = "home" },
+	{ id = "fly_or_summon", text = "Fly or summon? Soulcab shows what flying costs and how long, before you book.", driver = false, screen = "home" },
 	{ id = "world_view", text = "Click World to see every driver on the whole map, with flight routes and boats.", driver = false, screen = "world" },
 	{ id = "drive_open", text = "Press Open and riders come to you. The big button always says the next click.", driver = true, screen = "drive" },
 	{ id = "passphrase", text = "Drivers can show a two-word passphrase, so you know you've got the right Warlock, and so on and on.", driver = false, screen = "ride" },
@@ -33,7 +33,7 @@ end
 
 local function login(w, saved, opts)
 	opts = opts or {}
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } }, class = opts.class, prepare = opts.prepare })
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Soulcab = { coach = true } }, class = opts.class, prepare = opts.prepare })
 	w:advance(2)
 	local shown = fake(c.W)
 	if opts.realFits and c.W.UI and c.W.UI.Fold then c.W.UI.Fold.Fits = c.W.UI.Fold.RealFits end
@@ -123,13 +123,13 @@ end)
 
 test("r25 T1: Warlocks and players who used Drive get the driver tips", function()
 	local w = T.newWorld()
-	local _, W, Mod = login(w, { Wuber = { coach = true, tipsSeen = { fly_or_summon = true, world_view = true } } }, { class = "WARLOCK" })
+	local _, W, Mod = login(w, { Soulcab = { coach = true, tipsSeen = { fly_or_summon = true, world_view = true } } }, { class = "WARLOCK" })
 	ask(w, Mod)
 	local card = cardUp(Mod)
 	ok(card and said(card) == FAKE[3].text, "a Warlock gets the driver tip")
 	T.clean(w)
 	w = T.newWorld()
-	local _, W2, Mod2 = login(w, { Wuber = { coach = true, tipsSeen = { fly_or_summon = true, world_view = true },
+	local _, W2, Mod2 = login(w, { Soulcab = { coach = true, tipsSeen = { fly_or_summon = true, world_view = true },
 		chars = { ["someone else"] = { wizard = true } } } })
 	eq(Mod2.UsedDrive(), true, "the Drive setup was finished on this account")
 	ask(w, Mod2)
@@ -145,7 +145,7 @@ test("r25 T1: no tip after a /reload, nor in a session whose login came before t
 	ok(not cardUp(Mod), "a reload shows no tip")
 	T.clean(w)
 	w = T.newWorld()
-	local _, W2, Mod2 = login(w, { Wuber = {} })
+	local _, W2, Mod2 = login(w, { Soulcab = {} })
 	W2.db.coach = true -- the coach marks done during this session
 	open(w, W2)
 	ok(not cardUp(Mod2), "tips start from the next login")
@@ -181,7 +181,7 @@ test("r25 T1: never in combat or during a ride, also when asked for; a fight hid
 	ok(not cardUp(Mod), "it does not come back by itself")
 	T.clean(w)
 	w = T.newWorld()
-	local _, W2, Mod2 = login(w, { Wuber = { coach = true, tipsOn = false, tipsPending = true } })
+	local _, W2, Mod2 = login(w, { Soulcab = { coach = true, tipsOn = false, tipsPending = true } })
 	open(w, W2)
 	ok(not cardUp(Mod2), "old saved values: no card by itself")
 	ok(ask(w, Mod2) and cardUp(Mod2), "and one that is asked for comes all the same")
@@ -208,7 +208,7 @@ test("r25 T1: Show me and Next tip; after the last one a line without buttons th
 	ok(card.never == nil, "(3.0.0) no Don't show again: a tip never comes unasked")
 	card.next:Click()
 	eq(said(card), Mod.DONE_LINE, "after the last one it says so")
-	ok(said(card):find("/wuber tips", 1, true), "and where to see them again")
+	ok(said(card):find("/soulcab tips", 1, true), "and where to see them again")
 	ok(not H.visible(card.show) and not H.visible(card.next), "no buttons on that line")
 	w:advance(9)
 	ok(not H.visible(card), "the line closes by itself")
@@ -217,7 +217,7 @@ end)
 
 test("r25 T1: ShowNow opens the window; the first unseen, every tip seen: from the first; a given tip", function()
 	local w = T.newWorld()
-	local _, W, Mod = login(w, { Wuber = { coach = true, tipsSeen = { fly_or_summon = true } } })
+	local _, W, Mod = login(w, { Soulcab = { coach = true, tipsSeen = { fly_or_summon = true } } })
 	ok(not W.UI.IsShown(), "window shut")
 	ok(ask(w, Mod), "ShowNow opens the phone")
 	local card = cardUp(Mod)

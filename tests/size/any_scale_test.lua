@@ -33,7 +33,7 @@ local function client(w, name, class, loc, scale, more)
 	local saved = { coach = true, sizeAsked = true, tipsOn = false, scale = scale, scaleV = 2 }
 	for k, v in pairs(more or {}) do saved[k] = v end
 	local opts = { spot = "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI,
-		saved = { Wuber = saved }, screenW = 1920 / 1080 * 1082, screenH = 1082, physW = 1920, physH = 1080 }
+		saved = { Soulcab = saved }, screenW = 1920 / 1080 * 1082, screenH = 1082, physW = 1920, physH = 1080 }
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc

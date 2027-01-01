@@ -73,7 +73,7 @@ for _, event in ipairs({ false, true }) do
 		local c = DR.customers[KEY]
 		eq(c and d.W.Driver.Describe(c), "said no to the summon", "the driver's row says so")
 		eq(DR.NextSummon(), nil, "nobody to summon")
-		ok(not button(d):find("Dana", 1, true) and not button(d):find("Wuber", 1, true), "the big button is done with them: " .. button(d))
+		ok(not button(d):find("Dana", 1, true) and not button(d):find("Soulcab", 1, true), "the big button is done with them: " .. button(d))
 		owesNothing(DR, "at once")
 		w:advance(20)
 		ok(w:player(RIDER).group, "not thrown out for it")

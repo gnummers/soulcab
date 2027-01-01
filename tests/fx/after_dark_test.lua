@@ -1,6 +1,6 @@
--- Tests of the 2.6.5 "after dark" moments (Wuber/FX/Effects.lua AFTER_DARK, Wuber/FX/Moments.lua): ChatGPT's round-2
+-- Tests of the 2.6.5 "after dark" moments (Soulcab/FX/Effects.lua AFTER_DARK, Soulcab/FX/Moments.lua): ChatGPT's round-2
 -- art as one variation a moment on the existing triggers, no card after a ride any more (3.0.0), and the warlock's portal on my
--- driver's nameplate (Wuber/FX/Nameplates.lua). Loaded by tests/run.lua with its helper table T.
+-- driver's nameplate (Soulcab/FX/Nameplates.lua). Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR, BOB, CAL = T.TESTCHAR, T.BOB, T.CAL
@@ -60,24 +60,24 @@ test("fx.after_dark: one variation per moment, 32 frames at 18 fps on a 1024 x 5
 		eq(info.fps, 18, slot .. ": 18 fps")
 		eq(info.still, 16, slot .. ": the still is the middle frame")
 		local sheet = FX.SheetInfo(info.sheet)
-		local wd, ht, kind = tgaSize("Wuber/Media/fx/" .. sheet.file .. ".tga")
+		local wd, ht, kind = tgaSize("Soulcab/Media/fx/" .. sheet.file .. ".tga")
 		eq(wd, 1024, sheet.file .. " is 1024 wide")
 		eq(ht, 512, sheet.file .. " is 512 high")
 		eq(kind, 10, sheet.file .. " is run-length packed like the rest of Media")
 		ok(sheet.cell * sheet.cols <= 1024 and sheet.cell * 4 <= 512, sheet.file .. ": the 8 x 4 grid fits")
 		for x in ("abcde"):gmatch("%a") do
-			if x ~= letter then eq(tgaSize("Wuber/Media/fx/ad_" .. slot .. "_" .. x .. ".tga"), nil, slot .. " " .. x .. " is not shipped") end
+			if x ~= letter then eq(tgaSize("Soulcab/Media/fx/ad_" .. slot .. "_" .. x .. ".tga"), nil, slot .. " " .. x .. " is not shipped") end
 		end
 	end
 	for _, slot in ipairs({ "thanks", "thanks_coupon" }) do -- (3.0.0: the card after a ride is gone, and its pictures with it)
 		eq(FX.Variants(slot), nil, slot .. " is no moment")
-		eq(tgaSize("Wuber/Media/fx/ad_" .. slot .. "_a.tga"), nil, slot .. " is not shipped")
+		eq(tgaSize("Soulcab/Media/fx/ad_" .. slot .. "_a.tga"), nil, slot .. " is not shipped")
 	end
 	for _, old in ipairs({ "portal_open", "portal_open_gold", "arrival", "arrival_gold", "milestone", "milestone_gold", "paid" }) do
-		eq(tgaSize("Wuber/Media/fx/" .. old .. ".tga"), nil, old .. ".tga is no longer shipped")
+		eq(tgaSize("Soulcab/Media/fx/" .. old .. ".tga"), nil, old .. ".tga is no longer shipped")
 	end
 	for _, kept in ipairs({ "portal_loop", "portal_loop_gold" }) do
-		eq(tgaSize("Wuber/Media/fx/" .. kept .. ".tga"), 512, kept .. ".tga, the turning loop, stays")
+		eq(tgaSize("Soulcab/Media/fx/" .. kept .. ".tga"), 512, kept .. ".tga, the turning loop, stays")
 	end
 	T.clean(w)
 end)
@@ -178,8 +178,8 @@ local function rideTints(driverVig, riderVig)
 	return one(portal) .. " " .. one(arrival) .. " " .. one(thanks)
 end
 
-test("fx.after_dark gold: a VIG driver gives gold, an ordinary driver violet", function()
-	eq(rideTints(true, false), "gold gold none", "portal, arrival, and no thanks")
+test("fx.after_dark gold: every driver gives violet (Soulcab: no status is told of others)", function()
+	eq(rideTints(true, false), "violet violet none", "a driver who claims a mark")
 	eq(rideTints(false, false), "violet violet none", "an ordinary rider with an ordinary driver: violet everywhere")
 end)
 
@@ -187,8 +187,8 @@ test("fx.after_dark gold: a VIG rider with an ordinary driver: gold arrival, vio
 	eq(rideTints(false, true), "violet gold none", "portal follows the driver")
 end)
 
-test("fx.after_dark gold: the warlock's portal follows the driver, not the rider", function()
-	for _, case in ipairs({ { driver = true, rider = false, want = "gold" }, { driver = false, rider = true, want = "violet" } }) do
+test("fx.after_dark gold: the warlock's portal is violet for everybody", function()
+	for _, case in ipairs({ { driver = true, rider = false, want = "violet" }, { driver = false, rider = true, want = "violet" } }) do
 		local w = T.newWorld()
 		local r = T.rider(w, TESTCHAR)
 		w:addBot(CAL, { spot = "Orgrimmar", class = "WARLOCK" })

@@ -16,7 +16,7 @@ local function screen()
 		local f = env.CreateFrame("Frame", nil, parent or env.UIParent)
 		f:SetPoint("BOTTOMLEFT", parent or env.UIParent, "BOTTOMLEFT", x, y)
 		f:SetSize(wd, ht)
-		S[f].lcTag = "Wuber"
+		S[f].lcTag = "Soulcab"
 		if solid then
 			local t = f:CreateTexture(nil, "BACKGROUND")
 			t:SetAllPoints(f)
@@ -68,7 +68,7 @@ test("stray: a thing half over another part's card, and one that runs out of its
 	local holder = frame(win, 60, 200, 40, 40)
 	local t = holder:CreateTexture(nil, "ARTWORK")
 	t:SetAllPoints(holder)
-	t:SetTexture("Interface\\AddOns\\Wuber\\Media\\ring")
+	t:SetTexture("Interface\\AddOns\\Soulcab\\Media\\ring")
 	eq(kinds(Stray.judge(c)), "", "clear of it")
 	holder:SetPoint("BOTTOMLEFT", win, "BOTTOMLEFT", 60, 140)
 	eq(kinds(Stray.judge(c)), "across", "half over the card")
@@ -79,11 +79,11 @@ test("stray: a thing half over another part's card, and one that runs out of its
 	local sign = frame(card, 80, 10, 40, 20)
 	local s = sign:CreateTexture(nil, "ARTWORK")
 	s:SetAllPoints(sign)
-	s:SetTexture("Interface\\AddOns\\Wuber\\Media\\ring")
+	s:SetTexture("Interface\\AddOns\\Soulcab\\Media\\ring")
 	eq(kinds(Stray.judge(c)), "card", "20 past its own card")
 end)
 
-test("stray: a window in a higher layer than Wuber's, a leftover, and a leap on the way", function()
+test("stray: a window in a higher layer than Soulcab's, a leftover, and a leap on the way", function()
 	local _, c, frame = screen()
 	local win = frame(nil, 100, 100, 300, 400, true)
 	win:SetFrameStrata("HIGH")
@@ -167,7 +167,7 @@ test("a sheet's dim goes on over the phone's status line, comes and goes with it
 	local ui = c.W.UI.state
 	local function veil() return ui.phone.glass.veil end
 	ok(not veil(), "nothing is made before the first sheet")
-	c:slash("/wuber bug")
+	c:slash("/soulcab bug")
 	w:advance(2)
 	local sheet = c.env.WuberSheet1
 	ok(sheet:IsVisible(), "the sheet is up")
@@ -182,7 +182,7 @@ test("a sheet's dim goes on over the phone's status line, comes and goes with it
 	ok(veil():GetAlpha() < 0.5 and math.abs(veil():GetAlpha() - sheet.dim:GetAlpha()) < 0.001, "it goes with the sheet")
 	w:advance(1)
 	ok(not veil():IsShown(), "and is gone")
-	c:slash("/wuber bug")
+	c:slash("/soulcab bug")
 	w:advance(1)
 	c.W.UI.Toggle(false)
 	w:advance(1)
@@ -192,7 +192,7 @@ test("a sheet's dim goes on over the phone's status line, comes and goes with it
 	-- another theme while a sheet is up: the page and the status line keep one and the same dim
 	local Th = c.W.Theme
 	for _, theme in ipairs({ "daylight", "classic" }) do
-		if not sheet:IsVisible() then c:slash("/wuber bug") w:advance(1) end
+		if not sheet:IsVisible() then c:slash("/soulcab bug") w:advance(1) end
 		Th.SetTheme(theme)
 		w:advance(1)
 		local d = Th.Look("sheet.dim")

@@ -8,6 +8,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local function setup()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { version = "2.3.0" })
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	T.settle(w)
 	return w, r, r.W.Mod("Net.Update")
 end

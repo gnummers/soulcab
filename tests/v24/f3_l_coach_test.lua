@@ -5,14 +5,14 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 -- about twice the longest real mark
 local LONG = "Nothing up front. After the summon your driver opens a trade: type the fare yourself and click Trade. "
 	.. "Nothing up front. After the summon your driver opens a trade: type the fare yourself and click Trade. "
-	.. "Wuber only tells you what to type."
+	.. "Soulcab only tells you what to type."
 local LONG_TITLE = "Pay when you land, in your own time, and only when you are happy"
 
 local function rectOf(f) return { l = f:GetLeft(), r = f:GetRight(), t = f:GetTop(), b = f:GetBottom() } end
 
 local function start(text, title)
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { saved = { Soulcab = { coach = false } } })
 	T.settle(w)
 	local UI = r.W.UI
 	if text then UI.COACH[1].text = text end

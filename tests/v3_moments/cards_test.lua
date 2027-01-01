@@ -7,7 +7,7 @@ local S = H.state
 
 local function settled()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true, newsSeen = "99.0.0" } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Soulcab = { coach = true, newsSeen = "99.0.0" } } })
 	w:advance(15)
 	return w, c, c.W, c.W.UI
 end
@@ -150,7 +150,7 @@ test("v3 moments cards: the milestone's line is one button to the Trips page; it
 	w:advance(1)
 	c:clickOn(line(c))
 	w:advance(1)
-	ok(UI.IsShown() and UI.state.tab == "Trips", "Wuber on Trips")
+	ok(UI.IsShown() and UI.state.tab == "Trips", "Soulcab on Trips")
 	eq(line(c), nil, "the line went")
 	UI.SelectTab("Ride")
 	W.Fire("MILESTONE", "loyal", { "loyal" })

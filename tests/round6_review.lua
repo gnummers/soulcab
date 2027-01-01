@@ -212,7 +212,7 @@ test("r6 review #4: a raid claim by a summoner who left the raid goes back to th
 	eq(DRof(bea).raidRows[key("Raider Ra")].state, "queued", "and Bea's: she can take Ra now")
 end)
 
-test("r6 review #4: a claim by a Wuber summoner whose window went silent is released after 45 s, not 330 s", function()
+test("r6 review #4: a claim by a Soulcab summoner whose window went silent is released after 45 s, not 330 s", function()
 	local w, dru, cal = raidTwo()
 	queue(w, dru, "Raider Ra")
 	DRof(cal).Do("CAST", "Raider Ra")
@@ -299,7 +299,7 @@ test("r6 review #6: raid summons: a crew helper who leads the raid is never told
 	local w = H.NewWorld({})
 	local PIA = "Pia Helper"
 	local function saved(me, captain, crew)
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
+		return { Soulcab = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
 	end
 	local pia = w:addClient(PIA, { spot = RAIDSPOT, class = "PRIEST", saved = saved(PIA, CAL, { { name = CAL, role = "lock", app = true } }) })
 	local cal = w:addClient(CAL, { spot = RAIDSPOT, class = "WARLOCK", saved = saved(CAL, "", { { name = PIA, role = "helper", app = true } }) })
@@ -418,15 +418,15 @@ local function quoted(text)
 	return table.concat(out, "\n")
 end
 
-test("r6 review #10: no 'estimate' or 'about' flight wording in Wuber's files or README; an inexact cost shows nothing", function()
+test("r6 review #10: no 'estimate' or 'about' flight wording in Soulcab's files or README; an inexact cost shows nothing", function()
 	local root = T.dir .. "/.."
 	local files = { "README.md" }
 	for _, old in ipairs({ "Core", "Net", "Places", "UI", "UI_Trips", "UI_Drive" }) do
 		local src = H.F.sources(old) -- the old file, or the modules its code moved to (tests/lib/files.lua)
 		ok(#src > 0, old .. "'s files in the TOC")
-		for _, f in ipairs(src) do files[#files + 1] = "Wuber/" .. f end
+		for _, f in ipairs(src) do files[#files + 1] = "Soulcab/" .. f end
 	end
-	files[#files + 1] = "Wuber/Wuber.toc"
+	files[#files + 1] = "Soulcab/Soulcab.toc"
 	for _, f in ipairs(files) do
 		local text = T.readFile(root .. "/" .. f)
 		ok(text, f)
@@ -463,7 +463,7 @@ test("r6 review #11: an Alliance alt's learned flight cost is never shown to a H
 	eq(r.W.db.flights["ratchet|gadgetzan"], nil, "never without a faction")
 	-- the same account's Horde main
 	local saved = r.W.db
-	local h = rider(w, BOB, { spot = "Ratchet", faction = "Horde", saved = { WuberDB = saved } })
+	local h = rider(w, BOB, { spot = "Ratchet", faction = "Horde", saved = { SoulcabDB = saved } })
 	settle(w, 3)
 	eq(h.W.FlightSeen(nil, "Gadgetzan"), nil, "nothing seen for the Horde: their own flight master hasn't shown it")
 	local hc, _, hsrc = h.W.FlightCost(nil, "Gadgetzan")
@@ -480,22 +480,6 @@ end)
 ---------------------------------------------------------------------------
 -- #12: the founder crown is not copyable on other rulesets
 ---------------------------------------------------------------------------
-
-test("r6 review #12: 'Anita Lift' on a US realm gets no crown or top glow from others; the founders' own window keeps it", function()
-	for _, case in ipairs({ { realm = "CAMWOW US2 Realm 1 PvE", want = false }, { realm = "CAMWOW EU5 Realm 5 PvE", want = true } }) do
-		local w = H.NewWorld({})
-		local r = w:addClient(TESTCHAR, { spot = "Ratchet", class = "MAGE", realm = case.realm })
-		local a = w:addClient(ANITA, { spot = "Ratchet", class = "WARLOCK", realm = case.realm })
-		settle(w)
-		eq(r.W.IsFounder(ANITA), case.want, case.realm .. ": another player named Anita Lift")
-		eq(r.W.IsFounder("anita lift"), case.want, case.realm .. ": by key")
-		eq(a.W.IsFounder(ANITA), true, case.realm .. ": my own character")
-		eq(a.W.AmFounder(), true)
-		local glow, crowned = r.W.Prominence({ key = "anita lift", name = ANITA, state = "busy" })
-		eq(crowned == true, case.want, case.realm .. ": top placement")
-		clean(w)
-	end
-end)
 
 ---------------------------------------------------------------------------
 -- #13: install.ps1 prints no path that names the old addon's folder
@@ -517,7 +501,7 @@ test("r6 review #14 (spec A9): booked with Ana, a 2.6.5 rider whispers no B; Bob
 	-- Wuber whispered Bob a Q a minute ago (the whisper fallback); Cal 10 min ago
 	w:inject(TESTCHAR, "Q~1~0", "WHISPER", bob)
 	w:advance(2)
-	ok(bob.W.fallback.riders[key(TESTCHAR)], "Bob keeps pushing to Wuber")
+	ok(bob.W.fallback.riders[key(TESTCHAR)], "Bob keeps pushing to Soulcab")
 	local fb = r.W.fallback
 	local t = r.env.GetTime()
 	fb.qAt[key(BOB)], fb.qAddr[key(BOB)] = t - 60, BOB
@@ -548,11 +532,11 @@ test("r6 review #14 (spec A9): booked with Ana, a 2.6.5 rider whispers no B; Bob
 		return n
 	end
 	-- when the pushes end without a B: Bob still tells her he closed while her question is younger than RIDER_KEEP ...
-	ok(not bob.W.RiderBooked(key(TESTCHAR)), "Bob: Wuber is not booked with him")
+	ok(not bob.W.RiderBooked(key(TESTCHAR)), "Bob: Soulcab is not booked with him")
 	local mark = #w.addonLog
 	DRof(bob).SetOpen(false)
 	w:advance(10)
-	ok(pushesTo(mark) >= 1, "Bob's close notice is pushed to Wuber (her question is younger than RIDER_KEEP)")
+	ok(pushesTo(mark) >= 1, "Bob's close notice is pushed to Soulcab (her question is younger than RIDER_KEEP)")
 	-- ... and stops once it is older: the pushes end RIDER_KEEP after her last question, with no B
 	w:advance(bob.W.Mod("Net.Base").NETK.RIDER_KEEP)
 	eq(bob.W.fallback.riders[key(TESTCHAR)], nil, "her question is past RIDER_KEEP: dropped from the pushes")
@@ -566,11 +550,11 @@ test("r6 review #14 (spec A9): booked with Ana, a 2.6.5 rider whispers no B; Bob
 	ok(bob.W.fallback.riders[key(TESTCHAR)], "a new question: Bob pushes to her again")
 	w:inject(TESTCHAR, "B~1", "WHISPER", bob)
 	w:advance(1)
-	ok(bob.W.RiderBooked(key(TESTCHAR)), "Bob: Wuber is booked")
+	ok(bob.W.RiderBooked(key(TESTCHAR)), "Bob: Soulcab is booked")
 	eq(bob.W.fallback.riders[key(TESTCHAR)], nil, "no more pushes")
 	mark = #w.addonLog
 	DRof(bob).SetOpen(false)
 	w:advance(10)
-	eq(pushesTo(mark), 0, "Bob's close notice isn't pushed to Wuber after her B")
+	eq(pushesTo(mark), 0, "Bob's close notice isn't pushed to Soulcab after her B")
 	clean(w)
 end)

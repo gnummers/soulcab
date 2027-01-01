@@ -1,4 +1,4 @@
--- Mutation guard tests for Wuber/Net/Portal.lua, Wuber/Net/Provider.lua, and Wuber/Net/Update.lua.
+-- Mutation guard tests for Soulcab/Net/Portal.lua, Soulcab/Net/Provider.lua, and Soulcab/Net/Update.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -13,13 +13,13 @@ end
 
 -- Net.Provider
 
--- guards Wuber/Net/Provider.lua:27 (if cond negated: guarded pcall error handling)
--- guards Wuber/Net/Provider.lua:28 (drop statement: W.Error called when WuberAPI call errors)
--- guards Wuber/Net/Provider.lua:29 (return -> nil: guarded returns nil on error)
--- guards Wuber/Net/Provider.lua:31 (return -> nil: guarded forwards multiple return values including nil)
--- guards Wuber/Net/Provider.lua:40 (drop statement: WuberAPI.version = 3)
--- guards Wuber/Net/Provider.lua:55 (cmp ~=->==: SetDriver rejects non-table)
--- guards Wuber/Net/Provider.lua:57 (drop statement: SetDriver fires PROVIDER)
+-- guards Soulcab/Net/Provider.lua:27 (if cond negated: guarded pcall error handling)
+-- guards Soulcab/Net/Provider.lua:28 (drop statement: W.Error called when WuberAPI call errors)
+-- guards Soulcab/Net/Provider.lua:29 (return -> nil: guarded returns nil on error)
+-- guards Soulcab/Net/Provider.lua:31 (return -> nil: guarded forwards multiple return values including nil)
+-- guards Soulcab/Net/Provider.lua:40 (drop statement: WuberAPI.version = 3)
+-- guards Soulcab/Net/Provider.lua:55 (cmp ~=->==: SetDriver rejects non-table)
+-- guards Soulcab/Net/Provider.lua:57 (drop statement: SetDriver fires PROVIDER)
 test("mutation b11 provider: WuberAPI version, SetDriver validation, error guard and multi-return", function()
 	local w, c, W = setupClient()
 	local API = c.env.WuberAPI
@@ -56,16 +56,16 @@ end)
 
 -- Net.Portal
 
--- guards Wuber/Net/Portal.lua:63 (drop statement: outOrder tracks rides for pruning)
--- guards Wuber/Net/Portal.lua:64 (cmp >-><=: outOrder prunes oldest ride after PK.KEEP)
--- guards Wuber/Net/Portal.lua:90 (if cond negated: SendRitual rejects bad phase)
--- guards Wuber/Net/Portal.lua:92 (cmp ==->~=: SendRitual checks verByRide key)
--- guards Wuber/Net/Portal.lua:93 (drop statement: SendRitual clamps tapped)
--- guards Wuber/Net/Portal.lua:94 (drop statement: SendRitual clamps need)
--- guards Wuber/Net/Portal.lua:97 (swap or->and: SendRitual clamps danger)
--- guards Wuber/Net/Portal.lua:99 (swap and->or: SendRitual rejects different rider with same rideId)
--- guards Wuber/Net/Portal.lua:108 (cmp ==->~=: SendRitual deduplicates matching pending G)
--- guards Wuber/Net/Portal.lua:112 (swap or->and: SendRitual sends phase f immediately without waiting)
+-- guards Soulcab/Net/Portal.lua:63 (drop statement: outOrder tracks rides for pruning)
+-- guards Soulcab/Net/Portal.lua:64 (cmp >-><=: outOrder prunes oldest ride after PK.KEEP)
+-- guards Soulcab/Net/Portal.lua:90 (if cond negated: SendRitual rejects bad phase)
+-- guards Soulcab/Net/Portal.lua:92 (cmp ==->~=: SendRitual checks verByRide key)
+-- guards Soulcab/Net/Portal.lua:93 (drop statement: SendRitual clamps tapped)
+-- guards Soulcab/Net/Portal.lua:94 (drop statement: SendRitual clamps need)
+-- guards Soulcab/Net/Portal.lua:97 (swap or->and: SendRitual clamps danger)
+-- guards Soulcab/Net/Portal.lua:99 (swap and->or: SendRitual rejects different rider with same rideId)
+-- guards Soulcab/Net/Portal.lua:108 (cmp ==->~=: SendRitual deduplicates matching pending G)
+-- guards Soulcab/Net/Portal.lua:112 (swap or->and: SendRitual sends phase f immediately without waiting)
 test("mutation b11 portal: SendRitual validation, clamping, dedup, immediate f, different-rider block and prune", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { netOnly = true })
@@ -116,14 +116,14 @@ test("mutation b11 portal: SendRitual validation, clamping, dedup, immediate f, 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Portal.lua:45 (if cond negated: casterOf handles full name with space)
--- guards Wuber/Net/Portal.lua:48 (swap and->or: casterOf matches short name against payee/driver)
--- guards Wuber/Net/Portal.lua:51 (return false->true: casterOf rejects unknown short name)
--- guards Wuber/Net/Portal.lua:132 (cmp ~=->==: G ignored on CHANNEL)
--- guards Wuber/Net/Portal.lua:135 (cmp ==->~=: G checks ride id and driverKey)
--- guards Wuber/Net/Portal.lua:137 (if cond negated: G rejects invalid phase)
--- guards Wuber/Net/Portal.lua:139 (cmp >-><=: G caps at MAX_HEARD 40 per ride)
--- guards Wuber/Net/Portal.lua:140 (drop statement: heardCount incremented)
+-- guards Soulcab/Net/Portal.lua:45 (if cond negated: casterOf handles full name with space)
+-- guards Soulcab/Net/Portal.lua:48 (swap and->or: casterOf matches short name against payee/driver)
+-- guards Soulcab/Net/Portal.lua:51 (return false->true: casterOf rejects unknown short name)
+-- guards Soulcab/Net/Portal.lua:132 (cmp ~=->==: G ignored on CHANNEL)
+-- guards Soulcab/Net/Portal.lua:135 (cmp ==->~=: G checks ride id and driverKey)
+-- guards Soulcab/Net/Portal.lua:137 (if cond negated: G rejects invalid phase)
+-- guards Soulcab/Net/Portal.lua:139 (cmp >-><=: G caps at MAX_HEARD 40 per ride)
+-- guards Soulcab/Net/Portal.lua:140 (drop statement: heardCount incremented)
 test("mutation b11 portal: Mod.heard channel/ride/phase/cap guards and casterOf resolution", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { netOnly = true })
@@ -177,23 +177,24 @@ end)
 
 -- Net.Update
 
--- guards Wuber/Net/Update.lua:84 (cmp ==->~=: saved clears nil/non-table)
--- guards Wuber/Net/Update.lua:90 (if cond negated: saved expires after FORGET)
--- guards Wuber/Net/Update.lua:157 (cmp >-><=: trust does not downgrade newer saved version)
--- guards Wuber/Net/Update.lua:158 (cmp ==->~=: trust refreshes timestamp on same version without refiring)
--- guards Wuber/Net/Update.lua:164 (drop statement: trust schedules notice)
--- guards Wuber/Net/Update.lua:174 (cmp <-><=: prune drops reports older than KEEP)
--- guards Wuber/Net/Update.lua:186 (cmp >-><=: agreed picks U.NEED-th highest version)
--- guards Wuber/Net/Update.lua:203 (drop statement: HeardVersion prunes stale reports)
--- guards Wuber/Net/Update.lua:205 (cmp >=-><: HeardVersion caps remembered players at U.MAX)
--- guards Wuber/Net/Update.lua:208 (if cond negated: HeardVersion evicts oldest report)
--- guards Wuber/Net/Update.lua:213 (drop statement: HeardVersion deletes evicted key)
--- guards Wuber/Net/Update.lua:217 (drop statement: HeardVersion increments count)
+-- guards Soulcab/Net/Update.lua:84 (cmp ==->~=: saved clears nil/non-table)
+-- guards Soulcab/Net/Update.lua:90 (if cond negated: saved expires after FORGET)
+-- guards Soulcab/Net/Update.lua:157 (cmp >-><=: trust does not downgrade newer saved version)
+-- guards Soulcab/Net/Update.lua:158 (cmp ==->~=: trust refreshes timestamp on same version without refiring)
+-- guards Soulcab/Net/Update.lua:164 (drop statement: trust schedules notice)
+-- guards Soulcab/Net/Update.lua:174 (cmp <-><=: prune drops reports older than KEEP)
+-- guards Soulcab/Net/Update.lua:186 (cmp >-><=: agreed picks U.NEED-th highest version)
+-- guards Soulcab/Net/Update.lua:203 (drop statement: HeardVersion prunes stale reports)
+-- guards Soulcab/Net/Update.lua:205 (cmp >=-><: HeardVersion caps remembered players at U.MAX)
+-- guards Soulcab/Net/Update.lua:208 (if cond negated: HeardVersion evicts oldest report)
+-- guards Soulcab/Net/Update.lua:213 (drop statement: HeardVersion deletes evicted key)
+-- guards Soulcab/Net/Update.lua:217 (drop statement: HeardVersion increments count)
 test("mutation b11 update: trust no-downgrade/refresh, agreed order, prune and U.MAX eviction, saved expiry", function()
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local r = T.rider(w, TESTCHAR, { version = "2.3.0" })
 	T.settle(w)
 	local Upd = r.W.Mod("Net.Update")
+	Upd.U.ON = true -- (Soulcab ships with it off)
 
 	local fired = 0
 	r.W.Listen("NEWER_VERSION", function() fired = fired + 1 end)
@@ -207,21 +208,19 @@ test("mutation b11 update: trust no-downgrade/refresh, agreed order, prune and U
 	w:advance(6)
 	eq(Upd.shown(), true, "trust schedules the line after U.SOON")
 
-	-- (2.9.6) The founder's word stands in for the higher one; two ordinary players agreeing on a lower one do not
-	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.3.1"), true, "founder heard")
-	eq(r.W.NewerVersion(), "2.3.1", "the founder's 2.3.1 stands in for 2.4.0")
-	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.4.0"), true, "founder heard again")
-	eq(r.W.NewerVersion(), "2.4.0", "and 2.4.0 for that")
-	eq(fired, 3, "NEWER_VERSION fired for each")
+	-- (Soulcab) one founder's word counts as one player's, no more
+	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.3.1"), true, "a founder of Wuber heard")
+	eq(r.W.NewerVersion(), "2.4.0", "nobody's word stands in for what two players said")
+	eq(fired, 1, "NEWER_VERSION not fired for it")
 	r.W.HeardVersion("p3a", "2.3.5") r.W.HeardVersion("p3b", "2.3.5")
 	eq(r.W.NewerVersion(), "2.4.0", "2.4.0 not downgraded by two players on 2.3.5")
 
 	-- Same version heard again refreshes at without firing NEWER_VERSION
 	r.W.db.newer.at = r.env.time() - 100
 	local oldAt = r.W.db.newer.at
-	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.4.0"), true, "same version heard")
+	eq(r.W.HeardVersion("p2", "2.4.0"), true, "same version heard")
 	ok(r.W.db.newer.at >= oldAt, "timestamp refreshed")
-	eq(fired, 3, "NEWER_VERSION not refired for same version")
+	eq(fired, 1, "NEWER_VERSION not refired for same version")
 
 	-- Prune: advance past U.KEEP (86400s), then a new single player should not agree with stale reports
 	w:advance(90000)
@@ -237,7 +236,7 @@ test("mutation b11 update: trust no-downgrade/refresh, agreed order, prune and U
 	eq(Upd.count(), 50, "count capped at U.MAX = 50")
 	-- Since extra1 was deleted from heard, a single 2.9.0 report must NOT agree with extra1
 	eq(r.W.HeardVersion("pnew", "2.9.0"), true, "pnew heard 2.9.0")
-	eq(r.W.NewerVersion(), "2.4.0", "evicted extra1 is gone from heard")
+	eq(r.W.NewerVersion(), "2.3.5", "evicted extra1 is gone from heard: what the many say stands, not 2.9.0")
 
 	-- saved() expiry after U.FORGET (14 days)
 	r.W.db.newer.at = r.env.time() - (15 * 86400)
@@ -247,22 +246,24 @@ test("mutation b11 update: trust no-downgrade/refresh, agreed order, prune and U
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Update.lua:233 (swap and->or: SETTINGS listener reschedules when updateNotes turned on)
--- guards Wuber/Net/Update.lua:241 (cmp ~=->==: Why returns nil when d.newer is not a table)
--- guards Wuber/Net/Update.lua:245 (if cond negated: Why reports already shown this session)
--- guards Wuber/Net/Update.lua:246 (if cond negated: Why reports updateNotes off)
+-- guards Soulcab/Net/Update.lua:233 (swap and->or: SETTINGS listener reschedules when updateNotes turned on)
+-- guards Soulcab/Net/Update.lua:241 (cmp ~=->==: Why returns nil when d.newer is not a table)
+-- guards Soulcab/Net/Update.lua:245 (if cond negated: Why reports already shown this session)
+-- guards Soulcab/Net/Update.lua:246 (if cond negated: Why reports updateNotes off)
 test("mutation b11 update: Why states (nil, off, shown) and SETTINGS re-enable schedules the line", function()
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local r = T.rider(w, TESTCHAR, { version = "2.3.0" })
 	T.settle(w)
 	r.W.db.updateNotes = false
 	local Upd = r.W.Mod("Net.Update")
+	Upd.U.ON = true -- (Soulcab ships with it off)
 	local told = r:toldOfNewer()
 
 	eq(Upd.Why(), nil, "Why nil when no newer version")
-	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.3.1"), true, "founder version heard")
+	eq(r.W.HeardVersion("p1", "2.3.1"), true, "one player heard")
+	eq(r.W.HeardVersion("p2", "2.3.1"), true, "a second player heard")
 	eq(r.W.NewerVersion(), "2.3.1", "newer version saved")
-	eq(Upd.Why(), "Update notice: off (type /wuber updates on).", "Why reports updates off")
+	eq(Upd.Why(), "Update notice: off (type /soulcab updates on).", "Why reports updates off")
 	-- Let HeardVersion's initial U.SOON timer fire while updateNotes is still false (waiting resets to false)
 	w:advance(6)
 	eq(Upd.shown(), false, "no line while updateNotes is false")
@@ -279,7 +280,7 @@ test("mutation b11 update: Why states (nil, off, shown) and SETTINGS re-enable s
 	eq(Upd.shown(), true, "told after re-enabling updateNotes")
 	eq(#told, 1, "one line")
 	eq(told[1] and told[1].kind, "chat", "in the own chat window")
-	eq(Upd.Why(), "Update notice: already shown this session (Wuber 2.3.1 is out).", "Why reports already shown")
+	eq(Upd.Why(), "Update notice: already shown this session (Soulcab 2.3.1 is out).", "Why reports already shown")
 
 	T.clean(w)
 end)

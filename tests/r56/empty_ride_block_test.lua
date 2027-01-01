@@ -20,7 +20,7 @@ end
 
 local function rider(w, opts)
 	opts = opts or {}
-	local saved = opts.saved or { Wuber = { coach = false, advanced = opts.advanced ~= false } }
+	local saved = opts.saved or { Soulcab = { coach = false, advanced = opts.advanced ~= false } }
 	local r = T.rider(w, TESTCHAR, { screenW = 1365, screenH = 768, saved = saved })
 	w:advance(15)
 	if opts.advanced ~= false then r.W.SetAdvanced(true) end

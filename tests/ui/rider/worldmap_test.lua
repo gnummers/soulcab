@@ -8,7 +8,7 @@ local ANITA = T.ANITA
 
 -- Media/dash.tga is agent G's (round 8); until it lands, its absence is the only missing file
 -- these tests forgive.
-local DASH = T.dir .. "/../Wuber/Media/dash.tga"
+local DASH = T.dir .. "/../Soulcab/Media/dash.tga"
 local function dashMissingOk(w)
 	local f = io.open(DASH, "rb")
 	if f then f:close() return end
@@ -117,7 +117,7 @@ test("ui.rider.worldmap: art probe: C_Map art -> tiles; no C_Map art -> legacy t
 	Mod.Refresh()
 	ok(tostring(wm.boxes[0].tiles[1]:GetTexture()):find("^Interface\\WorldMap\\Azeroth\\Azeroth%d+$"), "the Eastern Kingdoms' legacy tile")
 	-- legacy tiles that don't load: the fallback (the plain panel-colour fill, routes on the node box)
-	Mod.WM.LEGACY = { [1] = "Interface\\AddOns\\Wuber\\Media\\nope", [0] = "Interface\\AddOns\\Wuber\\Media\\nope" }
+	Mod.WM.LEGACY = { [1] = "Interface\\AddOns\\Soulcab\\Media\\nope", [0] = "Interface\\AddOns\\Soulcab\\Media\\nope" }
 	Mod.Reset()
 	eq(Mod.Probe(), "fallback")
 	Mod.Refresh()

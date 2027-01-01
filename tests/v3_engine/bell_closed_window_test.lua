@@ -121,8 +121,10 @@ end)
 
 test("a whole evening with the window closed: a wish holds one channel, and says itself again a few times on it", function()
 	local all, whispers, most, rung, kinds = evening(34, ON.wish)
-	eq(whispers, 0, "sent: " .. kinds)
-	ok(all <= 5, "the wish itself, every five minutes for half an hour: " .. kinds)
+	-- (Soulcab) a driver the rider knows hears the wish too, and is asked once in ten minutes at most, whoever that is. Wuber did the same,
+	-- and left its founders out; this test's driver has a founder's name, so nothing was counted here
+	ok(whispers <= 5 + 24, "to the one driver known: " .. kinds)
+	ok(all - whispers <= 5, "the wish itself, every five minutes for half an hour: " .. kinds)
 	eq(most, 1, "one name of ours")
 	ok(rung >= 1, "told")
 end)
@@ -148,7 +150,7 @@ end
 local LISTEN = {
 	bell = { on = ON.bell, still = function(r) return r.W.AnyWatch() end },
 	-- (low on health with nothing to eat: Eats.Mage listens for a Mage's beacon)
-	["Wuber Eats listening"] = { opts = { class = "WARRIOR" }, on = function(r) r.player.health, r.player.healthMax = 30, 100 end,
+	["Soulcab Eats listening"] = { opts = { class = "WARRIOR" }, on = function(r) r.player.health, r.player.healthMax = 30, 100 end,
 		still = function(r) return r.W.Eats.Listening() end },
 }
 for how, x in pairs(LISTEN) do

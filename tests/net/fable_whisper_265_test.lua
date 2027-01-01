@@ -105,28 +105,6 @@ test("fable M5: a returning rider whose saved drivers are online but not driving
 	T.clean(w)
 end)
 
-test("fable M5: a returning rider whose one saved driver is online but not driving asks the starter names at once, not a minute later", function()
-	local w = T.newWorld({ seed = 52, realm = T.H.FOUNDER_REALM })
-	local r = tRider(w, { "Sava Silent" })
-	w:addBot("Sta Rter", { spot = SPOT })
-	T.settle(w)
-	r.W.SEEDS[r.W.FOUNDER_RULESET] = { "Sta Rter" }
-	local seen = #qsFrom(w, TESTCHAR)
-	r.W.UI.Toggle(true)
-	local at0, askedAt = now(r), nil
-	for _ = 1, 70 do
-		w:advance(1)
-		local qs = qsFrom(w, TESTCHAR)
-		for i = seen + 1, #qs do
-			if qs[i].to == "Sta Rter" and not askedAt then askedAt = now(r) - at0 end
-		end
-		seen = #qs
-		if askedAt then break end
-	end
-	ok(askedAt ~= nil and askedAt <= 5, "the starter name was asked within 5 s (" .. tostring(askedAt) .. ")")
-	T.clean(w)
-end)
-
 ---------------------------------------------------------------------------
 -- M8. names for askers whose lists are off; the first driver's table at once
 ---------------------------------------------------------------------------

@@ -8,12 +8,12 @@
 -- world.violations (the tests assert it stays empty):
 --   * chat lines (SendChatMessage) are blocked for addons; a whisper goes out only from a
 --     secure macro button clicked by the player. ONE exception (Wuber 2.4, the author's rule of
---     21 Nov 2026): the auto-reply whisper from Wuber/Drive/AutoReply.lua, inside the limits of
+--     21 Nov 2026): the auto-reply whisper from Soulcab/Drive/AutoReply.lua, inside the limits of
 --     H.replyRule (a whisper only, a full two-part name, nobody in the group, never in combat or an
 --     instance, once per player per hour; a Reply button click may send again after a
 --     newer public line from that player and at least H.REPLY_AGAIN seconds). A SECOND and last exception (the decisions
 --     round, the author's yes of 21 Nov 2026 22:28): a line Wuber sends by itself from
---     Wuber/Drive/AutoLines.lua, inside the limits of H.linesRule (a whisper only, only to a rider
+--     Soulcab/Drive/AutoLines.lua, inside the limits of H.linesRule (a whisper only, only to a rider
 --     on the sender's own list who asked by the app or a whisper and is in the sender's group,
 --     never in combat, a raid or an instance, paced). Anything else is a violation as before;
 --   * protected frames (secure buttons, and every frame holding one) can't be changed in combat;
@@ -77,14 +77,14 @@ H.exists = exists
 -- "RitualRides" (loadRR = "1.4.1") is a small stand-in written for these tests, in tests/fixtures/addons/OldDriver:
 -- an old driver addon still installed next to Wuber. The real old addon is not needed and not in the repository.
 H.ADDONS = {
-	Wuber = H.root .. "/Wuber",
+	Soulcab = H.root .. "/Soulcab",
 	RitualRides = here .. "/fixtures/addons/OldDriver",
 	Wuber1 = here .. "/round1/Wuber", -- round one as installed (17 Nov 20:49): a real old peer
 }
 
 -- (3.0.0) The Pioneer Drivers of a release come from outside: no other test may turn on who is on it, so every window here gets
 -- an empty list. The real file is read by tests/v3_pioneer/list_test.lua.
-H.PIONEER_LIST = H.ADDONS.Wuber .. "/Core/PioneerList.lua"
+H.PIONEER_LIST = H.ADDONS.Soulcab .. "/Core/PioneerList.lua"
 H.memFiles[H.PIONEER_LIST] = 'local _, W = ...\nW.Module("Core.PioneerList", {})\nW.PIONEER_LEFT = 1000\nW.PIONEER_LIST = {}\n'
 
 -- Ritual Rides 1.5.0 (RitualRides = { retired = true }): the repo's own copy
@@ -112,7 +112,7 @@ local OPT = { specialMetas = {}, dependsGen = 0, texts = {} }
 -- (speed) The text of an addon file in this checkout is read once a process: every window loads the same 450 files. Only in these four
 -- folders, which nothing writes to while tests run (the shards of one run share them); a changed copy, an old version or a file in memory
 -- is read every time. The file is still opened each time: one that is gone, or has another length, is read again.
-OPT.repoDirs = { H.ADDONS.Wuber .. "/", H.root .. "/lab/WuberLab/", H.ADDONS.RitualRides .. "/", H.ADDONS.Wuber1 .. "/" }
+OPT.repoDirs = { H.ADDONS.Soulcab .. "/", H.root .. "/lab/WuberLab/", H.ADDONS.RitualRides .. "/", H.ADDONS.Wuber1 .. "/" }
 function OPT.fileText(path)
 	local ours = false
 	if H.memFiles[path] == nil and not select(2, basePath(path)) then
@@ -175,10 +175,22 @@ function H.loadOrder(addons, dirs)
 end
 
 -- the .lua files of an addon's TOC, in order
+-- Whether dir holds the original addon (Wuber) as its author released it: it saves its data in WuberDB, this addon in SoulcabDB.
+function H.oldWuber(dir)
+	if not dir then return false end
+	local f = openFile(dir .. "/Soulcab.toc", "r")
+	if f then f:close() return false end
+	f = openFile(dir .. "/Wuber.toc", "r")
+	if f then f:close() end
+	return f ~= nil
+end
+function H.savedName(addon, dir) return addon == "Soulcab" and H.oldWuber(dir) and "WuberDB" or (addon .. "DB") end
 function H.tocFiles(addon, dirOverride)
 	local dir = dirOverride or H.ADDONS[addon]
 	local out = {}
 	local f = openFile(dir .. "/" .. addon .. ".toc", "r")
+	-- (an old release of the original addon may stand in this addon's place: H.oldWuber)
+	if not f and addon == "Soulcab" then f = openFile(dir .. "/Wuber.toc", "r") end
 	if not f then return nil end
 	for line in f:lines() do
 		line = line:gsub("\r", ""):gsub("%s+$", ""):gsub("^%s+", "")
@@ -4794,7 +4806,11 @@ end
 -- combat or in an instance (2.9.15: a raid group outside one is a party with more seats), and at most once per player per H.REPLY_EVERY seconds.
 -- Returns nil when the line may go, else why not (the caller records a violation). src: the calling file
 -- (a test may pass it; else the nearest addon file on the stack).
-H.REPLY_SITE = "Wuber/Drive/AutoReply.lua"
+-- src ends in this file of the addon, or in the same file of the original Wuber (the tests that run both)
+function H.atSite(src, site)
+	return src:sub(-#site) == site or src:sub(-#site + 2) == (site:gsub("^Soulcab/", "Wuber/"))
+end
+H.REPLY_SITE = "Soulcab/Drive/AutoReply.lua"
 H.REPLY_EVERY = 3600
 H.REPLY_AGAIN = 10
 function H.replyRule(w, client, kind, target, src)
@@ -4812,7 +4828,7 @@ function H.replyRule(w, client, kind, target, src)
 		end
 	end
 	src = type(src) == "string" and src:gsub("\\", "/") or ""
-	if src:sub(-#H.REPLY_SITE) ~= H.REPLY_SITE then return "not sent from the auto-reply call site (" .. H.REPLY_SITE .. ")" end
+	if not H.atSite(src, H.REPLY_SITE) then return "not sent from the auto-reply call site (" .. H.REPLY_SITE .. ")" end
 	if type(target) ~= "string" or not target:match("^[^%s%-]+[%s%-][^%s%-]+$") then return "not a full two-part name" end
 	local t = w:player(target)
 	if t and t == p then return "a whisper to yourself" end
@@ -4875,12 +4891,12 @@ end
 -- ONE line more, "You're next" (the author asked for it by name): its target need not be in the group, but then must
 -- be on the sender's list as a QUEUED rider who asked by a whisper the fake game saw, and the words must be the
 -- sender's own "You're next" message for that rider (the greeting or the pay reminder to a queued player raises).
-H.THANK_SITE = "Wuber/Net/Rides.lua"
+H.THANK_SITE = "Soulcab/Net/Rides.lua"
 function H.thankRule(w, client, kind, target, src, text)
 	local p = client.player
 	if type(kind) ~= "string" or kind:upper() ~= "WHISPER" then return "only a whisper may be sent by addon code" end
 	src = type(src) == "string" and src:gsub("\\", "/") or ""
-	if src:sub(-#H.THANK_SITE) ~= H.THANK_SITE then return "not sent from the thank-you call site (" .. H.THANK_SITE .. ")" end
+	if not H.atSite(src, H.THANK_SITE) then return "not sent from the thank-you call site (" .. H.THANK_SITE .. ")" end
 	if p.combat then return "in combat" end
 	if p.group ~= nil and p.group.raid then return "in a raid" end
 	if p.instance then return "in an instance" end
@@ -4890,7 +4906,7 @@ function H.thankRule(w, client, kind, target, src, text)
 	return nil
 end
 
-H.LINES_SITE = "Wuber/Drive/AutoLines.lua"
+H.LINES_SITE = "Soulcab/Drive/AutoLines.lua"
 H.LINES = { same = 600, person = 20, gap = 2, minute = 8 }
 H.LINE_STATES = { joined = true, summoning = true, waiting = true, arrived = true }
 H.LINE_SOURCES = { wuber = true, whisper = true }
@@ -4898,7 +4914,7 @@ function H.linesRule(w, client, kind, target, src, text)
 	local p = client.player
 	if type(kind) ~= "string" or kind:upper() ~= "WHISPER" then return "only a whisper may be sent by addon code" end
 	src = type(src) == "string" and src:gsub("\\", "/") or ""
-	if src:sub(-#H.LINES_SITE) ~= H.LINES_SITE then return "not sent from the self-sent lines call site (" .. H.LINES_SITE .. ")" end
+	if not H.atSite(src, H.LINES_SITE) then return "not sent from the self-sent lines call site (" .. H.LINES_SITE .. ")" end
 	if p.combat then return "in combat" end
 	if p.group ~= nil and p.group.raid then return "in a raid" end
 	if p.instance then return "in an instance" end
@@ -4935,7 +4951,7 @@ function H.linesRule(w, client, kind, target, src, text)
 		if not asked then return "to a player who never whispered the sender" end
 	end
 	local k = c.key or key(c.name)
-	if type(Wn.drivers) == "table" and Wn.drivers[k] then return "to another Wuber driver" end
+	if type(Wn.drivers) == "table" and Wn.drivers[k] then return "to another Soulcab driver" end
 	if type(DR.IsCrewKey) == "function" and DR.IsCrewKey(k) then return "to a crew member" end
 	if type(DR.db) == "table" and type(DR.db.blocklist) == "table" and DR.db.blocklist[k] then return "to a blocked player" end
 	local minute = 0
@@ -6442,7 +6458,7 @@ function Client:callerAddon()
 			if src:find(dir, 1, true) then return name end
 		end
 	end
-	return "Wuber"
+	return "Soulcab"
 end
 
 -- The player's target changes (a /target line, a click on a unit): the client gets PLAYER_TARGET_CHANGED (no payload;
@@ -7183,7 +7199,7 @@ function World:addClient(name, opts)
 	end
 	p.group = opts.group or p.group
 	-- loadRR = "1.4.1" (Ritual Rides as it was) or "tombstone" (1.5.0, retired): adds RitualRides
-	local addonList = opts.addons and { unpack(opts.addons) } or { "Wuber" }
+	local addonList = opts.addons and { unpack(opts.addons) } or { "Soulcab" }
 	local addonDirs = opts.addonDirs
 	if opts.loadRR then
 		local has = false
@@ -7207,7 +7223,7 @@ function World:addClient(name, opts)
 		world = self, player = p, frames = {}, widgets = {}, animGroups = {}, updaters = {}, updaterSet = {}, playing = {}, secrets = {}, prefixes = {}, popups = {},
 		chatLines = {}, chatShown = {}, chatFilters = {}, sounds = {}, soundChannels = {}, noSound = {}, alive = true, missing = {},
 		bucket = { tokens = self.throttleBurst, at = self.time }, addons = addonList, loadRR = opts.loadRR, spot = opts.spot,
-		allAddons = opts.addons or { "Wuber" },
+		allAddons = opts.addons or { "Soulcab" },
 		saved = opts.saved or {}, mods = {}, texturePaths = {}, plates = {}, wantPlates = {}, tipPostCalls = {}, cvarSets = {},
 		roundOne = opts.roundOne, addonDirs = addonDirs, mooLoaded = opts.mooLoaded, fired = {}, flashes = 0,
 		-- whisper fallback: a trial account (every addon message refused), its internal realm,
@@ -7578,7 +7594,7 @@ function World:addClient(name, opts)
 	env.geterrorhandler = function() return function(e) w.errors[#w.errors + 1] = p.name .. " errorhandler: " .. tostring(e) end end
 	env.seterrorhandler = function() end
 	env.securecall = function(fn, ...) if type(fn) == "string" then fn = env[fn] end if H.into then fn = H.into(fn) end return fn(...) end
-	env.issecurevariable = function() return false, "Wuber" end
+	env.issecurevariable = function() return false, "Soulcab" end
 	env.hooksecurefunc = function(a, b, c)
 		local t, name, fn = a, b, c
 		if type(a) == "string" then t, name, fn = api, a, b end
@@ -7618,9 +7634,9 @@ function World:addClient(name, opts)
 			return n == "OpenMap" and env.OpenMapAPI ~= nil, true
 		end,
 		GetAddOnMetadata = function(n, field)
-			if field == "Version" then return n == "Wuber" and "1.0.0" or "1.4.0" end
+			if field == "Version" then return (n == "Soulcab" or n == "Wuber") and "1.0.0" or "1.4.0" end
 			-- a test install's one toc line (tools/test-build.py); client.testBuild = true marks this window
-			if field == "X-Wuber-Test-Build" and n == "Wuber" and client.testBuild == true then return "1" end
+			if field == "X-Soulcab-Test-Build" and n == "Soulcab" and client.testBuild == true then return "1" end
 		end,
 		LoadAddOn = function(n) return false, "MISSING" end,
 		-- switching an addon off takes effect at the next reload (as in the game)
@@ -8192,10 +8208,10 @@ function World:addClient(name, opts)
 				local info = debug.getinfo(level, "S")
 				if not info then break end
 				local src = info.source or ""
-				if src:find(H.ADDONS.Wuber, 1, true) then other = false break end
+				if src:find(H.ADDONS.Soulcab, 1, true) then other = false break end
 				if src:find(H.root .. "/lab/", 1, true) then other = true end
 				for name, dir in pairs(H.ADDONS) do
-					if name ~= "Wuber" and src:find(dir, 1, true) then other = true end
+					if name ~= "Soulcab" and not name:find("^Wuber") and src:find(dir, 1, true) then other = true end
 				end
 			end
 			viaClick = other
@@ -8213,7 +8229,7 @@ function World:addClient(name, opts)
 			-- the second exception: a line Wuber sends by itself to the driver's own rider, inside its limits
 			-- (H.linesRule); how = "auto". Outside them: a violation, and the call raises.
 			local site = H.chatSite(1)
-			if site:sub(-#H.THANK_SITE) == H.THANK_SITE then
+			if H.atSite(site, H.THANK_SITE) then
 				local whyNot = H.thankRule(w, client, kind, target, site, tostring(text))
 				if not whyNot then
 					w:whisper(client, target, tostring(text), "thank")
@@ -8223,7 +8239,7 @@ function World:addClient(name, opts)
 				w.violations[#w.violations + 1] = p.name .. ": a thank-you whisper broke its rule (" .. whyNot .. "): to " .. tostring(target) .. ": " .. tostring(text)
 				error("SendChatMessage: a thank-you whisper broke its rule (" .. whyNot .. ")", 2)
 			end
-			if site:sub(-#H.LINES_SITE) == H.LINES_SITE then
+			if H.atSite(site, H.LINES_SITE) then
 				local whyNot = H.linesRule(w, client, kind, target, site, tostring(text))
 				if not whyNot then
 					w.autoLines = w.autoLines or {}
@@ -8956,12 +8972,12 @@ function World:addClient(name, opts)
 		local ns = {}
 		-- (localisation, Core/Locale.lua's language gate) opts.languageOn: this Wuber shows the client's language from
 		-- the first file on, as a language switched on for players does (W.Locale.ON); the game never sets it
-		if addon == "Wuber" and opts.languageOn then ns.languageOnForTests = true end
+		if addon == "Soulcab" and opts.languageOn then ns.languageOnForTests = true end
 		-- opts.languageOff = "deDE": that language is taken off the gate the way it is taken off for players, by
 		-- deleting its line from Locale.ON in Core/Locale.lua (a comment takes its place: the line numbers stay)
-		local languageOff = addon == "Wuber" and type(opts.languageOff) == "string" and opts.languageOff or nil
+		local languageOff = addon == "Soulcab" and type(opts.languageOff) == "string" and opts.languageOff or nil
 		client.ns[addon] = ns
-		local savedName = addon == "Wuber" and "WuberDB" or (addon .. "DB")
+		local savedName = H.savedName(addon, client.addonDirs and client.addonDirs[addon])
 		-- (the /reload proof) opts.savedAfterFiles: the game's own order (docs/FIELD-NOTES-WOW-FOREVER.md 11.5): the addon's files
 		-- run first, then the saved global arrives, then ADDON_LOADED. Off: the global is there before the first file, as older tests expect.
 		local savedLate = opts.savedAfterFiles and client.saved[addon] ~= nil
@@ -8969,7 +8985,7 @@ function World:addClient(name, opts)
 		-- (2.4, Simple and Advanced) Wuber starts every player in Simple. The tests written before that
 		-- are about everything Wuber can show, so a window starts in Advanced unless the test asks for
 		-- the game's real start with opts.simple = true (or brings its own saved `advanced`).
-		if addon == "Wuber" and not opts.simple and not savedLate then
+		if (addon == "Soulcab" or addon == "Wuber") and not opts.simple and not savedLate then
 			local db = rawget(env, savedName)
 			if db == nil then db = {} rawset(env, savedName, db) end
 			if type(db) == "table" and db.advanced == nil then db.advanced = true end
@@ -9043,10 +9059,9 @@ function World:addClient(name, opts)
 			end
 		end
 	end
-	client.W = client.ns.Wuber
+	client.W = client.ns.Soulcab
 	client.RR = client.ns.RitualRides
-	if H.LOG_WORDS then H.noteLogWords(client.W) end
-	-- Tests start with an empty starter list (W.SEEDS) unless opts.seeds is set;
+	-- (only an old release of the original Wuber still has starter names.) Tests start with an empty starter list (W.SEEDS) unless opts.seeds is set;
 	-- founders on W.FOUNDER_RULESET remain so founder-discovery tests still have them.
 	if client.W and type(client.W.SEEDS) == "table" and (not opts.seeds or type(opts.seeds) == "table") then
 		for _, list in pairs(client.W.SEEDS) do
@@ -9073,6 +9088,8 @@ function World:addClient(name, opts)
 			end
 		end
 	end
+	-- (2.9.10) Wuber's own cards no longer come up by themselves (W.NO_POPUPS). The older tests prove the cards themselves (they can
+	if H.LOG_WORDS then H.noteLogWords(client.W) end
 	-- (2.9.10) Wuber's own cards no longer come up by themselves (W.NO_POPUPS). The older tests prove the cards themselves (they can
 	-- still be switched on or asked for), so they keep the behaviour from before; opts.noPopups: as in the game.
 	-- (2.9.10 also has no What's new card: for the older tests it carries the words of 2.9.9, the last version with one.)
@@ -9104,10 +9121,7 @@ function World:addClient(name, opts)
 			return false, "small"
 		end
 	end
-	-- (3.0.0) the founder has no look of their own any more; the tests of the drawing that is left ask for the old one by name
-	-- (tests/lib/founder_look.lua)
-	if H.founderLook and client.W then client.W.IsCreator = client.W.IsFounder end
-	-- (3.0.1) a driver who asks under 1g is offered to nobody; the older tests in tests/lib/low_fares.lua have such drivers, and see them
+	-- (3.0.1) the original Wuber offers a driver under 1g to nobody; the older tests in tests/lib/low_fares.lua have such drivers, and see them
 	-- (3.0.2) the danger mark is off until switched on; the older tests in tests/lib/danger_on.lua look at it, and have it on
 	if H.dangerOn and client.W and client.W.UI then client.W.UI.DangerOn = function() return true end end
 	local beacons = H.lowFares and client.W and client.W.modules and client.W.modules["Net.Beacons"] and client.W.Mod("Net.Beacons")
@@ -9367,7 +9381,7 @@ function World:reload(client, swap)
 	if client.alive then client:fire("PLAYER_LOGOUT") end
 	local saved = {}
 	for _, addon in ipairs(client.allAddons or client.addons) do
-		local sv = addon == "Wuber" and "WuberDB" or (addon .. "DB")
+		local sv = H.savedName(addon, client.addonDirs and client.addonDirs[addon])
 		local v = rawget(client.env, sv)
 		if v == nil then v = client.saved[addon] end -- an addon switched off keeps its saved data on disk
 		if swap.throughDisk then v = swap.throughDisk(v) end -- (what the game's saved file keeps of it)
@@ -9397,7 +9411,7 @@ function World:logout(client)
 	self.savedOf = self.savedOf or {}
 	local saved = {}
 	for _, addon in ipairs(client.allAddons or client.addons) do
-		saved[addon] = rawget(client.env, addon == "Wuber" and "WuberDB" or (addon .. "DB"))
+		saved[addon] = rawget(client.env, H.savedName(addon, client.addonDirs and client.addonDirs[addon]))
 	end
 	self.savedOf[p.name] = saved
 	self:closeClient(client, true)
@@ -9641,7 +9655,7 @@ do
 				for name, dir in pairs(H.ADDONS) do
 					local at = srcf:find(dir:gsub("\\", "/"), 1, true)
 					if at then
-						if not name:find("^Wuber") then return nil end
+						if name ~= "Soulcab" and not name:find("^Wuber") then return nil end
 						return name .. "/" .. srcf:sub(at + #dir + 1) .. ":" .. tostring(info.currentline)
 					end
 				end
@@ -9711,7 +9725,7 @@ do
 		if not judged(client) then return end
 		local snap, allow = client.taintSnap, TG.allow
 		for k, who in pairs(client.globalWrites or {}) do
-			if client.before[k] and who ~= "harness" and who:find("^Wuber") and not allow.globals[k] then
+			if client.before[k] and who ~= "harness" and who:find("^Soulcab") and not allow.globals[k] then
 				report(client, "global | " .. k, "addon code replaced the game's global " .. tostring(k) .. " (" .. who .. ")")
 			end
 		end

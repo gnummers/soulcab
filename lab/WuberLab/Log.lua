@@ -28,12 +28,12 @@ L.CAST = {
 }
 
 L.KINDS = {
-	login = "login and versions", ev = "game event", fire = "Wuber internal event", ride = "rider's ride state",
+	login = "login and versions", ev = "game event", fire = "Soulcab internal event", ride = "rider's ride state",
 	ridef = "rider's ride detail", drv = "driver's ride step", ["msg>"] = "addon message out", ["msg<"] = "addon message in",
 	rr = "Ritual Rides", api = "WuberAPI call", prov = "provider call", whsp = "whisper", sys = "system line",
-	block = "blocked action", err = "Lua error", werr = "Wuber error", perf = "frame rate and memory",
+	block = "blocked action", err = "Lua error", werr = "Soulcab error", perf = "frame rate and memory",
 	self = "self-test", mark = "bookmark", fake = "fake driver (local only)", check = "checklist", fx = "effect",
-	tool = "lab tool", probe = "client probe", ui = "Wuber window", try = "W.Try", laberr = "lab fault",
+	tool = "lab tool", probe = "client probe", ui = "Soulcab window", try = "W.Try", laberr = "lab fault",
 }
 
 ---------------------------------------------------------------------------
@@ -561,7 +561,7 @@ local function loginInfo()
 	local parts = { "char=" .. tostring(L.me), "realm=" .. realm, "role=" .. L.Role(),
 		"build=" .. table.concat({ L.show(build[1]), L.show(build[2]), L.show(build[3]), L.show(build[4]) }, "/"),
 		"lab=" .. L.VERSION }
-	for _, name in ipairs({ "Wuber", "RitualRides", "OpenMap", "Moo", "!BugGrabber", "BugSack" }) do
+	for _, name in ipairs({ "Soulcab", "RitualRides", "OpenMap", "Moo", "!BugGrabber", "BugSack" }) do
 		local loaded, ver = L.AddonInfo(name)
 		parts[#parts + 1] = name .. "=" .. (loaded and (ver or "?") or "off")
 	end
@@ -577,7 +577,7 @@ local function loginInfo()
 		c.realm = realm
 		c.lastLogin = L.Epoch()
 		c.sessions = (tonumber(c.sessions) or 0) + 1
-		c.versions = { wuber = select(2, L.AddonInfo("Wuber")), rr = select(2, L.AddonInfo("RitualRides")), lab = L.VERSION }
+		c.versions = { wuber = select(2, L.AddonInfo("Soulcab")), rr = select(2, L.AddonInfo("RitualRides")), lab = L.VERSION }
 	end
 end
 

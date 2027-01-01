@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 334241192,
 	seen = "A layout problem (windows): WuberCrewOffer.",
 	situation = { net = "late", place = "fm_known", role = "crew", size = "3840x2160@2.2" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Soulcab is off the screen, cut off or on top of something else.",
 }))

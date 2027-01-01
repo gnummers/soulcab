@@ -136,7 +136,9 @@ F.ADDED = { "Core/Registry.lua",
 	-- 3.0.0: the driver's half of the call
 	"Net/Call.lua",
 	-- 2.9.6: the VIG mark's proof, and what a rider makes of other players' marks
-	"Core/Proof.lua", "Net/Vig.lua",
+	"Net/Vig.lua",
+	-- Soulcab 1.0.0: brings Wuber's saved data over and waits while Wuber runs
+	"Core/StandAside.lua",
 	-- 3.0.0: the Pioneer Drivers with their numbers
 	"Core/PioneerList.lua",
 	-- living themes
@@ -155,7 +157,7 @@ end
 
 local function norm(old) return (tostring(old):gsub("%.lua$", "")) end
 
-function F.dir() return H.ADDONS.Wuber end
+function F.dir() return H.ADDONS.Soulcab end
 
 -- old -> the TOC files holding its code, in TOC order (relative, "/" paths)
 function F.sources(old)
@@ -163,7 +165,7 @@ function F.sources(old)
 	local want = { [old .. ".lua"] = true }
 	for _, p in ipairs(F.NEW[old] or {}) do want[p] = true end
 	local out = {}
-	for _, file in ipairs(H.tocFiles("Wuber") or {}) do
+	for _, file in ipairs(H.tocFiles("Soulcab") or {}) do
 		if want[file] then out[#out + 1] = file end
 	end
 	return out

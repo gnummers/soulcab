@@ -16,7 +16,7 @@ X.same("a raider asks for a summon and takes it back by the buttons of Ride home
 	local LEAD, RAY = "Lea Dorn", "Ray Ash"
 	w:addBot(LEAD, { spot = "Blackrock Mountain", class = "WARRIOR" })
 	local cal = w:addClient(T.CAL, { spot = "Blackrock Mountain", class = "WARLOCK", shards = 20 })
-	local ray = w:addClient(RAY, { spot = "Orgrimmar", class = "ROGUE", saved = { Wuber = { eatsCard = false } } }) -- (no Eats, so no ask for Mages: that one goes later in 3.0.0 and would move what follows)
+	local ray = w:addClient(RAY, { spot = "Orgrimmar", class = "ROGUE", saved = { Soulcab = { eatsCard = false } } }) -- (no Eats, so no ask for Mages: that one goes later in 3.0.0 and would move what follows)
 	local names = { LEAD, T.CAL, RAY }
 	for i = 1, 5 do
 		local n = "Raider R" .. string.char(96 + i)
@@ -49,14 +49,13 @@ X.same("a raider asks for a summon and takes it back by the buttons of Ride home
 	w:advance(3)
 	eq(asked(), 1, "and on it again")
 end, "WUBERT.HI, WUBERT.RQ 2, WUBERT.RA", nil, {
-	{ "the raid's Request a summon does nothing", "UI/Rider/Home.lua", "local ok, why = call(DRr.RaidAsk)", "local ok, why = true" },
+	{ "the raid's Request a summon does nothing", "UI/Rider/Confirm.lua", "ok, why = call(W.Drive.RaidAsk)", "ok, why = true" },
 })
 
-local cardAfter -- seconds until main's card came
-X.same("Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", function(w)
+X.same("Soulcab Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", function(w)
 	local WATER, BREAD = 5350, 5349
 	local m = w:addClient(T.ANA, { spot = "Orgrimmar", class = "MAGE", money = 100000 })
-	local b = P.rider(w, T.BEA, { class = "PRIEST", saved = { Wuber = { helperNudgeOff = true } } }) -- (no card of the Helper's before the one of Eats; a class with mana: 3.0.0 starts the others with food)
+	local b = P.rider(w, T.BEA, { class = "PRIEST", saved = { Soulcab = { helperNudgeOff = true } } }) -- (no card of the Helper's before the one of Eats; a class with mana: 3.0.0 starts the others with food)
 	T.settle(w)
 	m:setBag(WATER, 80)
 	m:setBag(BREAD, 40)
@@ -66,21 +65,14 @@ X.same("Wuber Eats: an order made with the buttons of the buyer's card, accepted
 	P.idle(w, 60)
 	P.answer(w, b)
 	b.W.UI.Toggle(false)
-	-- main's card comes by itself and its Order button leads to Wuber Eats; this tree brings no card (3.0.0): its buyer presses the mark
-	-- on the minimap button at that moment
-	local mark = b.W.MIN_PRICE_HEARD and b.env.WuberEatsMinimapMark
-	if b.W.MIN_PRICE_HEARD then
-		w:advance(assert(cardAfter, "main's run is the first"))
-		eq(P.sees(b, "Order"), nil, "no card by itself")
-		ok(mark and H.visible(mark), "the mark says that a Mage delivers")
-	else
-		local from = w.time
-		P.wait(w, 60, "the card that says a Mage delivers", function() return P.sees(b, "Order") end)
-		cardAfter = w.time - from
-	end
+	-- (3.0.0: no card comes by itself, the mark on the minimap button says it)
+	local mark = b.env.WuberEatsMinimapMark
+	w:advance(30)
+	eq(P.sees(b, "Order"), nil, "no card by itself")
+	ok(mark and H.visible(mark), "the mark says that a Mage delivers")
 	w:advance(1)
 	local asked = asks(w, T.BEA)
-	if mark then b:clickOn(mark) else P.clickWords(b, "Order") end
+	b:clickOn(mark)
 	w:advance(3)
 	eq(asks(w, T.BEA), asked + 1, "whoever presses it asks for Mages at once")
 	P.answer(w, b)
@@ -110,5 +102,5 @@ X.same("Wuber Eats: an order made with the buttons of the buyer's card, accepted
 	w:advance(3)
 	eq((m.W.Eats.Order(id) or {}).state, "bcancel", "the Mage hears that it was taken back")
 end, "E, O:o, O:a, O:x", { tradeOrder = "real" }, {
-	{ "the Order button orders nothing", "UI/Eats/Shop.lua", "local id, why, secs = Eats.PlaceOrder(st.mage, rows, sh.fee.Read(st.mage))", "local id, why, secs = nil" },
+	{ "the Order button orders nothing", "UI/Eats/Shop.lua", "local id, why, secs = Eats.PlaceOrder(arg.key, arg.rows, fee and fee.Read(arg.key) or arg.fee)", "local id, why, secs = nil" },
 })

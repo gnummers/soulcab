@@ -30,8 +30,8 @@ local function two(o)
 	for _, me in ipairs({ ANA, BEA }) do
 		local other = me == ANA and BEA or ANA
 		local old = (me == ANA and o.a or me == BEA and o.b) == "old"
-		c[me] = w:addClient(me, { spot = SPOT, class = "WARLOCK", shards = 10, addonDirs = old and { Wuber = assert(release("v2.9.5")) } or nil,
-			saved = { Wuber = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true }, { name = CAL, role = "helper", app = false },
+		c[me] = w:addClient(me, { spot = SPOT, class = "WARLOCK", shards = 10, addonDirs = old and { Soulcab = assert(release("v2.9.5")) } or nil,
+			saved = { Soulcab = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true }, { name = CAL, role = "helper", app = false },
 				{ name = BOB, role = "helper", app = false } }, captain = "", wizard = true, price = me == ANA and 50000 or 60000 } } } } })
 	end
 	for _, n in ipairs({ DAN, EVE }) do w:addBot(n, { spot = "Orgrimmar", class = "ROGUE" }) end

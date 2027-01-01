@@ -106,25 +106,6 @@ test("298 vig first: a dearer proven VIG is asked by the price, and the button, 
 	T.clean(w)
 end)
 
-test("298 vig first: with a real proof it is the same as before it", function()
-	local w = T.newWorld()
-	local r = T.rider(w, "Gold Rider")
-	T.settle(w)
-	V.use(r.W)
-	local function best() return r.W.DriverList.OpenFor(SPOT)[1].name end
-	local CLAIM = { flag = "1", held = "1", ver = r.W.VERSION, price = 18000 }
-	V.hear(w, r, "Plain Aa", { price = 10000, ver = r.W.VERSION })
-	V.hear(w, r, VIG, CLAIM)
-	eq(best(), "Plain Aa", "claimed only")
-	V.prove(w, r, VIG, (V.proof(VIG)))
-	w:advance(12)
-	V.hear(w, r, "Plain Aa", { price = 10000, ver = r.W.VERSION })
-	V.hear(w, r, VIG, CLAIM)
-	eq(r.W.IsVig(r.W.Key(VIG)), true, "setup: the proof checked out")
-	eq(best(), "Plain Aa", "proven")
-	T.clean(w)
-end)
-
 -- the two buttons that ask for a place: the place's own page and "Where to?" on Home
 for _, home in ipairs({ false, true }) do
 	local where = home and "Where to?" or "the place's page"
@@ -225,7 +206,7 @@ test("298 vig first: with riders waiting or ahead, no seat, or free: a VIG goes 
 		eq(W.UI.Drivers()[4].name, VIG, what .. ": last in the driver list")
 		eq(W.UI.Drivers(nil, "price")[4].name, VIG, what .. ": and in the list by the price")
 		-- (3.0.0: "best" is whom Wuber picks by itself, no longer the list)
-		eq(W.UI.Drivers(nil, "best")[1].name, "Plain Aa", what .. ": Wuber itself picks who is asked first")
+		eq(W.UI.Drivers(nil, "best")[1].name, "Plain Aa", what .. ": Soulcab itself picks who is asked first")
 		eq(W.DriverList.Sorted("ready")[4].name, VIG, what .. ": and in Ready now")
 		vig(w, r, VIG, 18000, { f = { [9] = "" } })
 		eq(names(W.DriverList.OpenFor(SPOT)), "Plain Aa,Plain Bb,Plain Cc," .. VIG, what .. ": free again: still by the price")
@@ -314,8 +295,9 @@ test("298 vig first: a VIG above 10 gold is not asked and not named", function()
 	T.clean(w)
 end)
 
-test("298 vig first: WUBER HOUR: the hour's drivers come first, a VIG goes by the price", function()
+test("298 vig first: SOULCAB HOUR: the hour's drivers come first, a VIG goes by the price", function()
 	local w, r = rider(9)
+	r.W.QUIET_UNDER = r.W.WUBER_SHOWS -- (the quiet switch on: off as shipped)
 	local clock = { 16, 30 }
 	r.env.GetGameTime = function() return clock[1], clock[2] end
 	say(w, r, "Hour Hh", 6700, { f = HOUR })
@@ -328,7 +310,7 @@ test("298 vig first: WUBER HOUR: the hour's drivers come first, a VIG goes by th
 	vig(w, r, VIG2, 6700, { f = HOUR })
 	ok(plan(r) == VIG2 .. ",Hour Hh,Plain Aa" or plan(r) == "Hour Hh," .. VIG2 .. ",Plain Aa", "a VIG in the hour is one of the hour's drivers: " .. plan(r))
 	vig(w, r, VIG2, 6000)
-	eq(names(r.W.DriverList.OpenFor(SPOT)), "Hour Hh,Plain Aa," .. VIG .. "," .. VIG2, "one under the lowest fare outside the hour is last, as everybody")
+	eq(names(r.W.DriverList.OpenFor(SPOT)), "Hour Hh,Plain Aa," .. VIG .. "," .. VIG2, "one under 1g outside the hour is last, as everybody")
 	T.clean(w)
 end)
 

@@ -60,7 +60,7 @@ local function whole(w, d, r, wuber)
 end
 
 for _, wuber in ipairs({ true, false }) do
-	test("same zone 2931: far from the driver a rider books, is summoned, lands and pays (" .. (wuber and "Wuber's button" or "the game's box") .. ")", function()
+	test("same zone 2931: far from the driver a rider books, is summoned, lands and pays (" .. (wuber and "Soulcab's button" or "the game's box") .. ")", function()
 		local w, d, r, row = scene(MILL, LAKE)
 		eq(row.dest, STONE, "control: the driver says the zone")
 		eq(r.W.DestHere(), STONE, "control: and the rider is in it")

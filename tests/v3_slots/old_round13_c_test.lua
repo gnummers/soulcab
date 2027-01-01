@@ -19,7 +19,7 @@ local function tipOf(c, f)
 	return table.concat(out, "\n")
 end
 
-test("r13 c: I8 - the driver never reads ritual: plan.say, the big button's tooltips (card, slot, floating), /wuber drive spell; /cast still names the spell", function()
+test("r13 c: I8 - the driver never reads ritual: plan.say, the big button's tooltips (card, slot, floating), /soulcab drive spell; /cast still names the spell", function()
 	local w = newWorld()
 	local a = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK" })
 	w:advance(15)
@@ -60,16 +60,16 @@ test("r13 c: I8 - the driver never reads ritual: plan.say, the big button's tool
 	for _, t in ipairs(a:visibleTexts()) do ok(not t:lower():find("ritual", 1, true), "on screen: " .. t) end
 	-- the commands
 	local n0 = #a.chatLines
-	a:slash("/wuber drive spell")
-	a:slash("/wuber drive ritual")
-	a:slash("/wuber drive")
+	a:slash("/soulcab drive spell")
+	a:slash("/soulcab drive ritual")
+	a:slash("/soulcab drive")
 	ok(#a.chatLines > n0, "the commands answered")
 	for i = n0 + 1, #a.chatLines do ok(not a.chatLines[i]:lower():find("ritual", 1, true), "said: " .. a.chatLines[i]) end
 	local said = table.concat(a.chatLines, "\n", n0 + 1)
 	ok(said:find("The button casts the summoning spell", 1, true), "said: " .. said)
 	-- a name of the player's own is theirs to see
 	local n1 = #a.chatLines
-	a:slash("/wuber drive spell Beschwörungsritual")
+	a:slash("/soulcab drive spell Beschwörungsritual")
 	local own = table.concat(a.chatLines, "\n", n1 + 1)
 	ok(own:find("Beschwörungsritual", 1, true), "own name: " .. own)
 	clean(w)

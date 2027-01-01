@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/UI/Secure.lua.
+-- Mutation run guards for Soulcab/UI/Secure.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -79,7 +79,7 @@ local function setupShareDriver()
 	return w, d, pill
 end
 
--- guards Wuber/UI/Secure.lua:348 (cmp ==->~=: clicking Cancel in combat shows whisper-sent toast instead of no-whisper toast)
+-- guards Soulcab/UI/Secure.lua:348 (cmp ==->~=: clicking Cancel in combat shows whisper-sent toast instead of no-whisper toast)
 test("mutation b4 secure: clicking Cancel in combat shows no-whisper toast", function()
 	local w, r = setupRider()
 	T.openConfirm(r, AKEY)
@@ -100,7 +100,7 @@ test("mutation b4 secure: clicking Cancel in combat shows no-whisper toast", fun
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:356 (swap or->and: clicking Advertise in combat touches protected macrotext attribute)
+-- guards Soulcab/UI/Secure.lua:356 (swap or->and: clicking Advertise in combat touches protected macrotext attribute)
 test("mutation b4 secure: clicking Advertise in combat leaves secure attributes untouched and posts nothing", function()
 	local w, d, pill = setupAdvertDriver()
 	ok(pill and H.visible(pill), "Advertise pill is visible")
@@ -115,7 +115,7 @@ test("mutation b4 secure: clicking Advertise in combat leaves secure attributes 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:384 (swap or->and: clicking Share in combat touches protected macrotext attribute)
+-- guards Soulcab/UI/Secure.lua:384 (swap or->and: clicking Share in combat touches protected macrotext attribute)
 test("mutation b4 secure: clicking Share in combat leaves secure attributes untouched and shows combat toast", function()
 	local w, d, pill = setupShareDriver()
 	ok(pill and H.visible(pill), "Share pill is visible")
@@ -131,7 +131,7 @@ test("mutation b4 secure: clicking Share in combat leaves secure attributes unto
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:323 (swap and->or: RequestRide returning nil,nil shows spurious error toast)
+-- guards Soulcab/UI/Secure.lua:323 (swap and->or: RequestRide returning nil,nil shows spurious error toast)
 test("mutation b4 secure: RequestRide returning nil with no reason does not show error toast", function()
 	local w, r = setupRider()
 	T.openConfirm(r, AKEY)
@@ -147,7 +147,7 @@ test("mutation b4 secure: RequestRide returning nil with no reason does not show
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:324 (drop statement: clicking Request leaves manual screen on confirm)
+-- guards Soulcab/UI/Secure.lua:324 (drop statement: clicking Request leaves manual screen on confirm)
 test("mutation b4 secure: clicking Request clears manual confirm screen back to home", function()
 	local w, r = setupRider()
 	T.openConfirm(r, AKEY)
@@ -158,7 +158,7 @@ test("mutation b4 secure: clicking Request clears manual confirm screen back to 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:325 (drop statement: clicking Request does not call UI.Refresh(true))
+-- guards Soulcab/UI/Secure.lua:325 (drop statement: clicking Request does not call UI.Refresh(true))
 test("mutation b4 secure: clicking Request immediately refreshes UI with force", function()
 	local w, r = setupRider()
 	T.openConfirm(r, AKEY)
@@ -178,7 +178,7 @@ test("mutation b4 secure: clicking Request immediately refreshes UI with force",
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:236 (drop statement: clicking Request in combat does not call UI.Refresh(true))
+-- guards Soulcab/UI/Secure.lua:236 (drop statement: clicking Request in combat does not call UI.Refresh(true))
 test("mutation b4 secure: clicking Request in combat immediately refreshes UI with force", function()
 	local w, r = setupRider()
 	T.openConfirm(r, AKEY)
@@ -204,7 +204,7 @@ test("mutation b4 secure: clicking Request in combat immediately refreshes UI wi
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:363 (swap or->and: clicking Advertise when AdvertPlan returns nil errors on nil macro)
+-- guards Soulcab/UI/Secure.lua:363 (swap or->and: clicking Advertise when AdvertPlan returns nil errors on nil macro)
 test("mutation b4 secure: clicking Advertise when AdvertPlan returns nil does not error", function()
 	local w, d, pill = setupAdvertDriver()
 	local Dr = d.W.Driver
@@ -218,7 +218,7 @@ test("mutation b4 secure: clicking Advertise when AdvertPlan returns nil does no
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:375 (drop statement: clicking Advertise does not refresh UI immediately)
+-- guards Soulcab/UI/Secure.lua:375 (drop statement: clicking Advertise does not refresh UI immediately)
 test("mutation b4 secure: clicking Advertise immediately refreshes UI", function()
 	local w, d, pill = setupAdvertDriver()
 	ok(d.env.WuberAdvertButton:IsShown(), "Advert overlay is visible before click")
@@ -235,7 +235,7 @@ test("mutation b4 secure: clicking Advertise immediately refreshes UI", function
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:388 (swap and->or: clicking Share when Share.Target returns nil still calls Share.Macro)
+-- guards Soulcab/UI/Secure.lua:388 (swap and->or: clicking Share when Share.Target returns nil still calls Share.Macro)
 test("mutation b4 secure: clicking Share when Target is nil does not call Share.Macro", function()
 	local w, d, pill = setupShareDriver()
 	local Sh = d.W.UI.Share
@@ -254,7 +254,7 @@ test("mutation b4 secure: clicking Share when Target is nil does not call Share.
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:390 (drop statement: Share.Macro returning a secret value is not sanitized by S())
+-- guards Soulcab/UI/Secure.lua:390 (drop statement: Share.Macro returning a secret value is not sanitized by S())
 test("mutation b4 secure: clicking Share ignores secret value from Share.Macro without error", function()
 	local w, d, pill = setupShareDriver()
 	local Sh = d.W.UI.Share
@@ -270,7 +270,7 @@ test("mutation b4 secure: clicking Share ignores secret value from Share.Macro w
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:391 (swap or->and: clicking Share when Share.Macro returns nil errors on nil macro)
+-- guards Soulcab/UI/Secure.lua:391 (swap or->and: clicking Share when Share.Macro returns nil errors on nil macro)
 test("mutation b4 secure: clicking Share when Share.Macro returns nil does not error", function()
 	local w, d, pill = setupShareDriver()
 	local Sh = d.W.UI.Share
@@ -286,7 +286,7 @@ test("mutation b4 secure: clicking Share when Share.Macro returns nil does not e
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:402 (drop statement: clicking Share does not refresh UI immediately)
+-- guards Soulcab/UI/Secure.lua:402 (drop statement: clicking Share does not refresh UI immediately)
 test("mutation b4 secure: clicking Share immediately refreshes UI", function()
 	local w, d, pill = setupShareDriver()
 	local UI = d.W.UI

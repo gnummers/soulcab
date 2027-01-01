@@ -29,7 +29,7 @@ One new file, `tests/gallery/screens/<id>.lua`. There is no list to edit. `trips
 ```lua
 return {
 	id = "trips",                               -- the file's name
-	files = { "UI/Rider/Trips.lua" },           -- the files under Wuber/ that draw it
+	files = { "UI/Rider/Trips.lua" },           -- the files under Soulcab/ that draw it
 	open = function(g) g.UI.SelectTab("Trips") end,           -- the way a player gets there
 	frame = function(g) return g.UI.GetTab("Trips") end,      -- the screen's own frame, as Wuber made it
 	data = function(g) g.W.db.rides = {} end,                 -- made-up data, before the window opens

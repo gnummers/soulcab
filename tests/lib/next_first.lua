@@ -41,7 +41,7 @@ return function(T)
 			for _, n in ipairs({ N.ME, N.TWO, N.THREE }) do
 				if n ~= me then crew[#crew + 1] = { name = n, role = n == N.ME and "lock" or others, app = others == "lock" or nil } end
 			end
-			return { Wuber = { drive = me == lead and o.saved and { opts = copy(o.saved) } or nil, chars = { [key(me)] = { crew = crew, captain = me == lead and "" or lead, wizard = true, price = FARE,
+			return { Soulcab = { drive = me == lead and o.saved and { opts = copy(o.saved) } or nil, chars = { [key(me)] = { crew = crew, captain = me == lead and "" or lead, wizard = true, price = FARE,
 				caster = me == lead and (o.caster or N.ME) or nil } } } }
 		end
 		local s = { w = w, o = o, crew = {} }

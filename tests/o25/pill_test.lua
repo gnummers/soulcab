@@ -35,7 +35,7 @@ local function setup(sz)
 end
 
 for _, sz in ipairs({ { 1920, 1080 }, { 1600, 900 }, { 1366, 768 } }) do
-	test("o25 pill: unfolded window over the map leaves the Wuber only pill clickable (" .. sz[1] .. ")", function()
+	test("o25 pill: unfolded window over the map leaves the Soulcab only pill clickable (" .. sz[1] .. ")", function()
 		local w, c, UI = setup(sz)
 		local W = c.W
 		if not UI.Fold.IsUnfolded() then UI.Fold.Toggle() w:advance(2) end
@@ -48,7 +48,7 @@ for _, sz in ipairs({ { 1920, 1080 }, { 1600, 900 }, { 1366, 768 } }) do
 		local sc = c.env.WorldMapFrame.ScrollContainer
 		local win = c.env.WuberFrame
 		local ow, oh = overlap(rectOf(pill), rectOf(win))
-		eq(ow * oh, 0, "the pill and Wuber's window share no area (" .. ow .. " x " .. oh .. ")")
+		eq(ow * oh, 0, "the pill and Soulcab's window share no area (" .. ow .. " x " .. oh .. ")")
 		ok(pill:GetLeft() >= sc:GetLeft() and pill:GetRight() <= sc:GetRight()
 			and pill:GetBottom() >= sc:GetBottom() and pill:GetTop() <= sc:GetTop(),
 			"the pill is inside the map")
@@ -58,7 +58,7 @@ for _, sz in ipairs({ { 1920, 1080 }, { 1600, 900 }, { 1366, 768 } }) do
 		local cx, cy = Fit.centerOf(pill)
 		eq(c:frameAt(cx, cy), pill, "the topmost frame at the pill's centre is the pill")
 		c:clickOn(pill)
-		eq(W.db.mapOnly, true, "clicking it turns Wuber only on")
+		eq(W.db.mapOnly, true, "clicking it turns Soulcab only on")
 		c:clickOn(pill)
 		eq(W.db.mapOnly, nil, "and off again")
 
@@ -82,7 +82,7 @@ test("o25 pill: a folded window leaves the pill in the bottom-right corner", fun
 	T.clean(w)
 end)
 
-test("o25 pill: caches Wuber only pill size and short-circuits WindowCoversPillHome edge checks", function()
+test("o25 pill: caches Soulcab only pill size and short-circuits WindowCoversPillHome edge checks", function()
 	local w, c, UI = setup({ 1920, 1080 })
 	if UI.Fold.IsUnfolded() then UI.Fold.Toggle() w:advance(2) end
 	ok(c.W.Map.ShowDriver("bob stone"), "the map opens on Bob")

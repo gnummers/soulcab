@@ -170,23 +170,23 @@ return function(Hunt)
 	-- the player has Wuber open already (so the first-open tip is not what the tap meets: that is HUNT-13)
 	local function openPhone(ctx)
 		if not UIof(ctx).IsShown() then
-			ctx.me:slash("/wuber")
+			ctx.me:slash("/soulcab")
 			ctx:advance(3)
-			ctx:note("/wuber")
+			ctx:note("/soulcab")
 		end
 		clearGateCards(ctx)
 	end
 	-- the heart's handler (what a tap on a heart runs): the driver becomes a favourite
 	local function heart(ctx, k, name)
 		local UI = UIof(ctx)
-		if type(UI.ToggleFav) ~= "function" then ctx:cannot("no favourites in this Wuber") end
+		if type(UI.ToggleFav) ~= "function" then ctx:cannot("no favourites in this Soulcab") end
 		if not ctx.W.IsFav(k) then UI.ToggleFav(k, name) end
 		ctx:note("tap the heart on " .. name)
 		ctx:advance(0.5)
 	end
 	local function bell(ctx, place, want)
 		local UI = UIof(ctx)
-		if type(UI.ToggleWatch) ~= "function" then ctx:cannot("no bell in this Wuber") end
+		if type(UI.ToggleWatch) ~= "function" then ctx:cannot("no bell in this Soulcab") end
 		if UI.IsWatching(place) ~= want then UI.ToggleWatch(place) end
 		ctx:note("tap the bell for " .. place .. (want and " (on)" or " (off)"))
 		ctx:advance(0.5)
@@ -331,7 +331,7 @@ return function(Hunt)
 			conditions(ctx)
 			bell(ctx, "Ironforge", true)
 			if not has(ctx, "tell you when a driver to Ironforge") then
-				ctx:fail("You tap the bell for Ironforge and Wuber does not say it will tell you.", onScreen(ctx))
+				ctx:fail("You tap the bell for Ironforge and Soulcab does not say it will tell you.", onScreen(ctx))
 			end
 			ctx:reload()
 			ctx:advance(4)
@@ -342,7 +342,7 @@ return function(Hunt)
 			ctx:note("tap the bell for Ironforge again")
 			ctx:advance(0.5)
 			if not has(ctx, "No more alerts for Ironforge") then
-				ctx:fail("You tap the bell for Ironforge a second time and Wuber does not say there are no more alerts.", onScreen(ctx))
+				ctx:fail("You tap the bell for Ironforge a second time and Soulcab does not say there are no more alerts.", onScreen(ctx))
 			end
 			if ctx.W.UI.IsWatching("Ironforge") then ctx:fail("You tap the bell for Ironforge off and it is still watched.", onScreen(ctx)) end
 		end,
@@ -496,7 +496,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "miles.card_tap_opens_trips",
 		area = "Milestones",
-		text = "Tapping the celebration card opens Wuber on your trips and milestones.",
+		text = "Tapping the celebration card opens Soulcab on your trips and milestones.",
 		source = "Moments (card tooltip: Click to see your trips and milestones)",
 		kind = "scenario",
 		when = function(sit) return RIDER_OK(sit) and is(sit, "group", "solo") end,
@@ -510,9 +510,9 @@ return function(Hunt)
 			if not ok then ctx:na("the card could not be clicked where it is drawn") end
 			ctx:note("tap the celebration card")
 			ctx:advance(1.5)
-			if not ctx.W.UI.IsShown() then ctx:fail("You tap the celebration card and Wuber does not open.", whyNot(ctx)) end
+			if not ctx.W.UI.IsShown() then ctx:fail("You tap the celebration card and Soulcab does not open.", whyNot(ctx)) end
 			if kit(ctx).tab ~= "Trips" then
-				ctx:fail(("You tap the celebration card and Wuber opens on the %s tab, not on your trips."):format(tostring(kit(ctx).tab)), whyNot(ctx))
+				ctx:fail(("You tap the celebration card and Soulcab opens on the %s tab, not on your trips."):format(tostring(kit(ctx).tab)), whyNot(ctx))
 			end
 		end,
 	}
@@ -562,7 +562,7 @@ return function(Hunt)
 				ctx:fail(("You earned %s, saw the card, /reload, and a card for '%s' comes again."):format(table.concat(new, ", "), t), whyNot(ctx))
 			end
 			local again = ctx.W.CheckMilestones()
-			if #again > 0 then ctx:fail(("After a /reload Wuber gives you %s a second time."):format(table.concat(again, ", ")), whyNot(ctx)) end
+			if #again > 0 then ctx:fail(("After a /reload Soulcab gives you %s a second time."):format(table.concat(again, ", ")), whyNot(ctx)) end
 		end,
 	}
 
@@ -579,7 +579,7 @@ return function(Hunt)
 			if (ctx.W.Stats().rides or 0) ~= 0 then ctx:na("this player already has rides") end
 			paidRide(ctx, { dest = "Ratchet" })
 			paidRide(ctx, { dest = "Orgrimmar" })
-			if ctx.W.Tier() ~= 0 then ctx:fail("After two paid rides Wuber already calls you a rider level.", whyNot(ctx)) end
+			if ctx.W.Tier() ~= 0 then ctx:fail("After two paid rides Soulcab already calls you a rider level.", whyNot(ctx)) end
 			ctx:advance(12)
 			paidRide(ctx, { dest = "Undercity" })
 			ctx:advance(1)
@@ -614,11 +614,11 @@ return function(Hunt)
 			paidRide(ctx, { at = at(ctx, 2026, 11, 11, 10), dest = "Ratchet" })
 			paidRide(ctx, { at = at(ctx, 2026, 11, 12, 23), dest = "Ratchet" })
 			if hasMilestone(ctx, "nightowl") then
-				ctx:fail("You take rides at half past five in the morning, mid-morning and late evening and Wuber calls you a Night Owl.", whyNot(ctx))
+				ctx:fail("You take rides at half past five in the morning, mid-morning and late evening and Soulcab calls you a Night Owl.", whyNot(ctx))
 			end
 			paidRide(ctx, { at = at(ctx, 2026, 11, 13, 2), dest = "Ratchet" })
 			if not hasMilestone(ctx, "nightowl") then
-				ctx:fail("You take a ride at half past two in the morning and Wuber does not give you Night Owl.", whyNot(ctx))
+				ctx:fail("You take a ride at half past two in the morning and Soulcab does not give you Night Owl.", whyNot(ctx))
 			end
 		end,
 	}
@@ -638,11 +638,11 @@ return function(Hunt)
 			paidRide(ctx, { at = at(ctx, 2026, 11, 16, 12), dest = "Ratchet" })
 			paidRide(ctx, { at = at(ctx, 2026, 11, 22, 12), dest = "Ratchet" })
 			if hasMilestone(ctx, "weekend") then
-				ctx:fail("You ride on a Saturday, then on the Monday, then on a Sunday a week later, and Wuber gives you Weekend Warrior.", whyNot(ctx))
+				ctx:fail("You ride on a Saturday, then on the Monday, then on a Sunday a week later, and Soulcab gives you Weekend Warrior.", whyNot(ctx))
 			end
 			paidRide(ctx, { at = at(ctx, 2026, 11, 15, 12), dest = "Ratchet" })
 			if not hasMilestone(ctx, "weekend") then
-				ctx:fail("You ride on a Saturday and on the Sunday after it and Wuber does not give you Weekend Warrior.", whyNot(ctx))
+				ctx:fail("You ride on a Saturday and on the Sunday after it and Soulcab does not give you Weekend Warrior.", whyNot(ctx))
 			end
 		end,
 	}
@@ -660,13 +660,13 @@ return function(Hunt)
 			if (ctx.W.Stats().rides or 0) ~= 0 then ctx:na("this player already has rides") end
 			for i = 1, 6 do paidRide(ctx, { dest = "Ratchet", driver = "Driver " .. i }) end
 			if hasMilestone(ctx, "explorer") then
-				ctx:fail("You ride to Ratchet six times and Wuber says you have been to five different places.", whyNot(ctx))
+				ctx:fail("You ride to Ratchet six times and Soulcab says you have been to five different places.", whyNot(ctx))
 			end
 			for i = 2, 4 do paidRide(ctx, { dest = FAR[i] }) end
-			if hasMilestone(ctx, "explorer") then ctx:fail("You have ridden to four different places and Wuber gives you Explorer.", whyNot(ctx)) end
+			if hasMilestone(ctx, "explorer") then ctx:fail("You have ridden to four different places and Soulcab gives you Explorer.", whyNot(ctx)) end
 			paidRide(ctx, { dest = FAR[5] })
 			if not hasMilestone(ctx, "explorer") then
-				ctx:fail("You have ridden to five different places and Wuber does not give you Explorer.", whyNot(ctx))
+				ctx:fail("You have ridden to five different places and Soulcab does not give you Explorer.", whyNot(ctx))
 			end
 		end,
 	}
@@ -702,17 +702,17 @@ return function(Hunt)
 	end
 	local function WR(ctx)
 		local m = ctx:mod("UI.Rider.Wrapped")
-		if not (m and type(m.Due) == "function") then ctx:cannot("this Wuber has no Wrapped (UI.Rider.Wrapped)") end
+		if not (m and type(m.Due) == "function") then ctx:cannot("this Soulcab has no Wrapped (UI.Rider.Wrapped)") end
 		return m
 	end
 	-- the player has the phone open on the Trips tab, on a fresh visit (the story closed, Settings left)
 	local function atTrips(ctx)
 		if not shown(ctx) then
 			if ctx.me.player.combat then ctx:na("in combat: the phone does not open") end
-			ctx.me:slash("/wuber")
-			ctx:note("/wuber")
+			ctx.me:slash("/soulcab")
+			ctx:note("/soulcab")
 			ctx:advance(0.3)
-			if not shown(ctx) then ctx:cannot("the phone did not open on /wuber") end
+			if not shown(ctx) then ctx:cannot("the phone did not open on /soulcab") end
 			ctx:advance(2.2)
 		end
 		local w = WR(ctx)
@@ -730,7 +730,7 @@ return function(Hunt)
 	end
 	local function tripsView(ctx)
 		local m = ctx:mod("UI.Rider.Trips")
-		if not (m and type(m.view) == "function") then ctx:cannot("this Wuber has no Trips tab") end
+		if not (m and type(m.view) == "function") then ctx:cannot("this Soulcab has no Trips tab") end
 		return m.view()
 	end
 	-- n paid rides last month, the card not yet seen (the rides are in the saved data; riding in an earlier month cannot be done now)
@@ -997,7 +997,7 @@ return function(Hunt)
 				ctx:fail(("You click Share on your Wrapped and %d lines go to your group, not one."):format(#posts - before), onScreen(ctx))
 			end
 			local line = posts[#posts] and posts[#posts].text or ""
-			if not line:find("on Wuber", 1, true) then ctx:fail("The line Share posts for your Wrapped does not say it is about Wuber.", line) end
+			if not line:find("on Soulcab", 1, true) then ctx:fail("The line Share posts for your Wrapped does not say it is about Soulcab.", line) end
 			ctx:advance(1)
 			if st.share and ctx:visible(st.share) then
 				ctx:fail("You have just shared your Wrapped and Share is still there to post it again.", onScreen(ctx))
@@ -1021,10 +1021,10 @@ return function(Hunt)
 	local function atHome(ctx)
 		if not shown(ctx) then
 			if ctx.me.player.combat then ctx:na("in combat: the phone does not open") end
-			ctx.me:slash("/wuber")
-			ctx:note("/wuber")
+			ctx.me:slash("/soulcab")
+			ctx:note("/soulcab")
 			ctx:advance(0.3)
-			if not shown(ctx) then ctx:cannot("the phone did not open on /wuber") end
+			if not shown(ctx) then ctx:cannot("the phone did not open on /soulcab") end
 			ctx:advance(2.2)
 		end
 		local w = ctx:mod("UI.Rider.Wrapped")
@@ -1045,7 +1045,7 @@ return function(Hunt)
 	-- the pin button's handler: a bounty for a place nobody serves
 	local function pin(ctx, place, copper)
 		local UI = ctx.W.UI
-		if type(UI.PinBounty) ~= "function" then ctx:cannot("no bounty in this Wuber") end
+		if type(UI.PinBounty) ~= "function" then ctx:cannot("no bounty in this Soulcab") end
 		UI.PinBounty(place, copper)
 		ctx:note("pin a bounty for " .. place .. " at " .. tostring(copper))
 		ctx:advance(1.5)
@@ -1085,7 +1085,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "wish.drivers_see_it",
 		area = "Wish",
-		text = "When you pin a bounty for a place, the Wuber drivers on your realm see that a rider wants that place, and what you offer.",
+		text = "When you pin a bounty for a place, the Soulcab drivers on your realm see that a rider wants that place, and what you offer.",
 		source = "Net.Bounty header (so drivers see the demand); CHANGELOG 2.3.2 (bounties)",
 		kind = "scenario",
 		when = function(sit) return riderDay(sit) and is(sit, "net", { one = true, many = true, late = true }) end,
@@ -1222,7 +1222,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "wish.served_ends_it_and_says_so",
 		area = "Wish",
-		text = "When a driver opens for the place you pinned, your bounty ends and Wuber tells you the driver now goes there.",
+		text = "When a driver opens for the place you pinned, your bounty ends and Soulcab tells you the driver now goes there.",
 		source = "Moments (X now summons to Ironforge. Your bounty ended.); Net.Bounty header (ends when an open driver serves the place)",
 		kind = "scenario",
 		when = WISH_WHEN,
@@ -1235,7 +1235,7 @@ return function(Hunt)
 			local _, name = driverOpens(ctx, T1, 9000)
 			local t = waitToast(ctx, "now summons to", 16)
 			if not t then
-				ctx:fail(N("You pin a bounty for Ironforge, %s opens there, and Wuber does not tell you your bounty ended."):format(name), onScreen(ctx))
+				ctx:fail(N("You pin a bounty for Ironforge, %s opens there, and Soulcab does not tell you your bounty ended."):format(name), onScreen(ctx))
 			end
 			if ctx.W.Bounty.Mine() then ctx:fail(N("A driver opens for your bounty's place and the bounty is still yours."), onScreen(ctx)) end
 			ctx:advance(3)
@@ -1251,7 +1251,7 @@ return function(Hunt)
 	local FLY_WHEN = function(sit) return is(sit, "role", "rider") and is(sit, "ride", "none") and is(sit, "combat", "no") and is(sit, "place", "town") and is(sit, "cost", "plain") and sit.session ~= "first" end
 	local function flightsOk(ctx)
 		local W = ctx.W
-		if not (type(W.FlightTime) == "function" and W.FLY) then ctx:cannot("this Wuber has no W.FlightTime") end
+		if not (type(W.FlightTime) == "function" and W.FLY) then ctx:cannot("this Soulcab has no W.FlightTime") end
 		if W.Faction and W.Faction() ~= "H" then ctx:cannot("the shared flights below are Horde ones") end
 	end
 	-- another Wuber user tells me (a whisper of the pool's kind) what a flight took
@@ -1260,13 +1260,13 @@ return function(Hunt)
 		ctx:note(("%s tells me %s to %s took %d s (%d min ago)"):format(from, a, b, secs, ageMinutes or 0))
 		ctx:advance(1)
 	end
-	local function strangerName(ctx, n) return "Wuber Friend " .. n end
+	local function strangerName(ctx, n) return "Soulcab Friend " .. n end
 
 
 	Hunt.promise{
 		id = "flyshare.own_flight_beats_heard",
 		area = "Flight times",
-		text = "A flight you flew yourself is the time Wuber keeps, even when another user later tells you a different one.",
+		text = "A flight you flew yourself is the time Soulcab keeps, even when another user later tells you a different one.",
 		source = "Core.Flights header (own always wins over shared)",
 		kind = "scenario",
 		when = FLY_WHEN,
@@ -1285,7 +1285,7 @@ return function(Hunt)
 			hearsAbout(ctx, strangerName(ctx, 2), "thunder bluff", "orgrimmar", 60)
 			local t, s = ctx.W.FlightTime("Thunder Bluff", "Orgrimmar")
 			if s ~= "own" or math.abs(t - own) > 1 then
-				ctx:fail("You flew Thunder Bluff to Orgrimmar yourself in 150 seconds, another user says 60, and Wuber stops using the time you flew.", ("Wuber says %s (%s)"):format(tostring(t), tostring(s)))
+				ctx:fail("You flew Thunder Bluff to Orgrimmar yourself in 150 seconds, another user says 60, and Soulcab stops using the time you flew.", ("Soulcab says %s (%s)"):format(tostring(t), tostring(s)))
 			end
 		end,
 	}
@@ -1342,8 +1342,8 @@ return function(Hunt)
 	-- the player opens Wuber on the ride screen
 	local function openRide(ctx)
 		if not shown(ctx) then
-			ctx.me:slash("/wuber")
-			ctx:note("/wuber")
+			ctx.me:slash("/soulcab")
+			ctx:note("/soulcab")
 			ctx:advance(3)
 		end
 		if overlayOpen(ctx) then
@@ -1351,12 +1351,12 @@ return function(Hunt)
 			ctx.me:pressEscape()
 			ctx:note("press Escape over Settings")
 			ctx:advance(1)
-			if not shown(ctx) then ctx.me:slash("/wuber") ctx:advance(2.5) end
+			if not shown(ctx) then ctx.me:slash("/soulcab") ctx:advance(2.5) end
 			if overlayOpen(ctx) then ctx:na("Settings, Help or the report stays on top after Escape") end
 		end
 		if kit(ctx).tab ~= "Ride" then clickTab(ctx, "Ride") end
 		ctx:advance(0.5)
-		if kit(ctx).screen ~= "found" then ctx:na("the ride screen is not what Wuber shows (" .. tostring(kit(ctx).screen) .. ")") end
+		if kit(ctx).screen ~= "found" then ctx:na("the ride screen is not what Soulcab shows (" .. tostring(kit(ctx).screen) .. ")") end
 	end
 
 	Hunt.promise{
@@ -1369,7 +1369,7 @@ return function(Hunt)
 		when = ASRIDER,
 		check = function(ctx)
 			local c = peerOf(ctx)
-			if not (c.W.Drive and type(c.W.Drive.SetOpt) == "function") then ctx:na("this driver's Wuber has no Show ride passphrase setting") end
+			if not (c.W.Drive and type(c.W.Drive.SetOpt) == "function") then ctx:na("this driver's Soulcab has no Show ride passphrase setting") end
 			c.W.Drive.SetOpt("showPass", true)
 			ctx:note("the driver turns Show ride passphrase on")
 			ctx:advance(70)
@@ -1398,7 +1398,7 @@ return function(Hunt)
 		when = ASRIDER,
 		check = function(ctx)
 			local c = peerOf(ctx)
-			if not (c.W.Drive and type(c.W.PassphraseOn) == "function") then ctx:na("this driver's Wuber has no passphrase") end
+			if not (c.W.Drive and type(c.W.PassphraseOn) == "function") then ctx:na("this driver's Soulcab has no passphrase") end
 			if c.W.PassphraseOn() == true then ctx:na("this driver shows the passphrase") end
 			ctx:advance(70)
 			openRide(ctx)
@@ -1420,7 +1420,7 @@ return function(Hunt)
 	end
 	local function openConfirm(ctx, d)
 		if not shown(ctx) then
-			ctx.me:slash("/wuber")
+			ctx.me:slash("/soulcab")
 			ctx:advance(3)
 		end
 		ctx.W.UI.Show("confirm", key(d.name))

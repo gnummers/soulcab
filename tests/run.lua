@@ -22,7 +22,6 @@ local dir = (arg and arg[0] or "tests/run.lua"):gsub("\\", "/"):match("^(.*)/[^/
 package.path = dir .. "/?.lua;" .. package.path
 local H = require("harness")
 local S = H.state
-local FOUNDER_LOOK = dofile(dir .. "/lib/founder_look.lua")
 local LOW_FARES = dofile(dir .. "/lib/low_fares.lua")
 local DANGER_ON = dofile(dir .. "/lib/danger_on.lua")
 
@@ -84,7 +83,7 @@ do
 		local part = tostring(path):gsub("\\", "/")
 		local rel = part:sub(1, #dir + 1) == dir .. "/" and part:sub(#dir + 2):gsub("%.lua$", "")
 		-- a feature's test lives in its own folder; its part is "features/<Name>/<x>_test" (docs/FEATURES.md)
-		if part:find("/Wuber/Features/[%w_]+/tests/") then rel = part:gsub("^.*/Wuber/Features/([%w_]+)/tests/(.+)%.lua$", "features/%1/%2") end
+		if part:find("/Soulcab/Features/[%w_]+/tests/") then rel = part:gsub("^.*/Soulcab/Features/([%w_]+)/tests/(.+)%.lua$", "features/%1/%2") end
 		-- only the parts run.lua itself loads are stubbed; whatever a part, the harness or the old peer
 		-- (tests/round1) loads through loadfile is real
 		local from = debug.getinfo(2, "S")
@@ -209,7 +208,6 @@ function test(name, fn)
 		if mf then mf:write(name, "\n") mf:close() end
 	end
 	Safe.start(CUR_PART)
-	H.founderLook = FOUNDER_LOOK[name] == true -- (3.0.0: tests/lib/founder_look.lua)
 	H.lowFares = LOW_FARES[name] == true -- (3.0.1: tests/lib/low_fares.lua)
 	H.dangerOn = DANGER_ON[name] == true -- (3.0.2: tests/lib/danger_on.lua)
 	local ok, err = Safe.judge(runOne(fn))
@@ -354,14 +352,14 @@ local function goOnline(c, opts)
 end
 
 -- Nothing the game forbids happened, no Lua error was raised or swallowed.
-local SAVED = { WuberDB = true, RitualRidesDB = true, GigaLocksTeam = true }
+local SAVED = { SoulcabDB = true, RitualRidesDB = true, GigaLocksTeam = true }
 local function clean(w, opts)
 	opts = opts or {}
 	if H.taint then for _, c in ipairs(w.clients) do H.taint.scan(c) end end -- the taint guard (tests/fakegame/taint-allow.lua)
-	-- (decisions K) a blocked action handed to the game's error handler (at most once in 30 s) is not a Lua error
+	-- (decisions K) a blocked action handed to the game's error handler (at most once in 30 s) is not a Lua error (an old Wuber beside this one says it by its own name)
 	local errs = {}
 	for _, e in ipairs(w.errors) do
-		if not tostring(e):find("errorhandler: Wuber: the game blocked ", 1, true) then errs[#errs + 1] = e end
+		if not tostring(e):find("errorhandler: Soulcab: the game blocked ", 1, true) and not tostring(e):find("errorhandler: Wuber: the game blocked ", 1, true) then errs[#errs + 1] = e end
 	end
 	eq(#errs, 0, "Lua errors (" .. list(errs, "\n") .. ")")
 	if not opts.violations then eq(#w.violations, 0, "violations (" .. list(w.violations, "\n") .. ")") end
@@ -392,7 +390,7 @@ end
 ---------------------------------------------------------------------------
 
 local function needUI(c)
-	ok(HAVE_UI, "Wuber's UI files (UI.lua or UI/*.lua) are not in the TOC")
+	ok(HAVE_UI, "Soulcab's UI files (UI.lua or UI/*.lua) are not in the TOC")
 	ok(c.W.UI and type(c.W.UI.Show) == "function", "W.UI.Show is missing")
 end
 
@@ -501,7 +499,7 @@ end
 -- (REFACTOR-MAP fact 3) the UI is expected: a missing or unloadable UI fails here instead of
 -- quietly skipping every `if HAVE_UI` check and letting clients load with files missing
 test("HAVE_UI is true: the UI's files are in the TOC, exist, and the UI loads (W.UI)", function()
-	ok(F.expected("UI"), "Wuber's TOC lists no UI file (UI.lua or UI/*.lua)")
+	ok(F.expected("UI"), "Soulcab's TOC lists no UI file (UI.lua or UI/*.lua)")
 	ok(HAVE_UI, "a UI file the TOC lists does not exist: " .. list(F.sources("UI")))
 	local w = newWorld()
 	local r = rider(w)
@@ -518,7 +516,7 @@ end)
 -- every file in the TOC holds the code of exactly one old file (or is one the restructure
 -- added), so F.sources / F.read / F.has see all of it: a module file missing from
 -- tests/lib/files.lua would make the structural tests read less than they should
-test("tests/lib/files.lua accounts for every Wuber TOC file", function()
+test("tests/lib/files.lua accounts for every Soulcab TOC file", function()
 	local owner, added = {}, {}
 	for _, f in ipairs(F.ADDED) do added[f] = true end
 	local olds = {}
@@ -533,7 +531,7 @@ test("tests/lib/files.lua accounts for every Wuber TOC file", function()
 		end
 	end
 	local stray = {}
-	for _, f in ipairs(H.tocFiles("Wuber")) do
+	for _, f in ipairs(H.tocFiles("Soulcab")) do
 		if not owner[f] and not added[f] and not f:find("^Features/") then stray[#stray + 1] = f end -- (tools/features.lua knows its own)
 	end
 	eq(#stray, 0, "TOC files tests/lib/files.lua does not know: " .. list(stray))
@@ -542,7 +540,7 @@ test("tests/lib/files.lua accounts for every Wuber TOC file", function()
 end)
 
 test("every TOC file exists and parses (Lua 5.1)", function()
-	for _, addon in ipairs({ "Wuber", "RitualRides" }) do
+	for _, addon in ipairs({ "Soulcab", "RitualRides" }) do
 		local files, d = H.tocFiles(addon)
 		ok(files, "no TOC for " .. addon)
 		for _, file in ipairs(files) do
@@ -616,8 +614,8 @@ local MAP = assert(loadfile(dir .. "/../tools/map.lua"))("--lib")
 test("tools/map.lua lists every TOC module in TOC order, each with its name, size and purpose", function()
 	local root = dir .. "/.."
 	local mods = MAP.modules(root)
-	-- the expected modules are the Lua files of Wuber/Wuber.toc (every one is a module); no count is typed in
-	local tocFiles = H.tocFiles("Wuber")
+	-- the expected modules are the Lua files of Soulcab/Soulcab.toc (every one is a module); no count is typed in
+	local tocFiles = H.tocFiles("Soulcab")
 	local want = {}
 	for i, f in ipairs(tocFiles) do want[i] = (f:gsub("/", "."):gsub("%.lua$", "")) end
 	ok(#want > 0, "the TOC lists files")
@@ -696,7 +694,7 @@ test("tools/check.lua catches each kind of problem (synthetic files)", function(
 	ok(not fails:find("Load.lua", 1, true), "allow-listed load-time calls: " .. fails)
 end)
 
-test("tools/check.lua fails on what this client forbids (tools/forbidden.lua) in Wuber and the lab addon; comments are fine", function()
+test("tools/check.lua fails on what this client forbids (tools/forbidden.lua) in Soulcab and the lab addon; comments are fine", function()
 	local list = CHECK.readForbidden(dir .. "/..")
 	ok(type(list) == "table" and #list >= 3, "tools/forbidden.lua lists them")
 	local names = {}
@@ -756,12 +754,12 @@ test("tools/check.lua fails on what this client forbids (tools/forbidden.lua) in
 	ok(report:find("lab: 3 files scanned", 1, true), report)
 end)
 
-test("Wuber never names the old summoning addon where a player could see it (SPEC5 rrmentions)", function()
-	local files = H.tocFiles("Wuber")
+test("Soulcab never names the old summoning addon where a player could see it (SPEC5 rrmentions)", function()
+	local files = H.tocFiles("Soulcab")
 	ok(files and #files > 20, "the TOC's files")
 	local hits, scanned = {}, 0
 	for _, file in ipairs(files) do
-		local t = readFile(H.ADDONS.Wuber .. "/" .. file)
+		local t = readFile(H.ADDONS.Soulcab .. "/" .. file)
 		ok(t, "read " .. file)
 		scanned = scanned + 1
 		for _, s in ipairs(luaStrings(t)) do
@@ -771,8 +769,8 @@ test("Wuber never names the old summoning addon where a player could see it (SPE
 		end
 	end
 	ok(scanned == #files, "every file scanned")
-	local toc = readFile(H.ADDONS.Wuber .. "/Wuber.toc") or ""
-	if toc:lower():find("ritual") then hits[#hits + 1] = "Wuber.toc" end
+	local toc = readFile(H.ADDONS.Soulcab .. "/Soulcab.toc") or ""
+	if toc:lower():find("ritual") then hits[#hits + 1] = "Soulcab.toc" end
 	-- the scanner works (a check that can't scan proves nothing)
 	local probe = luaStrings('local a = "Ritual Rides" -- "not this"\nlocal b = [[x]]')
 	ok(probe[1] == "Ritual Rides" and probe[2] == "x" and #probe == 2, "the string scanner")
@@ -781,11 +779,11 @@ end)
 
 -- review of round 12: a header's hook slot must still be set by the module it names
 test("module headers: every hook slot a header says another module sets is set there", function()
-	local files = H.tocFiles("Wuber")
+	local files = H.tocFiles("Soulcab")
 	ok(files and #files > 20, "the TOC's files")
 	local bad, seen = {}, 0
 	for _, file in ipairs(files) do
-		local t = readFile(H.ADDONS.Wuber .. "/" .. file) or ""
+		local t = readFile(H.ADDONS.Soulcab .. "/" .. file) or ""
 		local head = {}
 		for line in (t .. "\n"):gmatch("([^\n]*)\n") do
 			if not line:match("^%-%-") then break end
@@ -794,7 +792,7 @@ test("module headers: every hook slot a header says another module sets is set t
 		local internals = table.concat(head, " "):match("Internals:(.-)Uses:") or ""
 		for name, setter in internals:gmatch("([%w_]+)%s*%(%s*s?e?t?%s*b?y?%s*([A-Z]%a+%.[A-Z][%w]+)%)") do
 			seen = seen + 1
-			local src = readFile(H.ADDONS.Wuber .. "/" .. setter:gsub("%.", "/") .. ".lua") or ""
+			local src = readFile(H.ADDONS.Soulcab .. "/" .. setter:gsub("%.", "/") .. ".lua") or ""
 			if not src:find("%." .. name .. "%s*=") then bad[#bad + 1] = file .. ": " .. name .. " (" .. setter .. ")" end
 		end
 	end
@@ -804,7 +802,7 @@ end)
 
 -- Wuber never mentions the separate network test addon, not even in a comment: every string and every comment is
 -- read word by word; a name in the code (a local called lab) is no mention (tests/lib/srctext.lua pieces)
-test("Wuber never mentions the lab, not even in comments", function()
+test("Soulcab never mentions the lab, not even in comments", function()
 	local SRC = dofile(dir .. "/lib/srctext.lua")
 	local function names(text) return SRC.hasWord(text, "lab") or SRC.hasWord(text, "wuberlab") end
 	-- the scanner works (a check that can't scan proves nothing): the comment and the string, not the code name
@@ -812,8 +810,8 @@ test("Wuber never mentions the lab, not even in comments", function()
 	for _, p in ipairs(SRC.pieces('local lab = labs -- see the Lab\nx = "WuberLab"')) do if names(p.text) then seen[#seen + 1] = p.kind end end
 	eq(table.concat(seen, ","), "comment,string", "the scanner reads comments and strings, not names")
 	local hits = {}
-	for _, file in ipairs((H.tocFiles("Wuber"))) do
-		for _, p in ipairs(SRC.pieces(readFile(H.ADDONS.Wuber .. "/" .. file) or "")) do
+	for _, file in ipairs((H.tocFiles("Soulcab"))) do
+		for _, p in ipairs(SRC.pieces(readFile(H.ADDONS.Soulcab .. "/" .. file) or "")) do
 			if names(p.text) then hits[#hits + 1] = file .. ":" .. p.line end
 		end
 	end
@@ -821,22 +819,22 @@ test("Wuber never mentions the lab, not even in comments", function()
 end)
 
 test("every Media texture the Lua names exists as Media/<name>.tga, and the TOC icon", function()
-	ok(H.exists(H.ADDONS.Wuber .. "/Media/icon.tga"), "Media/icon.tga (the TOC's IconTexture)")
+	ok(H.exists(H.ADDONS.Soulcab .. "/Media/icon.tga"), "Media/icon.tga (the TOC's IconTexture)")
 	local missing = {}
-	for _, file in ipairs((H.tocFiles("Wuber"))) do
-		local t = readFile(H.ADDONS.Wuber .. "/" .. file) or ""
+	for _, file in ipairs((H.tocFiles("Soulcab"))) do
+		local t = readFile(H.ADDONS.Soulcab .. "/" .. file) or ""
 		for name in t:gmatch("Media\\\\([%w_]+)\"") do
-			if not H.exists(H.ADDONS.Wuber .. "/Media/" .. name .. ".tga") then missing[#missing + 1] = file .. ": " .. name end
+			if not H.exists(H.ADDONS.Soulcab .. "/Media/" .. name .. ".tga") then missing[#missing + 1] = file .. ": " .. name end
 		end
 		for name in t:gmatch("MEDIA%s*%.%.%s*\"([%w_]+)\"") do
-			if not H.exists(H.ADDONS.Wuber .. "/Media/" .. name .. ".tga") then missing[#missing + 1] = file .. ": " .. name end
+			if not H.exists(H.ADDONS.Soulcab .. "/Media/" .. name .. ".tga") then missing[#missing + 1] = file .. ": " .. name end
 		end
 	end
 	eq(#missing, 0, "missing media: " .. list(missing))
 end)
 
 test("every T.Tex/T.Icon/T.SetIcon name exists in T.ATLAS or as Media/<name>.tga, and every T.ATLAS entry is valid", function()
-	local tokens = readFile(H.ADDONS.Wuber .. "/Theme/Tokens.lua") or ""
+	local tokens = readFile(H.ADDONS.Soulcab .. "/Theme/Tokens.lua") or ""
 	local atlasBlock = tokens:match("T%.ATLAS%s*=%s*(%b{})")
 	ok(atlasBlock, "T.ATLAS table found in Theme/Tokens.lua")
 	local atlas = assert(loadstring("return " .. atlasBlock))()
@@ -847,21 +845,21 @@ test("every T.Tex/T.Icon/T.SetIcon name exists in T.ATLAS or as Media/<name>.tga
 		end
 	end
 	eq(#badAtlas, 0, "invalid T.ATLAS coords: " .. list(badAtlas))
-	ok(H.exists(H.ADDONS.Wuber .. "/Media/icons.tga"), "Media/icons.tga exists")
-	for _, file in ipairs((H.tocFiles("Wuber"))) do
-		local t = readFile(H.ADDONS.Wuber .. "/" .. file) or ""
+	ok(H.exists(H.ADDONS.Soulcab .. "/Media/icons.tga"), "Media/icons.tga exists")
+	for _, file in ipairs((H.tocFiles("Soulcab"))) do
+		local t = readFile(H.ADDONS.Soulcab .. "/" .. file) or ""
 		for name in t:gmatch('T%.Icon%([^,]+,%s*"([%w_]+)"') do
-			if not atlas[name] and not H.exists(H.ADDONS.Wuber .. "/Media/" .. name .. ".tga") then
+			if not atlas[name] and not H.exists(H.ADDONS.Soulcab .. "/Media/" .. name .. ".tga") then
 				missing[#missing + 1] = file .. ": T.Icon " .. name
 			end
 		end
 		for name in t:gmatch('T%.Tex%([^,]+,%s*"([%w_]+)"') do
-			if not atlas[name] and not H.exists(H.ADDONS.Wuber .. "/Media/" .. name .. ".tga") then
+			if not atlas[name] and not H.exists(H.ADDONS.Soulcab .. "/Media/" .. name .. ".tga") then
 				missing[#missing + 1] = file .. ": T.Tex " .. name
 			end
 		end
 		for name in t:gmatch('T%.SetIcon%([^,]+,%s*"([%w_]+)"') do
-			if not atlas[name] and not H.exists(H.ADDONS.Wuber .. "/Media/" .. name .. ".tga") then
+			if not atlas[name] and not H.exists(H.ADDONS.Soulcab .. "/Media/" .. name .. ".tga") then
 				missing[#missing + 1] = file .. ": T.SetIcon " .. name
 			end
 		end
@@ -871,7 +869,7 @@ end)
 
 test("TGA files are 32-bit (uncompressed or RLE) with power-of-two sizes", function()
 	local bad, n = {}, 0
-	for _, path in ipairs(H.listFiles(H.ADDONS.Wuber .. "/Media", "tga")) do -- (no ls)
+	for _, path in ipairs(H.listFiles(H.ADDONS.Soulcab .. "/Media", "tga")) do -- (no ls)
 		n = n + 1
 		local t = readFile(path)
 		local imgType, w, h, bpp = t:byte(3), t:byte(13) + t:byte(14) * 256, t:byte(15) + t:byte(16) * 256, t:byte(17)
@@ -884,32 +882,32 @@ test("TGA files are 32-bit (uncompressed or RLE) with power-of-two sizes", funct
 	eq(#bad, 0, "bad TGA: " .. list(bad))
 end)
 
-test("no stray globals: only Wuber, WuberDB, WuberAPI, SLASH_WUBER*, frames named Wuber*", function()
+test("no stray globals: only Soulcab, SoulcabDB, WuberAPI, SLASH_WUBER*, frames named Soulcab*", function()
 	local w = newWorld()
 	local d = driver(w)
 	local r = rider(w)
 	settle(w)
 	goOnline(d)
 	if HAVE_UI then r.W.UI.Toggle() w:advance(2) r.W.UI.Toggle() end
-	r:slash("/wuber")
+	r:slash("/soulcab")
 	w:advance(2)
 	for _, c in ipairs({ d, r }) do
 		for k in pairs(c.env) do
-			local allowed = k == "_G" or k == "Wuber" or k == "WuberDB" or k == "WuberAPI"
-				or k == "BINDING_HEADER_WUBER" or k == "BINDING_NAME_WUBER_TOGGLE" or k == "BINDING_NAME_CLICK WuberDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Wuber/Bindings.xml
+			local allowed = k == "_G" or k == "Wuber" or k == "SoulcabDB" or k == "WuberAPI"
+				or k == "BINDING_HEADER_WUBER" or k == "BINDING_NAME_WUBER_TOGGLE" or k == "BINDING_NAME_CLICK WuberDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Soulcab/Bindings.xml
 				or (type(k) == "string" and (k:match("^SLASH_WUBER%d+$") or (k:match("^Wuber") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]]))))
 				or (type(c.env[k]) == "table" and H.state[c.env[k]] ~= nil and H.state[c.env[k]].atLogin == true) -- (the game's own frames made at login: TaxiFrame, TaxiRouteMap)
 			ok(allowed, c.player.name .. ": a stray global: " .. tostring(k) .. " (written at " .. tostring(c.globalWrites[k]) .. ")")
 		end
 		for k, at in pairs(c.globalWrites) do
-			ok(k == "Wuber" or k == "WuberDB" or k == "WuberAPI" or k == "_G" or tostring(k):match("^SLASH_WUBER%d+$") or k == "BINDING_HEADER_WUBER" or k == "BINDING_NAME_WUBER_TOGGLE" or k == "BINDING_NAME_CLICK WuberDriveButton:LeftButton" or at == "harness",
+			ok(k == "Wuber" or k == "SoulcabDB" or k == "WuberAPI" or k == "_G" or tostring(k):match("^SLASH_WUBER%d+$") or k == "BINDING_HEADER_WUBER" or k == "BINDING_NAME_WUBER_TOGGLE" or k == "BINDING_NAME_CLICK WuberDriveButton:LeftButton" or at == "harness",
 				"global write " .. tostring(k) .. " at " .. tostring(at))
 		end
-		-- slash commands: /wuber and /ride only (never /w)
+		-- slash commands: /soulcab and /ride only (never /w)
 		local i = 1
 		while rawget(c.env, "SLASH_WUBER" .. i) do
 			local cmd = rawget(c.env, "SLASH_WUBER" .. i):lower()
-			ok(cmd == "/wuber" or cmd == "/ride", "slash command " .. cmd)
+			ok(cmd == "/soulcab" or cmd == "/ride", "slash command " .. cmd)
 			i = i + 1
 		end
 	end
@@ -1087,7 +1085,7 @@ local function checkSecure(c)
 			local rel = p.rel
 			while rel do
 				ok(rel == c.env.UIParent or S[rel].parent == nil or S[rel].isUIParent or not (S[rel].name == "WuberFrame"),
-					"a secure button anchored to the Wuber window")
+					"a secure button anchored to the Soulcab window")
 				rel = nil
 			end
 		end
@@ -1137,10 +1135,10 @@ for _, mode in ipairs({ { "modern, key-down on", "modern", true }, { "modern, ke
 end
 
 -- () deleted, superseded by the 2.0 engine: "full ride (Driver.lua): accept, invite, summon, arrive, pay, rate"
---   covered by round4 "drive: Wuber: a request is invited and accepted once; each step goes to the rider once, from one window"
+--   covered by round4 "drive: Soulcab: a request is invited and accepted once; each step goes to the rider once, from one window"
 
 -- () deleted, superseded by the 2.0 engine: "decline: the rider is told and can try another driver"
---   covered by round4 "drive: Wuber: blocked is declined 'blocked'; closed and paused are declined 'closed'"
+--   covered by round4 "drive: Soulcab: blocked is declined 'blocked'; closed and paused are declined 'closed'"
 
 -- () deleted, superseded by the 2.0 engine: "driver's own mode: no answer in 30 s -> N busy"
 --   covered by round4 "scenario 9: an old (1.0) rider rides with a 2.0 crew; the away guard pauses an idle driver" (no ACCEPT_WINDOW with the engine)
@@ -1676,8 +1674,8 @@ test("map pins: OpenMap stitched (Azeroth), its callbacks and menu toggle", func
 	local x, y = pinAt(r, p[1])
 	ok(math.abs(x - u) < 0.01 and math.abs(y - v) < 0.01, ("stitched pin at %.3f, %.3f, expected %.3f, %.3f"):format(x, y, u, v))
 	ok(S[p[1]].level == nil or p[1]:GetFrameLevel() > 500, "above OpenMap's art (level " .. p[1]:GetFrameLevel() .. ")")
-	ok(r.openMap.toggles["Wuber.drivers"], "menu toggle registered")
-	local tog = r.openMap.toggles["Wuber.drivers"]
+	ok(r.openMap.toggles["Soulcab.drivers"], "menu toggle registered")
+	local tog = r.openMap.toggles["Soulcab.drivers"]
 	tog.set(false)
 	w:advance(0.5)
 	eq(#pins(r), 0, "toggled off from OpenMap's menu")
@@ -1719,7 +1717,7 @@ test("map pins: OpenMap without RegisterCallback (no CallbackHandler)", function
 	clean(w2)
 end)
 
-test("a pin click opens the Wuber window on Confirm for that driver", function()
+test("a pin click opens the Soulcab window on Confirm for that driver", function()
 	local w = newWorld()
 	local d = driver(w)
 	local r = rider(w)
@@ -1863,7 +1861,7 @@ test("harness self-check: a secure button registered for down and up whispers tw
 	eq(pre, 2, "modern: PreClick twice")
 end)
 
-test("W.Driver.Toggle (minimap right-click, /wuber drive) shows the Drive screen", function()
+test("W.Driver.Toggle (minimap right-click, /soulcab drive) shows the Drive screen", function()
 	local w = newWorld()
 	local d = driver(w)
 	settle(w)
@@ -1896,16 +1894,16 @@ test("minimap button: left click opens the window, right click the Drive screen"
 	clean(w)
 end)
 
-test("slash commands: /wuber, /ride, drive, price, ping, map, minimap, status, help", function()
+test("slash commands: /soulcab, /ride, drive, price, ping, map, minimap, status, help", function()
 	local w = newWorld()
 	local d = driver(w)
 	settle(w)
-	for _, line in ipairs({ "/wuber", "/wuber", "/ride", "/ride", "/wuber drive", "/wuber price 2g 50s", "/wuber ping",
-		"/wuber map", "/wuber map", "/wuber minimap", "/wuber minimap", "/wuber status", "/wuber help", "/wuber drive off" }) do
+	for _, line in ipairs({ "/soulcab", "/soulcab", "/ride", "/ride", "/soulcab drive", "/soulcab price 2g 50s", "/soulcab ping",
+		"/soulcab map", "/soulcab map", "/soulcab minimap", "/soulcab minimap", "/soulcab status", "/soulcab help", "/soulcab drive off" }) do
 		d:slash(line)
 		w:advance(1)
 	end
-	eq(d.W.Char().price, 25000, "/wuber price 2g 50s")
+	eq(d.W.Char().price, 25000, "/soulcab price 2g 50s")
 	clean(w)
 end)
 
@@ -1957,7 +1955,7 @@ test("search box: typing a place filters, Escape and hiding clear focus", functi
 	clean(w)
 end)
 
-test("minimum fare 50s: a 1c cheater is invisible, a listed driver's fare never shows below it, low R refused", function()
+test("any fare is heard: a 1c and a free driver are listed, a lower fare is shown as said, a rider's lower offer is refused", function()
 	local w = newWorld()
 	local d = driver(w)
 	local r = rider(w)
@@ -1965,31 +1963,20 @@ test("minimum fare 50s: a 1c cheater is invisible, a listed driver's fare never 
 	w:inject("Cheap Lock", "D~1~Ratchet~1413~627~370~1~Cheap~open~1~1~H~1.0.0", "CHANNEL")
 	w:inject("Free Lock", "D~1~Ratchet~1413~627~370~0~Free~open~1~1~H~1.0.0", "CHANNEL")
 	w:advance(1)
-	eq(r.W.drivers["cheap lock"], nil, "a 1c driver is not listed")
-	eq(r.W.drivers["free lock"], nil, "a free driver is not listed")
-	-- (3.0.0) no Wuber sends less, so a lower fare in a listed driver's name is not theirs: it is never shown. The driver stays with the
-	-- fare they said themselves, for as long as a driver who says nothing more (Net.Beacons Mod.namesake)
+	eq((r.W.drivers["cheap lock"] or {}).price, 1, "a 1c driver is listed")
+	eq((r.W.drivers["free lock"] or {}).price, 0, "a free driver is listed")
 	w:inject("Fair Lock", "D~1~Ratchet~1413~627~370~5000~Fair~open~1~1~H~1.0.0", "CHANNEL")
 	w:advance(1)
-	ok(r.W.drivers["fair lock"], "a 50s driver is listed")
+	eq((r.W.drivers["fair lock"] or {}).price, 5000, "a 50s driver is listed")
+	w:advance(20)
 	w:inject("Fair Lock", "D~1~Ratchet~1413~627~370~4999~Fair~open~1~1~H~1.0.0", "CHANNEL")
 	w:advance(1)
-	eq((r.W.drivers["fair lock"] or {}).price, 5000, "49s 99c in a listed driver's name: the fare stays")
-	for _ = 1, 8 do
-		w:advance(20)
-		w:inject("Fair Lock", "D~1~Ratchet~1413~627~370~4999~Fair~open~1~1~H~1.0.0", "CHANNEL")
-	end
-	w:advance(1)
-	eq(r.W.drivers["fair lock"], nil, "and nothing but low fares for 150 s: gone")
-	if HAVE_UI then
-		r.W.UI.Show("home")
-		w:advance(2.5)
-		ok(#r:findText("Cheap") == 0 and #r:findText("Fair") == 0, "no card for them")
-	end
-	-- (3.0.0) our own driver can't beacon under 1g
+	eq((r.W.drivers["fair lock"] or {}).price, 4999, "and 49s 99c is shown as they said it")
+	-- (Soulcab 1.0.0) our own driver may say any fare
 	goOnline(d)
 	d.W.Char().price = 100
-	eq(d.W.DriverBeacon().price, 10000, "own beacon clamped to 1g")
+	eq(d.W.DriverBeacon().price, 100, "own beacon as set")
+	d.W.Char().price = 10000
 	-- a 1c request is refused with N price
 	w:addBot("Cheap Rider")
 	w:inject("Cheap Rider", "R~1~ABCDEF~Ratchet~1", "WHISPER", d)
@@ -2001,14 +1988,14 @@ test("minimum fare 50s: a 1c cheater is invisible, a listed driver's fare never 
 	clean(w)
 end)
 
-test("minimum fare 1g: /wuber price and the Drive price box refuse less", function()
+test("any fare can be typed: /soulcab price and the Drive price box take less than 1g, with the warning", function()
 	local w = newWorld()
 	local d = driver(w)
 	settle(w)
-	d:slash("/wuber price 10s")
-	ok(d:said("lowest fare on Wuber is 1g"), "told")
-	eq(d.W.Char().price, 10000, "price unchanged")
-	d:slash("/wuber price 2g")
+	d:slash("/soulcab price 10s")
+	ok(d:said("don't see fares under 1g"), "told what the original Wuber does")
+	eq(d.W.Char().price, 1000, "10s taken")
+	d:slash("/soulcab price 2g")
 	eq(d.W.Char().price, 20000, "2g taken")
 	openDrive(d)
 	d:clickOn(d.W.Driver.ui.console.fare)
@@ -2017,9 +2004,7 @@ test("minimum fare 1g: /wuber price and the Drive price box refuse less", functi
 	ok(price and H.visible(price) and (price:GetText() or ""):find("2g"), "the price box")
 	d:type(price, "5c")
 	w:advance(1)
-	-- SPEC3 2.3: the field clamps to 1g and says so (1.x refused and kept 2g)
-	ok(d.W.Char().price == 20000 or d.W.Char().price == 10000, "5c refused: " .. tostring(d.W.Char().price))
-	ok(d.W.Char().price >= 10000, "never under 1g")
+	eq(d.W.Char().price, 5, "5c taken")
 	clean(w)
 end)
 
@@ -2206,7 +2191,7 @@ end)
 --   covered by round4 "scenario 18: secret values on names, money, trade money, spell ids and senders: no errors"
 
 -- () deleted, superseded by the 2.0 engine: "two riders at once: the driver takes one, shows busy, the other is declined"
---   covered by round4 "drive: Wuber: the chat line first, then the request: still one rider; a second rider waits and is told"
+--   covered by round4 "drive: Soulcab: the chat line first, then the request: still one rider; a second rider waits and is told"
 
 ---------------------------------------------------------------------------
 -- Round two (tests/round2.lua): the same helpers, handed over in one table
@@ -2246,12 +2231,6 @@ do
 	chunk({ H = H, test = test, pending = pending, take = take, clickGo = clickGo, netOnly = netOnly, goOffline = goOffline, eq = eq, ok = ok, list = list, newWorld = newWorld, driver = driver, rider = rider,
 		settle = settle, goOnline = goOnline, clean = clean, msgs = msgs, fields = fields, needUI = needUI,
 		openDrive = openDrive, HAVE_UI = HAVE_UI })
-end
-
--- Starter list ranking and caps (tests/starter_list_test.lua)
-do
-	local chunk = assert(loadfile(dir .. "/starter_list_test.lua"))
-	chunk({ H = H, test = test, eq = eq, ok = ok, newWorld = newWorld, clean = clean, TESTCHAR = TESTCHAR })
 end
 
 -- Round three (tests/round3.lua): the phone
@@ -2334,11 +2313,11 @@ end
 -- (tests/lib/contract.lua: registered, deps = header Uses, public names and their types).
 local contract = dofile(dir .. "/lib/contract.lua")({ newWorld = newWorld, rider = rider, eq = eq, ok = ok, list = list,
 	readFile = readFile, dir = dir })
-for _, part in ipairs(H.live({ "core/registry_test", "core/base_test", "core/vig_codes_test", "core/proof_test", "core/runtime_cache_test", "core/places_dest_test", "core/place_words_test",
+for _, part in ipairs(H.live({ "core/registry_test", "core/stand_aside_test", "core/base_test", "core/runtime_cache_test", "core/places_dest_test", "core/place_words_test",
 	"net/many_clients_test",
 	"core/flightpaths_test", "core/flighttimes_test", "core/flightknown_test", "net/explore_test", "ui/rider/flightmap_test", "ui/rider/explore_join_test", "ui/rider/timegold_test", "core/wrapped_test", "core/flight_places_test",
-	"net/portal_test", "net/test_build_quiet_test", "net/raincheck_test", "net/offers_missing_test", "net/bounty_test", "net/vig_test", "net/marks_reach_test", "net/update_test", "net/counts_296_test", "net/own_word_first_296_test", "net/close_prices_test", "net/place_eyes_299_test", "net/version_two_digit_test", "net/grouproute_test", "net/scroll_hop_wire_test", "net/find_without_channel_test", "net/find_log_test", "net/booking_test", "net/for_you_test", "net/heading_layer_test", "net/heading_polestar_test", "net/heading_spf_test", "net/heading_rxp_test", "net/heading_tomtom_test", "net/heading_pin_test", "net/usual_hours_test", "net/hotfix_flight_spread_test", "net/hotfix_beacon_first_test", "net/hotfix_tell_askers_test", "net/hotfix_ask_when_looking_test", "net/hotfix_keep_seat_test", "net/channel_join_265_test", "net/channels_keep_general_trade_test", "net/faction_channel_reload_273_test", "net/helper_channels_265_test", "net/reload_rides_test", "net/paid_reload_scene_test", "net/baller_mode_test", "net/review_fixes_281_test",
-	"net/price_floor_test", "net/quiet_price_test", "net/price_offer_test", "net/call_test", "net/map_look_test", -- (3.0.0) prices: 1g to set, 50s still heard; very low fares are quiet
+	"net/portal_test", "net/test_build_quiet_test", "net/raincheck_test", "net/offers_missing_test", "net/bounty_test", "net/update_test", "net/counts_296_test", "net/own_word_first_296_test", "net/close_prices_test", "net/place_eyes_299_test", "net/version_two_digit_test", "net/grouproute_test", "net/scroll_hop_wire_test", "net/find_without_channel_test", "net/find_log_test", "net/booking_test", "net/for_you_test", "net/heading_layer_test", "net/heading_polestar_test", "net/heading_spf_test", "net/heading_rxp_test", "net/heading_tomtom_test", "net/heading_pin_test", "net/usual_hours_test", "net/hotfix_flight_spread_test", "net/hotfix_beacon_first_test", "net/hotfix_tell_askers_test", "net/hotfix_ask_when_looking_test", "net/hotfix_keep_seat_test", "net/channel_join_265_test", "net/channels_keep_general_trade_test", "net/faction_channel_reload_273_test", "net/helper_channels_265_test", "net/reload_rides_test", "net/paid_reload_scene_test", "net/baller_mode_test", "net/review_fixes_281_test",
+	"net/price_floor_test", "net/free_ride_test", "net/quiet_price_test", "net/no_favourites_test", "net/price_offer_test", "net/call_test", "net/map_look_test", -- (3.0.0) prices: 1g to set, 50s still heard; very low fares are quiet
 	"net/rings_switch_test", -- rings build: the switch, the hook guard, off = unchanged
 	"net/rings_outbox_test", -- rings build: placeholder, filled by its part
 	"net/rings_inbox_test", -- rings build: placeholder, filled by its part
@@ -2439,7 +2418,7 @@ for _, part in ipairs(H.live({ "core/registry_test", "core/base_test", "core/vig
 	"upgrade/upgrade_saved_vars", -- F2: saved data of older versions upgrades cleanly
 	"upgrade/upgrade_truncated_totals", -- saved totals cut short (no drivers or places table) are counted again
 	-- missing-test notes for the 2.8.2 release: one small test file per helper (first-ever tests of each)
-	"drive/apply_binding_test", "core/lab_stranger_test", "ui/stow_settings_open_test", "drive/button_clicked_test", "drive/caster_busy_test", "ui/flight_quote_test", "ui/credits_info_test", "drive/pumplines_test", "ui/copy_name_test", "net/cold_ask_test", "ui/count_flight_saved_test", "core/place_wire_text_test", "net/group_keys_test", "theme/refresh_shown_test", "theme/pioneer_label_test", "drive/oops_migrate_test", "fx/play_thanks_test", "core/is_seed_test", "fx/rider_gold_test", "net/channel_test_d_test", "net/ring_rider_sync_field_test", "theme/outline_test", "net/ring_sync_note_test", "fx/set_still_test", "theme/roomy_test", "net/may_leave_again_test", "drive/settle_short_test",
+	"drive/apply_binding_test", "core/lab_stranger_test", "ui/stow_settings_open_test", "drive/button_clicked_test", "drive/caster_busy_test", "ui/flight_quote_test", "ui/credits_info_test", "drive/pumplines_test", "ui/copy_name_test", "net/cold_ask_test", "ui/count_flight_saved_test", "core/place_wire_text_test", "net/group_keys_test", "theme/refresh_shown_test", "theme/pioneer_label_test", "drive/oops_migrate_test", "fx/play_thanks_test", "fx/rider_gold_test", "net/channel_test_d_test", "net/ring_rider_sync_field_test", "theme/outline_test", "net/ring_sync_note_test", "fx/set_still_test", "theme/roomy_test", "net/may_leave_again_test", "drive/settle_short_test",
 	"r24_d_hold", -- BRIEF24 F1 (group D): the alpha hold covers a texture's SetAlpha
 	"r24_e_proof", -- BRIEF24 F2 (group E): SetAlpha held during A.SlideIn / A.ZoomIn
 	"round8_d",
@@ -2590,7 +2569,7 @@ do
 			if path:match("_test%.lua$") then assert(loadfile(path))(T) end
 		end
 	end
-	-- and every test in a feature's own folder, Wuber/Features/<Name>/tests/*_test.lua
+	-- and every test in a feature's own folder, Soulcab/Features/<Name>/tests/*_test.lua
 	for _, t in ipairs(assert(loadfile(dir .. "/../tools/features.lua"))("--lib").tests(dir .. "/..")) do
 		assert(loadfile(dir .. "/../" .. t.path))(T)
 	end

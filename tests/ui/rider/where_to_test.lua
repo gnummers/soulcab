@@ -115,7 +115,7 @@ test("ui.rider.where_to: Summon me clicks WuberRequestButton -> W.Booking.Start 
 	eq(wh.go.title:GetText(), "Summon me", "gold button reads Summon me")
 	ok((wh.go.sub:GetText() or ""):find("to Booty Bay", 1, true) ~= nil, "second line names Booty Bay")
 	ok((wh.go.sub:GetText() or ""):find("up to 3g", 1, true) ~= nil, "second line shows up to 3g")
-	eq(wh.pay1:GetText(), "Wuber picks the best open driver.", "pay line 1")
+	eq(wh.pay1:GetText(), "Soulcab picks the best open driver.", "pay line 1")
 	ok((wh.pay2:GetText() or ""):find("Pay up to 3g when you land", 1, true) ~= nil, "pay line 2")
 
 	-- Select second tile (Ratchet): single price 2g
@@ -197,7 +197,7 @@ test("ui.rider.where_to: See all drivers, Back, Somewhere else focus, Ride here,
 	eq(W.UI.state.armedPlace, nil, "WuberRequestButton is disarmed when cantSend is true")
 	ok(home.where:IsShown(), "Where to? still shows when cantSend is true")
 	eq(home.where.go.title:GetText(), "See all drivers", "no Summon me while nobody can be asked")
-	ok((home.where.pay1:GetText() or ""):find("Wuber can't send messages right now.", 1, true), "and the page says why")
+	ok((home.where.pay1:GetText() or ""):find("Soulcab can't send messages right now.", 1, true), "and the page says why")
 	r:clickOn(home.where.go)
 	W.UI.RefreshNow()
 	ok(not home.where:IsShown(), "See all drivers with cantSend opens today's list")

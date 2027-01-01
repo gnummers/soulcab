@@ -39,7 +39,7 @@ local function scene(o)
 			for _, m in ipairs(crew) do
 				if m ~= n then mates[#mates + 1] = { name = m, role = class[m] == "WARLOCK" and "lock" or "helper", app = o.windows or nil } end
 			end
-			s.cl[n] = w:addClient(n, { spot = HERE, class = class[n], shards = class[n] == "WARLOCK" and 10 or 0, saved = { Wuber = { chars = { [k(n)] = {
+			s.cl[n] = w:addClient(n, { spot = HERE, class = class[n], shards = class[n] == "WARLOCK" and 10 or 0, saved = { Soulcab = { chars = { [k(n)] = {
 				crew = mates, captain = n == ANA and "" or ANA, wizard = true, price = FARE } } } } })
 		else
 			w:addBot(n, { spot = HERE, class = class[n] })
@@ -145,7 +145,7 @@ test("stop serves 303: three riders in the group at the Stop are all served by t
 	T.clean(w)
 end)
 
-test("stop serves 303: a rider who asks while the rest is served is refused, and other Wubers see no driver", function()
+test("stop serves 303: a rider who asks while the rest is served is refused, and other Soulcabs see no driver", function()
 	local s = scene({ app = true })
 	local w = s.w
 	stop(s)

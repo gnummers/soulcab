@@ -74,6 +74,9 @@ local PROBES = {
 		get = function(W) local b = W.db.drive and W.db.drive.button; return b and b.key or nil end },
 	{ key = "ridersWaiting", sec = "driving", adv = false, kind = "toggle",
 		get = function(W) return W.db.ridersWaiting ~= false end },
+	-- (3.0.4) on by default
+	{ key = "drive.thanksAlerts", sec = "driving", adv = false, kind = "toggle",
+		get = function(W) return W.Drive.Opt("thanksAlerts") == true end },
 	-- (2.8.2) Alerts in battlegrounds, off by default
 	{ key = "bgAlerts", sec = "driving", adv = true, kind = "toggle",
 		get = function(W) return W.db.bgAlerts == true end },
@@ -287,7 +290,7 @@ local PROBES = {
 		prep = function(W) W.db.glowOthers = false end,
 		get = function(W) return W.db.glowOthers ~= false end },
 	{ key = "nameplates", sec = "sound", adv = false,
-		skip = "game CVar button: turns on WoW friendly nameplates CVar, not a Wuber saved setting" },
+		skip = "game CVar button: turns on WoW friendly nameplates CVar, not a Soulcab saved setting" },
 
 	-- This window (Simple)
 	{ key = "advanced", sec = "window", adv = false, kind = "toggle",
@@ -375,7 +378,7 @@ end
 -- (3.0.0) a row that stands only while it is changed: put back, it is gone the next time Settings opens
 local function gone(p, ctl)
 	if not p.onlyChanged then return false end
-	ok(not (ctl and ctl:IsVisible()), p.key .. ": (d) back at what Wuber does by itself, its row is gone")
+	ok(not (ctl and ctl:IsVisible()), p.key .. ": (d) back at what Soulcab does by itself, its row is gone")
 	return true
 end
 

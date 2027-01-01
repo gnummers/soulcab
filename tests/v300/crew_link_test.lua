@@ -32,7 +32,7 @@ local function windows(o)
 	local cs, group = {}, {}
 	for i, n in ipairs(o.names or { A, B, C }) do
 		local s = { coach = true, advanced = o.advanced == true, chars = { [key(n)] = o.chars and o.chars[n] or { wizard = true, price = 10000 } } }
-		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Wuber = s } })
+		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Soulcab = s } })
 		group[i] = n
 	end
 	for _, n in ipairs(o.alone and {} or PAT) do w:addBot(n, { spot = "Undercity", class = "ROGUE" }) group[#group + 1] = n end
@@ -189,7 +189,7 @@ test("crew link: in an old crew whose captain is not here the Drive page says wh
 		local w = H.NewWorld({ latency = 0.1 })
 		w.helperEvents = false
 		local b = w:addClient(B, { spot = "Undercity", class = class, shards = class == "WARLOCK" and 20 or nil, crewRule = true,
-			saved = { Wuber = { coach = true, chars = { [key(B)] = { wizard = true, price = 10000, captain = OLD, crew = { lock(OLD) } } } } } })
+			saved = { Soulcab = { coach = true, chars = { [key(B)] = { wizard = true, price = 10000, captain = OLD, crew = { lock(OLD) } } } } } })
 		w:addBot(PAT[1], { spot = "Undercity", class = "ROGUE" })
 		w:group({ B, PAT[1] })
 		w:advance(5)
@@ -247,7 +247,7 @@ for _, s in ipairs(BEFORE) do
 			eq(captain(x), A, x.player.name)
 			eq(unlinked(a, x.player.name), false, x.player.name .. " is linked")
 			local m = a.W.Drive.CrewEntry(key(x.player.name))
-			ok(m and m.app ~= false, x.player.name .. " is on the list, with Wuber")
+			ok(m and m.app ~= false, x.player.name .. " is on the list, with Soulcab")
 		end
 		eq(captain(a), "")
 		eq(a.W.Drive.IsOpen(), true, "and the same click opened")
@@ -298,7 +298,7 @@ for _, s in ipairs(KNOWN) do
 		local cs, group = {}, {}
 		local function add(n, class, ch, mates)
 			local c = w:addClient(n, { spot = "Undercity", class = class, shards = class == "WARLOCK" and 20 or nil, crewRule = true, youDecide = true,
-				saved = { Wuber = { coach = true, drive = mates and { mates = mates } or nil, chars = { [key(n)] = ch or { wizard = true, price = 10000 } } } } })
+				saved = { Soulcab = { coach = true, drive = mates and { mates = mates } or nil, chars = { [key(n)] = ch or { wizard = true, price = 10000 } } } } })
 			cs[#cs + 1] = c
 			return c
 		end

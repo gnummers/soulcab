@@ -48,21 +48,3 @@ test("r47 l: C53r-2: control: a driver (fare shown) with a big take shrinks the 
   ok((v.status.gold.wuberPx or 16) < 16, "control: take shrunk for the fare, px " .. tostring(v.status.gold.wuberPx))
   T.clean(w)
 end)
-
-test("r47 l: C53r-2: a crew helper (no fare pill shown) still gets the take shrunk and 'today' dropped for it", function()
-  local w, W, v = strip("Thunder Bluff", { 16, 46055 }, true, true)
-  ok(W.Driver.Role() == "helper", "setup: this window is a helper's")
-  ok(not v.fare:IsShown(), "setup: the fare pill is hidden for a helper")
-  local gold = v.status.gold
-  local rides = v.status.rides:GetText()
-  local full = W.Theme.SIZE.sub -- (3.0.0) the take is never larger than the fare: its own size is 12 (it was 17)
-  -- (3.0.0) "Your captain's crew" stands whole now: beside it a take this long has no room for "today", with or without a fare
-  local m = v.statusMeasures
-  ok(m.fare == nil, "no room is measured for a fare that is not there")
-  ok((gold.wuberPx or full) == full and (rides == "today (16)" or rides == "(16)" and m.room - m.fuel < m.take.full[1]),
-    "the fare pill is hidden, yet the strip made room for it: take drawn at " .. tostring(gold.wuberPx) .. "pt (" .. full .. " wanted), ride count reads '" .. tostring(rides) .. "' (wanted 'today (16)')")
-  T.clean(w)
-  w, W, v = strip("Thunder Bluff", { 16, 30000 }, true, true)
-  eq(v.status.rides:GetText(), "today (16)", "a shorter take has it")
-  T.clean(w)
-end)

@@ -65,7 +65,7 @@ local function lookCheck(n, kind, id, title, words)
 		click = "stand still in the open world, camera a few steps back; look above your character's head",
 		when = function(ctx) if ctx.sim then return "skip", "test mode: the 3D emblem can only be seen in game" end end,
 		begin = function(ctx)
-			if not show(n, kind) then return "fail", "Wuber's emblem (W.Emblem) isn't loaded" end
+			if not show(n, kind) then return "fail", "Soulcab's emblem (W.Emblem) isn't loaded" end
 		end,
 		poll = function(ctx)
 			local s = status()
@@ -98,7 +98,7 @@ L.AddCheck({ id = "em_plate", title = "Emblem over a nameplate", scene = "emblem
 	click = "turn on friendly nameplates (Shift+V), stand near Farra Way and target her",
 	when = function(ctx) if ctx.sim then return "skip", "test mode: nameplates can only be seen in game" end end,
 	begin = function(ctx)
-		if not show(1, "rider") then return "fail", "Wuber's emblem (W.Emblem) isn't loaded" end
+		if not show(1, "rider") then return "fail", "Soulcab's emblem (W.Emblem) isn't loaded" end
 	end,
 	poll = function(ctx)
 		local e = E()

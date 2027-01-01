@@ -17,7 +17,7 @@ local KEYS = {
 	-- Messages
 	"Sent %s.", "sent %s.", "%d player", "%d players", "%s can ride with you again",
 	-- Sheets
-	"Wuber's lowest fare is %s", "Wuber's lowest fare is %s: it'll be %s",
+	"The ride is free already.", "Riders with the original Wuber don't see fares under %s. Soulcab riders do.",
 	-- Wizard, Crew
 	"%d clicker", "%d clickers", "%d shard", "%d shards",
 }
@@ -35,7 +35,7 @@ local function client(w, german)
 		local extra = packSource()
 		opts.locale, opts.languageOn = "deDE", true
 		opts.rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Soulcab" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end
 	end
@@ -172,25 +172,25 @@ local function lowFare(w, c)
 	c.W.Driver.ShowSheet("sheet")
 	w:advance(1)
 	local s = c.W.UI.drive.screens.sheet
-	c:type(s.price.edit, "1g", false)
+	c:type(s.price.edit, "0", false)
 	w:advance(0.5)
 	local why = s.less.why
 	c:type(s.price.edit, "50s", false)
 	w:advance(0.5)
 	return tostring(why)
 end
-test("locale k driverB: the price sheet names the lowest fare in the client's language", function()
+test("locale k driverB: the price sheet says what a fare under 1g means in the client's language", function()
 	local w = T.newWorld()
 	local d = client(w, true)
 	local why = lowFare(w, d)
-	ok(why:find("[de] Wuber's lowest fare is ", 1, true), "why - rests (" .. why .. ")")
-	ok(shows(d, "[de] Wuber's lowest fare is "), "the line (" .. seen(d) .. ")")
+	ok(why:find("[de] The ride is free already.", 1, true), "why - rests (" .. why .. ")")
+	ok(shows(d, "[de] Riders with the original Wuber don't see fares under "), "the line (" .. seen(d) .. ")")
 	T.clean(w)
 	local w2 = T.newWorld()
 	local e = client(w2, false)
 	why = lowFare(w2, e)
-	ok(why:find("^Wuber's lowest fare is "), "why - rests, English (" .. why .. ")")
-	ok(shows(e, "Wuber's lowest fare is "), "English line (" .. seen(e) .. ")")
+	ok(why:find("^The ride is free already"), "why - rests, English (" .. why .. ")")
+	ok(shows(e, "Riders with the original Wuber don't see fares under "), "English line (" .. seen(e) .. ")")
 	eq(#e:findText("[de]", false, true), 0, "no made-up German in English")
 	T.clean(w2)
 end)

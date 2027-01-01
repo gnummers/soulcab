@@ -17,13 +17,13 @@ TOC = "## Interface: 16001\n## Title: Wuber\n## Version: %s\n\nCore\\Base.lua\n"
 
 
 class Repo:
-    """A made-up checkout in a temporary folder: Wuber/Wuber.toc and release/changes/."""
+    """A made-up checkout in a temporary folder: Soulcab/Soulcab.toc and release/changes/."""
 
     def __init__(self, version="2.4.9"):
         self.root = tempfile.mkdtemp(prefix="release-warm-test-")
-        os.makedirs(os.path.join(self.root, "Wuber"))
+        os.makedirs(os.path.join(self.root, "Soulcab"))
         os.makedirs(os.path.join(self.root, "release", "changes"))
-        RW.write(os.path.join(self.root, "Wuber", "Wuber.toc"), TOC % version)
+        RW.write(os.path.join(self.root, "Soulcab", "Soulcab.toc"), TOC % version)
 
     def change(self, name, text):
         RW.write(os.path.join(self.root, "release", "changes", name), text)
@@ -106,7 +106,7 @@ class Build(unittest.TestCase):
         self.assertLess(cl.index("- Ten. (#10)"), cl.index("- Nine. (#9)"))
         pt = r.read("release", "DRAFT-PLAYER-TEXT-2.4.10.md")
         self.assertIn("* Nine for players.", pt)
-        self.assertTrue(pt.rstrip().endswith("(https://www.curseforge.com/wow/addons/wuber)"), "the player text ends with the CurseForge link")
+        self.assertTrue(pt.rstrip().endswith("(https://www.curseforge.com/wow/addons/soulcab)"), "the player text ends with the CurseForge link")
         self.assertNotIn("Ten", pt)
         self.assertIn("Full game restart needed", pt)
         self.assertIn("map: skipped", out)

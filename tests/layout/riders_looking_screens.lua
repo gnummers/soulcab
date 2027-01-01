@@ -152,7 +152,7 @@ function X.install(L, W)
 			})
 			w.UI.Toast = sunk
 			if type(t) ~= "table" then return "the See how toast did not show" end
-			t.tip = w.L["Click to open Wuber."]
+			t.tip = w.L["Click to open Soulcab."]
 			up[#up + 1] = t
 			return true
 		end,

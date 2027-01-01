@@ -3,7 +3,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 for _, case in ipairs({
-	{ saved = 5000, shown = "min", name = "one saved under today's lowest fare reads as the lowest fare" },
+	{ saved = 5000, shown = 5000, name = "one under 1g reads as it was typed" },
 	{ saved = 15000, shown = 15000, name = "a higher one reads as it was typed" },
 	{ saved = nil, shown = nil, name = "none stays empty" },
 }) do
@@ -15,7 +15,7 @@ for _, case in ipairs({
 		DR.SetPrice(20000)
 		DR.opts().skipLowOffers = false
 		W.Char().lowestPrice = case.saved -- (as a character whose saved floor was counted already has it)
-		local want = case.shown == "min" and W.MIN_PRICE or case.shown
+		local want = case.shown
 		eq(DR.LowestPrice(), want, "control: the price in force")
 		eq(W.Mod("UI.Settings.Pages").Value("drive.lowestPrice"), want and W.Money(want) or "", "the row says the same")
 		eq(W.Char().lowestPrice, case.saved, "reading it saves nothing")

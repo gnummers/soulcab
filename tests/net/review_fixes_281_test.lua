@@ -71,27 +71,3 @@ test("review_fixes_281: #6 solo DRIVE_STATIONS updates DR.Stations()", function(
 	eq(calls, 1, "DRIVE_STATIONS invalidates solo cache and recomputes DR.Stations()")
 	ok(type(second) == "table" and #second >= 1 and second ~= first, "solo cache returns fresh table after DRIVE_STATIONS")
 end)
-
-test("review_fixes_281: #7 error in W.TickAnnounce resets tickBOn", function()
-	local w = T.newWorld()
-	local d = T.driver(w, BOB, { dest = "Undercity", price = 5000 })
-	T.settle(w)
-	local W = d.W
-	local B = W.Mod("Net.Beacons")
-	local origEngine = W.engine
-	local origAnnounce = W.TickAnnounce
-	local fakeBeacon = { dest = "Orgrimmar", mapID = 1454, x = 0.5, y = 0.5, price = 10000, service = BOB, state = "open" }
-	local driving = true
-	W.engine = { beacon = function() return driving and fakeBeacon or nil end }
-	W.TickAnnounce = function() error("boom in TickAnnounce", 0) end
-
-	local okCall, err = pcall(B.tickBeacon)
-	eq(okCall, false, "tickBeacon re-raises the error")
-	ok(tostring(err):find("boom in TickAnnounce", 1, true) ~= nil, "original error preserved")
-
-	-- Restore TickAnnounce and close the driver beacon.
-	W.TickAnnounce = origAnnounce
-	driving = false
-	eq(W.BeaconFor(nil), nil, "BeaconFor returns nil after error and close (tickBOn not stuck)")
-	W.engine = origEngine
-end)

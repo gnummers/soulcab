@@ -1,5 +1,5 @@
 -- What the big button says anew stays on its card in every language, with the longest name and price: the friend it offers, and the count of
--- others who owe (Wuber/Drive/Plan.lua). Drawn with the letter sizes of the layout check, as tests/v3_slots/button_words_test.lua does.
+-- others who owe (Soulcab/Drive/Plan.lua). Drawn with the letter sizes of the layout check, as tests/v3_slots/button_words_test.lua does.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local TL = dofile(H.root .. "/tools/preview/textlayout.lua")

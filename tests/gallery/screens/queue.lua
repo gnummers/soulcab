@@ -28,11 +28,12 @@ local function setup(g)
 	DR.ManualReplyState = function(c) return c.replyIs, c.replyIs == "grey" and "You wrote to them already." or nil end
 	DR.ReplyStatus = function(c) return c.told and "sent" or nil end
 	DR.RideCount = function(name) return of(name).rides or 0 end
-	DR.GuildHouseHint = function(c) return c.mate and W.L["Guildie: free with Wuber"] or nil end
+	DR.GuildHouseHint = function(c) return c.mate and W.L["Guildie: free with Soulcab"] or nil end
 	DR.SummonSeen = function(c) return c.seen, c.seen and t - 8 or nil end
 	DR.BookEntry = function(name) return of(name).book end
 	DR.GiftDue = function(c) if c.glows and not c.gifted then return c.glows, false end end
 	W.Driver.CanAddRider = function(c) return c.helperOf ~= nil end
+	DR.CanBeClicker = function(c) return c.source == "group" and not c.gifted end
 	if engine.stations then W.Driver.Stations = function() return { { place = "Undercity" }, { place = "Light's Hope Chapel" } } end end
 end
 
@@ -81,16 +82,16 @@ return {
 			{ state = "waiting", since = 5 },
 			{ state = "joined" },
 		}) },
-		{ id = "gift", title = "one worth a gift, two just given, one like any other", shows = { { "ready to summon", part = true } }, data = queue({
+		{ id = "gift", title = "one worth a gift, one just given (Undo is still there), one whose gift is final, one like any other", shows = { { "ready to summon", part = true } }, data = queue({
 			{ source = "wuber", glows = 12, rides = 12, station = "Light's Hope Chapel" },
 			{ gifted = true, giftHeld = {}, price = 30000 },
-			{ state = "arrived", gifted = true, giftHeld = {}, price = 125000 },
+			{ state = "arrived", gifted = true, price = 125000 },
 			{ state = "arrived", price = 25000 },
 		}, { stations = true }) },
 		{ id = "gift_simple", title = "the same in Simple mode", views = { "folded" }, shows = { { "ready to summon", part = true } }, data = queue({
 			{ source = "wuber", glows = 12, rides = 12 },
 			{ gifted = true, giftHeld = {}, price = 30000 },
-			{ state = "arrived", gifted = true, giftHeld = {}, price = 125000 },
+			{ state = "arrived", gifted = true, price = 125000 },
 			{ state = "arrived", price = 25000 },
 		}, { simple = true }) },
 		{ id = "landed", title = "landed, owing and paid", shows = { { "landed", part = true } }, data = queue({
@@ -113,7 +114,19 @@ return {
 			{ state = "lead", msg = "LF summon to Winterspring, can pay", source = "public", heardVia = "mia runner", replyIs = "live" },
 			{ heardVia = "nia walker" },
 		}, { to = 1 }) },
-		{ id = "again", title = "seen before and no Wuber: the row grows by a line, and the next one starts under it", shows = { { "Options", part = true } }, data = queue({
+		{ id = "by_hand", title = "invited by hand and never asked for a ride, far and here, one with a friend's row, beside a rider who asked", shows = { { "Options", part = true } }, data = queue({
+			{ source = "group" },
+			{ state = "arrived", walked = true, source = "group" },
+			{ state = "lead", helperOf = "Zep Ash", source = "group" },
+			{ source = "whisper" },
+		}) },
+		{ id = "by_hand_simple", title = "the same in Simple mode, where riders go to two places", views = { "folded" }, shows = { { "Options", part = true } }, data = queue({
+			{ source = "group", station = "Undercity" },
+			{ state = "arrived", walked = true, source = "group", station = "Light's Hope Chapel" },
+			{ state = "lead", helperOf = "Zep Ash", source = "group" },
+			{ source = "whisper", station = "Undercity" },
+		}, { simple = true, stations = true }) },
+		{ id = "again", title = "seen before and no Soulcab: the row grows by a line, and the next one starts under it", shows = { { "Options", part = true } }, data = queue({
 			{ rides = 1, wuberAsk = "ok", price = 125000 },
 			{ rides = 11, wuberAsk = "ok", station = "Light's Hope Chapel" },
 			{ state = "lead", msg = "any summons to loch modan?", askedFor = "Loch Modan", rides = 2, wuberAsk = "ok", replyIs = "live" },

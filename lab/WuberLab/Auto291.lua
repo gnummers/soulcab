@@ -12,7 +12,7 @@
 -- How the clock is faked: Wuber reads the realm clock for WUBER HOUR only in W.RealmClock (GetGameTime); the row wraps that
 -- (a tour shot stub, put back by L.PhotoReset before the next row and at the end), never the game's global, so 16:16, 16:21
 -- and 18:00 are real to it without tainting Blizzard UI. What a row changes besides the shot stubs goes back through KIT.undo
--- (and postUndo after shotUnstub); WuberDB as a whole is put back exactly by the tour at the end (Photo.lua snapshot).
+-- (and postUndo after shotUnstub); SoulcabDB as a whole is put back exactly by the tour at the end (Photo.lua snapshot).
 -- Nothing is sent: the tour has every sender stubbed, and the rows that need to see a sender count its calls with a stub of
 -- their own (W.SendBeacon, DR.SendConfig, DR.Send) that sends nothing. Advertise is a secure button: it is never pressed; its
 -- line is built by the same function it posts (D.AdvertPlan). No summon, no trade, no invite, no public chat. Sample names
@@ -72,7 +72,7 @@ local function add(s, before)
 	s.auto = true
 	s.alwaysShot = true
 	s.declares = s.declares or {}
-	s.declares[#s.declares + 1] = "this Wuber has no"
+	s.declares[#s.declares + 1] = "this Soulcab has no"
 	local baseRun, baseVerify = s.run, s.verify
 	local blockedAt = 0
 	if type(baseRun) == "function" then
@@ -333,8 +333,8 @@ local function consoleAt(W, view, h, m, joined, sell, dayShift)
 end
 
 add({ id = "a291_hour_console", side = "driver",
-	title = "WUBER HOUR at 4:15 on the Drive tab (16:16): the console's row with Join today, Not today and Every day",
-	need = gate("WUBER HOUR card (Driver.ShowWuberHourCard) and the tour's console_open", function(W)
+	title = "SOULCAB HOUR at 4:15 on the Drive tab (16:16): the console's row with Join today, Not today and Every day",
+	need = gate("SOULCAB HOUR card (Driver.ShowWuberHourCard) and the tour's console_open", function(W)
 		return fn(Dof(W), "ShowWuberHourCard") and haveTour("console_open")
 	end),
 	run = function(W, view)
@@ -345,7 +345,7 @@ add({ id = "a291_hour_console", side = "driver",
 	verify = function(W)
 		local out, v = verdicts()
 		local card = cardOf(W)
-		v("hour card shows", shown(card), shown(card) and "the card is on the Drive tab" or "no WUBER HOUR card on the Drive tab")
+		v("hour card shows", shown(card), shown(card) and "the card is on the Drive tab" or "no SOULCAB HOUR card on the Drive tab")
 		if card then
 			local t, j, s, e = textOf(card.text), textOf(card.joinBtn), textOf(card.skipBtn), textOf(card.everyBtn)
 			local blank = blankButtons(card)
@@ -362,8 +362,8 @@ add({ id = "a291_hour_console", side = "driver",
 do
 	local st = {}
 	add({ id = "a291_hour_join", side = "driver",
-		title = "WUBER HOUR: Join today pressed on the Drive tab's card (16:16): saved for today, the card gone",
-		need = gate("WUBER HOUR card (Driver.ShowWuberHourCard, Drive.WuberHourOptedIn) and the tour's console_open", function(W)
+		title = "SOULCAB HOUR: Join today pressed on the Drive tab's card (16:16): saved for today, the card gone",
+		need = gate("SOULCAB HOUR card (Driver.ShowWuberHourCard, Drive.WuberHourOptedIn) and the tour's console_open", function(W)
 			return fn(Dof(W), "ShowWuberHourCard") and fn(DRof(W), "WuberHourOptedIn") and haveTour("console_open")
 		end),
 		run = function(W, view)
@@ -372,7 +372,7 @@ do
 			if r ~= true then return r end
 			st = {}
 			local card = cardOf(W)
-			if not (card and card.joinBtn) then return "the Drive tab shows no WUBER HOUR card to press" end
+			if not (card and card.joinBtn) then return "the Drive tab shows no SOULCAB HOUR card to press" end
 			st.pressed, st.why = X.press(card.joinBtn)
 			refresh(W)
 			return true
@@ -398,15 +398,15 @@ local function fareText(W)
 	local v = console(W)
 	return v and v.fare and str(call(v.fare.text and v.fare.text.GetText, v.fare.text)) or textOf(v and v.fare) or ""
 end
-local function hasHourTag(W, t) return t:find(wlabel(W, "WUBER HOUR"), 1, true) ~= nil and t:find(money(W, WH_PRICE), 1, true) ~= nil end
+local function hasHourTag(W, t) return t:find(wlabel(W, "SOULCAB HOUR"), 1, true) ~= nil and t:find(money(W, WH_PRICE), 1, true) ~= nil end
 local function noColour(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 local function playing(ag) return ag ~= nil and call(ag.IsPlaying, ag) == true end
 
 do
 	local st, nudgeSalt = {}, 0
 	add({ id = "a291_hour_open", side = "driver", wait = 1, maxWait = 80,
-		title = "WUBER HOUR at 4:20 while selling: the Drive status turns to 67s and WUBER HOUR by itself, Advertise flashes gold, the toast",
-		need = gate("WUBER HOUR (Drive.WuberHourActive, Drive.CheckWuberHourNudge) and the tour's console_open", function(W)
+		title = "SOULCAB HOUR at 4:20 while selling: the Drive status turns to 67s and SOULCAB HOUR by itself, Advertise flashes gold, the toast",
+		need = gate("SOULCAB HOUR (Drive.WuberHourActive, Drive.CheckWuberHourNudge) and the tour's console_open", function(W)
 			return fn(DRof(W), "WuberHourActive") and fn(DRof(W), "CheckWuberHourNudge") and haveTour("console_open")
 		end),
 		run = function(W, view)
@@ -449,7 +449,7 @@ do
 			local DR = DRof(W)
 			v("hour open active", DR.WuberHourActive() == true, "Drive.WuberHourActive() at 16:21, joined, selling: " .. tostring(DR.WuberHourActive()))
 			local winStill = st.winWasShown and fn(W.UI, "IsShown") and W.UI.IsShown() == true
-			v("hour open refresh", st.alone ~= nil and winStill, st.alone and ("the status said 67s and WUBER HOUR %.0f s after 4:20, window stayed open: %s"):format(st.alone, tostring(winStill))
+			v("hour open refresh", st.alone ~= nil and winStill, st.alone and ("the status said 67s and SOULCAB HOUR %.0f s after 4:20, window stayed open: %s"):format(st.alone, tostring(winStill))
 				or ("the status did not change by itself in 75 s (before: \"%s\", now: \"%s\")"):format(short(noColour(st.before), 60), short(noColour(fareText(W)), 60)))
 			if not st.alone then refresh(W) end
 			local t = fareText(W)
@@ -475,7 +475,7 @@ do
 			-- the toast: the 4:20 nudge (shifted realm day keeps this repeatable in one session without consuming today's real nudge)
 			if #st.alerts == 0 then call(DR.CheckWuberHourNudge) end
 			local said = st.alerts[1]
-			v("hour open toast", said ~= nil and said:find("WUBER HOUR", 1, true) ~= nil and said:find(money(W, WH_PRICE), 1, true) ~= nil,
+			v("hour open toast", said ~= nil and said:find("SOULCAB HOUR", 1, true) ~= nil and said:find(money(W, WH_PRICE), 1, true) ~= nil,
 				said and ("toast: \"" .. short(said, 120) .. "\"") or "no 4:20 toast fired")
 			if said then showPreviewToast(W, said, "advert") end
 			return out
@@ -489,7 +489,7 @@ end
 do
 	local st = {}
 	add({ id = "a291_hour_advert", side = "driver",
-		title = "WUBER HOUR advert: the line Advertise would post (English on every client) and the second press held by the 15-minute gap",
+		title = "SOULCAB HOUR advert: the line Advertise would post (English on every client) and the second press held by the 15-minute gap",
 		need = gate("the advert (Driver.AdvertPlan, W.AdvertWait, W.ADVERT_GAP) and the tour's console_open", function(W)
 			return fn(Dof(W), "AdvertPlan") and fn(W, "AdvertWait") and fn(W, "AdvertText") and num(W.ADVERT_GAP) and haveTour("console_open")
 		end),
@@ -524,16 +524,16 @@ do
 			if type(p) == "table" and p.name then d = p.name end
 			st.place = d
 			if d ~= "" and d ~= "Unknown" then
-				st.want = "[Wuber] It's gone 4:20pm, it's WUBER HOUR! Summons to " .. d .. " 67s"
+				st.want = "[Soulcab] It's gone 4:20pm, it's SOULCAB HOUR! Summons to " .. d .. " 67s (works with [Wuber])"
 			else
-				st.want = "[Wuber] It's gone 4:20pm, it's WUBER HOUR! Summons 67s"
+				st.want = "[Soulcab] It's gone 4:20pm, it's SOULCAB HOUR! Summons 67s (works with [Wuber])"
 			end
 			-- the second press: as if that line had just gone out (never calls SendChatMessage)
 			W.db.advertAt = num(call(rawget(_G, "time")))
 			st.wait2 = call(W.AdvertWait)
 			local plan2, why2 = call(D.AdvertPlan)
 			st.plan2, st.why2 = plan2, why2
-			L.Log("auto", "WUBER HOUR advert (" .. tostring(call(rawget(_G, "GetLocale")) or "?") .. "): " .. tostring(st.text))
+			L.Log("auto", "SOULCAB HOUR advert (" .. tostring(call(rawget(_G, "GetLocale")) or "?") .. "): " .. tostring(st.text))
 			showPreviewToast(W, st.text, "info") -- (the line, on screen for the picture, dismissed on PhotoReset)
 			return true
 		end,
@@ -541,7 +541,7 @@ do
 			local out, v = verdicts()
 			v("hour advert line", st.text == st.want and st.ownOk and st.dueBefore ~= false,
 				("built: \"%s\"%s; expected: \"%s\" (own=%s, due=%s)"):format(tostring(st.text), st.via and (" via " .. st.via) or "", st.want, tostring(st.ownOk), tostring(st.dueBefore)))
-			v("hour advert english", type(st.text) == "string" and st.text:find("WUBER HOUR", 1, true) ~= nil and st.text:find("[\128-\255]") == nil,
+			v("hour advert english", type(st.text) == "string" and st.text:find("SOULCAB HOUR", 1, true) ~= nil and st.text:find("[\128-\255]") == nil,
 				"locale " .. tostring(call(rawget(_G, "GetLocale")) or "?") .. ": the line is plain English")
 			v("hour advert gap", W.ADVERT_GAP == 900, "W.ADVERT_GAP = " .. tostring(W.ADVERT_GAP))
 			v("hour advert second press", st.plan2 == nil and st.why2 == "wait" and (num(st.wait2) or 0) > 0 and (num(st.wait2) or 0) <= W.ADVERT_GAP,
@@ -557,8 +557,8 @@ end
 do
 	local st = {}
 	add({ id = "a291_hour_beacon", side = "driver",
-		title = "WUBER HOUR on the wire: Join today at 16:21 sends one beacon (field 33, 67s) and one CFG (field 17), nothing more",
-		need = gate("WUBER HOUR on the wire (Drive.NetCheck, W.BeaconFor, Net.Beacons.beaconArgs, Drive.SendConfig) and the tour's console_open", function(W)
+		title = "SOULCAB HOUR on the wire: Join today at 16:21 sends one beacon (field 33, 67s) and one CFG (field 17), nothing more",
+		need = gate("SOULCAB HOUR on the wire (Drive.NetCheck, W.BeaconFor, Net.Beacons.beaconArgs, Drive.SendConfig) and the tour's console_open", function(W)
 			local B = mod(W, "Net.Beacons")
 			return fn(DRof(W), "NetCheck") and fn(W, "BeaconFor") and B and fn(B, "beaconArgs") and fn(DRof(W), "WuberHourJoinToday") and haveTour("console_open")
 		end),
@@ -644,8 +644,8 @@ end
 
 do
 	add({ id = "a291_hour_ride_list", side = "rider",
-		title = "WUBER HOUR on the Ride tab (16:21): a sample WUBER HOUR driver at the top of the list with the WUBER HOUR chip",
-		need = gate("WUBER HOUR riders' rows (W.WuberHourWindow) and the tour's home", function(W) return fn(W, "WuberHourWindow") and haveTour("home") end),
+		title = "SOULCAB HOUR on the Ride tab (16:21): a sample SOULCAB HOUR driver at the top of the list with the SOULCAB HOUR chip",
+		need = gate("SOULCAB HOUR riders' rows (W.WuberHourWindow) and the tour's home", function(W) return fn(W, "WuberHourWindow") and haveTour("home") end),
 		run = function(W, view)
 			snapshotStart(W)
 			local r = runOf("home")(W, view)
@@ -666,10 +666,10 @@ do
 					if t and mine and t > mine + 1 then higher[#higher + 1] = tostring(d.service or d.name) end
 				end
 			end
-			v("hour list top", mine ~= nil and #higher == 0, mine and (#higher == 0 and "the sample WUBER HOUR driver is the first row"
+			v("hour list top", mine ~= nil and #higher == 0, mine and (#higher == 0 and "the sample SOULCAB HOUR driver is the first row"
 				or ("above it: " .. table.concat(higher, ", "))) or "the sample driver's row is not on screen")
-			local chip = findText(winOf(W), wlabel(W, "WUBER HOUR"))
-			v("hour list chip", chip ~= nil, chip and ("chip \"" .. tostring(call(chip.GetText, chip)) .. "\" on screen") or "no WUBER HOUR chip on the list")
+			local chip = findText(winOf(W), wlabel(W, "SOULCAB HOUR"))
+			v("hour list chip", chip ~= nil, chip and ("chip \"" .. tostring(call(chip.GetText, chip)) .. "\" on screen") or "no SOULCAB HOUR chip on the list")
 			local blank = blankButtons(winOf(W))
 			v("hour list buttons", #blank == 0, #blank == 0 and "every button on the Ride list has words" or ("buttons with no words: " .. table.concat(blank, ", ")))
 			return out
@@ -677,8 +677,8 @@ do
 end
 
 add({ id = "a291_hour_confirm", side = "rider",
-	title = "WUBER HOUR on the booking card (16:21): the sample driver's Confirm card with the WUBER HOUR row",
-	need = gate("WUBER HOUR booking banner and the tour's confirm (P.rider)", function(W) return fn(P, "rider") and haveTour("confirm") end),
+	title = "SOULCAB HOUR on the booking card (16:21): the sample driver's Confirm card with the SOULCAB HOUR row",
+	need = gate("SOULCAB HOUR booking banner and the tour's confirm (P.rider)", function(W) return fn(P, "rider") and haveTour("confirm") end),
 	run = function(W, view)
 		snapshotStart(W)
 		local r = runOf("confirm")(W, view)
@@ -690,14 +690,14 @@ add({ id = "a291_hour_confirm", side = "rider",
 	verify = function(W)
 		local out, v = verdicts()
 		-- (3.0.0: the banner is a row of the page that says WUBER HOUR; the cap and the half-price BALLER MODE stand in its tooltip)
-		local badge = findText(winOf(W), wlabel(W, "WUBER HOUR"))
+		local badge = findText(winOf(W), wlabel(W, "SOULCAB HOUR"))
 		local row = badge
 		while type(row) == "table" and type(row.wuberTip) ~= "table" do row = call(row.GetParent, row) end
 		local tip = type(row) == "table" and row.wuberTip.text or nil
 		if type(tip) == "function" then tip = call(tip, row) end
 		local terms = wlabel(W, "67s cap and half-price BALLER MODE (2g 50s) locked in when your ride is accepted.")
-		v("hour confirm banner", badge ~= nil and tip == terms, not badge and "no WUBER HOUR row on the Confirm card"
-			or tip == terms and "the WUBER HOUR row, with the cap and the BALLER price in its tooltip" or ("the WUBER HOUR row's tooltip says: " .. tostring(tip)))
+		v("hour confirm banner", badge ~= nil and tip == terms, not badge and "no SOULCAB HOUR row on the Confirm card"
+			or tip == terms and "the SOULCAB HOUR row, with the cap and the BALLER price in its tooltip" or ("the SOULCAB HOUR row's tooltip says: " .. tostring(tip)))
 		local blank = blankButtons(winOf(W))
 		v("hour confirm buttons", #blank == 0, #blank == 0 and "every button on Confirm has words" or ("buttons with no words: " .. table.concat(blank, ", ")))
 		return out
@@ -712,8 +712,8 @@ do
 		return nil
 	end
 	add({ id = "a291_hour_baller", side = "rider",
-		title = "WUBER HOUR at the Pay card (16:21): BALLER MODE shows 5g struck through and 2g 50s, and flashes",
-		need = gate("WUBER HOUR BALLER (W.BALLER_HOUR_TIP) and the tour's pay", function(W) return num(W.BALLER_HOUR_TIP) and haveTour("pay") end),
+		title = "SOULCAB HOUR at the Pay card (16:21): BALLER MODE shows 5g struck through and 2g 50s, and flashes",
+		need = gate("SOULCAB HOUR BALLER (W.BALLER_HOUR_TIP) and the tour's pay", function(W) return num(W.BALLER_HOUR_TIP) and haveTour("pay") end),
 		run = function(W, view)
 			snapshotStart(W)
 			local r = runOf("pay")(W, view)
@@ -763,8 +763,8 @@ end
 ---------------------------------------------------------------------------
 
 add({ id = "a291_hour_after", side = "driver",
-	title = "After WUBER HOUR (18:00, joined today, selling): no tag, the saved price back, no flash, no card, no pop-up",
-	need = gate("WUBER HOUR (Drive.WuberHourActive) and the tour's console_open", function(W) return fn(DRof(W), "WuberHourActive") and haveTour("console_open") end),
+	title = "After SOULCAB HOUR (18:00, joined today, selling): no tag, the saved price back, no flash, no card, no pop-up",
+	need = gate("SOULCAB HOUR (Drive.WuberHourActive) and the tour's console_open", function(W) return fn(DRof(W), "WuberHourActive") and haveTour("console_open") end),
 	run = function(W, view)
 		snapshotStart(W)
 		return consoleAt(W, view, 18, 0, true, true)
@@ -776,7 +776,7 @@ add({ id = "a291_hour_after", side = "driver",
 		local ch = char(W)
 		local base = math.max(num(W.MIN_PRICE) or 5000, num(ch and ch.price) or 0)
 		v("hour after off", DR.WuberHourActive() == false and call(W.WuberHourWindow) == nil, "WuberHourActive " .. tostring(DR.WuberHourActive()) .. ", window " .. tostring(call(W.WuberHourWindow)))
-		v("hour after status", not t:find(wlabel(W, "WUBER HOUR"), 1, true), "Drive status: \"" .. short(noColour(t), 80) .. "\"")
+		v("hour after status", not t:find(wlabel(W, "SOULCAB HOUR"), 1, true), "Drive status: \"" .. short(noColour(t), 80) .. "\"")
 		v("hour after price", (call(DR.EffectivePrice) or 0) == base, ("Drive.EffectivePrice() %s, saved price %s"):format(tostring(call(DR.EffectivePrice)), tostring(base)))
 		local b = console(W) and console(W).advert
 		v("hour after flash", not shown(b and b.whFlash) and not playing(b and b.whFlashAg),
@@ -1154,7 +1154,7 @@ end
 ---------------------------------------------------------------------------
 
 add({ id = "a291_zz_put_back", side = "rider",
-	title = "After the 2.9.1 rows: the realm clock, selling, the theme, Glass, Reduce motion, the advert clock, GLOW UP and the WUBER HOUR answers are your own again",
+	title = "After the 2.9.1 rows: the realm clock, selling, the theme, Glass, Reduce motion, the advert clock, GLOW UP and the SOULCAB HOUR answers are your own again",
 	need = gate("the tour's home", function() return haveTour("home") end),
 	run = function(W, view) return runOf("home")(W, view) end,
 	verify = function(W)
@@ -1167,7 +1167,7 @@ add({ id = "a291_zz_put_back", side = "rider",
 		local bad = {}
 		if rawget(_G, "GetGameTime") ~= start.gt then bad[#bad + 1] = "GetGameTime" end
 		if rawget(_G, "GetServerTime") ~= start.st then bad[#bad + 1] = "GetServerTime" end
-		if W.RealmClock ~= start.rc then bad[#bad + 1] = "Wuber's realm clock (W.RealmClock)" end
+		if W.RealmClock ~= start.rc then bad[#bad + 1] = "Soulcab's realm clock (W.RealmClock)" end
 		if DRof(W) and DRof(W).Selling ~= start.selling then bad[#bad + 1] = "Drive.Selling" end
 		if fn(T, "ThemeId") and T.ThemeId() ~= start.theme then bad[#bad + 1] = "theme " .. tostring(T.ThemeId()) .. " (was " .. tostring(start.theme) .. ")" end
 		if type(W.db) == "table" then
@@ -1184,7 +1184,7 @@ add({ id = "a291_zz_put_back", side = "rider",
 			if ch.glow ~= start.glowRaw then bad[#bad + 1] = "GLOW UP (another table)" end
 			for _, k in ipairs(WH_KEYS) do if ch[k] ~= start.wh[k] then bad[#bad + 1] = k end end
 		end
-		v("put back", #bad == 0, #bad == 0 and "all your own again (WuberDB as a whole is put back by the tour at the very end too)" or ("not back: " .. table.concat(bad, ", ")))
+		v("put back", #bad == 0, #bad == 0 and "all your own again (SoulcabDB as a whole is put back by the tour at the very end too)" or ("not back: " .. table.concat(bad, ", ")))
 		start = nil
 		return out
 	end })

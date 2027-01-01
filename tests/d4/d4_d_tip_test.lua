@@ -44,7 +44,7 @@ local function watchGame(c)
 	return used
 end
 
-test("d4 d: T.Tip draws on Wuber's own card WuberTip: card2, opaque, on the tooltip layer, no mouse, title and line in the theme's sizes and colours", function()
+test("d4 d: T.Tip draws on Soulcab's own card WuberTip: card2, opaque, on the tooltip layer, no mouse, title and line in the theme's sizes and colours", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
 	w:advance(5)
@@ -368,7 +368,7 @@ test("d4 d: the tips built by hand (minimap button, big button) are the same car
 	S[mini].scripts.OnEnter(mini)
 	local card = env.WuberTip
 	ok(card and H.visible(card), "the minimap button's tip is the card")
-	eq(card.title:GetText(), "Wuber", "its title")
+	eq(card.title:GetText(), "Soulcab", "its title")
 	ok(tostring(card.lines[1]:GetText()):find("open now", 1, true), "its first line: drivers open now")
 	local last
 	for _, fs in ipairs(card.lines) do if fs:IsShown() then last = fs:GetText() end end
@@ -425,11 +425,11 @@ test("d4 d: the fake game answers 'what does this tip say' from the card (the ga
 	T.clean(w)
 end)
 
-test("d4 d: check.lua rule 11 fails on GameTooltip in a Wuber file, except the unit-tooltip hook in FX/Nameplates.lua", function()
+test("d4 d: check.lua rule 11 fails on GameTooltip in a Soulcab file, except the unit-tooltip hook in FX/Nameplates.lua", function()
 	local scan = T.CHECK.scanGameTip
 	ok(type(scan) == "function", "check.lua has the rule")
 	if type(scan) ~= "function" then return end
-	local old = "local function tip(self)\n\tGameTooltip:SetOwner(self, \"ANCHOR_LEFT\")\n\tGameTooltip:AddLine(\"Wuber\")\n\tGameTooltip:Show()\nend\n"
+	local old = "local function tip(self)\n\tGameTooltip:SetOwner(self, \"ANCHOR_LEFT\")\n\tGameTooltip:AddLine(\"Soulcab\")\n\tGameTooltip:Show()\nend\n"
 	local line, n, max = scan("UI/Map/Pins.lua", old)
 	eq(line, 2, "a tip drawn on the game's tooltip: the first line that names it")
 	eq(n, 3, "named three times")
@@ -445,7 +445,7 @@ test("d4 d: check.lua rule 11 fails on GameTooltip in a Wuber file, except the u
 	-- today's files pass, and Nameplates uses no more than its allowance
 	local root = T.root or H.root
 	for _, file in ipairs({ "Theme/Widgets.lua", "UI/Minimap.lua", "UI/Map/Map.lua", "UI/Map/Pins.lua", "UI/Rider/HomeMap.lua", "Drive/Button.lua", "FX/Nameplates.lua" }) do
-		local fh = io.open(root .. "/Wuber/" .. file, "rb")
+		local fh = io.open(root .. "/Soulcab/" .. file, "rb")
 		ok(fh, file .. " can be read")
 		if fh then
 			local src = fh:read("*a")

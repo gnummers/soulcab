@@ -269,7 +269,7 @@ test("settings effect: autoAccept controls automatic group invite acceptance", f
 	local function runAutoAccept(wantOn)
 		local ctx = Lib.newWorld()
 		local w, c, W = ctx.w, ctx.c, ctx.W
-		local d = w:addClient("Dan Driver", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber" }, allowMissing = true })
+		local d = w:addClient("Dan Driver", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Soulcab" }, allowMissing = true })
 		w:advance(2)
 		d.W.Drive.SetOpen(true)
 		w:advance(3)

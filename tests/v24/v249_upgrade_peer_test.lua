@@ -6,7 +6,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local ANITA, TESTCHAR, BOB, BEA, CAL = T.ANITA, T.TESTCHAR, T.BOB, T.BEA, T.CAL
 
-local NOTE = "Wuber 2.4.9 is out. Get it on CurseForge."
+local NOTE = "Soulcab 2.4.9 is out. Get it on CurseForge."
 
 local function beacon(w, from, ver)
 	w:inject(from, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~" .. ver, "CHANNEL")
@@ -17,6 +17,7 @@ local function setup(ver)
 	local w = T.newWorld({ realm = H.FOUNDER_REALM })
 	local r = T.rider(w, TESTCHAR, { version = ver })
 	T.settle(w)
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	return w, r, r:toldOfNewer()
 end
 
@@ -50,7 +51,8 @@ end)
 test("v249 upgrade: a 2.4.8 copy hearing the founder's 2.4.9 beacon tells of it once", function()
 	local w, r, told = setup("2.4.8")
 	beacon(w, ANITA, "2.4.9")
-	eq(r.W.NewerVersion(), "2.4.9", "the founder alone is trusted")
+	beacon(w, CAL, "2.4.9")
+	eq(r.W.NewerVersion(), "2.4.9", "two players are trusted")
 	w:advance(30)
 	eq(count(told), 1, "told once")
 	eq(told[1] and told[1].text, NOTE, "its words name 2.4.9")
@@ -98,8 +100,9 @@ end)
 -- guard: 2.4.9 release check, version handling and mixed-version rides already work on 2.4.8 (no bug found)
 test("v249 upgrade: a 2.4.8 copy saved before the update forgets the notice once it runs 2.4.9", function()
 	local w = T.newWorld({ realm = H.FOUNDER_REALM })
-	local r = T.rider(w, TESTCHAR, { version = "2.4.9", saved = { Wuber = { newer = { ver = "2.4.9", at = H.EPOCH } } } })
+	local r = T.rider(w, TESTCHAR, { version = "2.4.9", saved = { Soulcab = { newer = { ver = "2.4.9", at = H.EPOCH } } } })
 	T.settle(w)
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	w:advance(60)
 	eq(r.W.NewerVersion(), nil, "updated: the saved notice is cleared")
 	eq(#r:findText(NOTE, false, true), 0, "nothing on screen")
@@ -114,14 +117,16 @@ test("v249 upgrade: two real windows: the founder's 2.4.9 driver beacon reaches 
 	local old = T.rider(w, TESTCHAR, { version = "2.4.8" })
 	local new = T.rider(w, BOB, { version = "2.4.9" })
 	T.settle(w)
+	for _, c in ipairs({ old, new }) do c.W.Mod("Net.Update").U.ON = true end -- (Soulcab ships with the notice off)
 	local seen = { [old] = old:toldOfNewer(), [new] = new:toldOfNewer() }
 	-- the driver's beacon carries W.VERSION (Net/Beacons.lua field 11): send one as the founder's window would
 	local sent = d.W.VERSION
 	eq(sent, "2.4.9", "the driver window runs 2.4.9")
 	w:inject(ANITA, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~" .. sent, "CHANNEL")
+	w:inject(BEA, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~" .. sent, "CHANNEL")
 	w:advance(8)
 	eq(old.W.NewerVersion(), "2.4.9", "the 2.4.8 rider learned of 2.4.9")
-	ok(old:said("Wuber 2%.4%.9 is out%. Get it on CurseForge%."), "the 2.4.8 rider reads the line in the chat")
+	ok(old:said("Soulcab 2%.4%.9 is out%. Get it on CurseForge%."), "the 2.4.8 rider reads the line in the chat")
 	eq(new.W.NewerVersion(), nil, "the 2.4.9 rider knows nothing newer")
 	ok(not new:said("is out%. Get it"), "the 2.4.9 rider reads none")
 	eq(#old:findText(NOTE, false, true) + #new:findText(NOTE, false, true), 0, "nothing on either screen")

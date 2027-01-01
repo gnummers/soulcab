@@ -49,7 +49,7 @@ function Stray.drawn(c)
 	for _, obj in ipairs(c.widgets) do
 		local s = S[obj]
 		local ot = s.otype
-		if (ot == "Texture" or ot == "FontString") and s.shown and s.parent and s.layer ~= "HIGHLIGHT" and H.visible(obj) and E.tagOf(obj) == "Wuber" then
+		if (ot == "Texture" or ot == "FontString") and s.shown and s.parent and s.layer ~= "HIGHLIGHT" and H.visible(obj) and E.tagOf(obj) == "Soulcab" then
 			local a = s.ignoreParentAlpha and (s.alpha or 1) or (s.alpha or 1) * alphaOf(s.parent)
 			local there
 			if ot == "Texture" then a = a * E.texAlpha(s) there = s.texture or s.color or s.atlas
@@ -237,7 +237,7 @@ function Stray.judge(c, drawn)
 			while S[f].parent and S[f].parent ~= c.env.UIParent and rank(S[f].parent) == rank(f) do f = S[f].parent end
 			if not seen[f] then
 				seen[f] = true
-				hit("layer", { obj = f, name = E.nameOf(f) }, ("in the layer %s, above Wuber's window"):format(f:GetFrameStrata()))
+				hit("layer", { obj = f, name = E.nameOf(f) }, ("in the layer %s, above Soulcab's window"):format(f:GetFrameStrata()))
 			end
 		end
 	end

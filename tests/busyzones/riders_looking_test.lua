@@ -58,7 +58,7 @@ local function makeWorld(opts)
 		class = class,
 		simple = opts.simple,
 		crewRule = true,
-		saved = { Wuber = { chars = savedChars } },
+		saved = { Soulcab = { chars = savedChars } },
 	})
 	d.crewRule = true
 	w:addBot(C1, { spot = SPOT, class = "MAGE" })
@@ -483,7 +483,7 @@ test("riders looking: Simple-mode Warlock sees and toggles Tell me when riders a
 	local tipText = tostring(ctl and ctl.wuberTip and ctl.wuberTip.text or "")
 	ok(tipText:find("minimap button", 1, true) ~= nil and tipText:find("Off: no dot.", 1, true) ~= nil,
 		"tooltip describes the riders-waiting nudge: " .. tipText)
-	ok(tipText:find("Wuber does not know where riders stand", 1, true) == nil,
+	ok(tipText:find("Soulcab does not know where riders stand", 1, true) == nil,
 		"tooltip does not reuse BusyZones explanation")
 
 	d:scrollIntoView(ctl)

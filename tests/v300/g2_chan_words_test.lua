@@ -22,7 +22,7 @@ local function world(seed)
 end
 
 test("v300 words: a D that is turned away puts none of the driver's own later words aside", function()
-	for what, wrong in pairs({ faction = { [10] = "A" }, ["realm type"] = { [29] = "B", [15] = THERE }, ["fare too low"] = { [5] = "1" } }) do
+	for what, wrong in pairs({ faction = { [10] = "A" }, ["realm type"] = { [29] = "B", [15] = THERE }, ["no fare in it"] = { [5] = "x" } }) do
 		local w = world(3)
 		local r = T.rider(w, TESTCHAR)
 		w:addBot("Bran Ashvale")
@@ -126,7 +126,7 @@ test("v300 words: three whispers to players who are offline, before anything was
 		T.settle(w)
 		eq(r.W.net.sent, 0, "setup: nothing was sent yet")
 		for _, n in ipairs({ "Ann Lock", "Bea Lock", "Cyd Lock", "Dan Lock" }) do r.W.SendTo(n, "Q") w:advance(3) end
-		eq(r.W.net.cantSend == true, code == "GeneralError", code .. ": whether Wuber takes the account for one that can not send")
+		eq(r.W.net.cantSend == true, code == "GeneralError", code .. ": whether Soulcab takes the account for one that can not send")
 		T.clean(w)
 	end
 end)

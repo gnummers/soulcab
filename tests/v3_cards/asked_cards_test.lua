@@ -15,7 +15,7 @@ local CARDS = {
 local function login(opts)
 	local w = T.newWorld()
 	opts = opts or {}
-	opts.saved = { Wuber = { coach = true } }
+	opts.saved = { Soulcab = { coach = true } }
 	local c = T.rider(w, T.TESTCHAR, opts)
 	T.settle(w)
 	c.W.UI.Toggle(true)
@@ -49,7 +49,7 @@ end
 test("v3 asked cards: neither comes by itself: not at login, not with the window, not the first time ever, not after a reload", function()
 	for _, saved in ipairs({ {}, { coach = false }, { coach = true, tipsOn = true } }) do
 		local w = T.newWorld()
-		local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = saved }, frontDoor = true })
+		local c = T.rider(w, T.TESTCHAR, { saved = { Soulcab = saved }, frontDoor = true })
 		w:advance(30)
 		c.W.UI.Toggle(true)
 		w:advance(60)
@@ -155,7 +155,7 @@ end
 
 test("v3 asked cards: a player's tips of an older version stay seen, whatever they were called there", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true,
+	local c = T.rider(w, T.TESTCHAR, { saved = { Soulcab = { coach = true,
 		tipsSeen = { fly_or_summon = true, world_view = true, bounty = true, old_tip_gone = true } } } })
 	T.settle(w)
 	c.W.UI.Toggle(true)
@@ -298,7 +298,7 @@ test("v3 asked cards: tips: Eligible filters by WindowWide and Advanced", functi
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Tips.lua:156 (negate if: Next skips seen tips and returns first unseen)
+-- guards Soulcab/UI/Tips.lua:156 (negate if: Next skips seen tips and returns first unseen)
 -- (3.0.0) there is no switch and no "why not" for tips any more: when all are seen, the next ask begins again
 test("v3 asked cards: tips: Next skips the seen ones, and an ask begins again when all were seen", function()
 	local w = T.newWorld()

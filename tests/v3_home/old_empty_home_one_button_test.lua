@@ -22,7 +22,7 @@ end
 
 local function rider(w, opts)
 	opts = opts or {}
-	local saved = opts.saved or { Wuber = { coach = false, advanced = opts.advanced ~= false } }
+	local saved = opts.saved or { Soulcab = { coach = false, advanced = opts.advanced ~= false } }
 	local r = T.rider(w, TESTCHAR, { screenW = 1365, screenH = 768, saved = saved, guild = opts.guild, class = opts.class })
 	w:advance(15)
 	if opts.advanced == false then
@@ -206,12 +206,12 @@ test("10c empty home: with nobody to tell, neither guild nor group, no question 
 	w:player(TESTCHAR).guild = "Moon Guild"
 	r.W.UI.Refresh(true)
 	w:advance(1)
-	eq(parts(r.env)(s).wanted.text:GetText(), "Wuber is looking for drivers. Got a Warlock, or a friend with one?", "in a guild")
+	eq(parts(r.env)(s).wanted.text:GetText(), "Soulcab is looking for drivers. Got a Warlock, or a friend with one?", "in a guild")
 	ok(H.visible(s.tell), "with the button that asks it")
 	T.clean(w)
 end)
 
-test("10c empty home: wanted block shows only with no driver open at all; no Drive with Wuber (3.0.0: the Drive tab is always there); Tell a Warlock shares only on real secure click", function()
+test("10c empty home: wanted block shows only with no driver open at all; no Drive with Soulcab (3.0.0: the Drive tab is always there); Tell a Warlock shares only on real secure click", function()
 	local w = T.newWorld()
 	-- Non-Warlock in Simple mode, in a guild so Tell a Warlock is available
 	local r = rider(w, { advanced = false, class = "MAGE" })
@@ -222,8 +222,8 @@ test("10c empty home: wanted block shows only with no driver open at all; no Dri
 	local s = r.W.UI.state.screens.home
 	local e = parts(r.env)(s)
 	ok(e.wanted and H.visible(e.wanted), "wanted block visible when #all == 0 and no filter")
-	eq(e.wanted.text:GetText(), "Wuber is looking for drivers. Got a Warlock, or a friend with one?", "wanted block text")
-	eq(#r:findText("Drive with Wuber"), 0, "no second way to the Drive tab")
+	eq(e.wanted.text:GetText(), "Soulcab is looking for drivers. Got a Warlock, or a friend with one?", "wanted block text")
+	eq(#r:findText("Drive with Soulcab"), 0, "no second way to the Drive tab")
 	ok(s.tell and H.visible(s.tell), "Tell a Warlock pill visible when in guild")
 	eq(s.tell.label:GetText(), "Tell a Warlock", "Tell a Warlock label")
 
@@ -283,7 +283,7 @@ test("10c empty home: Tell a Warlock is hidden when solo (neither in group nor i
 	ok(not H.visible(e.wanted), "(3.0.0) and the line about it, when solo")
 	ok(not H.visible(s.tell), "Tell a Warlock hidden when solo")
 	-- (3.0.0) the question stands only where the button that goes with it does
-	local LONG = "Wuber is looking for drivers. Got a Warlock, or a friend with one?"
+	local LONG = "Soulcab is looking for drivers. Got a Warlock, or a friend with one?"
 	r.env.IsInGuild = function() return true end
 	r.W.UI.RefreshNow()
 	ok(H.visible(s.tell), "in a guild: the button")

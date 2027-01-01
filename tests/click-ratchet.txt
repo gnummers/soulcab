@@ -139,7 +139,6 @@
 14	tests/r52/gaps_ui_rider_home_test.lua
 2	tests/r53/a_confirm_back_test.lua
 1	tests/r54/alert_window_test.lua
-3	tests/r54/b_founder_badge_test.lua
 1	tests/r54/e_modebar_test.lua
 1	tests/report/blocked_origin_test.lua
 2	tests/round12_c.lua

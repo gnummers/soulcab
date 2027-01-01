@@ -15,7 +15,7 @@ local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 -- chat riders), o.reply = false (Whisper back off), o.hour
 local function driver(o)
 	local w = T.newWorld()
-	local a = T.driver(w, ANITA, { spot = "Undercity", saved = { Wuber = { chars = { [key(ANITA)] = { wizard = true, price = o.price or 10000, lowestPrice = o.lowest } } } } })
+	local a = T.driver(w, ANITA, { spot = "Undercity", saved = { Soulcab = { chars = { [key(ANITA)] = { wizard = true, price = o.price or 10000, lowestPrice = o.lowest } } } } })
 	if o.hour then
 		a.env.GetGameTime = function() return 16, 30 end
 		a.env.GetServerTime = function() return HOUR end
@@ -50,15 +50,21 @@ local function heard(w, name)
 end
 
 for _, how in ipairs({ "chat", "whisper" }) do
-	test("price offer: a 1g driver whose lowest price was saved as 70s skips 80s and 60s, by " .. how, function()
-		for _, line in ipairs({ "wtb summon to uc 80s", "wtb summon to uc 60s", "wtb summon to uc 99s" }) do
+	test("price offer: a 1g driver whose lowest price is 70s takes 80s and 99s and skips 60s, by " .. how, function()
+		do
+			local line = "wtb summon to uc 60s"
 			local w, a, DR = driver({ lowest = 7000 })
-			eq(a.W.Char().lowestPrice, 10000, "the saved 70s counts as 1g")
 			eq(said(w, a, how, line), nil, line .. ": not on the list")
 			eq(invites(w), 0, line .. ": no invite")
 			eq(heard(w), "", line .. ": no whisper")
-			eq(DR.lastLowSkip and DR.lastLowSkip.price, 10000, line .. ": skipped, below 1g")
+			eq(DR.lastLowSkip and DR.lastLowSkip.price, 7000, line .. ": skipped, below 70s")
 			eq(DR.WouldDo(line, how == "chat" and "public" or how).action, "skip", "and the line tester says so")
+			T.clean(w)
+		end
+		for line, fare in pairs({ ["wtb summon to uc 80s"] = 8000, ["wtb summon to uc 99s"] = 9900 }) do
+			local w, a = driver({ lowest = 7000 })
+			local c = said(w, a, how, line)
+			eq(c and c.price, fare, line .. ": at their price")
 			T.clean(w)
 		end
 		for _, line in ipairs({ "wtb summon to uc 1g", "wtb summon to uc 2g", "wtb summon to uc" }) do
@@ -70,8 +76,8 @@ for _, how in ipairs({ "chat", "whisper" }) do
 		end
 	end)
 
-	test("price offer: a 2g driver whose lowest price was saved as 70s takes 1g 20s, never 80s, by " .. how, function()
-		local w, a = driver({ price = 20000, lowest = 7000 })
+	test("price offer: a 2g driver whose lowest price is 1g takes 1g 20s, never 80s, by " .. how, function()
+		local w, a = driver({ price = 20000, lowest = 10000 })
 		eq(said(w, a, how, "wtb summon to uc 80s", "Low Rider"), nil, "80s: skipped")
 		local c = said(w, a, how, "wtb summon to uc 1g 20s")
 		eq(c and c.price, 12000, "1g 20s: at their price")
@@ -80,7 +86,7 @@ for _, how in ipairs({ "chat", "whisper" }) do
 		T.clean(w)
 	end)
 
-	test("price offer: in WUBER HOUR the hour's price counts: 67s is taken, 60s is not, by " .. how, function()
+	test("price offer: in SOULCAB HOUR the hour's price counts: 67s is taken, 60s is not, by " .. how, function()
 		for _, o in ipairs({ { skip = true }, { skip = false, lowest = 7000 }, { skip = true, price = 20000 } }) do
 			o.hour = true
 			local w, a, DR = driver(o)
@@ -96,17 +102,6 @@ for _, how in ipairs({ "chat", "whisper" }) do
 		end
 	end)
 end
-
-test("price offer: a lowest price under 1g is kept as 1g, and the driver reads why", function()
-	local w, a, DR = driver({ price = 20000 })
-	local news = {}
-	a.W.Listen("DRIVE_ALERT", function(text) news[#news + 1] = text end)
-	eq(DR.SetLowestPrice(7000), 10000, "1g")
-	eq(news[1], a.W.Lf("The lowest fare on Wuber is %s. A driver's time is worth it.", a.W.Money(10000)), "told")
-	eq(DR.SetLowestPrice(15000), 15000, "1g 50s as it is")
-	eq(#news, 1, "nothing to tell")
-	T.clean(w)
-end)
 
 test("price offer: skip switch off and no lowest price: a lower offer in chat hears the price before any invite", function()
 	local w, a, DR = driver({})
@@ -211,9 +206,10 @@ test("price offer: a fare riders were shown a moment ago holds for the whisper a
 	T.clean(w)
 end)
 
-test("price offer: a place request asks a very low driver after the others, and always when fewer than three others are open", function()
+test("price offer: with the quiet switch on, a place request asks a very low driver after the others, and always when fewer than three others are open", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
+	r.W.QUIET_UNDER = r.W.WUBER_SHOWS
 	T.settle(w)
 	local function hears(name, copper)
 		w:inject(name, "D~1~Ratchet~1413~627~370~" .. copper .. "~Svc~open~3~4~H~2.9.5", "CHANNEL")

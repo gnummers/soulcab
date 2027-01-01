@@ -15,7 +15,7 @@ local function setup()
 	return w, r, W, calls
 end
 
-test("r25 B: /wuber tips shows one, whatever stands after it, and writes no switch", function()
+test("r25 B: /soulcab tips shows one, whatever stands after it, and writes no switch", function()
 	local _, _, W, calls = setup()
 	local before = W.db.tipsOn
 	W.SlashCommand("tips")
@@ -25,7 +25,7 @@ test("r25 B: /wuber tips shows one, whatever stands after it, and writes no swit
 	eq(W.db.tipsOn, before, "nothing is turned off")
 end)
 
-test("r25 B: /wuber tips says why none comes, and without UI.Tips it does nothing", function()
+test("r25 B: /soulcab tips says why none comes, and without UI.Tips it does nothing", function()
 	local w, r, W = setup()
 	local m = W.Mod("UI.Tips")
 	m.ShowAgain = function() return false, "combat" end

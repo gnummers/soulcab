@@ -1,8 +1,8 @@
 -- Layout scenes for the "Heard in chat" block on Home. Installed by tests/layout/extra_screens.lua at its end (X.install calls this
 -- file's install), so they work alone (--screen home_heard) and inside a whole sweep. The setting and the rows are stubs for this
 -- shot only (L.PhotoReset puts them back).
---   home_heard        the drivers' list with the block under it: 8 rows, the longest place and name, a price and "no price given"
---   home_heard_few    the same with two rows
+--   home_heard        nobody online: the block above the empty state: 8 rows, the longest place and name, a price and "no price given"
+--   home_heard_few    the drivers' list with the block under it (Soulcab 1.0.0): two rows
 --   home_heard_empty  nobody online: the block stands above the empty state
 -- Returns install(L, W): adds the screens, returns the ids it added.
 local X = {}
@@ -48,7 +48,7 @@ function X.install(L, W)
 		added[#added + 1] = id
 	end
 	scene("home_heard", "home_empty", "Rider home, nobody online: the Heard in chat block above the empty state, eight rows", 8)
-	scene("home_heard_few", "home_empty", "Rider home, nobody online: the Heard in chat block above the empty state, two rows", 2)
+	scene("home_heard_few", "home", "Rider home, drivers near you: the Heard in chat block under them, two rows", 2)
 	scene("home_heard_empty", "home_empty", "Rider home, nobody online: the Heard in chat block above the empty state", 2)
 	return added
 end

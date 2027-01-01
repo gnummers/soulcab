@@ -25,8 +25,8 @@ return {
 	parents = {
 		UIParent = "the game's root for addon frames",
 		WorldFrame = "the game's 3D world frame: the other documented root",
-		Minimap = "Wuber's minimap button and pulse are children of the minimap, as every minimap button addon does",
-				TradeFrame = "not proven: a Wuber frame (the pay pill, UI/Rider/Pay.lua, T.Pill(tf, ...)) is parented under the game's trade window, so it hides with it. To prove it: /console taintLog 1 during a trade and look for blocked actions. Listed so the guard still catches every other case",
+		Minimap = "Soulcab's minimap button and pulse are children of the minimap, as every minimap button addon does",
+				TradeFrame = "not proven: a Soulcab frame (the pay pill, UI/Rider/Pay.lua, T.Pill(tf, ...)) is parented under the game's trade window, so it hides with it. To prove it: /console taintLog 1 during a trade and look for blocked actions. Listed so the guard still catches every other case",
 		WorldMapFrame = "the map pins: judged by the world-map rules (tests/lib/maptaint.lua, tests/fixtures/map-taint-known.txt), which list every line",
 	},
 }

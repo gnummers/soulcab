@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "leads.c024_price_command_cap--role-warlock",
 	promise = "leads.c024_price_command_cap",
 	seed = 69051772,
-	seen = "You type /wuber price 50000g and your price is saved as 500000000 copper, above the 99,999,999 the driver engine and the network allow.",
+	seen = "You type /soulcab price 50000g and your price is saved as 500000000 copper, above the 99,999,999 the driver engine and the network allow.",
 	situation = { role = "warlock" },
-	text = "/wuber price keeps your price within what Wuber can show drivers (99,999,999 copper at most).",
+	text = "/soulcab price keeps your price within what Soulcab can show drivers (99,999,999 copper at most).",
 }))

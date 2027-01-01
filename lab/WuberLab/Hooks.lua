@@ -835,7 +835,7 @@ end
 function L.RunSelfTest(source)
 	local W = L.W()
 	if not W or type(W.SelfTest) ~= "function" then
-		L.Log("self", "[" .. tostring(source) .. "] Wuber isn't loaded")
+		L.Log("self", "[" .. tostring(source) .. "] Soulcab isn't loaded")
 		return nil
 	end
 	L.inOwnSelfTest = true
@@ -984,7 +984,7 @@ local function perf()
 		local A = type(C_AddOns) == "table" and C_AddOns or {}
 		call(UpdateAddOnMemoryUsage or A.UpdateAddOnMemoryUsage)
 		local get = GetAddOnMemoryUsage or A.GetAddOnMemoryUsage
-		mem, labMem = num(call(get, "Wuber")), num(call(get, L.ADDON))
+		mem, labMem = num(call(get, "Soulcab")), num(call(get, L.ADDON))
 	end
 	L.Log("perf", ("fps=%s wuberKB=%s labKB=%s"):format(fps and ("%.1f"):format(fps) or "?", mem and ("%.0f"):format(mem) or "?",
 		labMem and ("%.0f"):format(labMem) or "?"))
@@ -1013,7 +1013,7 @@ L.OnLogin(function()
 		L.After(8, function() L.RunSelfTest("login") end)
 		L.After(3, fontProbe)
 	else
-		L.Log("login", "Wuber is not loaded: only game events are logged")
+		L.Log("login", "Soulcab is not loaded: only game events are logged")
 	end
 	noteChannels("login")
 	L.After(12, function() noteChannels("login+12s") end)

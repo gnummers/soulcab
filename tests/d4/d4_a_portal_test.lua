@@ -26,7 +26,7 @@ end
 local function turned(tex) return (tex:GetRotation() or 0) % TWO_PI end
 
 
-test("d4 a: the Ride screen's portal is Wuber's own portal, no flipbook", function()
+test("d4 a: the Ride screen's portal is Soulcab's own portal, no flipbook", function()
 	local w, r, s = stateOf()
 	ok(T.H.visible(s.portal) and s.portal.swirl and s.portal.swirl:IsShown(), "it shows")
 	eq(s.portal:GetWidth(), s.portal:GetHeight(), "as wide as it is high")
@@ -92,7 +92,7 @@ test("d4 a: a founder's summon is the same portal in gold", function()
 	local file = s.portal.swirl:GetTextureFilePath()
 	local v = { s.portal.swirl:GetVertexColor() }
 	T.clean(w)
-	local w2, r2, s2 = stateOf({ setup = function(rr) rr.W.FounderSummon = function() return true end end })
+	local w2, r2, s2 = stateOf({ setup = function(rr) rr.W.GoldSummon = function() return true end end })
 	eq(s2.portal.swirl:GetTextureFilePath(), file, "founder: the same picture")
 	eq(s2.portal.role, "founder", "founder: in gold")
 	local c = { s2.portal.swirl:GetVertexColor() }
@@ -109,7 +109,7 @@ local function slurp(path)
 end
 
 test("d4 a: portal_still.tga is 512 x 512, 32-bit, and its corners are clear", function()
-	local d = slurp(T.dir .. "/../Wuber/Media/" .. STILL .. ".tga")
+	local d = slurp(T.dir .. "/../Soulcab/Media/" .. STILL .. ".tga")
 	ok(d, "the file exists")
 	if not d then return end
 	local function u16(i) return d:byte(i) + d:byte(i + 1) * 256 end

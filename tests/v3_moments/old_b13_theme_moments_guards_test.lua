@@ -4,13 +4,13 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 ---------------------------------------------------------------------------
--- Wuber/FX/Moments.lua guards
+-- Soulcab/FX/Moments.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/FX/Moments.lua:101 (cmp ~=->==: OnDriveRitual only triggers on phase 'c')
--- guards Wuber/FX/Moments.lua:107 (swap or->and: OnDriveRitual requires FounderSummon == true)
--- guards Wuber/FX/Moments.lua:111 (drop statement: OnDriveRitual records castSeen so same ride plays once)
--- guards Wuber/FX/Moments.lua:113 (return -> nil: OnDriveRitual returns Fullscreen handle)
+-- guards Soulcab/FX/Moments.lua:101 (cmp ~=->==: OnDriveRitual only triggers on phase 'c')
+-- guards Soulcab/FX/Moments.lua:107 (swap or->and: OnDriveRitual requires FounderSummon == true)
+-- guards Soulcab/FX/Moments.lua:111 (drop statement: OnDriveRitual records castSeen so same ride plays once)
+-- guards Soulcab/FX/Moments.lua:113 (return -> nil: OnDriveRitual returns Fullscreen handle)
 test("mutation b13 moments OnDriveRitual plays gold portal once per ride for founder phase c only", function()
 	local w = T.newWorld()
 	local d = T.driver(w)
@@ -24,13 +24,13 @@ test("mutation b13 moments OnDriveRitual plays gold portal once per ride for fou
 		played[#played + 1] = { name = name, opts = opts }
 		return { Stop = function() end }
 	end
-	local origFounder = W.FounderSummon
+	local origFounder = W.GoldSummon
 
-	W.FounderSummon = function() return false end
+	W.GoldSummon = function() return false end
 	eq(FX.OnDriveRitual("RiderOne", "c", { ride = "r1" }), nil, "non-founder gets nil")
 	eq(#played, 0, "non-founder does not play portal")
 
-	W.FounderSummon = function() return true end
+	W.GoldSummon = function() return true end
 	eq(FX.OnDriveRitual("RiderOne", "start", { ride = "r1" }), nil, "non-'c' phase ignored")
 	eq(#played, 0, "non-'c' phase does not play portal")
 
@@ -44,15 +44,15 @@ test("mutation b13 moments OnDriveRitual plays gold portal once per ride for fou
 	eq(#played, 1, "castSeen prevents duplicate portal")
 
 	FX.Fullscreen = origFull
-	W.FounderSummon = origFounder
+	W.GoldSummon = origFounder
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Moments.lua:135 (drop statement: OnPaid marks paidSeen so same ride id plays once)
--- guards Wuber/FX/Moments.lua:149 (swap or->and: OnDrivePaid ignores manual mark or non-mine or zero copper)
--- guards Wuber/FX/Moments.lua:152 (cmp <->>=: OnDrivePaid deduplicates same payer within 5s)
--- guards Wuber/FX/Moments.lua:154 (local value -> nil: OnDrivePaid chooses coins for tip > 0 and paid otherwise)
--- guards Wuber/FX/Moments.lua:161 (cmp ==->~=: OnRating plays coins only for 5 stars)
+-- guards Soulcab/FX/Moments.lua:135 (drop statement: OnPaid marks paidSeen so same ride id plays once)
+-- guards Soulcab/FX/Moments.lua:149 (swap or->and: OnDrivePaid ignores manual mark or non-mine or zero copper)
+-- guards Soulcab/FX/Moments.lua:152 (cmp <->>=: OnDrivePaid deduplicates same payer within 5s)
+-- guards Soulcab/FX/Moments.lua:154 (local value -> nil: OnDrivePaid chooses coins for tip > 0 and paid otherwise)
+-- guards Soulcab/FX/Moments.lua:161 (cmp ==->~=: OnRating plays coins only for 5 stars)
 test("mutation b13 moments OnDrivePaid, OnPaid, and OnRating burst rules and deduplication", function()
 	local w = T.newWorld()
 	local d = T.driver(w)
@@ -91,10 +91,10 @@ test("mutation b13 moments OnDrivePaid, OnPaid, and OnRating burst rules and ded
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Moments.lua:84 (drop statement: OnRide marks arrived seen so arrival plays once)
--- guards Wuber/FX/Moments.lua:89 (drop statement: OnRide stops portalHandle when ride leaves portal/arrived)
--- guards Wuber/FX/Moments.lua:175 (drop statement: PLAYER_ENTERING_WORLD clears loading)
--- guards Wuber/FX/Moments.lua:207 (swap or->and: markRestored marks portal seen for restored arrived ride)
+-- guards Soulcab/FX/Moments.lua:84 (drop statement: OnRide marks arrived seen so arrival plays once)
+-- guards Soulcab/FX/Moments.lua:89 (drop statement: OnRide stops portalHandle when ride leaves portal/arrived)
+-- guards Soulcab/FX/Moments.lua:175 (drop statement: PLAYER_ENTERING_WORLD clears loading)
+-- guards Soulcab/FX/Moments.lua:207 (swap or->and: markRestored marks portal seen for restored arrived ride)
 test("mutation b13 moments OnRide defers arrival across loading, stops portal on fail, and skips restored", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -141,12 +141,12 @@ test("mutation b13 moments OnRide defers arrival across loading, stops portal on
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Moments.lua guards
+-- Soulcab/UI/Moments.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Moments.lua:105 (swap and->or: MilestoneIcon uses m.icon only when in MEDIA_OK)
--- guards Wuber/UI/Moments.lua:106 (return -> nil: MilestoneIcon falls back to star)
--- guards Wuber/UI/Moments.lua:116 (cmp ==->~=: MilestoneInfo falls back to W.MILESTONES lookup)
+-- guards Soulcab/UI/Moments.lua:105 (swap and->or: MilestoneIcon uses m.icon only when in MEDIA_OK)
+-- guards Soulcab/UI/Moments.lua:106 (return -> nil: MilestoneIcon falls back to star)
+-- guards Soulcab/UI/Moments.lua:116 (cmp ==->~=: MilestoneInfo falls back to W.MILESTONES lookup)
 test("mutation b13 moments MilestoneIcon and MilestoneInfo resolve icons and fallback milestones", function()
 	local w = T.newWorld()
 	local r = T.rider(w)

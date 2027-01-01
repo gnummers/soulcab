@@ -149,7 +149,7 @@ test("d4 h: while held: no invite, no auto reply, the request stays on the list;
 	c = DR.customers[key("Dan Miller")]
 	ok(c ~= nil and c.state == "lead", "still a lead after the whisper")
 	-- the date ends it, with nothing said to anyone and no timer
-	local b = a.env.WuberDB.drive.book
+	local b = a.env.SoulcabDB.drive.book
 	b.hold[key("Eve Stone")] = a.env.time() - 1
 	eq(DR.ServeHold("Eve Stone"), nil, "past its date: gone")
 	eq(b.hold[key("Eve Stone")], nil, "and tidied away")
@@ -211,7 +211,7 @@ test("d4 h: nothing leaves the client: the exchange is the same as one without t
 		ok(not all:find(bad, 1, true), "no outgoing message contains " .. bad)
 	end
 	-- and it is only in this account's saved data, in the book's own table (never in a record the note sync sends)
-	local book = a2.env.WuberDB.drive.book
+	local book = a2.env.SoulcabDB.drive.book
 	ok(book and book.hold and book.hold[key("Dan Miller")] == until_, "stored in the book's hold table")
 	for k, rec in pairs(book.list or {}) do ok(rec.hold == nil, "no record carries it: " .. tostring(k)) end
 	T.clean(w1)

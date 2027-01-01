@@ -81,7 +81,7 @@ test("player lib: it finds the drawn button of every invisible one by the button
 	T.goOnline(d)
 	T.openConfirm(r, "anita lift")
 	w:advance(1.5)
-	local slots, src = r.W.UI.SlotButtons(), assert(io.open(H.root .. "/Wuber/UI/Secure.lua", "rb"))
+	local slots, src = r.W.UI.SlotButtons(), assert(io.open(H.root .. "/Soulcab/UI/Secure.lua", "rb"))
 	local code = src:read("*a")
 	src:close()
 	ok(slots.request, "control: the page draws Request")

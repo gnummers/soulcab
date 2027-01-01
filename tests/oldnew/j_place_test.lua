@@ -34,7 +34,7 @@ X.same("Summon me on Ride home: a no, then the second driver drives", function(w
 	eq(r.player.money, 489000, "1g 10s")
 	P.idle(w, 20)
 end, "R 2, N:blocked, A, S:invited, S:arrived, S:paid", nil, {
-	{ "Summon me asks nobody", "UI/Rider/Home.lua", "UI.ArmPlaceRequest((not (W.net and W.net.cantSend)) and go or nil, selected, hi, woke)", "UI.ArmPlaceRequest(nil)" },
+	{ "Summon me asks nobody", "UI/Secure.lua", "ride, why = call(W.Booking.Start, o.place, limit, nil, placeMaxCopper(o.place))", "ride, why = nil" },
 })
 
 X.same("a place, cancelled while the first driver is asked, and while the second is", function(w)
@@ -65,7 +65,7 @@ X.same("a place, cancelled while the first driver is asked, and while the second
 	eq(r.W.Booking.State().active, false, "no booking any more")
 	eq(r.player.group, nil, "in nobody's group")
 end, "R 3, C 2, N:blocked", nil, {
-	{ "Cancel leaves a place's booking running", "UI/Secure.lua", "		call(W.Booking.Cancel)\n		if rv then ui.dismissed[rv.id] = true end\n		call(W.ClearRide)\n", "" },
+	{ "Cancel leaves a place's booking running", "UI/Secure.lua", "		call(W.Booking.Cancel)\n		did(\"cancel\")\n		if rv then ui.dismissed[rv.id] = true end\n		call(W.ClearRide)\n", "		did(\"cancel\")\n" },
 })
 
 X.same("a place with a price limit: a driver above it is not asked, a yes above it is not taken", function(w)
@@ -92,6 +92,6 @@ X.same("a place with a price limit: a driver above it is not asked, a yes above 
 	eq(r.player.money, 485500, "1g 45s")
 	P.idle(w, 20)
 end, "R 2, A, C, S:arrived, S:paid", nil, {
-	{ "a price limit ten times too high", "UI/Secure.lua", "g * 10000", "g * 100000" },
-	{ "a yes above the limit is taken", "Net/Rides.lua", "if booking.active and r.id == booking.rideId and price and booking.maxCopper and price > booking.maxCopper then", "if false then" },
+	{ "a price limit ten times too high", "UI/Secure.lua", "call(W.Booking.Start, o.place, limit, nil", "call(W.Booking.Start, o.place, limit and limit * 10, nil" },
+	{ "a yes above the limit is taken", "Net/Rides.lua", "if most and (price or localInt(r.price) or 0) > most then", "if false then" },
 })

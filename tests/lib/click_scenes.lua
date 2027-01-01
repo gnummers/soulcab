@@ -29,7 +29,7 @@ function C.anywhere(c)
 	return {
 		bug("Report a bug", UI.Bug.Open, UI.Bug.Close, UI.Bug.Shown),
 		bug("Send feedback", UI.Bug.OpenFeedback, UI.Bug.CloseFeedback, UI.Bug.FeedbackShown),
-		bug("Improve Wuber", UI.Bug.OpenImprove, UI.Bug.CloseImprove, UI.Bug.ImproveShown),
+		bug("Improve Soulcab", UI.Bug.OpenImprove, UI.Bug.CloseImprove, UI.Bug.ImproveShown),
 		bug("Network report", UI.Bug.OpenNetReport, UI.Bug.CloseNetReport, UI.Bug.NetReportShown),
 		-- a card in the window that no list of sheets names: it lies over the page, and the page stays what it is
 		{ "A card", function()

@@ -1,4 +1,4 @@
-# Wuber.toc's file lines, in order (round2's TOC order test). Change with the TOC, same commit.
+# Soulcab.toc's file lines, in order (round2's TOC order test). Change with the TOC, same commit.
 Core\Registry.lua
 Locales\deDE.lua
 Locales\esES.lua
@@ -10,12 +10,12 @@ Locales\ruRU.lua
 Locales\zhCN.lua
 Locales\zhTW.lua
 Core\Locale.lua
+Core\StandAside.lua
 Core\Base.lua
 Core\PioneerList.lua
 Core\Stats.lua
 Core\Runtime.lua
 Core\Log.lua
-Core\Proof.lua
 Core\Perf.lua
 Core\Words.lua
 Core\Places.lua

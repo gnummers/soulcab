@@ -118,7 +118,7 @@ test("2.9.1 request again: a drag the game never ended is let go by the first cl
 	T.clean(w)
 end)
 
-test("2.9.1 request again: /wuber status has the Request button line", function()
+test("2.9.1 request again: /soulcab status has the Request button line", function()
 	local w, r = setup()
 	local lines = {}
 	local real = r.W.Print

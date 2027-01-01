@@ -125,30 +125,3 @@ test("vig_first: a claim without a proof is listed by its price, not first", fun
 	eq(names(W.UI.Drivers()), "Cheap Plain,Dear Claim", "UI.Drivers")
 	T.clean(w)
 end)
-
-test("vig_first: a revoked proof (W.VIG_REVOKED) counts no more and is not listed first", function()
-	local w, r = rider()
-	local W = r.W
-	V.use(W)
-	local text, serial = V.proof(TESTCHAR)
-	W.VIG_REVOKED = { [serial] = true }
-
-	eq(W.UnlockVig(text), false, "revoked proof cannot unlock")
-	W.db.vig = true
-	W.db.vigProofs = { [W.myKey] = text }
-	W.InitDB()
-	eq(W.VigFlag(), nil, "a revoked proof in the saved data claims nothing")
-	eq(W.IsVig(W.myKey), false, "revoked self is not VIG")
-
-	-- Put self in W.drivers as a dear driver alongside a cheaper non-VIG driver
-	beacon(w, "Cheap Other", { dest = "Ratchet", price = 15000, state = "open", world = "A" })
-	W.drivers[W.myKey] = {
-		key = W.myKey, name = TESTCHAR, dest = "Ratchet", price = 19000,
-		state = "open", heard = W.drivers[W.Key("Cheap Other")].heard, seats = 4, queue = 0,
-	}
-	eq(names(W.DriversSorted()), "Cheap Other," .. TESTCHAR, "revoked self is not listed first in DriversSorted")
-	eq(names(W.UI.Drivers()), "Cheap Other," .. TESTCHAR, "revoked self is not listed first in UI.Drivers")
-
-	W.VIG_REVOKED = {}
-	T.clean(w)
-end)

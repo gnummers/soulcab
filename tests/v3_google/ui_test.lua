@@ -3,12 +3,12 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
 
-test("google ui: the two keys stand in a section named Wuber of the game's key list, with no empty line", function()
+test("google ui: the two keys stand in a section named Soulcab of the game's key list, with no empty line", function()
 	local w = T.newWorld()
 	local c = w:addClient(T.ANITA, { spot = "Orgrimmar", class = "WARLOCK" })
 	eq(#c.gameBindings, 2, "control: two keys")
 	for _, b in ipairs(c.gameBindings) do
-		eq(b.category and c.env[b.category], "Wuber", b.name .. ": the name of its section")
+		eq(b.category and c.env[b.category], "Soulcab", b.name .. ": the name of its section")
 		eq(b.header, nil, b.name .. ": a header inside a section is an empty line")
 	end
 	T.clean(w)
@@ -75,7 +75,7 @@ test("google ui: a frame an addon may not ask lies under the pointer: a missed c
 	T.clean(w)
 end)
 
-test("google ui: a flight map another addon laid above everything: Wuber's window opens over it and comes down again after it", function()
+test("google ui: a flight map another addon laid above everything: Soulcab's window opens over it and comes down again after it", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.BOB, { spot = "Orgrimmar" })
 	T.settle(w)
@@ -123,7 +123,7 @@ test("google ui: on a square minimap the icon stands on the edge, not on the map
 	end
 end)
 
-test("google ui: the Wuber Eats mark is no button of its own on the minimap for an addon that gathers those", function()
+test("google ui: the Soulcab Eats mark is no button of its own on the minimap for an addon that gathers those", function()
 	local w = T.newWorld()
 	local m = E.mage(w, T.ANA)
 	local b = T.rider(w, T.BEA, { class = "WARRIOR" })

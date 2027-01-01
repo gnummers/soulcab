@@ -11,10 +11,11 @@ local function scene(copy)
 	local w = ringsOff(T.newWorld({ realm = H.FOUNDER_REALM })) -- the driver is heard on a world that names a realm
 	local d = T.driver(w, ANITA)
 	local r = T.rider(w)
+	r.W.db.favs["anita lift"] = true -- (a driver he knows: he asks them by whisper, also from another copy of the channel)
 	if copy then w:splitChannel(r, copy) end
 	T.settle(w)
 	T.goOnline(d) w:advance(5)
-	ok(r.W.drivers["anita lift"], "control: the rider hears the driver")
+	ok(copy or r.W.drivers["anita lift"], "control: the rider hears the driver")
 	ok(r.W.RequestRide("anita lift"), "control: the rider books")
 	w:advance(20)
 	return w, d, r
@@ -37,7 +38,7 @@ for _, copy in ipairs({ false, "B" }) do
 		eq(passLine(r), nil, "control: no passphrase line yet")
 		d.W.Drive.SetOpt("showPass", true)
 		w:advance(70)
-		r:slash("/wuber") w:advance(3)
+		r:slash("/soulcab") w:advance(3)
 		eq(r.W.ride and r.W.ride.showPass, true, "the rider's ride knows the driver shows the passphrase")
 		local line = passLine(r)
 		ok(line, "the ride screen shows the passphrase. Visible: " .. T.list(r:visibleTexts()):sub(1, 400))

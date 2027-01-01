@@ -82,7 +82,7 @@ end
 local function byGame(level) return callerFile(level + 1):find("tests/harness%.lua$") ~= nil end
 local function byRunner(level)
 	local f = callerFile(level + 1)
-	return f:find("tests/run%.lua$") or f:find("tests/lib/shard%.lua$") or f:find("tests/harness%.lua$") or f:find("^@Wuber/") or f:find("/Wuber/")
+	return f:find("tests/run%.lua$") or f:find("tests/lib/shard%.lua$") or f:find("tests/harness%.lua$") or f:find("^@Soulcab/") or f:find("/Soulcab/")
 end
 local relOf = {} -- a chunk's source -> its path from the root, or false
 -- the helpers whose code is on the stack now

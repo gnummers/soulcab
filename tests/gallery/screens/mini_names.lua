@@ -32,7 +32,7 @@ return {
 		{ id = "skip", title = "Skip: the same two", data = { riders = TWO }, after = press("skip"), shows = { "Skip this rider", { "Dan", part = true }, { "Eve", part = true } } },
 		{ id = "three", title = "Gift ride: three riders", data = { riders = THREE }, after = press("gift"), shows = { "Gift this ride", { "Eve", part = true }, { "Dan", part = true }, { "Ivy", part = true } } },
 		{ id = "simple", title = "in Simple", data = { simple = true, riders = TWO }, after = press("gift"), shows = { "Gift this ride" } },
-		{ id = "many", title = "more riders than it lists", data = { riders = MANY }, after = press("skip"), shows = { "Skip this rider", "+%d more in Wuber's Drive tab" } },
+		{ id = "many", title = "more riders than it lists", data = { riders = MANY }, after = press("skip"), shows = { "Skip this rider", "+%d more in Soulcab's Drive tab" } },
 		{ id = "small", title = "the small size", data = { size = 0.8, riders = TWO }, after = press("gift"), shows = { "Gift this ride" } },
 		{ id = "large", title = "the large size", data = { size = 1.25, riders = THREE }, after = press("skip"), shows = { "Skip this rider" } },
 	},

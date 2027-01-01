@@ -74,7 +74,7 @@ U.HUNT_ALLOW = {
 	{ kind = "straddle", key = "^Trips%.lua:342.- straddles Wrapped%.lua:183", reason = "Trips: the 'Scroll for your trips' cue floats over the bottom edge on purpose (Trips.lua:329-338, mouse off)" },
 	{ kind = "boxes", key = "^Trips%.lua:335", detail = "half over Wrapped%.lua:183", reason = "Trips: the 'Scroll for your trips' cue floats over the bottom edge on purpose (Trips.lua:329-338, mouse off)" },
 	{ kind = "boxes", key = "^Trips%.lua:335", detail = "half over Trips%.lua:286", reason = "Trips: the 'Scroll for your trips' cue floats over the tray at the bottom edge on purpose (Trips.lua:329-338, mouse off)" },
-	{ kind = "windows", key = " over WuberBug$", reason = "the /wuber bug window is a window of its own; the phone's or the button's top layers lie over it (the other order of an allowed pair)" },
+	{ kind = "windows", key = " over WuberBug$", reason = "the /soulcab bug window is a window of its own; the phone's or the button's top layers lie over it (the other order of an allowed pair)" },
 	-- F033: the splash screen (Phone.lua:51-69) covers the whole window on purpose while it plays
 	{ kind = "chrome", key = "^Phone%.lua:%d+ Frame", what = "Summons, on demand", reason = "the splash screen covers the whole window on purpose while it plays (Phone.lua:51-69)" },
 	-- F037-F042, F049: Finding your driver (Ride.lua buildFinding: the radar) shares Fold.Page() == "confirm", so allow.lua's ^finding rules do not match in the hunt
@@ -105,12 +105,12 @@ function E.scan(c)
 	return sc
 end
 
--- the files of the pages (Wuber/UI/Rider, Wuber/UI/Driver; read from the TOC once): what Settings, an opaque panel over the whole window, hides
+-- the files of the pages (Soulcab/UI/Rider, Soulcab/UI/Driver; read from the TOC once): what Settings, an opaque panel over the whole window, hides
 local pageFiles
 function U.pageOwned(name)
 	if not pageFiles then
 		pageFiles = {}
-		local f = io.open(tostring(H.ADDONS.Wuber) .. "/Wuber.toc", "r")
+		local f = io.open(tostring(H.ADDONS.Soulcab) .. "/Soulcab.toc", "r")
 		if f then
 			for line in f:lines() do
 				local base = line:match("^UI[\\/]Rider[\\/]([%w_]+%.lua)") or line:match("^UI[\\/]Driver[\\/]([%w_]+%.lua)")
@@ -161,13 +161,13 @@ function U.onSelfCard(obj)
 	return false
 end
 
--- the files of Wuber/FX (read from the TOC once): effects that play over the window for a moment
+-- the files of Soulcab/FX (read from the TOC once): effects that play over the window for a moment
 -- c: the client whose piece has this name (E.nameOf)
 local fxFiles
 function U.fxOwned(name, c)
 	if not fxFiles then
 		fxFiles = {}
-		local f = io.open(tostring(H.ADDONS.Wuber) .. "/Wuber.toc", "r")
+		local f = io.open(tostring(H.ADDONS.Soulcab) .. "/Soulcab.toc", "r")
 		if f then
 			for line in f:lines() do
 				local base = line:match("^FX[\\/]([%w_]+%.lua)")
@@ -386,10 +386,10 @@ end
 
 local tagOff
 function U.install()
-	local want = H.ADDONS.Wuber
+	local want = H.ADDONS.Soulcab
 	if U.tagged ~= want then
 		if tagOff then tagOff() end
-		tagOff = E.tag({ Wuber = want, WuberLab = H.ADDONS.WuberLab })
+		tagOff = E.tag({ Soulcab = want, WuberLab = H.ADDONS.WuberLab })
 		U.tagged = want
 		-- when the Wuber window (WuberFrame) last moved, was shown, hidden or resized: huntMovedAt on its state (world clock). The big
 		-- button and its console re-place within about 0.5 s of it (Drive/Button.lua watch), so the layout check does not judge them
@@ -449,7 +449,7 @@ function U.plain(t)
 end
 
 -- is this widget one of Wuber's (the tagger saw Wuber code make it)
-function U.isWuber(obj) return E.tagOf(obj) == "Wuber" end
+function U.isWuber(obj) return E.tagOf(obj) == "Soulcab" end
 
 -- the visible Wuber widgets of a client with this Lua type ("Button", "CheckButton", "EditBox", "FontString", "Slider")
 function U.shown(c, otypes)

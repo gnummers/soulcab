@@ -12,7 +12,7 @@ local function setup(opts)
 	w:advance(15)
 	r.W.db.coach = true
 	if opts.simple then r.W.Advanced = function() return false end end
-	if opts.founder then r.W.FounderSummon = function() return true end end
+	if opts.founder then r.W.GoldSummon = function() return true end end
 	r.W.UI.Toggle(true)
 	w:advance(3)
 	return w, r, r.W.UI.state, r.W.UI

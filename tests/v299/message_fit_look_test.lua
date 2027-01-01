@@ -19,7 +19,8 @@ local PRICE = 17000 -- (3.0.0: from 1g on. A lower one is a very low fare, and a
 -- (field 27 needs the real channels: the test with every release at once has them)
 local RELEASES = { { "2.6.4", 25 }, { "2.6.5", 26 }, { "2.7.0", 26 }, { "2.7.1", 26 }, { "2.7.2", 29 }, { "2.7.3", 29 }, { "2.7.4", 29 },
 	{ "2.7.5", 29 }, { "2.7.6", 29 }, { "2.8.0", 29 }, { "2.8.1", 29 }, { "2.8.2", 31 }, { "2.9.0", 32 }, { "2.9.1", 33 }, { "2.9.2", 33 },
-	{ "2.9.3", 33 }, { "2.9.4", 33 }, { "2.9.5", 33 }, { "2.9.6", 34 }, { "2.9.7", 34 }, { "2.9.8", 34 }, { "now", 34 } }
+	{ "2.9.3", 33 }, { "2.9.4", 33 }, { "2.9.5", 33 }, { "2.9.6", 34 }, { "2.9.7", 34 }, { "2.9.8", 34 }, { "4.2.0", 34 },
+	{ "now", 33 } } -- (Soulcab holds no VIG proof, so its D ends at field 33)
 
 local dirs = {}
 local function dirOf(ver)
@@ -58,14 +59,14 @@ local function rider(w, name, o)
 	return r
 end
 local function known(dir) -- (tests/lib/swarm.lua knowFolders: a folder the fake game does not know is slow)
-	if dir and not H.ADDONS["Wuber (" .. dir .. ")"] then H.ADDONS["Wuber (" .. dir .. ")"] = dir end
+	if dir and not H.ADDONS["Soulcab (" .. dir .. ")"] then H.ADDONS["Soulcab (" .. dir .. ")"] = dir end
 end
 -- A driver with the real engine and the real beacon of its release.
 local function driver(w, name, ver, o)
 	o = o or {}
 	local dir = dirOf(ver)
 	known(dir)
-	return onServer(T.driver(w, name, { addonDirs = dir and { Wuber = dir } or nil, version = dir and ver or nil, saved = o.saved, spot = o.spot }))
+	return onServer(T.driver(w, name, { addonDirs = dir and { Soulcab = dir } or nil, version = dir and ver or nil, saved = o.saved, spot = o.spot }))
 end
 -- beacon values laid over the engine's own
 local function dress(c, extra)
@@ -214,7 +215,7 @@ test("299 fit look: every release at once at one place, " .. (walk and "with the
 		local dir, have = dirOf(rel[1])
 		if have then
 			local name = "Driver " .. string.char(64 + i) .. "xa"
-			local c = onServer(Swarm.addClient(w, name, { light = true, driver = true, addonDirs = dir and { Wuber = dir } or nil }))
+			local c = onServer(Swarm.addClient(w, name, { light = true, driver = true, addonDirs = dir and { Soulcab = dir } or nil }))
 			local own = c.W
 			own.SetLocalDriver(function()
 				if own.Char().drive ~= true then return nil end
@@ -267,7 +268,7 @@ end
 local function changeTo(w, d, ver)
 	local dir = dirOf(ver)
 	known(dir)
-	d.addonDirs = dir and { Wuber = dir } or nil
+	d.addonDirs = dir and { Soulcab = dir } or nil
 	local n = onServer(w:reload(d))
 	n.W.Char().frontDoor = true
 	dressFull(n)
@@ -314,7 +315,7 @@ end
 
 -- a client of this version, with a proof, that names an older version
 local function misfit(w, name, says)
-	local d = driver(w, name, "now")
+	local d = driver(w, name, "4.2.0") -- (the last Wuber: Soulcab itself never sends field 34)
 	dressFull(d)
 	d.real = d.W.VERSION
 	d.W.VERSION = says or "2.9.5"
@@ -519,7 +520,7 @@ end)
 test("299 fit look: a rider whose game has not loaded the file of the rule: every driver is listed", function()
 	local w = world(23)
 	local r = Swarm.addClient(w, RIDER, { light = true, rewrite = function(addon, file, body)
-		if addon == "Wuber" and file:gsub("/", "\\"):find("Net\\Vig.lua", 1, true) then return "" end
+		if addon == "Soulcab" and file:gsub("/", "\\"):find("Net\\Vig.lua", 1, true) then return "" end
 		return body
 	end })
 	T.settle(w)

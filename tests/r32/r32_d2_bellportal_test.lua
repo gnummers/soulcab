@@ -21,18 +21,18 @@ end
 
 local function scenario(ANA)
 	local w = T.newWorld()
-	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Soulcab = { chars = { [key(ANA)] = {
 		crew = { { name = BEA, role = "lock", app = true }, { name = CAL, role = "helper", app = true } },
 		captain = "", wizard = true, runner = true, summoners = { ANA, BEA } } } } } })
-	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = { chars = { [key(BEA)] = {
+	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Soulcab = { chars = { [key(BEA)] = {
 		crew = { { name = ANA, role = "lock", app = true }, { name = CAL, role = "helper", app = true } }, captain = ANA, wizard = true } } } } })
-	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = { chars = { [key(CAL)] = {
+	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Soulcab = { chars = { [key(CAL)] = {
 		crew = { { name = ANA, role = "lock", app = true }, { name = BEA, role = "lock", app = true } }, captain = ANA, wizard = true } } } } })
 	local wub = w:addClient(WUB, { spot = "Orgrimmar", class = "MAGE" })
 	w:addBot("Oda One", { spot = "Orgrimmar" })
 	w:group({ ANA, BEA, CAL, "Oda One" })
 	w:advance(20)
-	for _, c in ipairs({ ana, bea, cal }) do c:slash("/wuber drive bell " .. WUB) end
+	for _, c in ipairs({ ana, bea, cal }) do c:slash("/soulcab drive bell " .. WUB) end
 	w:advance(3)
 	ok(ana.W.Drive.SetOpen(true))
 	w:advance(20)

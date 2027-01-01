@@ -7,6 +7,7 @@ local function setup()
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local r = T.rider(w, TESTCHAR, { version = "2.3.0" })
 	T.settle(w)
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	return w, r, r:toldOfNewer()
 end
 
@@ -22,6 +23,7 @@ for _, step in ipairs({ 1, 5 }) do
 		local w, r, told = setup()
 		w:enterCombat(r)
 		beacon(w, ANITA, "2.3.1")
+		beacon(w, T.BEA, "2.3.1")
 		for _ = 1, math.floor(40 / step) do
 			w:advance(step)
 			eq(#told, 0, "no note in the fight")
@@ -39,6 +41,7 @@ end
 test("r51 o: out of combat the note shows without a fight", function()
 	local w, r, told = setup()
 	beacon(w, ANITA, "2.3.1")
+	beacon(w, T.BEA, "2.3.1")
 	w:advance(30)
 	eq(#told, 1, "the note came")
 	T.clean(w)
@@ -51,6 +54,7 @@ test("r51 o: off the founders' ruleset one player is not enough, two are, and th
 	local w = T.newWorld({ realm = "Nowhere" })
 	local r = T.rider(w, TESTCHAR, { version = "2.3.0" })
 	T.settle(w)
+	r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 	local told = r:toldOfNewer()
 	w:enterCombat(r)
 	beacon(w, ANITA, "2.3.1")

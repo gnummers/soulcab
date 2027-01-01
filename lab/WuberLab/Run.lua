@@ -1085,7 +1085,7 @@ function R.tick()
 	if run and R.owner and R.stepAt and not run.loc then
 		local c = L.RUN_BY_ID[run.steps[run.index] or ""]
 		if c and c.judge ~= L.RunMyRole() and L.Now() - R.stepAt > c.timeout + 20 then
-			L.RunResult(c.id, "fail", "no answer from " .. L.RunName(c.judge) .. "'s window (logged in, with Wuber Lab on?)", { index = run.index })
+			L.RunResult(c.id, "fail", "no answer from " .. L.RunName(c.judge) .. "'s window (logged in, with Soulcab Lab on?)", { index = run.index })
 		end
 	end
 end

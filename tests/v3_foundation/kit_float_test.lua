@@ -35,7 +35,7 @@ end
 local function rider(opts)
 	local w = T.newWorld()
 	opts = opts or {}
-	opts.saved = { Wuber = { coach = true, sizeAsked = true, tipsOn = false } }
+	opts.saved = { Soulcab = { coach = true, sizeAsked = true, tipsOn = false } }
 	local c = T.rider(w, T.TESTCHAR, opts)
 	w:advance(15)
 	needColumn(c)
@@ -151,7 +151,7 @@ end)
 
 test("v3 kit float: a driver's big button and small console stay clear", function()
 	local w = T.newWorld()
-	local d = w:addClient("D1", { spot = "Orgrimmar", class = "WARLOCK", screenW = 1024, screenH = 768, saved = { Wuber = { tipsOn = false } } })
+	local d = w:addClient("D1", { spot = "Orgrimmar", class = "WARLOCK", screenW = 1024, screenH = 768, saved = { Soulcab = { tipsOn = false } } })
 	d.W.Char().frontDoor = true
 	w:advance(15)
 	d.W.Driver.SetOnline(true)
@@ -233,7 +233,7 @@ local function asking(opts)
 	local d = T.driver(w, "Mia Runner", { spot = "Ratchet", netOnly = true })
 	T.goOnline(d, { price = 5000 })
 	opts = opts or {}
-	opts.saved = { Wuber = { coach = true, scale = 1, sizeAsked = true } }
+	opts.saved = { Soulcab = { coach = true, scale = 1, sizeAsked = true } }
 	local c = T.rider(w, T.TESTCHAR, opts)
 	T.settle(w)
 	w:advance(15)

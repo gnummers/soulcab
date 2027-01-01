@@ -50,9 +50,9 @@ end
 local function party(on)
 	local w = H.NewWorld({ restricted = true })
 	local names = { ANA, BEA, CAL }
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(ANA, names, ANA) } })
-	w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(BEA, names, ANA) } })
-	w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(CAL, names, ANA) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Soulcab = crewSaved(ANA, names, ANA) } })
+	w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Soulcab = crewSaved(BEA, names, ANA) } })
+	w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Soulcab = crewSaved(CAL, names, ANA) } })
 	w:group(names)
 	w:advance(1)
 	if on then ana = savedOn(w, ana) end

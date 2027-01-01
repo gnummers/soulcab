@@ -52,7 +52,7 @@ local function snapshotAll(list)
 		local keys = {}
 		for k in pairs(c.W and c.W.drivers or {}) do keys[#keys + 1] = k end
 		table.sort(keys)
-		out[#out + 1] = { name = c.player.name, drivers = table.concat(keys, ","), db = R.digest(c.env.WuberDB) }
+		out[#out + 1] = { name = c.player.name, drivers = table.concat(keys, ","), db = R.digest(c.env.SoulcabDB) }
 	end
 	return out
 end
@@ -62,7 +62,7 @@ local function countingStrip(counter)
 	local seen = {}
 	return function(addon, file, text)
 		local out = R.strip(addon, file, text)
-		if addon == "Wuber" and not seen[file] and not R.isRingFile(file) then
+		if addon == "Soulcab" and not seen[file] and not R.isRingFile(file) then
 			seen[file] = true
 			local a, b = {}, {}
 			for line in (text .. "\n"):gmatch("([^\n]*)\n") do a[#a + 1] = line end
@@ -134,7 +134,7 @@ test("rings off = unchanged: many clients, as the code is and stripped, the same
 	local p = offAndStripped()
 	local diffs = differences(p.off, p.stripped)
 	eq(table.concat(diffs, "\n"), "", "the two passes")
-	ok(#p.off.traffic == #p.stripped.traffic and #p.off.traffic > 1000, "enough messages to mean something: " .. #p.off.traffic)
+	ok(#p.off.traffic == #p.stripped.traffic and #p.off.traffic > 500, "enough messages to mean something: " .. #p.off.traffic)
 	ok(p.off.clients >= 50, "enough clients: " .. p.off.clients)
 	-- the two passes really differ in what was loaded: the off pass has the ring module in every client, the stripped pass in none
 	ok(p.off.ringLoaded == p.off.clients and p.off.ringEmpty == 0, "off pass: every client has the ring module loaded (" .. p.off.ringLoaded .. " of " .. p.off.clients .. ")")
@@ -154,7 +154,7 @@ end)
 -- A temporary copy of the addon in which one line breaks the rule: it sends one extra whisper with the switch off. The
 -- line carries the switch, so the stripped copy loses it, and the proof has to see the difference.
 local function planted(addon, file, text)
-	if addon == "Wuber" and file:gsub("\\", "/") == "Net/Inbox.lua" then
+	if addon == "Soulcab" and file:gsub("\\", "/") == "Net/Inbox.lua" then
 		return text .. "\nif not W.RINGS_ON then C_Timer.After(75, function() C_ChatInfo.SendAddonMessage(\"WUBER\", \"Z~planted\", \"WHISPER\", \"Nobody Home\") end) end -- rings\n"
 	end
 	return text
@@ -162,7 +162,7 @@ end
 
 -- The same, but nothing is sent: the line writes a mark into the saved data of the client, with the switch off.
 local function plantedData(addon, file, text)
-	if addon == "Wuber" and file:gsub("\\", "/") == "Net/Inbox.lua" then
+	if addon == "Soulcab" and file:gsub("\\", "/") == "Net/Inbox.lua" then
 		return text .. "\nif not W.RINGS_ON then C_Timer.After(30, function() if W.db then W.db.plantedMark = 1 end end) end -- rings\n"
 	end
 	return text

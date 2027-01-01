@@ -12,7 +12,7 @@ local function stateOf(founder)
 	w:advance(15)
 	r.W.ride = { id = "d4p1", driver = "Mia Runner", driverKey = "mia runner", dest = "Undercity",
 		price = 5000, state = "portal", at = r.env.GetTime(), payee = "Mia Runner", payto = "Mia", service = "Mia's Rides" }
-	if founder then r.W.FounderSummon = function() return true end end
+	if founder then r.W.GoldSummon = function() return true end end
 	r.W.Fire("RIDE")
 	r.W.UI.Toggle(true)
 	w:advance(2)
@@ -66,7 +66,7 @@ for _, founder in ipairs({ false, true }) do
 	end)
 end
 
-test("d4 p1: Wuber's tip card has a one-pixel outline in the line token's colour at full alpha, round its card2 fill", function()
+test("d4 p1: Soulcab's tip card has a one-pixel outline in the line token's colour at full alpha, round its card2 fill", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
 	w:advance(5)

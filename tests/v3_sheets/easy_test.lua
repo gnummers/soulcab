@@ -39,18 +39,21 @@ local function names(d)
 	return table.concat(out, ", ")
 end
 
-test("v3 sheets easy: + and - set the price with single clicks, and - rests at the lowest fare and says so", function()
+test("v3 sheets easy: + and - set the price with single clicks, and - rests at free and says so", function()
 	local g = driver({ simple = true })
 	local W, c = g.W, g.c
-	c.price = 10000
+	c.price = 2500
 	local s = g.open()
-	eq(s.price:Text(), W.Money(10000))
-	local lowest = W.Lf("Wuber's lowest fare is %s", W.Money(W.MIN_PRICE))
-	ok(s.less.inactive, "nothing goes under the lowest fare") eq(s.less.why, lowest)
-	eq(s.priceNote:IsShown(), false, "Simple: no words about it")
+	eq(s.price:Text(), W.Money(2500))
+	eq(s.priceNote:IsShown(), true, "under 1g: who will not see it")
+	g.click(s.less)
+	eq(s.price:Text(), W.Money(0))
+	ok(s.less.inactive, "nothing goes under free") eq(s.less.why, "The ride is free already.")
+	for _ = 1, 4 do g.click(s.more) end
+	eq(s.price:Text(), W.Money(10000)) eq(s.priceNote:IsShown(), false, "1g: no words")
 	g.click(s.more)
 	eq(s.price:Text(), W.Money(12500)) ok(not s.less.inactive, "now - works")
-	eq(c.price, 10000, "nothing is saved before Save")
+	eq(c.price, 2500, "nothing is saved before Save")
 	g.click(s.more) g.click(s.less)
 	eq(s.price:Text(), W.Money(12500))
 	g.click(s.save)
@@ -61,8 +64,8 @@ end)
 test("v3 sheets easy: the steps of - and +: quarters, from 5g halves, from 20g whole gold; a typed price goes on to the next step", function()
 	local g = driver()
 	local W = g.W
-	for _, r in ipairs({ { "1g", 10000, 12500 }, { "1g 10s", 10000, 12500 }, { "1g 25s", 10000, 15000 }, { "5g", 47500, 55000 }, { "5g 50s", 50000, 60000 },
-		{ "20g", 195000, 210000 }, { "21g", 200000, 220000 }, { "10s", 10000, 10000 } }) do
+	for _, r in ipairs({ { "1g", 7500, 12500 }, { "1g 10s", 10000, 12500 }, { "1g 25s", 10000, 15000 }, { "5g", 47500, 55000 }, { "5g 50s", 50000, 60000 },
+		{ "20g", 195000, 210000 }, { "21g", 200000, 220000 }, { "10s", 0, 2500 }, { "0", 0, 2500 }, { "free", 0, 2500 } }) do
 		local d = data(g, { price = r[1] })
 		eq(W.Money(d.less) .. " / " .. W.Money(d.more), W.Money(r[2]) .. " / " .. W.Money(r[3]), r[1])
 	end
@@ -191,10 +194,10 @@ test("v3 sheets easy: the other names of a place stay with it: \"uc\" never come
 	end
 end)
 
-test("v3 sheets easy: /wuber drive dest keeps to the same rule: the saved place keeps its other names, another one starts with none", function()
+test("v3 sheets easy: /soulcab drive dest keeps to the same rule: the saved place keeps its other names, another one starts with none", function()
 	local g = driver()
 	local c = g.c
-	local function typed(words) g.a:slash("/wuber drive dest " .. words) g.w:advance(0.5) return c.dest .. "/" .. c.destWords end
+	local function typed(words) g.a:slash("/soulcab drive dest " .. words) g.w:advance(0.5) return c.dest .. "/" .. c.destWords end
 	c.dest, c.destWords = "Undercity", "uc, under city"
 	eq(typed("undercity"), "undercity/uc, under city", "the same place")
 	eq(typed("Ratchet"), "Ratchet/")
@@ -265,7 +268,7 @@ test("v3 sheets easy: a new driver in Simple is told nothing about writing adver
 		a.W.SetAdvanced(not simple)
 		local seen, toast = 0, a.W.UI.Toast
 		a.W.UI.Toast = function(text, ...)
-			if tostring(text):find("put the word Wuber in any advert", 1, true) then seen = seen + 1 end
+			if tostring(text):find("put the word Soulcab in any advert", 1, true) then seen = seen + 1 end
 			return toast(text, ...)
 		end
 		T.goOnline(a)

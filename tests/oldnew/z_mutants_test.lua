@@ -31,13 +31,12 @@ local BROKEN = {
 		'local late = acceptArgs W.After(1, function() W.SendTo(to, "A", late(id, price, eta, sendRec)) end)', "WUBER | WHISPER" },
 	{ "a name fewer in the crew the rider may pay", "Net/Requests.lua", 'if n and n ~= "" and #args < 9 then', 'if n and n ~= "" and #args < 4 then', "| S~1~" },
 	{ "the rider's landing is not told", "Net/Rides.lua", 'W.SendTo(r.addr, "L", r.id)', "local _ = r.id", "| L~1~" },
-	{ "a star less", "Net/Rides.lua", 'W.SendTo(r.addr, "T", r.id, stars)', 'W.SendTo(r.addr, "T", r.id, stars - 1)', "| T~1~" },
-	{ "a cancel nobody hears", "Net/Rides.lua", 'W.SendTo(r.addr, "C", r.id)\n\tlocal begun', 'local begun', "| C~1~" },
-	{ "the crew is not told the fare", "Drive/Trade.lua", 'call("Do", "PAID", c.name, amount)', 'call("Apply", "PAID", W.myKey, c.name, amount)', "| PAID~1~" },
+	{ "a cancel nobody hears", "Net/Rides.lua", 'W.SendTo(r.addr, "C", r.id)\n\treturn finish(r, "cancelled")', 'return finish(r, "cancelled")', "| C~1~" },
+	{ "the crew is not told the fare", "Drive/Trade.lua", 'call("Do", "PAID", name, amount)', 'call("Apply", "PAID", W.myKey, name, amount)', "| PAID~1~" },
 	{ "the summon's end said twice", "Drive/Cast.lua", 'if cast.name then call("Do", "END", cast.name, ok and 1 or 0) end',
 		'if cast.name then call("Do", "END", cast.name, ok and 1 or 0) call("Do", "END", cast.name, ok and 1 or 0) end', "| END~1~" },
 	{ "a settings field gone", "Drive/Team.lua", 'DR.Send("CFG", unpack(f, 1, nFields))', 'DR.Send("CFG", unpack(f, 1, nFields - 2))', "| CFG~1~" },
-	{ "the driver's price on the beacon", "Net/Beacons.lua", "b.price, W.PlainName(b.service), b.state,", "b.price + 100, W.PlainName(b.service), b.state,", "| D~1~" },
+	{ "the driver's price on the beacon", "Net/Beacons.lua", "b.price, W.ServiceWire(b.service), b.state,", "b.price + 100, W.ServiceWire(b.service), b.state,", "| D~1~" },
 	{ "the thank-you whisper", "Net/Rides.lua", "function W.ThankDriver(r)", "function W.ThankDriver(r) do return end", "whispers" },
 }
 
@@ -53,11 +52,11 @@ end
 
 for _, b in ipairs(BROKEN) do
 	local what, file, was, now, where = unpack(b)
-	test("same messages, a broken Wuber is seen: " .. what, function()
+	test("same messages, a broken Soulcab is seen: " .. what, function()
 		X.withOld(function()
 			local found = 0
 			local w = X.world({ all = "old" }, { rewrite = function(addon, name, text)
-				if addon ~= "Wuber" or name:gsub("\\", "/") ~= file then return text end
+				if addon ~= "Soulcab" or name:gsub("\\", "/") ~= file then return text end
 				local a, z = text:find(was, 1, true)
 				if not a then return text end
 				if text:find(was, z + 1, true) then error(file .. " has this text twice: " .. was, 0) end

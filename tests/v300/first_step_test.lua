@@ -6,7 +6,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local function start(simple, group)
 	local w = T.newWorld()
 	local d = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", shards = 5, simple = simple, crewRule = true,
-		saved = { Wuber = { advanced = not simple } } })
+		saved = { Soulcab = { advanced = not simple } } })
 	if group then
 		for _, n in ipairs({ "Annika Axe", "Borisa Oak" }) do w:addBot(n, { spot = "Ratchet", class = "MAGE" }) end
 		w:group({ T.ANITA, "Annika Axe", "Borisa Oak" })

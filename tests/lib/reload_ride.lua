@@ -36,7 +36,7 @@ local HELPERS = { "Kim Ford", "Lou Grey" }
 local HERE, FAR = "Undercity", "Orgrimmar"
 local OWN_FARE = 16500 -- (not the price a new driver starts with: a price lost on the way would show; 1g or more, which stays as it is)
 local FARE = OWN_FARE -- (of the ride being played: Ride.play)
-local RESTART = "Restart the game to finish updating Wuber."
+local RESTART = "Restart the game to finish updating Soulcab."
 Ride.RESTART, Ride.DRIVER, Ride.RIDER = RESTART, DRIVER, RIDER
 -- what each player had set in his Wuber, none of it as it comes: all of it must be there at the end
 local SET = {
@@ -128,7 +128,7 @@ local function drawn(c, f)
 				if g:GetObjectType() == "FontString" then if (g:GetText() or "") ~= "" then return true end
 				elseif g:GetObjectType() == "Texture" then
 					local path = H.state[g].texture
-					local name = type(path) == "string" and path:gsub("\\", "/"):lower():match("^interface/addons/wuber/(.+)$")
+					local name = type(path) == "string" and path:gsub("\\", "/"):lower():match("^interface/addons/soulcab/(.+)$")
 					if name and c.unseen and c.unseen[name] then lost[#lost + 1] = name
 					elseif path ~= nil or H.state[g].atlas or H.state[g].color then pictures = pictures + 1 end
 				end
@@ -203,7 +203,7 @@ end
 -- Request must come up
 function R:findDriver()
 	local r = self:rider()
-	self:waitFor("the rider's Wuber knows the driver", function() return r.W.drivers[key(DRIVER)] end, 60)
+	self:waitFor("the rider's Soulcab knows the driver", function() return r.W.drivers[key(DRIVER)] end, 60)
 	self:openRide()
 	if r.W.UI.state.screen ~= "home" then r.W.UI.Show("home") self:wait(1) end
 	self:waitFor("the driver's card is on Home", function() return #r:findText("^" .. DRIVER) > 0 end, 10)
@@ -330,7 +330,7 @@ function R:update()
 		local trade = c.player.trade
 		if o.channel == "gone" and name == DRIVER then w:cancelRitual(DRIVER) end
 		local errors = #w.errors
-		local was = Old.throughDisk(rawget(c.env, "WuberDB"))
+		local was = Old.throughDisk(rawget(c.env, "SoulcabDB"))
 		local n = Old.update(w, c, { from = o.from, order = o.order, dir = o.dir, extra = o.extra, gap = o.gap })
 		self.reloadedAt = w.time
 		if n.player.trade and (n.player.trade ~= trade or name == RIDER) then self.blind = n.player.trade end
@@ -425,11 +425,11 @@ function R:restartGame()
 		local had = secureButtons(c)
 		local trade = c.player.trade
 		if trade then w:tradeCancel(c.player) end
-		local saved = Old.throughDisk(w:logout(c).Wuber)
+		local saved = Old.throughDisk(w:logout(c).Soulcab)
 		local was = Old.throughDisk(saved)
 		for k in pairs(ONE_SESSION) do was[k] = nil end
 		self:wait(20) -- (the game starts)
-		local n = w:addClient(name, { saved = { Wuber = saved }, class = c.player.class, addonDirs = self.o.dir and { Wuber = self.o.dir } or nil,
+		local n = w:addClient(name, { saved = { Soulcab = saved }, class = c.player.class, addonDirs = self.o.dir and { Soulcab = self.o.dir } or nil,
 			savedAfterFiles = true, simple = true, channelsArrive = "real", allowMissing = true })
 		eq(#n.notLoaded, 0, "control: after the restart every file is loaded")
 		eq(n.W.VERSION, w:clientOf(name).W.VERSION)
@@ -542,7 +542,7 @@ function STEPS.portal(s)
 	s:waitFor("the driver channels", function() local rit = s.w.rituals and s.w.rituals[DRIVER] return rit and rit.stage == "channel" end, 4)
 	eq(s.w.rituals[DRIVER].target.name, RIDER, "the summon is for the rider")
 	-- (no summon box yet: the rider can only know it from the driver's message)
-	if s.o.deaf then ok(not s:row().wuberRide, "control: the driver's Wuber never heard the ride's own request")
+	if s.o.deaf then ok(not s:row().wuberRide, "control: the driver's Soulcab never heard the ride's own request")
 	else s:waitFor("the rider reads that his summon is under way", function() return s:ride() and (s:rider().W.RIDE_RANK[s:ride().state] or 0) >= 5 end, 6) end
 	s:wait(2)
 	ok(s.w:clickPortal(HELPERS[1]), "the first clicker clicks")
@@ -590,7 +590,7 @@ local function typeGold(s)
 	eq(s.w:typeTradeMoney(r.player, math.floor(pay / 10000), math.floor(pay / 100) % 100, pay % 100) ~= false, true, "the rider types the fare")
 	s:wait(0.5)
 	local shown = s:driver().W.Drive.trade
-	ok(shown and shown.money == FARE, "the driver's Wuber sees the fare in the trade window: " .. tostring(shown and shown.money))
+	ok(shown and shown.money == FARE, "the driver's Soulcab sees the fare in the trade window: " .. tostring(shown and shown.money))
 end
 
 function STEPS.trade(s)
@@ -603,7 +603,7 @@ function STEPS.trade(s)
 	for _ = 1, 60 do if s:trade() then break end s:wait(0.25) end
 	s.byHand = not s:trade()
 	if s.byHand then ok(s.w:openTrade(s:rider(), s:driver()), "the rider opens the trade") end
-	s:trace("trade open by " .. (s.byHand and "hand" or "Wuber"))
+	s:trace("trade open by " .. (s.byHand and "hand" or "Soulcab"))
 	s:wait(0.5)
 	typeGold(s)
 end
@@ -841,7 +841,7 @@ function Ride.pictures()
 	if pictures then return pictures end
 	local out = {}
 	local function look(dir)
-		for _, path in ipairs(H.listFiles(H.ADDONS.Wuber .. "/" .. dir)) do
+		for _, path in ipairs(H.listFiles(H.ADDONS.Soulcab .. "/" .. dir)) do
 			local name = path:match("([^/\\]+)$")
 			if not name:find("%.") then look(dir .. "/" .. name)
 			elseif name:lower():find("%.tga$") then out[#out + 1] = dir .. "/" .. name end
@@ -910,7 +910,7 @@ function R:refused()
 	-- (up to 3.0.2 Wuber asks first in the game's own box, a rider is still with him: its third button is Yes)
 	local ask = d.popups.WUBER_CLOSE_RIDERS and d.env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
 	if ask then
-		ok(not d.W.Drive.StopWaiting and ask.button3 == "Yes", "only an older Wuber asks before closing")
+		ok(not d.W.Drive.StopWaiting and ask.button3 == "Yes", "only an older Soulcab asks before closing")
 		d.popups.WUBER_CLOSE_RIDERS = nil
 		ask.OnAlt()
 	end
@@ -951,7 +951,7 @@ function Ride.tests(from, who, at)
 		T.test(Ride.name(o), function() Ride.play(o) end)
 		if o.at == "invited" and who ~= "driver" then -- (the game shows its invite box on PARTY_INVITE_REQUEST only: Wuber's button, or the game's own way)
 			local g = { from = from, who = who, at = "invited", answer = "game" }
-			T.test(Ride.name(g) .. "; he joins without Wuber's button", function() Ride.play(g) end)
+			T.test(Ride.name(g) .. "; he joins without Soulcab's button", function() Ride.play(g) end)
 		end
 	end
 end

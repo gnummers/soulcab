@@ -150,7 +150,7 @@ test("ui.rider.card_place: away and back before the click: books at the first cl
 	T.clean(c.w)
 end)
 
-test("ui.rider.card_place: a place name Wuber cannot read is still the same place to itself", function()
+test("ui.rider.card_place: a place name Soulcab cannot read is still the same place to itself", function()
 	local c = setup()
 	local name = "\230\156\170\231\159\165"
 	eq(c.W.SamePlace(name, name), false, "setup: W.SamePlace has no words to compare")

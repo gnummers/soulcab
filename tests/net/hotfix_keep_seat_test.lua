@@ -116,7 +116,7 @@ test("hotfix keep seat (5): driver with working channel and peer hearing others 
 	local d = T.driver(w, ANITA, { copy = "lonely" })
 	w:splitChannel(d, "lonely", { healOnRejoin = true })
 	local dan = T.driver(w, "Dan Driver")
-	local r = T.rider(w, TESTCHAR)
+	local r = T.rider(w, TESTCHAR, { saved = { Soulcab = { favs = { ["anita lift"] = true } } } })
 	T.settle(w)
 	T.goOnline(d)
 	T.goOnline(dan)

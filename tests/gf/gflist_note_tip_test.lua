@@ -46,7 +46,7 @@ end)
 -- guard: the note stays a label with its words and the sheet still sizes itself around it
 test("gf note tip 2: the note keeps its words and the tip frame does not change them", function()
 	local w, d, sh = sheet("Orgrimmar")
-	eq(sh.note:GetText(), "Wuber summons to Orgrimmar", "the note")
+	eq(sh.note:GetText(), "Soulcab (Wuber) summons to Orgrimmar", "the note")
 	ok(not sh.note.edit, "still no edit box")
 	T.clean(w)
 end)

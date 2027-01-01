@@ -24,7 +24,7 @@ local function setup(opts)
 		for _, n in ipairs(LOCKS) do if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end end
 		for _, n in ipairs({ BOB, CAM }) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
 		c[i] = w:addClient(me, { spot = SPOT, class = "WARLOCK", shards = 10,
-			saved = { Wuber = { drive = { opts = { chooseCaster = not opts.whoever } }, chars = { [key(me)] = { crew = crew, captain = me == captain and "" or captain, wizard = true } } } } })
+			saved = { Soulcab = { drive = { opts = { chooseCaster = not opts.whoever } }, chars = { [key(me)] = { crew = crew, captain = me == captain and "" or captain, wizard = true } } } } })
 		if me == captain then c.cap = c[i] end
 	end
 	for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end

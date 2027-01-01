@@ -238,7 +238,7 @@ local function pay(ctx, t)
 	w:tradeMoney(rp, fare)
 	w:tradeAccept(pp)
 	w:tradeAccept(rp)
-	must(ctx, waitFor(ctx, function() return t.rider.W.ride and (t.rider.W.ride.paid or 0) >= fare end, 4, 0.1), "the rider's Wuber never saw the fare go")
+	must(ctx, waitFor(ctx, function() return t.rider.W.ride and (t.rider.W.ride.paid or 0) >= fare end, 4, 0.1), "the rider's Soulcab never saw the fare go")
 	return fare
 end
 
@@ -330,7 +330,7 @@ end
 
 local function unserved(ctx)
 	local t = team(ctx)
-	must(ctx, not t.old, "the round-one Wuber keeps no such ride")
+	must(ctx, not t.old, "the round-one Soulcab keeps no such ride")
 	local w = ctx.w
 	local home = t.rider.player
 	local back = home.mapID and { mapID = home.mapID, x = home.x, y = home.y, zone = home.zone, sub = home.subZone }
@@ -345,7 +345,7 @@ local function unserved(ctx)
 	w:tradeMoney(rp, fare)
 	w:tradeAccept(pp)
 	w:tradeAccept(rp)
-	must(ctx, waitFor(ctx, function() return t.rider.W.ride and (t.rider.W.ride.paid or 0) >= fare end, 4, 0.1), "the rider's Wuber never saw the fare go")
+	must(ctx, waitFor(ctx, function() return t.rider.W.ride and (t.rider.W.ride.paid or 0) >= fare end, 4, 0.1), "the rider's Soulcab never saw the fare go")
 	-- the driver closes before casting; the rider gives up
 	local DR = t.shop.W.Drive
 	DR.SetOpen(false)

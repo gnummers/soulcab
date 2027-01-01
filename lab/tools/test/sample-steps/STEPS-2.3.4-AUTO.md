@@ -45,7 +45,7 @@ Skip any step whose "if" does not fit your character. Do not press Open as a dri
 - /wuber tips: HUNT-32, HUNT-21.
 - /wuber emblem ...: HUNT-68, HUNT-69, HUNT-70, HUNT-73, AUD-236 (emblem preview), AUD-237.
 - /wuber drive ... (status, bell, add, log, stats, on/off, msg, spell, bind, paid): HUNT-105, HUNT-106, HUNT-85, AUD-82, AUD-125, AUD-127, AUD-128, AUD-129, AUD-132, AUD-126, AUD-137, AUD-138, HUNT-45.
-- /wuber price 50000g: HUNT-58. /dump WuberDB.drive.summons: FEAT-01 driver side.
+- /wuber price 50000g: HUNT-58. /dump SoulcabDB.drive.summons: FEAT-01 driver side.
 - Test the Report a bug lists after a summon: HUNT-25 (the button exists, but it needs a summon first).
 
 ## Later (needs a second player)

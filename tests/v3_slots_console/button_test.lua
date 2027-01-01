@@ -30,7 +30,7 @@ local STATES = {
 	{ "the longest fare", { price = 125000, dest = "Light's Hope Chapel", today = { 16, 1234500 } } },
 	{ "Skip on the line", { next = RIDER(DAN, "joined"), plan = { title = "Summon %s", who = { "Dan" }, sub = "", color = "go" } } },
 	{ "last ride", { last = 3, price = 15000 } },
-	{ "WUBER HOUR", { hour = true, price = 6700, today = { 3, 15000 } } },
+	{ "SOULCAB HOUR", { hour = true, price = 6700, today = { 3, 15000 } } },
 	{ "15 minutes after a raid", { left = 13 } },
 	{ "two places", { places = 2, price = 15000 } },
 	{ "a scroll warning", { warn = { X.scene.warning("casting", "Cora Frost") } } },

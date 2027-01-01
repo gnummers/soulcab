@@ -83,9 +83,9 @@ end)
 test("v249 e2e: a crew window on 2.4.8 joins and leaves the group mid-ride with a 2.4.9 driver; the ride still ends paid", function()
 	local w = T.newWorld()
 	local chars = { [key(ANITA)] = { captain = "", wizard = true, crew = { { name = BEA, role = "helper", app = true } } } }
-	local d = driverOn(w, "2.4.9", { Wuber = { chars = chars } })
+	local d = driverOn(w, "2.4.9", { Soulcab = { chars = chars } })
 	local crew = w:addClient(BEA, { spot = "Ratchet", class = "WARLOCK", version = "2.4.8",
-		saved = { Wuber = { chars = { [key(BEA)] = { captain = ANITA, wizard = true } } } } })
+		saved = { Soulcab = { chars = { [key(BEA)] = { captain = ANITA, wizard = true } } } } })
 	local r = T.rider(w, TESTCHAR, { version = "2.4.8" })
 	start(w, d, r)
 	-- the crew member joins the driver's group while the rider is in it
@@ -101,7 +101,7 @@ test("v249 e2e: a crew window on 2.4.8 joins and leaves the group mid-ride with 
 	ok(T.rideState(r) ~= nil, "the ride goes on while the crew joins: " .. tostring(T.rideState(r)))
 	local app = d.W.Drive.apps and d.W.Drive.apps[key(BEA)]
 	eq(app and app.version, "2.4.8", "the driver learned the crew window's version from its HI")
-	eq(crew.W.Mod("Net.Update").count(), 1, "the 2.4.8 crew window heard 2.4.9 from one player (remembered, not yet trusted)")
+	eq(crew.W.Mod("Net.Update").count(), 0, "the 2.4.8 crew window keeps no count of newer versions (Soulcab: no update notice)")
 	eq(prints, 1, "the driver's window says once that the crew window runs another version")
 	w:leave(BEA)
 	w:advance(3)

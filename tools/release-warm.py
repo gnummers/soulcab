@@ -40,7 +40,7 @@ NAME_OK = re.compile(r"^(?:[0-9]+|[a-z0-9][a-z0-9._-]*)\.md$")
 SKIP = {"readme.md"}
 FIELD = re.compile(r"^([A-Za-z][A-Za-z ]*?)\s*:\s*(.*)$")
 KNOWN = {"for", "changelog", "player text", "restart"}
-DOWNLOAD_LINE = "[Get Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber)"
+DOWNLOAD_LINE = "[Get Soulcab on CurseForge](https://www.curseforge.com/wow/addons/soulcab)"
 RELOAD = "~~/reload~~".replace("~~", chr(96))
 
 
@@ -107,9 +107,9 @@ def load_changes(root):
 
 
 def toc_version(root):
-    m = re.search(r"^## Version: *(\S+)", read(os.path.join(root, "Wuber", "Wuber.toc")), re.M)
+    m = re.search(r"^## Version: *(\S+)", read(os.path.join(root, "Soulcab", "Soulcab.toc")), re.M)
     if not m:
-        raise SystemExit("release-warm: Wuber/Wuber.toc has no ## Version")
+        raise SystemExit("release-warm: Soulcab/Soulcab.toc has no ## Version")
     return m.group(1)
 
 

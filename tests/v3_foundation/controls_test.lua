@@ -759,7 +759,7 @@ test("v3 sheet: it covers the slots while it is in sight, and says who closed it
 	eq(#who, 0, "that was no close")
 	sh:Close()
 	w:advance(1)
-	eq(who[1], "false", "Wuber closed it")
+	eq(who[1], "false", "Soulcab closed it")
 	eq(covers[#covers][2], false)
 	sh:Open()
 	w:advance(1)
@@ -928,7 +928,7 @@ test("v3 sheet: a caller that sets its own OnShow and OnHide takes neither the c
 			w:advance(1)
 			eq(covers[#covers][2], false, kind .. ", closed " .. n)
 		end
-		eq(table.concat(who, " "), "false true", kind .. ": Wuber closed it, then Escape")
+		eq(table.concat(who, " "), "false true", kind .. ": Soulcab closed it, then Escape")
 		eq(theirs, 8, "their scripts ran as ever")
 	end
 	T.clean(w)

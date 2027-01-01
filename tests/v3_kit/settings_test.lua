@@ -22,8 +22,8 @@ local function disk(v, at)
 end
 
 local function login(w, saved, dir)
-	if dir and not H.ADDONS["Wuber (" .. dir .. ")"] then H.ADDONS["Wuber (" .. dir .. ")"] = dir end
-	local c = T.driver(w, ME, { addonDirs = dir and { Wuber = dir } or nil, saved = saved and { Wuber = saved } or nil, shards = 20, simple = true })
+	if dir and not H.ADDONS["Soulcab (" .. dir .. ")"] then H.ADDONS["Soulcab (" .. dir .. ")"] = dir end
+	local c = T.driver(w, ME, { addonDirs = dir and { Soulcab = dir } or nil, saved = saved and { Soulcab = saved } or nil, shards = 20, simple = true })
 	w:advance(20)
 	eq(#w.errors, 0, "no Lua error: " .. tostring(w.errors[1]))
 	return c
@@ -141,7 +141,7 @@ for _, ver in ipairs({ "2.8.2", "2.9.0", "2.9.9" }) do
 		local c = setUp(w, login(w, nil, dir), PRICE)
 		eq(c.W.VERSION, ver, "setup: the released copy runs")
 		holds(w, c, ver)
-		local saved = disk(w:logout(c).Wuber, "WuberDB")
+		local saved = disk(w:logout(c).Soulcab, "SoulcabDB")
 		ok(type(saved.pos) == "table", "setup: the window's place is saved")
 		-- (a window of before 2.9.0 was drawn 15% larger unless a size was picked: where 2.9.9 puts it is right)
 		local stood = c.stood
@@ -165,7 +165,7 @@ for _, ver in ipairs({ "2.8.2", "2.9.0", "2.9.9" }) do
 		eq(saved.drive.opts.kickNow, false, "setup: " .. ver .. " saved the old default")
 		eq(n.W.Drive.opts().kickNow, true, "a thanked rider leaves at once now")
 		ok(n.W.UI.Act(n.W.Mod("UI.Settings.Pages"), "set", { id = "drive.kickAfter", value = "full" }) ~= false, "the player picks When full")
-		local picked = disk(w3:logout(n).Wuber, "WuberDB")
+		local picked = disk(w3:logout(n).Soulcab, "SoulcabDB")
 		w3 = world()
 		n = login(w3, picked)
 		eq(n.W.Drive.opts().kickNow, false, "and has it at the next login")
@@ -174,7 +174,7 @@ for _, ver in ipairs({ "2.8.2", "2.9.0", "2.9.9" }) do
 		-- and back again: the release reads what version 3 saved
 		if ver == "2.9.9" then
 			n.W.Theme.SetLook("slab")
-			local kept = disk(w3:logout(n).Wuber, "WuberDB")
+			local kept = disk(w3:logout(n).Soulcab, "SoulcabDB")
 			local w2 = world()
 			local back = login(w2, disk(kept), dir)
 			eq(back.W.VERSION, ver, "the released copy runs again")

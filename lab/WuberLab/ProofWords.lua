@@ -213,7 +213,7 @@ end
 screen({
 	id = "a_proof_words_share_notes",
 	side = "driver",
-	title = "Proof words: /wuber drive sharenotes off turns shareNotes off and says so",
+	title = "Proof words: /soulcab drive sharenotes off turns shareNotes off and says so",
 	need = function(W)
 		return type(W.Drive) == "table" and type(W.Drive.opts) == "function"
 			and type(rawget(_G, "SlashCmdList")) == "table" and type(rawget(_G, "SlashCmdList").WUBER) == "function"

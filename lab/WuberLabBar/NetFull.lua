@@ -12,7 +12,7 @@ local T = WuberLabNetTest
 if not T then return end
 
 local PREFIX, MEET, FILL = "WCKF", "zzAutoTest", "zzSlot"
-local TIP = "Wuber works best with 3 free chat channel slots. You have %d free: leave a channel you don't use (type /leave and its number) for faster driver updates."
+local TIP = "Soulcab works best with 3 free chat channel slots. You have %d free: leave a channel you don't use (type /leave and its number) for faster driver updates."
 local FIND_WITHIN, QUIET_FOR, STAYS_FOR, ROUND_MAX = 30, 180, 120, 2400
 local NO_SEED_WITHIN = 60
 local KEEP_RUNS = 10
@@ -172,10 +172,10 @@ T.endCrewWaiver = function() crewWaiver(false) end
 local function setOpen(on)
 	local w = W()
 	local d = w and w.Driver
-	if not (d and d.SetOnline) then return false, "no driver screen in this Wuber" end
+	if not (d and d.SetOnline) then return false, "no driver screen in this Soulcab" end
 	local ok, res = pcall(d.SetOnline, on, nil, true)
 	if not ok then return false, tostring(res) end
-	if isOpen() ~= on then return false, "Wuber refused (" .. tostring(res) .. ")" end
+	if isOpen() ~= on then return false, "Soulcab refused (" .. tostring(res) .. ")" end
 	return true
 end
 
@@ -210,7 +210,7 @@ end
 local function netReport(wantDrivers, who, done)
 	local w = W()
 	local bug = w and w.UI and w.UI.Bug
-	if not (bug and bug.NetReport) then return done(false, "no net report in this Wuber") end
+	if not (bug and bug.NetReport) then return done(false, "no net report in this Soulcab") end
 	if bug.OpenNetReport then pcall(bug.OpenNetReport) end
 	later(1, function()
 		local text = bug.NetReport()
@@ -220,7 +220,7 @@ local function netReport(wantDrivers, who, done)
 			if bug.CloseFeedback then pcall(bug.CloseFeedback, true) end
 			if not text then return done(false, "the report is empty") end
 			local first = text:match("^[^\n]*")
-			local good = first:find("WNR1 v=" .. tostring(w.VERSION), 1, true) ~= nil and first:find("chan=joined", 1, true) ~= nil
+			local good = first:find("WNR1 v=" .. tostring(w.SOULCAB_VERSION), 1, true) ~= nil and first:find("chan=joined", 1, true) ~= nil
 			local drivers = tonumber(first:match("drivers=(%d+)")) or 0
 			if wantDrivers and drivers < 1 then good = false end
 			for _, name in ipairs(who) do
@@ -241,29 +241,21 @@ local function copy(v)
 	for k, x in pairs(v) do out[k] = copy(x) end
 	return out
 end
--- the built-in names a cold rider whispers, emptied for this session only (a reload brings them back by itself)
+-- the names a cold rider whispers, emptied for this session only (a reload brings them back by itself)
 local seeded
 local function unseed()
 	local w = W()
 	if seeded or not w then return end
-	seeded = { founders = w.SEED_FOUNDERS, lists = {}, club = w.CommunitySeeds, hint = w.HelperChannelHint }
-	-- what a rider whispers on a cold start: W.SeedList (founders and starter names; every ruleset's when hers is
-	-- unknown), W.SEED_FOUNDERS, the Wuber community's online members, and what she saved or the Helper gave her
+	seeded = { club = w.CommunitySeeds, hint = w.HelperChannelHint }
+	-- what a rider whispers on a cold start: the community's online members, and what she saved or the Helper gave her
 	-- (FORGET and WuberHelperData)
-	local ruleset = w.Ruleset and w.Ruleset()
-	for rs, list in pairs(w.SEEDS or {}) do
-		if not ruleset or rs == ruleset then seeded.lists[rs] = list end
-	end
-	for rs in pairs(seeded.lists) do w.SEEDS[rs] = {} end
-	w.SEED_FOUNDERS = {}
 	w.CommunitySeeds = function() return {} end
 	w.HelperChannelHint = nil
 end
 local function reseed()
 	local w = W()
 	if not (seeded and w) then return end
-	for rs, list in pairs(seeded.lists) do w.SEEDS[rs] = list end
-	w.SEED_FOUNDERS, w.CommunitySeeds, w.HelperChannelHint = seeded.founders, seeded.club, seeded.hint
+	w.CommunitySeeds, w.HelperChannelHint = seeded.club, seeded.hint
 	seeded = nil
 end
 
@@ -369,20 +361,20 @@ local PLAN = {
 		openWindow("home")
 		untilTrue(FIND_WITHIN, function() return listed(s.partner) end, function(ok, took) done(ok, took .. " s") end)
 	end },
-	{ by = "B", name = "B closes and reopens Wuber: the driver is there within 5 s", wait = 30, run = function(done, s)
+	{ by = "B", name = "B closes and reopens Soulcab: the driver is there within 5 s", wait = 30, run = function(done, s)
 		closeWindow()
 		later(5, function()
 			openWindow("home")
 			untilTrue(5, function() return listed(s.partner) end, function(ok, took) done(ok, took .. " s") end)
 		end)
 	end },
-	{ by = "A", name = "A is in one or two Wuber channels", run = function(done)
+	{ by = "A", name = "A is in one or two Soulcab channels", run = function(done)
 		later(10, function()
 			local c = wuberChannels()
 			done(#c >= 1 and #c <= 2, #c > 0 and table.concat(c, ", ") or "none")
 		end)
 	end },
-	{ by = "B", name = "B shares a Wuber channel with the driver (within 30 s)", wait = 50, arg = function() return table.concat(wuberChannels(), ",") end, run = function(done, _, arg)
+	{ by = "B", name = "B shares a Soulcab channel with the driver (within 30 s)", wait = 50, arg = function() return table.concat(wuberChannels(), ",") end, run = function(done, _, arg)
 		openWindow("home")
 		local function shared()
 			for _, n in ipairs(wuberChannels()) do
@@ -409,14 +401,14 @@ local PLAN = {
 	{ by = "B", name = "The closed driver does not come back (2 minutes)", wait = STAYS_FOR + 30, run = function(done, s)
 		untilTrue(STAYS_FOR, function() return listed(s.partner) end, function(back, took) done(not back, back and ("back after " .. took .. " s") or "") end)
 	end },
-	{ by = "B", name = "B, window closed 3 minutes: no Wuber channel", wait = QUIET_FOR + 30, run = function(done)
+	{ by = "B", name = "B, window closed 3 minutes: no Soulcab channel", wait = QUIET_FOR + 30, run = function(done)
 		closeWindow()
 		later(QUIET_FOR, function()
 			local c = wuberChannels()
 			done(#c == 0, stillIn(c))
 		end)
 	end },
-	{ by = "A", name = "A, closed for over 3 minutes: no Wuber channel", run = function(done)
+	{ by = "A", name = "A, closed for over 3 minutes: no Soulcab channel", run = function(done)
 		local c = wuberChannels()
 		done(#c == 0, stillIn(c))
 	end },
@@ -431,7 +423,7 @@ local PLAN = {
 		openWindow("home")
 		untilTrue(FIND_WITHIN, function() return listed(s.partner) end, function(ok, took) done(ok, took .. " s") end)
 	end },
-	{ by = "B", name = "No free slot: Wuber takes none", run = function(done)
+	{ by = "B", name = "No free slot: Soulcab takes none", run = function(done)
 		later(3, function()
 			local c = wuberChannels()
 			done(#c == 0, #c > 0 and table.concat(c, ", ") or "")
@@ -447,7 +439,7 @@ local PLAN = {
 	end, resume = function(done, s)
 		if W().db.tipsOn == false then
 			freeSlots()
-			return done(nil, "tips are switched off in Wuber: not checked")
+			return done(nil, "tips are switched off in Soulcab: not checked")
 		end
 		untilTrue(150, function() return #tips > 0 end, function(shown, took)
 			local c = W().Char()
@@ -510,7 +502,7 @@ local PLAN = {
 			done(nil, "WuberNet id=" .. id("WuberNet") .. ", world id=" .. id("world") .. "; channels: " .. table.concat(c, ", "))
 		end)
 	end },
-	{ by = "B", name = "No Wuber channel line in B's chat", run = function(done)
+	{ by = "B", name = "No Soulcab channel line in B's chat", run = function(done)
 		done(#chatLeaks == 0, chatLeaks[1] or "")
 	end },
 	{ by = "B", name = "B is finished", last = true, run = function(done) done(nil, "waiting for A's Auto round") end },
@@ -519,11 +511,11 @@ local PLAN = {
 		closeWindow()
 		done(ok, why)
 	end },
-	{ by = "A", name = "No Wuber channel line in A's chat", run = function(done) done(#chatLeaks == 0, chatLeaks[1] or "") end },
+	{ by = "A", name = "No Soulcab channel line in A's chat", run = function(done) done(#chatLeaks == 0, chatLeaks[1] or "") end },
 	{ by = "A", name = "Auto round: nothing to fix", wait = ROUND_MAX + 60, run = function(done)
 		local L = rawget(_G, "WuberLab")
 		local slash = SlashCmdList and SlashCmdList.WUBERLAB
-		if not (L and L.AutoRunning and slash) then return done(false, "Wuber Lab isn't loaded") end
+		if not (L and L.AutoRunning and slash) then return done(false, "Soulcab Lab isn't loaded") end
 		local before = rawget(_G, "WuberLabDB") and WuberLabDB.autoCheck
 		slash("round")
 		later(10, function()
@@ -753,7 +745,7 @@ end
 local function start()
 	if not (G and G.allowed("Auto test")) then return say("not started: channel tests are off (lab/WuberLab/ChanGuard.lua)") end
 	if inCombat() then return say("not in a fight: press Auto test again after it") end
-	if not W() then return say("Wuber is not loaded") end
+	if not W() then return say("Soulcab is not loaded") end
 	if state() then restore() end
 	crewWaiver(false)
 	gen = gen + 1

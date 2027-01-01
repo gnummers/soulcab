@@ -1,23 +1,29 @@
-Wuber
-Copyright (c) 2026 Anita Lift. Licensed under the GNU General Public License, version 3 only (SPDX: GPL-3.0-only).
-The full text is in LICENSE; the release zip carries a copy as Wuber/LICENSE.
+Soulcab
+Based on Wuber by Anita Lift (https://github.com/WuberAddon/wuber), version 4.2.0. Modified since December 2026 by the Soulcab
+contributors; the changes are listed in the git history and in docs/release-notes-1.0.0.md. Soulcab is not made or endorsed by Wuber's author.
 
-Wuber is released without any warranty; see the licence. Old tagged releases (before this change) stay under the MIT License.
+Copyright (c) 2026 Anita Lift (Wuber). Copyright (c) 2026 the Soulcab contributors (the changes).
+Licensed under the GNU General Public License, version 3 only (SPDX: GPL-3.0-only).
+The full text is in LICENSE; the release zip carries a copy as Soulcab/LICENSE.
+
+Thank you to everyone who contributed to Wuber: https://github.com/WuberAddon/wuber/graphs/contributors
+
+Soulcab is released without any warranty; see the licence. Old tagged releases of Wuber (before its change of licence) stay under the MIT License.
 
 What the licence covers, and what it does not:
 
-  Code: every Lua, XML, Python and JavaScript file written for Wuber (Wuber/, lab/, tools/, tests/) is under the GPL-3.0-only.
+  Code: every Lua, XML, Python and JavaScript file written for Wuber and Soulcab (Soulcab/, lab/, tools/, tests/) is under the GPL-3.0-only.
 
-  Art and logo: the textures in Wuber/Media (drawn by the scripts in tools/ or by the author), the Wuber logo and wordmark in
+  Art and logo: the textures in Soulcab/Media (drawn by the scripts in tools/ or by the author), the Wuber logo and wordmark in
   brand/ and any sound are NOT relicensed by this change. They stay under the terms they were published with (textures: the MIT
   License as in the old releases; logo and wordmark: the author's own terms, shown only to name Wuber). The scripts that draw the
   textures are code and are GPL-3.0-only. See docs/THIRD-PARTY.md.
 
 Third-party material included in this repository (the full list, with licences and what is shipped, is docs/THIRD-PARTY.md):
 
-  Inter (Inter-Regular.ttf, Inter-Medium.ttf, Inter-Bold.ttf in Wuber/Media/fonts/)
+  Inter (Inter-Regular.ttf, Inter-Medium.ttf, Inter-Bold.ttf in Soulcab/Media/fonts/)
     Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
-    Licensed under the SIL Open Font License, Version 1.1. The licence text is in Wuber/Media/fonts/OFL.txt.
+    Licensed under the SIL Open Font License, Version 1.1. The licence text is in Soulcab/Media/fonts/OFL.txt.
     The fonts keep that licence; it allows them to be bundled with GPL software. They are not relicensed.
 
   Poppins (fonts inside tests/round1/, an old copy of the addon's media kept as a test fixture)
@@ -27,15 +33,15 @@ Third-party material included in this repository (the full list, with licences a
 
 The wordmark in brand/wuber-logo*.png is set in Poppins (see above).
 
-Polestar (localisation code in Wuber/Core/Locale.lua and tools/i18n/i18n.lua, and the layout of Wuber/Locales/)
+Polestar (localisation code in Soulcab/Core/Locale.lua and tools/i18n/i18n.lua, and the layout of Soulcab/Locales/)
     Copyright (c) 2026 The Polestar authors. Licensed under the GNU General Public License, version 3.
     Adapted and modified for Wuber; each such file's header says what was taken and what changed. The game-term rows of
     docs/localisation/glossary.lua from flight path on come from Polestar's data/i18n/glossary. No Polestar art,
     textures, fonts, guide text or names data is included. See docs/THIRD-PARTY.md.
 
-World of Warcraft, Blizzard Entertainment and related names are trademarks of Blizzard Entertainment, Inc. Wuber is a
-fan-made addon. It is not made, endorsed or supported by Blizzard. Wuber ships no Blizzard art or data files; it uses the
+World of Warcraft, Blizzard Entertainment and related names are trademarks of Blizzard Entertainment, Inc. Soulcab is a
+fan-made addon. It is not made, endorsed or supported by Blizzard. Soulcab ships no Blizzard art or data files; it uses the
 game's own interface at run time.
 
-Wuber can use the API of the OpenMap addon when that addon is installed. OpenMap is a separate project; Wuber is not
+Soulcab can use the API of the OpenMap addon when that addon is installed. OpenMap is a separate project; Soulcab is not
 affiliated with it and ships none of its code.

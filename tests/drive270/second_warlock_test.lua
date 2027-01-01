@@ -26,7 +26,7 @@ local function setup(opts)
 			if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end
 		end
 		for _, n in ipairs(helpers) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true,
+		return { Soulcab = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true,
 			caster = me == ANA and opts.caster or nil } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = saved(ANA) })
@@ -423,7 +423,7 @@ for _, on in ipairs({ true, false }) do
 	end)
 end
 
-test("second warlock: two portals open at once, both riders get a summon: both windows count it; /wuber debug has no name", function()
+test("second warlock: two portals open at once, both riders get a summon: both windows count it; /soulcab debug has no name", function()
 	local w, ana, bea = setup({})
 	press(ana)
 	w:advance(2)

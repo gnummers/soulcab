@@ -161,7 +161,7 @@ test("v24 pins: two open drivers to one place show one tag with the cheaper pric
 	T.clean(w)
 end)
 
-test("v24 pins: clicking the tag opens Wuber on that driver and keeps the flight map open", function()
+test("v24 pins: clicking the tag opens Soulcab on that driver and keeps the flight map open", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
 	T.settle(w)
@@ -175,7 +175,7 @@ test("v24 pins: clicking the tag opens Wuber on that driver and keeps the flight
 	w:advance(0.5)
 
 	eq(r.W.UI.state.confirmKey, "mia runner", "Confirm opened on the cheaper driver")
-	ok(r.W.UI.state.win and H.visible(r.W.UI.state.win), "Wuber window opened")
+	ok(r.W.UI.state.win and H.visible(r.W.UI.state.win), "Soulcab window opened")
 	ok(#r:findText("^Summon me") > 0, "the button that asks (Summon me) is visible on Confirm")
 	ok(r.env.TaxiFrame:IsShown(), "flight map stays open")
 	T.clean(w)
@@ -410,7 +410,7 @@ test("v24 pins: the tag never takes a click meant for a flight point", function(
 	T.clean(w)
 end)
 
-test("v24 pins: e3b-07 tags step aside from Wuber's window on open, move, fold, and close", function()
+test("v24 pins: e3b-07 tags step aside from Soulcab's window on open, move, fold, and close", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
 	T.settle(w)
@@ -438,7 +438,7 @@ test("v24 pins: e3b-07 tags step aside from Wuber's window on open, move, fold, 
 	ok(pins2[1].tag and H.visible(pins2[1].tag), "tag still visible on a clear side")
 	local tr2 = H.rect(pins2[1].tag)
 	local pr2 = H.rect(ph)
-	ok(not overlaps(tr2, pr2), "tag stepped clear of Wuber's window")
+	ok(not overlaps(tr2, pr2), "tag stepped clear of Soulcab's window")
 
 	-- Fold/unfold Wuber while open: tag stays clear of Wuber's window.
 	if r.W.UI.Fold and r.W.UI.Fold.Toggle then
@@ -446,7 +446,7 @@ test("v24 pins: e3b-07 tags step aside from Wuber's window on open, move, fold, 
 		w:advance(0.6)
 		local pinsFold = Mod.Pins()
 		if pinsFold[1].tag and H.visible(pinsFold[1].tag) then
-			ok(not overlaps(H.rect(pinsFold[1].tag), H.rect(ph)), "tag stays clear of Wuber's window after fold toggle")
+			ok(not overlaps(H.rect(pinsFold[1].tag), H.rect(ph)), "tag stays clear of Soulcab's window after fold toggle")
 		end
 	end
 
@@ -457,12 +457,12 @@ test("v24 pins: e3b-07 tags step aside from Wuber's window on open, move, fold, 
 	win:SetPoint("CENTER", r.env.UIParent, "BOTTOMLEFT", mcx, mcy)
 	w:advance(1.1)
 	local pins3 = Mod.Pins()
-	ok(not pins3[1].tag or not H.visible(pins3[1].tag), "tag hides when all 4 sides overlap Wuber's window")
+	ok(not pins3[1].tag or not H.visible(pins3[1].tag), "tag hides when all 4 sides overlap Soulcab's window")
 
 	-- Close Wuber: tag returns.
 	r.W.UI.Toggle(false)
 	w:advance(0.5)
 	local pins4 = Mod.Pins()
-	ok(pins4[1].tag and H.visible(pins4[1].tag), "tag returns when Wuber closes")
+	ok(pins4[1].tag and H.visible(pins4[1].tag), "tag returns when Soulcab closes")
 	T.clean(w)
 end)

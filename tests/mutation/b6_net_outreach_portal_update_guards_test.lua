@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Net/Outreach.lua, Portal.lua, Provider.lua, Update.lua, Flights.lua.
+-- Mutation run guards for Soulcab/Net/Outreach.lua, Portal.lua, Provider.lua, Update.lua, Flights.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -12,15 +12,15 @@ end
 
 -- Net.Provider
 
--- guards Wuber/Net/Provider.lua:44 (cmp ==->~=: Driving returns provider when W.provider is table)
--- guards Wuber/Net/Provider.lua:45 (cmp ==->~=: Driving returns engine when W.engine is table)
--- guards Wuber/Net/Provider.lua:63 (return -> nil: WuberAPI.Accept forwards return value)
--- guards Wuber/Net/Provider.lua:68 (return -> nil: WuberAPI.Decline forwards return value)
--- guards Wuber/Net/Provider.lua:74 (return -> nil: WuberAPI.Status forwards return value)
--- guards Wuber/Net/Provider.lua:79 (return -> nil: WuberAPI.Beacon forwards return value)
--- guards Wuber/Net/Provider.lua:86 (return -> nil: WuberAPI.Drivers returns driver list copy)
--- guards Wuber/Net/Provider.lua:91 (return -> nil: WuberAPI.IsOnNetwork forwards return value)
--- guards Wuber/Net/Provider.lua:97 (return -> nil: WuberAPI.Queue forwards return value)
+-- guards Soulcab/Net/Provider.lua:44 (cmp ==->~=: Driving returns provider when W.provider is table)
+-- guards Soulcab/Net/Provider.lua:45 (cmp ==->~=: Driving returns engine when W.engine is table)
+-- guards Soulcab/Net/Provider.lua:63 (return -> nil: WuberAPI.Accept forwards return value)
+-- guards Soulcab/Net/Provider.lua:68 (return -> nil: WuberAPI.Decline forwards return value)
+-- guards Soulcab/Net/Provider.lua:74 (return -> nil: WuberAPI.Status forwards return value)
+-- guards Soulcab/Net/Provider.lua:79 (return -> nil: WuberAPI.Beacon forwards return value)
+-- guards Soulcab/Net/Provider.lua:86 (return -> nil: WuberAPI.Drivers returns driver list copy)
+-- guards Soulcab/Net/Provider.lua:91 (return -> nil: WuberAPI.IsOnNetwork forwards return value)
+-- guards Soulcab/Net/Provider.lua:97 (return -> nil: WuberAPI.Queue forwards return value)
 test("mutation b6 net: WuberAPI Driving and forwarding methods return underlying results", function()
 	local w, c, W = setupClient()
 	local API = c.env.WuberAPI
@@ -60,17 +60,17 @@ end)
 
 -- Net.Update
 
--- guards Wuber/Net/Update.lua:108 (local value -> nil: busy UI nil)
--- guards Wuber/Net/Update.lua:109 (cmp ==->~=: busy ignores ToastShowing)
--- guards Wuber/Net/Update.lua:110 (swap and->or: busy ignores RideActive)
--- guards Wuber/Net/Update.lua:111 (local value -> nil: busy DR nil)
--- guards Wuber/Net/Update.lua:112 (cmp ==->~=: busy ignores DR.Busy)
--- guards Wuber/Net/Update.lua:113 (swap and->or: busy ignores W.incoming)
--- guards Wuber/Net/Update.lua:247 (local value -> nil: Why busy nil)
--- guards Wuber/Net/Update.lua:248 (cmp ==->~=: Why skips combat)
--- guards Wuber/Net/Update.lua:249 (cmp ==->~=: Why skips toast)
--- guards Wuber/Net/Update.lua:250 (cmp ==->~=: Why skips ride)
--- guards Wuber/Net/Update.lua:251 (cmp ==->~=: Why skips summoning)
+-- guards Soulcab/Net/Update.lua:108 (local value -> nil: busy UI nil)
+-- guards Soulcab/Net/Update.lua:109 (cmp ==->~=: busy ignores ToastShowing)
+-- guards Soulcab/Net/Update.lua:110 (swap and->or: busy ignores RideActive)
+-- guards Soulcab/Net/Update.lua:111 (local value -> nil: busy DR nil)
+-- guards Soulcab/Net/Update.lua:112 (cmp ==->~=: busy ignores DR.Busy)
+-- guards Soulcab/Net/Update.lua:113 (swap and->or: busy ignores W.incoming)
+-- guards Soulcab/Net/Update.lua:247 (local value -> nil: Why busy nil)
+-- guards Soulcab/Net/Update.lua:248 (cmp ==->~=: Why skips combat)
+-- guards Soulcab/Net/Update.lua:249 (cmp ==->~=: Why skips toast)
+-- guards Soulcab/Net/Update.lua:250 (cmp ==->~=: Why skips ride)
+-- guards Soulcab/Net/Update.lua:251 (cmp ==->~=: Why skips summoning)
 -- (2.9.6: a version is believed up to one above this copy's in its first number)
 local function NEXT(W) return (tonumber(W.VERSION:match("^%d+")) + 1) .. ".0.0" end
 
@@ -78,6 +78,7 @@ test("mutation b6 net: Update.Why names each busy reason holding back the notice
 	local w, c, W = setupClient({ spot = "Orgrimmar", class = "WARLOCK", faction = "Horde", version = "2.3.0" })
 	W.InitDB()
 	local Upd = W.Mod("Net.Update")
+	Upd.U.ON = true -- (Soulcab ships with the notice off)
 	W.db.newer = { ver = NEXT(W), at = c.env.time() }
 
 	local origCombat, origToast, origRide, origBusy, origInc =
@@ -108,17 +109,18 @@ test("mutation b6 net: Update.Why names each busy reason holding back the notice
 end)
 
 -- (2.9.19: a line in the own chat window, no toast)
--- guards Wuber/Net/Update.lua tryNotice (if cond negated: speaks while held back)
--- guards Wuber/Net/Update.lua tryNotice (drop statement: does not try again after being held back)
--- guards Wuber/Net/Update.lua tryNotice (return -> nil: returns nil when held back)
--- guards Wuber/Net/Update.lua tryNotice (drop statement: no line in the chat)
--- guards Wuber/Net/Update.lua tryNotice (drop statement: does not write down what was told, and when)
--- guards Wuber/Net/Update.lua tryNotice (drop statement: does not mark shown)
--- guards Wuber/Net/Update.lua tryNotice (return true->false: returns false on success)
+-- guards Soulcab/Net/Update.lua tryNotice (if cond negated: speaks while held back)
+-- guards Soulcab/Net/Update.lua tryNotice (drop statement: does not try again after being held back)
+-- guards Soulcab/Net/Update.lua tryNotice (return -> nil: returns nil when held back)
+-- guards Soulcab/Net/Update.lua tryNotice (drop statement: no line in the chat)
+-- guards Soulcab/Net/Update.lua tryNotice (drop statement: does not write down what was told, and when)
+-- guards Soulcab/Net/Update.lua tryNotice (drop statement: does not mark shown)
+-- guards Soulcab/Net/Update.lua tryNotice (return true->false: returns false on success)
 test("mutation b6 net: Update.tryNotice tries again after being held back, then prints one line, writes it down and opens nothing", function()
 	local w, c, W = setupClient({ spot = "Orgrimmar", class = "WARLOCK", faction = "Horde", version = "2.3.0" })
 	W.InitDB()
 	local Upd = W.Mod("Net.Update")
+	Upd.U.ON = true -- (Soulcab ships with the notice off)
 	W.db.newer = { ver = NEXT(W), at = c.env.time() }
 
 	local told = c:toldOfNewer()
@@ -135,7 +137,7 @@ test("mutation b6 net: Update.tryNotice tries again after being held back, then 
 	eq(Upd.shown(), true, "retry timer fires tryNotice after RETRY")
 	eq(#told, 1, "one line")
 	eq(told[1] and told[1].kind, "chat", "in the own chat window")
-	eq(told[1] and told[1].text, "Wuber " .. NEXT(W) .. " is out. Get it on CurseForge.", "its words")
+	eq(told[1] and told[1].text, "Soulcab " .. NEXT(W) .. " is out. Get it on CurseForge.", "its words")
 	local last = W.db.newer.told
 	eq(last and last.ver, NEXT(W), "written down: what")
 	ok(last and math.abs(last.at - c.env.time()) < 30, "and when")
@@ -147,8 +149,8 @@ end)
 
 -- Net.Portal
 
--- guards Wuber/Net/Portal.lua:187 (swap or->and: Passphrase accepts empty id or nil riderKey)
--- guards Wuber/Net/Portal.lua:191 (return -> nil: Passphrase returns nil)
+-- guards Soulcab/Net/Portal.lua:187 (swap or->and: Passphrase accepts empty id or nil riderKey)
+-- guards Soulcab/Net/Portal.lua:191 (return -> nil: Passphrase returns nil)
 test("mutation b6 net: Passphrase requires non-empty id and riderKey and returns deterministic phrase", function()
 	local w, _, W = setupClient()
 	eq(W.Passphrase("", "ana smith"), nil, "empty id rejected")
@@ -157,51 +159,5 @@ test("mutation b6 net: Passphrase requires non-empty id and riderKey and returns
 	local p2 = W.Passphrase("r1", "ana smith")
 	ok(type(p1) == "string" and p1:match("^%S+ %S+$") ~= nil, "two-word passphrase returned")
 	eq(p1, p2, "case-insensitive riderKey gives same phrase")
-	T.clean(w)
-end)
-
--- guards Wuber/Net/Portal.lua:201 (swap and->or: foreignRealm fails when second is nil)
--- guards Wuber/Net/Portal.lua:202 (swap and->or: foreignRealm builds wrong full name)
--- guards Wuber/Net/Portal.lua:210 (cmp ~=->==: groupMember aborts when UnitName is function)
--- guards Wuber/Net/Portal.lua:211 (local value -> nil: groupMember units nil)
--- guards Wuber/Net/Portal.lua:216 (swap and->or: groupMember skips pcall result)
--- guards Wuber/Net/Portal.lua:218 (local value -> nil: groupMember full nil)
--- guards Wuber/Net/Portal.lua:222 (return false->true: groupMember returns true when founder not in group)
--- guards Wuber/Net/Portal.lua:229 (cmp ==->~=: trustedCaster skips ritual caster)
--- guards Wuber/Net/Portal.lua:231 (local value -> nil: trustedCaster payee nil)
--- guards Wuber/Net/Portal.lua:233 (return -> nil: trustedCaster returns nil)
--- guards Wuber/Net/Portal.lua:249 (local value -> nil: FounderSummon caster nil)
--- guards Wuber/Net/Portal.lua:253 (cmp ==->~=: FounderSummon allows arrival without summonedBy)
--- guards Wuber/Net/Portal.lua:254 (swap and->or: FounderSummon rejects nil summonedBy on non-arrival)
--- guards Wuber/Net/Portal.lua:255 (return true->false: FounderSummon returns false for valid founder)
-test("mutation b6 net: FounderSummon verifies trusted caster, same-realm group member, and summonedBy", function()
-	local w, c, W = setupClient({ spot = "Orgrimmar", class = "WARLOCK", faction = "Horde" })
-	local origRuleset, origCreator, origUnitName = W.OnFounderRuleset, W.IsCreator, c.env.UnitName
-	W.OnFounderRuleset = function() return true end
-	W.IsCreator = function(k) return k == "founder one" end
-
-	-- Not in group -> false
-	c.env.UnitName = function() return nil end
-	eq(W.FounderSummon({ driverKey = "founder one", payee = "Founder One" }), false, "false when not in group")
-
-	-- In group from foreign realm -> false
-	c.env.UnitName = function(u)
-		if u == "party1" then return "Founder One-OtherRealm", nil end
-	end
-	local origRealmTail = W.IsRealmTail
-	W.IsRealmTail = function(t) return t == "OtherRealm" end
-	eq(W.FounderSummon({ driverKey = "founder one" }), false, "false when founder is on foreign realm")
-
-	-- In group on same realm -> true for summon, requires summonedBy for arrival, rejects mismatch
-	c.env.UnitName = function(u)
-		if u == "party1" then return "Founder", "One" end
-	end
-	eq(W.FounderSummon({ driverKey = "founder one", payee = "Founder One" }), true, "true for same-realm founder")
-	eq(W.FounderSummon({ payee = "Founder One" }), true, "true when only payee names same-realm founder")
-	eq(W.FounderSummon({ driverKey = "founder one" }, "arrival"), false, "arrival requires summonedBy")
-	eq(W.FounderSummon({ driverKey = "founder one", summonedBy = "Other Guy" }), false, "mismatching summonedBy rejected")
-	eq(W.FounderSummon({ driverKey = "founder one", summonedBy = "Founder One" }, "arrival"), true, "matching summonedBy passes arrival")
-
-	W.OnFounderRuleset, W.IsCreator, W.IsRealmTail, c.env.UnitName = origRuleset, origCreator, origRealmTail, origUnitName
 	T.clean(w)
 end)

@@ -1,5 +1,5 @@
 -- tools/hunt/anonymise.lua: the hunt's saved-data fixtures (tests/hunt/fixtures/saved/*.lua).
--- Reads the four real WuberDB files (read-only), replaces every other player's name with Tester01, Tester02 ...
+-- Reads the four real SoulcabDB files (read-only), replaces every other player's name with Tester01, Tester02 ...
 -- (the same real name always gets the same Tester name in all files; a two-word name stays two words, a
 -- "-Realm" suffix is kept), blanks free-typed text (notes, the message of a logged ask), and writes
 -- acct1..acct4 plus old1 (acct3 cut back to what an older Wuber saved).
@@ -26,7 +26,7 @@ do
 	assert(#ACCOUNTS > 0, "no account under " .. WTF .. " has SavedVariables/Wuber.lua")
 end
 
--- the author's own characters (W.CREATOR / W.SEED_FOUNDERS in Wuber/Core/Base.lua, the test names) may stay
+-- the author's own characters (W.CREATOR / W.SEED_FOUNDERS in Soulcab/Core/Base.lua, the test names) may stay
 local KEEP = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wuber rocks"] = true,
 	["wuber testcharacter"] = true, ["fasf asas"] = true }
 local function keepName(n)
@@ -51,8 +51,8 @@ local function load(path)
 	local src = f:read("*a"); f:close()
 	local env = {}
 	local fn = assert(loadstring(src)); setfenv(fn, env); fn()
-	assert(type(env.WuberDB) == "table", "no WuberDB")
-	return env.WuberDB
+	assert(type(env.SoulcabDB) == "table", "no SoulcabDB")
+	return env.SoulcabDB
 end
 
 -- ---- names -------------------------------------------------------------------------------------
@@ -168,7 +168,7 @@ end
 local function size(t) local n = 0 for _ in pairs(t or {}) do n = n + 1 end return n end
 local function header(db, title, extra)
 	local o = { "-- " .. title }
-	o[#o + 1] = "-- Made by tools/hunt/anonymise.lua from a real Wuber saved-data file; other players' names are Tester01.. , free text blanked."
+	o[#o + 1] = "-- Made by tools/hunt/anonymise.lua from a real Soulcab saved-data file; other players' names are Tester01.. , free text blanked."
 	local sc = {}
 	for _, k in ipairs(sortedKeys(db)) do
 		local v = db[k]
@@ -176,7 +176,7 @@ local function header(db, title, extra)
 	end
 	o[#o + 1] = "-- Top-level switches and values: " .. table.concat(sc, ", ")
 	local ts = 0; for _ in pairs(db.tipsSeen or {}) do ts = ts + 1 end
-	o[#o + 1] = string.format("-- tips seen: %d of 14; coach: %s; last tab: not saved by Wuber (the phone opens on its own default)", ts, tostring(db.coach))
+	o[#o + 1] = string.format("-- tips seen: %d of 14; coach: %s; last tab: not saved by Soulcab (the phone opens on its own default)", ts, tostring(db.coach))
 	local log = (db.drive or {}).log or {}
 	o[#o + 1] = string.format("-- characters: %d; trips (rides): %d; totals.rides: %s; drive log rows: rides %d, team %d, asks %d; blocked builds: %d; peers: %d; seen drivers: %d",
 		size(db.chars), size(db.rides), tostring((db.totals or {}).rides), size(log.rides), size(log.team), size(log.asks), size(db.blockedBuild), size(db.peers), size(db.seenDrivers))
@@ -218,6 +218,6 @@ for _, e in ipairs(only) do
 	if e[1] == "acct3" then acct3 = clean end
 end
 count = 0
-write("old1", older(rewrite(acct3, "", nil)), "fixture old1: acct3 cut back to what an older Wuber saved (no totals, tips, fold, learned map, drive log)",
+write("old1", older(rewrite(acct3, "", nil)), "fixture old1: acct3 cut back to what an older Soulcab saved (no totals, tips, fold, learned map, drive log)",
 	"the addon must upgrade it silently: W.RebuildTotals, UI.MigrateScale, milestones rebuilt without celebration")
 print("old1: written; Tester names in use: " .. #order)

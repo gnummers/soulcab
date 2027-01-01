@@ -8,7 +8,7 @@ local function shown(c, w, words)
 	local host = c.env.CreateFrame("Frame", nil, c.env.UIParent)
 	host:SetSize(40, 20)
 	host:SetPoint("CENTER")
-	Th.TipShow(host, "Wuber", words)
+	Th.TipShow(host, "Soulcab", words)
 	w:advance(2)
 	local card = c.env.WuberTip
 	ok(card and card:IsShown(), "control: the tooltip shows")
@@ -25,7 +25,7 @@ test("v300 tip without spaces: a Chinese sentence wraps, every character is draw
 	ok((T.H.textLines(words) or 0) >= 3, "on several lines: " .. tostring(T.H.textLines(words)))
 	eq(words:IsTruncated() and true or false, false, "nothing is cut")
 	-- a sentence with one long unbroken part between short ones
-	card = shown(c, w, "Wuber " .. ZI:rep(40) .. " 5g")
+	card = shown(c, w, "Soulcab " .. ZI:rep(40) .. " 5g")
 	ok(card:GetWidth() <= 270, "mixed: " .. card:GetWidth())
 	T.clean(w)
 end)

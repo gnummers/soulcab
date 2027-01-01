@@ -124,11 +124,11 @@ drive.sign-ignored not-a-warlock-window-of-my-crew  v3_shell/log_reasons_test
 drive.waits ?  v3_shell/log_faults_test
 driver.hidden by-my-click  v3_shell/log_reasons_test
 driver.hidden shown-again  v3_shell/log_reasons_test
+driver.left-out no-fare  v3_shell/log_reasons_test
 driver.left-out not-shown-here  v3_shell/log_reasons_test
 driver.left-out on-my-hidden-list  v3_shell/log_reasons_test
 driver.left-out other-faction  v3_shell/log_reasons_test
 driver.left-out other-server-type  ruleset/weak_guess_296_test
-driver.left-out price-below-the-lowest  v3_shell/log_reasons_test
 driver.left-out told-of-and-first-asked  v2915/told_reach_test
 driver.left-out turned-away-in-the-last-half-hour  v3_shell/log_reasons_test
 driver.left-out whispers-to-them-bounce  v3_shell/log_reasons_test

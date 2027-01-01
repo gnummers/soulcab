@@ -39,7 +39,7 @@ test("DS24-04: the invite-public-buyers words match the channels the code really
 	ok(tip:find("channels you read", 1, true), "so does the tooltip: " .. tip)
 	-- the /wuber drive market line
 	local seen = {}
-	for _, c in ipairs({ "market" }) do d:slash("/wuber drive " .. c) end
+	for _, c in ipairs({ "market" }) do d:slash("/soulcab drive " .. c) end
 	w:advance(1)
 	local blob = table.concat(d.chatLines or {}, "\n")
 	ok(not blob:find("Inviting Trade and LookingForGroup", 1, true), "the command line names no fixed pair: " .. blob)

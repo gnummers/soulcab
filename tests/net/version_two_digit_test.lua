@@ -122,9 +122,11 @@ test("version two-digit: W.HeardVersion and W.NewerVersion trust newer two-digit
 	for _, c in ipairs(cases) do
 		local w = T.newWorld({ realm = H.FOUNDER_REALM })
 		local r = T.rider(w, TESTCHAR, { version = c.mine })
+		r.W.Mod("Net.Update").U.ON = true -- (Soulcab ships with the notice off)
 		T.settle(w)
 		beacon(w, ANITA, c.peer)
-		eq(r.W.NewerVersion(), c.want, "founder " .. c.peer .. " vs mine " .. c.mine)
+		beacon(w, BOB, c.peer)
+		eq(r.W.NewerVersion(), c.want, "two players " .. c.peer .. " vs mine " .. c.mine)
 		T.clean(w)
 	end
 
@@ -134,9 +136,11 @@ test("version two-digit: W.HeardVersion and W.NewerVersion trust newer two-digit
 		local r = T.rider(w, TESTCHAR, { version = "2.9.9" })
 		T.settle(w)
 		local W = r.W
+		W.Mod("Net.Update").U.ON = true
 		beacon(w, ANITA, "2.9.10")
-		eq(W.NewerVersion(), "2.9.10", "founder 2.9.10 trusted over 2.9.9")
-		w:advance(86400 + 60) -- (2.9.6: for a day others do not raise the founder's word: own_word_first_296_test)
+		beacon(w, BOB, "2.9.10")
+		eq(W.NewerVersion(), "2.9.10", "two players' 2.9.10 trusted over 2.9.9")
+		w:advance(86400 + 60)
 		eq(W.NewerVersion(), "2.9.10", "a day later: still told")
 		W.HeardVersion(BOB, "2.10.0")
 		eq(W.NewerVersion(), "2.9.10", "one player 2.10.0 not yet trusted")
@@ -148,8 +152,10 @@ test("version two-digit: W.HeardVersion and W.NewerVersion trust newer two-digit
 		eq(W.NewerVersion(), nil, "upgrading to 2.10.0 clears notice")
 		eq(W.HeardVersion(ANITA, "2.9.12"), false, "2.9.12 older than 2.10.0")
 		eq(W.HeardVersion(ANITA, "2.99.99"), true, "2.99.99 newer than 2.10.0")
+		eq(W.HeardVersion(BOB, "2.99.99"), true, "and a second player")
 		eq(W.NewerVersion(), "2.99.99", "2.99.99 trusted")
 		W.HeardVersion(ANITA, "3.0.0")
+		W.HeardVersion(BOB, "3.0.0")
 		eq(W.NewerVersion(), "3.0.0", "3.0.0 beats 2.99.99")
 		T.clean(w)
 	end
@@ -213,7 +219,7 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		local m = T.driver(w, BOB, {
 			spot = "Orgrimmar",
 			version = "2.9.9",
-			saved = { Wuber = { chars = { [key(BOB)] = { captain = ANITA, crew = {}, wizard = true } } } },
+			saved = { Soulcab = { chars = { [key(BOB)] = { captain = ANITA, crew = {}, wizard = true } } } },
 		})
 		T.settle(w)
 		w:advance(120)
@@ -251,13 +257,13 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		local leader = T.driver(w, ANITA, {
 			spot = "Orgrimmar",
 			version = "2.9.10",
-			saved = { Wuber = { chars = { [key(ANITA)] = { crew = { { name = clickerName, role = "clicker", app = true } }, captain = "", wizard = true } } } },
+			saved = { Soulcab = { chars = { [key(ANITA)] = { crew = { { name = clickerName, role = "clicker", app = true } }, captain = "", wizard = true } } } },
 		})
 		local clicker = w:addClient(clickerName, {
 			spot = "Undercity",
 			class = "WARRIOR",
 			faction = "Horde",
-			saved = { Wuber = { chars = { [key(clickerName)] = { crew = { { name = ANITA, role = "lock", app = true } }, captain = ANITA, wizard = true } } } },
+			saved = { Soulcab = { chars = { [key(clickerName)] = { crew = { { name = ANITA, role = "lock", app = true } }, captain = ANITA, wizard = true } } } },
 		})
 		w:group({ ANITA, clickerName })
 		T.settle(w)
@@ -302,7 +308,7 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		local a = T.driver(w, ANITA, {
 			spot = "Orgrimmar",
 			version = "2.9.10",
-			saved = { Wuber = { chars = { [key(ANITA)] = { crew = { { name = BOB, role = "lock", app = true } }, captain = "", wizard = true } } } },
+			saved = { Soulcab = { chars = { [key(ANITA)] = { crew = { { name = BOB, role = "lock", app = true } }, captain = "", wizard = true } } } },
 		})
 		T.driver(w, BOB, { spot = "Orgrimmar", version = "2.9.10" })
 		w:group({ ANITA, BOB })

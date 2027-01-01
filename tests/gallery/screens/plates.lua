@@ -49,7 +49,6 @@ return {
 	end,
 	states = {
 		{ id = "marks", title = "a top driver's name, a driver's badge, the founder", after = function(g)
-			g.W.OnFounderRuleset = function() return true end
 			heard(g, "Mia Runner", { rank = 99999, badge = "star" })
 			heard(g, "Bob Stone", { badge = "bolt" })
 			walk(g, { "Mia Runner", "Bob Stone", "Anita Lift" })

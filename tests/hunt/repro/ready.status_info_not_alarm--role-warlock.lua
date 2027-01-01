@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "ready.status_info_not_alarm--role-warlock",
 	promise = "ready.status_info_not_alarm",
 	seed = 1,
-	seen = "You type /wuber drive status and the line 'Whispers go out when you click the big button' is marked !! as a problem, though nothing is wrong.",
+	seen = "You type /soulcab drive status and the line 'Whispers go out when you click the big button' is marked !! as a problem, though nothing is wrong.",
 	situation = { role = "warlock" },
-	text = "/wuber drive status marks only real problems with the red !!: a line that is plain information, such as how whispers go out, is not marked as one.",
+	text = "/soulcab drive status marks only real problems with the red !!: a line that is plain information, such as how whispers go out, is not marked as one.",
 }))

@@ -107,7 +107,6 @@ test("find-without-channel (b): closed window finds seen driver on another layer
 	r = T.rider(w, TESTCHAR, { copy = "layer1" })
 	stamp = r.env.time()
 	local known = {}
-	for _, sname in ipairs(r.W.SeedList()) do known[r.W.Key(sname)] = true end
 	for i = 1, 70 do
 		local name = string.format("Seen Driver%02d", i)
 		local key = r.W.Key(name)
@@ -132,6 +131,7 @@ end)
 test("find-without-channel (d): whisper-only driver stays listed across 300 s rounds; channel expires at 151 s, whisper at 661 s, X removes at once, channel does not cut whisper short", function()
 	local w = ringsOff(T.newWorld())
 	w:addBot(BOB)
+	w:addBot(ANITA)
 	local r = T.rider(w, TESTCHAR)
 	T.settle(w)
 	local dKey = r.W.Key(ANITA)

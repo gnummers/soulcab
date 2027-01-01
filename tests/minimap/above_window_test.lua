@@ -9,7 +9,7 @@ local function nm(f) return f and f.GetName and (f:GetName() or "unnamed") or to
 
 test("minimap icon: a window dragged over it covers it, every part of it, and is shut with its own x; where the icon shows, a click on it closes the window", function()
 	local w = T.newWorld()
-	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" } })
+	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Soulcab" } })
 	w:advance(2)
 	local env = a.env
 	a.W.Drive.SetOpen(true)

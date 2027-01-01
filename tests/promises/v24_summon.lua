@@ -177,7 +177,7 @@ return function(Hunt)
 			s.w:summon(s.w:player("Wes Other"), "Dan Moss")
 			ctx:advance(3)
 			if title(s) ~= "Summon Dan" then ctx:fail("The game hides its summon answer and your button no longer offers Dan's summon.", "title: " .. title(s)) end
-			if #s.w.violations > 0 then ctx:fail("Wuber used a value the game hides while looking at Dan's summon.", tostring(s.w.violations[1])) end
+			if #s.w.violations > 0 then ctx:fail("Soulcab used a value the game hides while looking at Dan's summon.", tostring(s.w.violations[1])) end
 		end,
 	}
 
@@ -193,7 +193,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "guard.shard_proves_summon",
 		area = "Summon guard",
-		text = "A summon that went out (its Soul Shard is gone) is not reported failed, even when two helpers without Wuber clicked too quickly to be heard.",
+		text = "A summon that went out (its Soul Shard is gone) is not reported failed, even when two helpers without Soulcab clicked too quickly to be heard.",
 		source = "CHANGELOG 2.4.0: the Soul Shard that went during the ritual is the proof",
 		kind = "scenario", needs = { role = "warlock", ride = "none" }, when = warlockOnly, pre = game,
 		check = function(ctx)
@@ -250,7 +250,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "guard.status_declined_then_gone",
 		area = "Summon guard",
-		text = "A rider without Wuber who declines your summon reads 'declined: summon again?' on your row, the engine does not change, and the words go when the game stops saying it.",
+		text = "A rider without Soulcab who declines your summon reads 'declined: summon again?' on your row, the engine does not change, and the words go when the game stops saying it.",
 		source = "CHANGELOG 2.4.0: declined: summon again?",
 		kind = "scenario", needs = { role = "warlock", ride = "none" }, when = warlockOnly, pre = game,
 		check = function(ctx)
@@ -267,7 +267,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "guard.status_accepted_until_landed",
 		area = "Summon guard",
-		text = "A rider without Wuber who accepts your summon reads 'summon accepted' until he lands, then the arrived row.",
+		text = "A rider without Soulcab who accepts your summon reads 'summon accepted' until he lands, then the arrived row.",
 		source = "CHANGELOG 2.4.0: summon accepted",
 		kind = "scenario", needs = { role = "warlock", ride = "none" }, when = warlockOnly, pre = game,
 		check = function(ctx)
@@ -311,7 +311,7 @@ return function(Hunt)
 		id = "guard.summoner_named_late",
 		area = "Summon guard",
 		text = "If the game gives the summoner's name a few seconds after the summon box opens, your ride still learns who summons you ('Unknown' is never taken as a name).",
-		source = "CHANGELOG 2.4.0: Wuber asks again for a few seconds",
+		source = "CHANGELOG 2.4.0: Soulcab asks again for a few seconds",
 		kind = "scenario", needs = { role = "rider", ride = "none" },
 		when = function(sit) return (sit.role == nil or sit.role == "rider") and sit.net ~= "none" and sit.net ~= "oldpeer" and sit.net ~= "layers" and sit.net ~= "late" and (sit.group == nil or sit.group == "solo") end,
 		check = function(ctx)

@@ -100,12 +100,12 @@ WuberLabDB = {
 			["dropped"] = 0,
 			["lastLogin"] = 1794943002,
 			["lines"] = {
-				"1794943002.000|Wuber Rocks|login|char=Wuber Rocks realm=Forever role=rider build=1.60.1/70938/Nov 12 2026/16001 lab=1.0.0 Wuber=1.0.0 RitualRides=off OpenMap=off Moo=off !BugGrabber=off BugSack=off W.VERSION=1.1.0 channels=4 errhandler=replaced later buggrabber=no", -- [1]
+				"1794943002.000|Wuber Rocks|login|char=Wuber Rocks realm=Forever role=rider build=1.60.1/70938/Nov 12 2026/16001 lab=1.0.0 Soulcab=1.0.0 RitualRides=off OpenMap=off Moo=off !BugGrabber=off BugSack=off W.VERSION=1.1.0 channels=4 errhandler=replaced later buggrabber=no", -- [1]
 				"1794943002.000|Wuber Rocks|probe|channels=4 wuberIndex=nil (login)", -- [2]
 				"1794943002.000|Wuber Rocks|ev|PLAYER_ENTERING_WORLD login=true reload=false", -- [3]
 				"1794943002.000|Wuber Rocks|ev|ZONE_CHANGED_NEW_AREA zone=Orgrimmar sub=Valley of Strength", -- [4]
 				"1794943004.000|Wuber Rocks|tool|test mode on (developer only). /lab opens the test plan. Role: rider", -- [5]
-				"1794943005.000|Wuber Rocks|probe|font Poppins SetFont ok=true returned=true GetFont=Interface\\AddOns\\Wuber\\Media\\fonts\\Poppins-Regular.ttf T.poppins=true", -- [6]
+				"1794943005.000|Wuber Rocks|probe|font Poppins SetFont ok=true returned=true GetFont=Interface\\AddOns\\Soulcab\\Media\\fonts\\Poppins-Regular.ttf T.poppins=true", -- [6]
 				"1794943008.000|Wuber Rocks|probe|JoinTemporaryChannel(WuberNet) called combat=false", -- [7]
 				"1794943008.000|Wuber Rocks|probe|CheckChannel(true) -> false index=nil channels=4 fails=nil", -- [8]
 				"1794943008.500|Wuber Rocks|fire|NETWORK true", -- [9]
@@ -231,7 +231,7 @@ WuberLabDB = {
 				"1794943139.500|Wuber Rocks|check|r_crown;note;crown sits inside the cow", -- [129]
 				"1794943139.500|Wuber Rocks|mark|ride one done", -- [130]
 				"1794943139.500|Wuber Rocks|block|W BLOCKED cap=trade func=AcceptTrade()", -- [131]
-				"1794943139.500|Wuber Rocks|block|ADDON_ACTION_BLOCKED addon=Wuber func=AcceptTrade() combat=false", -- [132]
+				"1794943139.500|Wuber Rocks|block|ADDON_ACTION_BLOCKED addon=Soulcab func=AcceptTrade() combat=false", -- [132]
 			},
 			["marks"] = 1,
 			["realm"] = "Forever",
@@ -260,7 +260,7 @@ WuberLabDB = {
 						["ok"] = true,
 					}, -- [5]
 					{
-						["name"] = "Wuber network",
+						["name"] = "Soulcab network",
 						["ok"] = true,
 					}, -- [6]
 					{
@@ -678,7 +678,7 @@ WuberLabDB = {
 			["auto"] = true,
 			["id"] = "s0_2",
 			["sec"] = "Before you start",
-			["text"] = "At the character screen on each account, open AddOns and set: Wuber ticked on all four; Ritual Rides ticked on Anita, Farra and Hayley, and left ticked on Wuber Rocks too (needed for the bell); Wuber Test unticked everywhere; Wuber Lab ticked on all four; OpenMap ticked if you use it.",
+			["text"] = "At the character screen on each account, open AddOns and set: Soulcab ticked on all four; Ritual Rides ticked on Anita, Farra and Hayley, and left ticked on Wuber Rocks too (needed for the bell); Soulcab Test unticked everywhere; Soulcab Lab ticked on all four; OpenMap ticked if you use it.",
 			["who"] = "all four",
 		}, -- [2]
 		{
@@ -760,7 +760,7 @@ WuberLabDB = {
 			},
 			["id"] = "s2_1",
 			["sec"] = "Test 1: the app on Wuber Rocks (5 minutes)",
-			["text"] = "Type /wuber. The app opens on Home with the logo top left and Ride, Trips and Drive tabs.",
+			["text"] = "Type /soulcab. The app opens on Home with the logo top left and Ride, Trips and Drive tabs.",
 			["who"] = "Wuber Rocks",
 		}, -- [13]
 		{
@@ -870,7 +870,7 @@ WuberLabDB = {
 		{
 			["id"] = "s3_r1",
 			["sec"] = "Test 2: a full ride, Wuber Rocks to your team",
-			["text"] = "/wuber. Anita's card is at the top with the crown, Founder chip and the strongest glow.",
+			["text"] = "/soulcab. Anita's card is at the top with the crown, Founder chip and the strongest glow.",
 			["who"] = "Wuber Rocks",
 		}, -- [26]
 		{
@@ -928,7 +928,7 @@ WuberLabDB = {
 			},
 			["id"] = "s3_r7",
 			["sec"] = "Test 2: a full ride, Wuber Rocks to your team",
-			["text"] = "A trade opens from the cashier. Click Pay 50s in Wuber: exactly the fare, and it accepts.",
+			["text"] = "A trade opens from the cashier. Click Pay 50s in Soulcab: exactly the fare, and it accepts.",
 			["who"] = "Wuber Rocks",
 		}, -- [32]
 		{
@@ -1017,7 +1017,7 @@ WuberLabDB = {
 		{
 			["id"] = "s4_1",
 			["sec"] = "Test 3: shortcuts and things going wrong",
-			["text"] = "Rebook: open /wuber after Test 2 -> a \"Your usual\" card with Ride again at the top of Home.",
+			["text"] = "Rebook: open /soulcab after Test 2 -> a \"Your usual\" card with Ride again at the top of Home.",
 			["who"] = "Wuber Rocks",
 		}, -- [41]
 		{
@@ -1044,7 +1044,7 @@ WuberLabDB = {
 			},
 			["id"] = "s4_4",
 			["sec"] = "Test 3: shortcuts and things going wrong",
-			["text"] = "Combat: Request while fighting a mob -> Wuber waits or tells you to finish the fight; no Lua error.",
+			["text"] = "Combat: Request while fighting a mob -> Soulcab waits or tells you to finish the fight; no Lua error.",
 			["who"] = "Wuber Rocks",
 		}, -- [44]
 		{
@@ -1072,7 +1072,7 @@ WuberLabDB = {
 			},
 			["id"] = "s4_7",
 			["sec"] = "Test 3: shortcuts and things going wrong",
-			["text"] = "Price below 50s: on Anita /rr price 30s -> Anita disappears from Wuber with a message to set 50s. Set it back.",
+			["text"] = "Price below 50s: on Anita /rr price 30s -> Anita disappears from Soulcab with a message to set 50s. Set it back.",
 			["who"] = "Anita",
 		}, -- [47]
 		{
@@ -1102,7 +1102,7 @@ WuberLabDB = {
 		{
 			["id"] = "s5_2",
 			["sec"] = "Test 4: looks and fun (judged by eye)",
-			["text"] = "Mouse over Anita: tooltip says \"Wuber founder\".",
+			["text"] = "Mouse over Anita: tooltip says \"Soulcab founder\".",
 			["who"] = "Wuber Rocks",
 		}, -- [51]
 		{

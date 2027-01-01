@@ -33,8 +33,8 @@ end
 test("r27 AUD-06: the Warlock's window says the Mage runner who leads cannot invite, though the runner invites riders", function()
 	local w = T.newWorld()
 	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE",
-		saved = { Wuber = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }) } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = member(BEA, MIA, { MIA, BEA }, { [MIA] = "helper", [BEA] = "lock" }) } })
+		saved = { Soulcab = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }) } })
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Soulcab = member(BEA, MIA, { MIA, BEA }, { [MIA] = "helper", [BEA] = "lock" }) } })
 	w:group({ MIA, BEA })
 	w:advance(10)
 	local DM, DB = DRof(mia), DRof(bea)

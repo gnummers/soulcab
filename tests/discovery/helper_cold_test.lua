@@ -56,7 +56,7 @@ local function coldScene(withHelper)
 	local open = {}
 	for i = 25, 27 do
 		local d = w:addClient(seeds[i], { spot = "Orgrimmar", class = "WARLOCK", faction = "Horde", realm = REALM, allowMissing = true })
-		d:slash("/wuber drive on")
+		d:slash("/soulcab drive on")
 		open[#open + 1] = d
 	end
 	local entries = {}
@@ -100,7 +100,7 @@ test("helper cold start: a cold start in a joined, silent channel asks the same 
 		for i = 25, 27 do -- (open drivers who are on no channel: it stays silent)
 			local d = w:addClient(seeds[i], { spot = "Orgrimmar", class = "WARLOCK", faction = "Horde", realm = REALM, allowMissing = true })
 			d.refuseJoins = 99
-			d:slash("/wuber drive on")
+			d:slash("/soulcab drive on")
 		end
 		local entries = {} -- (one age step each, so the order is the Helper's and not a draw)
 		for i = 25, 27 do entries[#entries + 1] = { seeds[i], BASE - 600 * (i - 25) } end
@@ -118,33 +118,6 @@ test("helper cold start: a cold start in a joined, silent channel asks the same 
 	local none = run(false)
 	ok(none ~= "", "she asks somebody")
 	eq(run(true), none, "the same names in the same order")
-end)
-
-test("helper cold start: with no Helper list the starter names are asked as before", function()
-	local w, r, _, seeds = coldScene(false)
-	-- 2.6.5 cold start: the list is walked 8 at a time from its head (it is built newest-seen first), each 8 in this client's
-	-- own order, and a bounced name gives its place to the next one; in the first 8 (T2) the head's 3 oldest-seen give way
-	-- to 3 names from this client's own place further down: her first 8 starter questions hold the list's first 5 and at
-	-- most 3 names past its 8th, and the list's first 8 are all asked
-	local at, guesses, firstEight, firstFive, past8 = {}, 0, 0, 0, 0
-	for i, n in ipairs(seeds) do at[n] = i end
-	for _, n in ipairs(asked(w, r)) do
-		if not r.W.IsFounder(r.W.Key(n)) then
-			local i = at[n]
-			ok(i ~= nil, "only founders and starter names, asked " .. n)
-			if i and i <= 8 then firstEight = firstEight + 1 end
-			guesses = guesses + 1
-			if guesses <= 8 and i then
-				if i <= 5 then firstFive = firstFive + 1 end
-				if i > 8 then past8 = past8 + 1 end
-			end
-		end
-	end
-	eq(firstFive, 5, "the list's first 5 are among her first 8 starter questions")
-	ok(past8 <= 3, "at most 3 names past the list's 8th among them, got " .. past8)
-	ok(guesses >= 8, "starter names asked: " .. guesses)
-	eq(firstEight, 8, "the list's first 8 are all asked")
-	clean(w)
 end)
 
 test("helper cold start: two new riders do not ask the same first names of one age", function()

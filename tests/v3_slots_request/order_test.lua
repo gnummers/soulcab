@@ -15,8 +15,6 @@ local function first(page, copper, o)
 	local S = X.scene({ second = { price = copper }, turns = true })
 	if o.proven then S.W.IsVig = function(k) return k == S.bkey end end
 	if o.claim then
-		S.W.VigHeard(BOB, "1")
-		ok(S.W.Mod("Net.Vig").marks()[S.bkey], page.id .. ": control: the claim is heard")
 		eq(S.W.IsVig(S.bkey), false, page.id .. ": control: and not proven")
 		local row = S.W.drivers[S.bkey]
 		row.rank, row.speed = 9999, 20

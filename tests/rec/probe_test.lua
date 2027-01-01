@@ -39,7 +39,7 @@ end
 ---------------------------------------------------------------------------
 -- what the fake game answers now: the ids of some Wuber media and the widths of some texts, against the stand-in's truth
 local TEXTS = { "Settings", "Wuber Rocks", "Pickup at dawn in Orgrimmar", "1,234g 56s", "Paused during combat" }
-local FONTS = { "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Regular.ttf", "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Bold.ttf" }
+local FONTS = { "Interface\\AddOns\\Soulcab\\Media\\fonts\\Inter-Regular.ttf", "Interface\\AddOns\\Soulcab\\Media\\fonts\\Inter-Bold.ttf" }
 local function disagreements(fx)
 	local w = T.newWorld()
 	local c = plainClient(w)
@@ -103,7 +103,7 @@ test("wprobe: learn: the hooks are nil by default and the fake keeps its own ids
 		local w = T.newWorld()
 		local c = plainClient(w)
 		local t = c.env.CreateFrame("Frame"):CreateTexture()
-		t:SetTexture("Interface\\AddOns\\Wuber\\Media\\arc.tga")
+		t:SetTexture("Interface\\AddOns\\Wuber\\Media\\arc.tga") -- (the recording was made with Wuber)
 		ok(t:GetTexture() < 0, "an invented negative id, as before the probe pack")
 		T.clean(w)
 	end)
@@ -113,21 +113,21 @@ end)
 test("wprobe: learn: widths of sizes nobody measured scale from the nearest measured size", function()
 	local fx = assert(L.load(FIXTURE))
 	local fn = L.widthFn(fx)
-	local f = "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Regular.ttf"
+	local f = "Interface\\AddOns\\Soulcab\\Media\\fonts\\Inter-Regular.ttf"
 	ok(math.abs(fn(f, 11, "Settings") * 2 - fn(f, 22, "Settings")) < 0.05, "22 = 2 x 11")
 	ok(math.abs(fn(f, 30, "Settings") - fn(f, 22, "Settings") * 30 / 22) < 0.01, "30 px scaled from 22")
 	eq(fn("Fonts\\Unknown.ttf", 12, "x"), nil, "a font nobody measured is left to the harness")
 	eq(fn(f, 12, "|Tx:12|t"), nil, "an inline texture is left to the harness")
 end)
 
-test("wprobe: learn: the learned fake still passes a Wuber test that reads texture ids (back arrow)", function()
+test("wprobe: learn: the learned fake still passes a Soulcab test that reads texture ids (back arrow)", function()
 	withLearning(function()
 		local fx = assert(L.load(FIXTURE))
 		L.apply(H, fx)
 		local w = T.newWorld()
 		local c = plainClient(w)
 		local t = c.env.CreateFrame("Frame"):CreateTexture()
-		t:SetTexture("Interface\\AddOns\\Wuber\\Media\\arc.tga")
+		t:SetTexture("Interface\\AddOns\\Wuber\\Media\\arc.tga") -- (the recording was made with Wuber)
 		local id = t:GetTexture()
 		eq(type(id), "number", "an id, never the path (B1)")
 		eq(id, fx.fileIds["interface\\addons\\wuber\\media\\arc.tga"], "the fixture's id")
@@ -230,12 +230,12 @@ test("wprobe: secrets: a call the real client answers with a secret starts secre
 		local c1 = plainClient(w)
 		ok(not c1.env.issecretvalue(c1.env.GetRealmName()), "plain before")
 		L.apply(H, { secretApi = { GetRealmName = true, UnitName = true } })
-		local c2 = w:addClient("Wuber Second", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
+		local c2 = w:addClient("Soulcab Second", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
 		ok(c2.env.issecretvalue(c2.env.GetRealmName()), "GetRealmName is secret (the harness's realm kind)")
 		ok(c2.env.issecretvalue((c2.env.UnitName("player"))), "UnitName is secret")
 		ok(c2.secrets.realm and c2.secrets.UnitName, "the harness's own secret model carries it")
 		L.reset(H)
-		local c3 = w:addClient("Wuber Third", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
+		local c3 = w:addClient("Soulcab Third", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
 		ok(not c3.env.issecretvalue(c3.env.GetRealmName()), "plain again")
 		T.clean(w)
 	end)
@@ -303,7 +303,7 @@ local function playAuto(w)
 end
 T.probePlayAuto = playAuto
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Soulcab/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: off by default: nothing recorded and no run without /probe on", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -313,7 +313,7 @@ test("wprobe: off by default: nothing recorded and no run without /probe on", fu
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Soulcab/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: /probe run auto runs every automatic probe, each under pcall, none errors", function()
 	local w = T.newWorld()
 	local c, run = playAuto(w)
@@ -323,12 +323,12 @@ test("wprobe: /probe run auto runs every automatic probe, each under pcall, none
 		eq(run.ran[n] and run.ran[n].err, nil, n .. " error")
 		ok(run.p[n] and next(run.p[n]), n .. " has data")
 	end
-	ok(run.p.tex.files["Interface\\AddOns\\Wuber\\Media\\back.tga"], "the back arrow texture was read")
+	ok(run.p.tex.files["Interface\\AddOns\\Soulcab\\Media\\back.tga"], "the back arrow texture was read")
 	ok(run.p.fontw.fonts[next(run.p.fontw.fonts)][11], "11 px measured")
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Soulcab/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: the saved table is plain data and probe-import accepts it", function()
 	local w = T.newWorld()
 	local c, run = playAuto(w)
@@ -383,7 +383,7 @@ end)
 ---------------------------------------------------------------------------
 -- Guided probes in the fake game, the importer's command line, the safety rules
 ---------------------------------------------------------------------------
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Soulcab/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: hit: sweeping the mouse over every cell records the winners; the B7 overlap is the strip", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -418,7 +418,7 @@ test("wprobe: hit: sweeping the mouse over every cell records the winners; the B
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Soulcab/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: blocked actions are logged by name only, never provoked", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -432,7 +432,7 @@ test("wprobe: blocked actions are logged by name only, never provoked", function
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Soulcab/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: keys probe runs, logs rows, and closes its panel", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -449,7 +449,7 @@ test("wprobe: keys probe runs, logs rows, and closes its panel", function()
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Soulcab/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: watch counts events without arguments", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -466,7 +466,7 @@ test("wprobe: watch counts events without arguments", function()
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Soulcab/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: probe-import's command line reads a WTF-shaped folder and writes a fixture", function()
 	local w = T.newWorld()
 	local c, run = playAuto(w)

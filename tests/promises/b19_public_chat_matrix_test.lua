@@ -98,7 +98,7 @@ local GROUPS = {
 		{ "Summoning to org, whisper me", "ignore", "seller word: whisper" },
 		{ "LF summon to org /w me", "ignore", "advert phrase: w me" },
 		{ "WTS linen cloth", "ignore", "seller word: wts" }, { "LF guild", "ignore", "seller word: guild" },
-		{ "[Wuber] summons to Orgrimmar", "ignore", "wuber advert" },
+		{ "[Wuber] summons to Orgrimmar", "ignore", "soulcab advert" },
 		{ "LF summon to org |cffffd000|Hitem:6948::::::::::|h[Hearthstone]|h|r", "ignore", "game link" },
 		{ "WTB |cffffd000|Hitem:6948::::::::::|h[Hearthstone]|h|r", "ignore", "game link" },
 		{ "LF summon |cff71d5ff|Hspell:698|h[Ritual of Summoning]|h|r", "ignore", "game link" },

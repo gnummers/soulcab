@@ -139,7 +139,7 @@ test("call: the first three in the rider's own order answer the first try, the o
 	T.clean(w)
 end)
 
-test("call: marks, WUBER HOUR, close fares and very low ones stand as in a rider's booking", function()
+test("call: marks, SOULCAB HOUR, close fares and very low ones stand as in a rider's booking", function()
 	-- three free drivers stand before me, or not: then the first try gets no offer, or one
 	local function answers(own, others, prepare)
 		local w, d = driver(own)
@@ -165,7 +165,7 @@ test("call: marks, WUBER HOUR, close fares and very low ones stand as in a rider
 	ok(close > 0 and close < 7, "3g against three at 2g is close: my turn now and then (" .. close .. " of 6)")
 	eq(answers({ price = 10000 }, { price = 60000 }, vig), 6, "three with a proven mark, dearer: a mark is no turn (3.0.0)")
 	eq(answers({ price = 30000 }, { price = 110000 }, vig), 6, "... nor above ten gold")
-	eq(answers({ price = 20000 }, { price = 6000 }), 6, "three under 1g come after me")
+	eq(answers({ price = 20000 }, { price = 6000 }), 0, "three under 1g come before me, by their fare (Soulcab 1.0.0)")
 	eq(answers({ price = 20000 }, { price = 20000, state = "busy" }), 6, "busy ones do not count")
 	eq(answers({ price = 20000 }, { price = 20000, ahead = 1 }), 6, "nor those with a rider waiting")
 	eq(answers({ price = 90000 }, { price = 20000, dest = "Gadgetzan" }), 6, "nor those of another place")

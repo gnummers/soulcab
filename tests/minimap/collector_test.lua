@@ -9,7 +9,7 @@ local function nm(f) return f and f.GetName and (f:GetName() or "?") or tostring
 
 local function newClient()
 	local w = T.newWorld()
-	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" } })
+	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Soulcab" } })
 	w:advance(2)
 	return w, a, a.env, a.env.WuberMinimapButton
 end
@@ -38,7 +38,7 @@ local function coverButton(env, b)
 	return f
 end
 
-test("minimap collector: a collector's re-parenting of the button survives every Wuber refresh", function()
+test("minimap collector: a collector's re-parenting of the button survives every Soulcab refresh", function()
 	local w, a, env, b = newClient()
 	local cell = adopt(env, b)
 	a.W.Drive.SetOpen(true)

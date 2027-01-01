@@ -47,6 +47,7 @@ local function say(w, r, name, o)
 	local code = o.type and CODE[o.type]
 	f[29] = code or ""
 	f[32] = code and o.server and code .. o.server or ""
+	if o.vig then f[25], f[33], f[34] = "1", "", "1" end -- (an older Wuber's mark)
 	w:inject(name, "D~1~" .. table.concat(f, "~"), "CHANNEL", r, "WUBER", r.W.CHANNEL)
 end
 local function row(r, name) return r.W.drivers[r.W.Key(name)] end
@@ -161,7 +162,7 @@ test("out of reach 2914: after a /reload whoever was out of reach stays out unti
 end)
 
 -- (My Wuber goes on asking the names it knows, whoever is offline: none of that says that they are out of reach.)
-test("out of reach 2914: a driver who was offline while my Wuber whispered them again and again is listed at once when they are back, also after a /reload", function()
+test("out of reach 2914: a driver who was offline while my Soulcab whispered them again and again is listed at once when they are back, also after a /reload", function()
 	for _, c in ipairs({ { nil, false }, { nil, true }, { "EU-RPPvP", true }, { "EU-RPPvP", false, 65 } }) do
 		local w, r = rider("EU-RPPvP")
 		local n, key = NEAR[1], r.W.Key(NEAR[1])
@@ -251,9 +252,9 @@ test("out of reach 2914: a favourite nothing vouches for keeps their place until
 		return table.concat(out, ",")
 	end
 	local before = order()
-	r.W.VigProven = function(who) return r.W.Key(who) == r.W.Key(NEAR[3]) end
-	eq(r.W.IsVig(r.W.Key(NEAR[3])), true, "setup: a proven VIG")
-	eq(r.W.Unchecked(r.W.Key(NEAR[3])), true, "a VIG with a proven code waits like everybody (3.0.0)")
+	say(w, r, NEAR[3], { price = 30003, vig = true })
+	eq(r.W.IsVig(r.W.Key(NEAR[3])), false, "a mark is nothing here")
+	eq(r.W.Unchecked(r.W.Key(NEAR[3])), true, "who sends one waits like everybody")
 	eq(order(), before, "and is where they stood without it")
 	eq(offered(r).key, r.W.Key("Near Dd"), "and the favourite is still the first (3.0.0: a mark is no turn)")
 	T.clean(w)
@@ -400,7 +401,7 @@ end)
 
 test("out of reach 2914: the new words are in all nine languages", function()
 	for _, code in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
-		local f = assert(io.open(T.dir .. "/../Wuber/Locales/" .. code .. ".lua", "rb"))
+		local f = assert(io.open(T.dir .. "/../Soulcab/Locales/" .. code .. ".lua", "rb"))
 		local s = f:read("*a")
 		f:close()
 		local at = s:find("\nL[\"They can't be reached from here right now.\"] = \"", 1, true)

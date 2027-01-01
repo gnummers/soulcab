@@ -18,57 +18,9 @@ local function findRankCard(c)
 	return nil
 end
 
--- guards Wuber/UI/Driver/Console.lua:34, Wuber/UI/Driver/Console.lua:51
-test("guards2 b20 fx 1: Console rank card reserves RANK_EMBLEM_ROOM, shows founder crest, updates rung and hides on nil rung", function()
-	-- 1. Founder driver gets title_founder on unfolded console rank card
-	local wf = T.newWorld({ realm = T.H.FOUNDER_REALM })
-	local f = T.driver(wf, ANITA, { spot = "Undercity" })
-	wf:advance(10)
-	f.W.db.coach = true
-	f.wide = true
-	f.W.UI.WindowWide(true)
-	T.openDrive(f)
-	f.W.UI.ShowDrive("console")
-	f.W.Driver.RefreshNow()
-	wf:advance(1)
-	local rankF = findRankCard(f)
-	ok(rankF and rankF.emblem and rankF.emblem:IsShown(), "founder rank card emblem shown")
-	eq(rankF.emblem.name, "title_founder", "founder rank card uses title_founder")
-	ok(rankF.text:GetLeft() >= rankF.emblem:GetRight(), "the title's words stand clear of the emblem")
-	ok(rankF.sub:GetLeft() >= rankF.emblem:GetRight(), "and the count's")
-	ok(rankF.bar:GetTop() <= rankF.emblem:GetBottom(), "the bar lies under the emblem, not on it")
-	T.clean(wf)
+-- guards Soulcab/UI/Driver/Console.lua:34, Soulcab/UI/Driver/Console.lua:51
 
-	-- 2. Non-founder switches rung and hides when RankInfo has nil rung
-	local w = T.newWorld()
-	local a = T.driver(w, ANA, { spot = "Undercity" })
-	w:advance(10)
-	a.W.db.coach = true
-	a.wide = true
-	a.W.UI.WindowWide(true)
-	local curRung = 1
-	a.W.Drive.RankInfo = function()
-		return { rung = curRung, n = 10, title = "Cabbie", nextAt = 25, toNext = 15 }
-	end
-	T.openDrive(a)
-	a.W.UI.ShowDrive("console")
-	a.W.Driver.RefreshNow()
-	w:advance(1)
-	local rank = findRankCard(a)
-	ok(rank and rank.emblem ~= nil, "non-founder rank card emblem created")
-	eq(rank.emblem.name, "title_learner", "rung 1 shows title_learner")
-
-	curRung = 4
-	a.W.Driver.RefreshNow()
-	eq(rank.emblem.name, "title_chauffeur", "rung 4 updates emblem to title_chauffeur")
-
-	curRung = nil
-	a.W.Driver.RefreshNow()
-	ok(not rank.emblem:IsShown() and rank.ring == nil, "nil rung hides rank card emblem (no ring since 2.6.0)")
-	T.clean(w)
-end)
-
--- guards Wuber/UI/Driver/Draw.lua:148, Wuber/UI/Driver/Draw.lua:169, Wuber/UI/Driver/Draw.lua:633, Wuber/UI/Driver/Draw.lua:645
+-- guards Soulcab/UI/Driver/Draw.lua:148, Soulcab/UI/Driver/Draw.lua:169, Soulcab/UI/Driver/Draw.lua:633, Soulcab/UI/Driver/Draw.lua:645
 test("guards2 b20 fx 2: Console status wisps follow open/ropen and queue hourglass follows queued/invited/joined", function()
 	local w = T.newWorld()
 	local a = T.driver(w, ANITA, { spot = "Undercity", shards = 10 })
@@ -108,8 +60,8 @@ test("guards2 b20 fx 2: Console status wisps follow open/ropen and queue hourgla
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Rows.lua:747, Wuber/UI/Driver/Rows.lua:806, Wuber/UI/Driver/Rows.lua:814,
--- Wuber/UI/Driver/Rows.lua:835, Wuber/UI/Driver/Rows.lua:847, Wuber/UI/Driver/Rows.lua:867
+-- guards Soulcab/UI/Driver/Rows.lua:747, Soulcab/UI/Driver/Rows.lua:806, Soulcab/UI/Driver/Rows.lua:814,
+-- Soulcab/UI/Driver/Rows.lua:835, Soulcab/UI/Driver/Rows.lua:847, Soulcab/UI/Driver/Rows.lua:867
 test("guards2 b20 fx 3: RowArcane clears on raid rows, shows the portal on Light, skips walked/combat/stale landings and hides key after 2.6s", function()
 	local w = T.newWorld()
 	local a = T.driver(w, ANITA, { spot = "Undercity" })
@@ -168,10 +120,10 @@ test("guards2 b20 fx 3: RowArcane clears on raid rows, shows the portal on Light
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Confirm.lua:291, Wuber/UI/Rider/Confirm.lua:292, Wuber/UI/Rider/Confirm.lua:774,
--- Wuber/UI/Rider/Ride.lua:317, Wuber/UI/Rider/Ride.lua:318, Wuber/UI/Rider/Ride.lua:344, Wuber/UI/Rider/Ride.lua:355,
--- Wuber/UI/Rider/Ride.lua:364, Wuber/UI/Rider/Ride.lua:367, Wuber/UI/Rider/Ride.lua:370, Wuber/UI/Rider/Ride.lua:383,
--- Wuber/UI/Rider/Ride.lua:392, Wuber/UI/Rider/Ride.lua:403, Wuber/UI/Rider/Ride.lua:414
+-- guards Soulcab/UI/Rider/Confirm.lua:291, Soulcab/UI/Rider/Confirm.lua:292, Soulcab/UI/Rider/Confirm.lua:774,
+-- Soulcab/UI/Rider/Ride.lua:317, Soulcab/UI/Rider/Ride.lua:318, Soulcab/UI/Rider/Ride.lua:344, Soulcab/UI/Rider/Ride.lua:355,
+-- Soulcab/UI/Rider/Ride.lua:364, Soulcab/UI/Rider/Ride.lua:367, Soulcab/UI/Rider/Ride.lua:370, Soulcab/UI/Rider/Ride.lua:383,
+-- Soulcab/UI/Rider/Ride.lua:392, Soulcab/UI/Rider/Ride.lua:403, Soulcab/UI/Rider/Ride.lua:414
 test("guards2 b20 fx 4: Confirm shard", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Undercity" })

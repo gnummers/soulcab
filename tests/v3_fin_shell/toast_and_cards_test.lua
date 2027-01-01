@@ -14,7 +14,7 @@ local function over(c, a, b)
 end
 local function world(size, dx)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true, newsSeen = "99.0.0", scale = 1 } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Soulcab = { coach = true, newsSeen = "99.0.0", scale = 1 } } })
 	local U = H.state[c.env.UIParent]
 	U.w, U.h = size[1], size[2]
 	c:fire("DISPLAY_SIZE_CHANGED")
