@@ -1,11 +1,11 @@
--- 2.9.8: whom Wuber offers when a rider picks a place: fares close to the cheapest count as one fare, and those drivers share
--- the riders evenly (Net/DriverList.lua shareCloseFares; W.DriverList.OpenFor, W.Booking.Plan).
---   close         at most 1 gold above the cheapest, and at most half as much again; dearer ones after them, the cheapest first.
---                 The cheapest counts as the next full step (10 silver below 1 gold, 25 silver from there on)
+-- Whom Wuber offers when a rider picks a place: the cheapest present fare, to the copper (Net/DriverList.lua DL.Sorted "offer";
+-- W.DriverList.OpenFor, W.Booking.Plan). From 2.9.8 to Soulcab 1.0.0 fares close to the cheapest counted as one fare; they no longer do
+-- (nkaminsk's change, and the maintainer's decision: the cheapest fare overrides all).
+--   one fare      the drivers at the same fare share the riders evenly; a dearer one, by however little, comes after them
 --   one rider     has the same driver first at every click (W.TieRank), and who is asked is who was shown
---   before that   as it was: heard first-hand, open, who let this player down last, a proven VIG, WUBER HOUR
---   never         through a claim, a mark nobody has proven, a queue, a full group, a price lowered for a moment, over the limit
---   the lists     stay cheapest first
+--   before that   heard first-hand, open
+--   never         through a claim, a mark, WUBER HOUR, a queue, a full group, or over the limit
+--   the lists     are cheapest first
 -- WUBER_CLOSE_SAY=1 prints the shares. Loaded by tests/run.lua with its helper table T; lua tests/run.lua "298 close fares"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -72,64 +72,50 @@ local function asked(w, who)
 	return out
 end
 
-test("298 close fares: two at 2g, two at 2g 50s, six at 3g: each of the ten has a fair share of the riders", function()
+test("298 close fares: two at 2g, two at 2g 50s, six at 3g: the two at 2g share the riders, nobody dearer is first", function()
 	local w, r = rider(1)
 	sayAll(w, r, TEN)
 	local share = riders(r, 1000)
-	for _, d in ipairs(TEN) do
+	for k, d in ipairs(TEN) do
 		local s = share[d[1]] or 0
 		if os.getenv("WUBER_CLOSE_SAY") then print(("  %-9s %5d c  %4.1f %%"):format(d[1], d[2], 100 * s)) end
-		ok(s >= 0.06 and s <= 0.14, ("%s at %d c is first for %.1f %% of the riders, a tenth is fair"):format(d[1], d[2], 100 * s))
+		if k <= 2 then ok(s >= 0.4 and s <= 0.6, ("%s is first for %.1f %% of the riders, half is fair"):format(d[1], 100 * s))
+		else eq(s, 0, d[1] .. " costs more") end
 	end
 	T.clean(w)
 end)
 
-test("298 close fares: one of them a little cheaper pushes nobody out, a real cut does", function()
-	-- the cheapest's fare, and how many of the ten share then
-	for i, c in ipairs({ { 19800, 10 }, { 19999, 10 }, { 17501, 10 }, { 17500, 4 }, { 15000, 2 } }) do
+test("298 close fares: one of them a copper cheaper has every rider, and so has a real cut", function()
+	for i, c in ipairs({ 19999, 19800, 17500, 15000 }) do
 		local w, r = rider(4 + i)
-		for k, d in ipairs(TEN) do say(w, r, d[1], k == 1 and c[1] or d[2]) end
-		local share, line = riders(r, 1000), {}
-		for k, d in ipairs(TEN) do
-			local s = share[d[1]] or 0
-			line[k] = ("%d c %.1f %%"):format(k == 1 and c[1] or d[2], 100 * s)
-			if k <= c[2] then ok(s >= 0.6 / c[2] and s <= 1.4 / c[2], ("one at %d c: %s has %.1f %%, a share is %.0f"):format(c[1], d[1], 100 * s, 100 / c[2]))
-			else eq(s, 0, ("one at %d c: %s is not close"):format(c[1], d[1])) end
-		end
-		if os.getenv("WUBER_CLOSE_SAY") then print("  " .. table.concat(line, ", ")) end
+		for k, d in ipairs(TEN) do say(w, r, d[1], k == 1 and c or d[2]) end
+		ok((riders(r, 200)[TEN[1][1]] or 0) > 0.999, "one at " .. c .. " c: first for every rider")
 		T.clean(w)
 	end
 end)
 
-test("298 close fares: who shares and who comes after, three fares at a time", function()
-	-- three fares and how many of them share; the rest after them, the cheapest first
-	-- (3.0.0: 1g 10s for one far below, not 50s: under 1g a fare is very low and last, tests/net/quiet_price_test.lua)
-	for i, c in ipairs({ { 10000, 15000, 20000, 2 }, { 20000, 25000, 30000, 3 }, { 20000, 30000, 50000, 2 }, { 50000, 60000, 70000, 2 },
-		{ 100000, 110000, 150000, 2 }, { 11000, 20000, 30000, 1 } }) do
+test("298 close fares: three fares at a time: the cheapest first, for every rider", function()
+	for i, c in ipairs({ { 10000, 15000, 20000 }, { 20000, 25000, 30000 }, { 20000, 30000, 50000 }, { 50000, 60000, 70000 },
+		{ 100000, 110000, 150000 }, { 11000, 20000, 30000 }, { 20000, 20001, 20002 } }) do
 		local w, r = rider(140 + i)
 		sayAll(w, r, { { "Fare Aa", c[1] }, { "Fare Bb", c[2] }, { "Fare Cc", c[3] } })
-		local W, me, n, first = r.W, r.W.myKey, c[4], {}
-		for k = 1, 300 do
+		local W, me = r.W, r.W.myKey
+		for k = 1, 100 do
 			W.myKey = "rider " .. k * 7919 .. " late"
-			local list = W.DriverList.OpenFor(SPOT, 200000)
-			first[list[1].price] = (first[list[1].price] or 0) + 1 / 300
-			for at = n + 1, 3 do eq(list[at].price, c[at], c[1] .. ": place " .. at) end
+			for at, d in ipairs(W.DriverList.OpenFor(SPOT, 200000)) do eq(d.price, c[at], c[1] .. ": place " .. at) end
 		end
 		W.myKey = me
-		for at = 1, n do ok((first[c[at]] or 0) > 0.7 / n, ("%d, %d, %d: %d c is first for %.2f"):format(c[1], c[2], c[3], c[at], first[c[at]] or 0)) end
 		T.clean(w)
 	end
 end)
 
-test("298 close fares: the edge to the copper: 1 gold above the cheapest's step, and never more than half as much again", function()
-	-- (3.0.0: fares under 1g share between themselves only, so no edge here has 1g inside it)
+test("298 close fares: the old edges of a close fare are fares like any other", function()
 	for i, c in ipairs({ { 20000, 30000 }, { 10000, 15000 }, { 60000, 70000 }, { 13000, 22500 }, { 5500, 9000 }, { 5000, 7500 }, { 40000, 50000 },
 		{ 5100, 9000 }, { 11000, 18750 }, { 19800, 30000 }, { 20001, 32500 }, { 10001, 18750 } }) do
 		local low, edge = c[1], c[2]
 		local w, r = rider(10 + i)
 		sayAll(w, r, { { "Low Aa", low }, { "Edge Aa", edge }, { "Over Aa", edge + 1 }, { "Over Bb", edge + 2 } })
-		local share = riders(r, 200, function(list) eq(names({ list[3], list[4] }), "Over Aa,Over Bb", "from " .. low .. ": a copper over the edge: after them, the cheapest first") end)
-		ok((share["Edge Aa"] or 0) > 0.35 and (share["Low Aa"] or 0) > 0.35, ("from %d: %d shares evenly (%.2f, %.2f)"):format(low, edge, share["Low Aa"] or 0, share["Edge Aa"] or 0))
+		riders(r, 50, function(list) eq(names(list), "Low Aa,Edge Aa,Over Aa,Over Bb", "from " .. low .. ": by the copper") end)
 		T.clean(w)
 	end
 end)
@@ -157,52 +143,53 @@ test("298 close fares: one rider has the same driver at every click, whatever th
 	T.clean(w)
 end)
 
-test("298 close fares: riders ahead, riders waiting or a full group: never in with the free ones, and behind them", function()
+test("298 close fares: riders ahead, riders waiting or a full group: after the free ones at the same fare, before a dearer one", function()
 	for i, o in ipairs({ { ahead = 1 }, { queue = 1 }, { seats = 0 } }) do
 		local w, r = rider(40 + i)
-		sayAll(w, r, { { "Free Aa", 20000 }, { "Free Bb", 30000 }, { "Taken Aa", 25000, o }, { "Far Aa", 40000 } })
-		riders(r, 200, function(list)
-			ok(at(list, "Taken Aa") == 3, "case " .. i .. ": after both free ones, before the far dearer one: " .. names(list))
+		sayAll(w, r, { { "Free Aa", 20000 }, { "Free Bb", 25000 }, { "Taken Aa", 25000, o }, { "Far Aa", 25001 } })
+		riders(r, 100, function(list)
+			eq(names(list), "Free Aa,Free Bb,Taken Aa,Far Aa", "case " .. i .. ": by the fare, at one fare the free one first")
 		end)
 		T.clean(w)
 	end
-	-- the cheapest has a rider ahead: the free ones close to them go first now, evenly, then the cheapest with their queue
+	-- the cheapest has a rider ahead: still the cheapest
 	local w, r = rider(44)
 	sayAll(w, r, { { "Taken Aa", 20000, { ahead = 1 } }, { "Free Aa", 25000 }, { "Free Bb", 30000 } })
-	local share = riders(r, 300, function(list) eq(list[3].name, "Taken Aa", "behind the free ones") end)
-	ok((share["Free Aa"] or 0) > 0.38 and (share["Free Bb"] or 0) > 0.38, "the free ones share evenly")
+	riders(r, 100, function(list) eq(names(list), "Taken Aa,Free Aa,Free Bb", "a longer line for a lower fare") end)
 	T.clean(w)
 end)
 
-test("298 close fares: a VIG mark, proven or only claimed, changes nothing: a dearer one is last, a close one only shares", function()
+test("298 close fares: a VIG mark, proven or only claimed, changes nothing: a dearer one is last, one at the cheapest fare only shares", function()
 	local w, r = rider(50)
-	sayAll(w, r, { { "Two Aa", 20000 }, { "Claim Aa", 30000, { claim = true } }, { "Vig Lock", 45000, { vig = true } } })
+	sayAll(w, r, { { "Two Aa", 20000 }, { "Claim Aa", 20000, { claim = true } }, { "Vig Lock", 20001, { vig = true } } })
 	local share = riders(r, 300, function(list) eq(list[3].name, "Vig Lock", "the dearer VIG last, for every rider") end)
 	ok((share["Claim Aa"] or 0) > 0.38 and (share["Claim Aa"] or 0) < 0.62, "the claim neither helps nor harms: " .. tostring(share["Claim Aa"]))
 	T.clean(w)
 	w, r = rider(51)
-	sayAll(w, r, { { "Two Aa", 20000 }, { "Vig Lock", 25000, { vig = true } } })
+	sayAll(w, r, { { "Two Aa", 20000 }, { "Vig Lock", 20000, { vig = true } } })
 	share = riders(r, 300)
-	ok((share["Vig Lock"] or 0) > 0.38 and (share["Vig Lock"] or 0) < 0.62, "a proven one close to the cheapest has an even share: " .. tostring(share["Vig Lock"]))
+	ok((share["Vig Lock"] or 0) > 0.38 and (share["Vig Lock"] or 0) < 0.62, "a proven one at the cheapest fare has an even share: " .. tostring(share["Vig Lock"]))
 	T.clean(w)
 end)
 
-test("298 close fares: a SOULCAB HOUR driver goes first and never sets the fare for the others, nor, with the quiet switch on, does a VIG under 1g, who is last", function()
+test("298 close fares: a SOULCAB HOUR driver goes by the fare like everybody; with the quiet switch on a VIG under 1g is last", function()
 	for i, o in ipairs({ { vig = true }, { f = HOUR } }) do
 		local w, r = rider(55 + i)
 		r.W.QUIET_UNDER = r.W.WUBER_SHOWS
 		if o.f then r.env.GetGameTime = function() return 16, 30 end end -- (WUBER HOUR runs)
 		sayAll(w, r, { { "First Aa", 6700, o }, { "Two Aa", 20000 }, { "Three Aa", 30000 } })
 		if o.f then eq(row(r, "First Aa").wuberHour, true, "setup: wears the mark") end
-		local second = {}
-		riders(r, 300, function(list)
-			eq(list[o.f and 1 or 3].name, "First Aa", "case " .. i .. ": the same place for everybody")
-			local n = list[o.f and 2 or 1].name
-			second[n] = (second[n] or 0) + 1 / 300
+		riders(r, 100, function(list)
+			eq(names(list), o.f and "First Aa,Two Aa,Three Aa" or "Two Aa,Three Aa,First Aa", "case " .. i .. ": the same for everybody")
 		end)
-		ok((second["Three Aa"] or 0) > 0.38 and (second["Two Aa"] or 0) > 0.38, "case " .. i .. ": the next ones share evenly")
 		T.clean(w)
 	end
+	local w, r = rider(58)
+	r.env.GetGameTime = function() return 16, 30 end
+	sayAll(w, r, { { "Hour Aa", 6700, { f = HOUR } }, { "Low Aa", 6600 } })
+	eq(row(r, "Hour Aa").wuberHour, true, "setup: wears the mark")
+	riders(r, 100, function(list) eq(names(list), "Low Aa,Hour Aa", "the hour's mark is before no cheaper driver") end)
+	T.clean(w)
 end)
 
 test("298 close fares: a founder of Wuber has no better place than anybody: an even share at the cheapest fare", function()
@@ -216,16 +203,18 @@ test("298 close fares: a founder of Wuber has no better place than anybody: an e
 	T.clean(w)
 end)
 
-test("298 close fares: a price lowered for a moment brings nobody in and pushes nobody out", function()
+test("298 close fares: a price lowered for a moment counts while it stands", function()
 	local w, r = rider(70)
 	local function all(p) sayAll(w, r, { { "Two Aa", 20000 }, { "Three Aa", 30000 }, { "Flap Aa", p } }) end
 	all(50000)
 	w:advance(90)
-	for i, p in ipairs({ 20000, 50000, 5000, 50000, 10000 }) do
+	for i, p in ipairs({ 19000, 50000, 5000, 50000, 10000 }) do
 		all(p)
 		w:advance(70)
-		local share = riders(r, 200, function(list) eq(list[3].name, "Flap Aa", "beacon " .. i .. " at " .. p .. ": last") end)
-		ok((share["Two Aa"] or 0) > 0.35 and (share["Three Aa"] or 0) > 0.35, "beacon " .. i .. ": the steady two share evenly")
+		riders(r, 50, function(list)
+			eq(names(list), p < 20000 and "Flap Aa,Two Aa,Three Aa" or "Two Aa,Three Aa,Flap Aa", "beacon " .. i .. " at " .. p)
+			for _, d in ipairs(list) do if d.name == "Flap Aa" then eq(d.price, p, "at the fare that is asked") end end
+		end)
 	end
 	T.clean(w)
 end)
@@ -239,16 +228,13 @@ test("298 close fares: over the rider's own limit is never offered, whoever the 
 	T.clean(w)
 end)
 
-test("298 close fares: only open drivers heard first-hand: a cheap one named by others does not set the fare", function()
+test("298 close fares: only open drivers heard first-hand are offered, and a cheap one named by others is after them", function()
 	local w, r = rider(85)
 	sayAll(w, r, { { "Two Aa", 20000 }, { "Three Aa", 30000 }, { "Told Aa", 5000 }, { "Busy Aa", 5000, { state = "busy" } } })
 	row(r, "Told Aa").told = true
-	local share = riders(r, 300, function(list) eq(at(list, "Told Aa"), nil, "a told one is not offered") eq(at(list, "Busy Aa"), nil, "nor a busy one") end)
-	ok((share["Two Aa"] or 0) > 0.38 and (share["Three Aa"] or 0) > 0.38, "the two share evenly")
-	for _, d in ipairs({ "Two Aa", "Three Aa" }) do
-		local list = r.W.DriverList.Sorted("offer")
-		ok(at(list, d) < at(list, "Told Aa") and at(list, d) < at(list, "Busy Aa"), d .. " before both in the whole order")
-	end
+	riders(r, 50, function(list) eq(names(list), "Two Aa,Three Aa", "neither a told one nor a busy one") end)
+	eq(names(r.W.DriverList.Sorted("offer")), "Busy Aa,Two Aa,Three Aa,Told Aa", "the whole order: by the fare, hearsay last")
+	eq(names(r.W.DriverList.Sorted("best")), "Two Aa,Three Aa,Told Aa,Busy Aa", "across places: open before busy")
 	T.clean(w)
 end)
 
@@ -279,7 +265,7 @@ test("298 close fares: with 10 and 40 drivers it is one order, whatever the list
 	end
 end)
 
-test("298 close fares: the lists stay cheapest first", function()
+test("298 close fares: the lists are cheapest first", function()
 	local w, r = rider(100)
 	sayAll(w, r, TEN)
 	for what, list in pairs({ price = r.W.DriversSorted(), ready = r.W.DriverList.Sorted("ready"), best = r.W.DriverList.Sorted("best"), screen = r.W.UI.Drivers() }) do
@@ -310,7 +296,7 @@ test("298 close fares: the tile shows the fare of the driver the click asks, for
 		r.W.Booking.Cancel()
 		T.clean(w)
 	end
-	ok(seen[25000] or seen[30000], "setup: a dearer driver was the one for some of them")
+	eq(seen[20000] and next(seen, next(seen)) == nil, true, "the lowest fare for every one of them")
 end)
 
 test("298 close fares: no answer from the first: the next in line is asked as soon as before, nobody twice", function()
@@ -330,6 +316,8 @@ test("298 close fares: no answer from the first: the next in line is asked as so
 	for _, n in ipairs(all) do ok(not seen[n], n .. " once") seen[n] = true end
 	sayAll(w, r, TEN)
 	local now = plan(r)
-	ok(now[1].name ~= list[1].name, "who did not answer is not first at the next click")
+	eq(now[1].price, 20000, "the next click starts with the lowest fare again")
+	say(w, r, "New Aa", 20000)
+	eq(plan(r)[1].name, "New Aa", "who did not answer is behind another one at the same fare")
 	T.clean(w)
 end)

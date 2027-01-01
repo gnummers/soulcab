@@ -4,7 +4,7 @@
 --   whisper push to riders, Q answers, W.SetDriving).
 -- API: W.hiddenDrivers, W.ExpireDrivers, W.HiddenByMe, W.IsHidden, W.HeardDriver, W.DriversChanged, W.DriversSorted,
 --   W.OwnWordFirst, W.LowerFare, W.OwnWordRows, W.RowStanding (2.9.6: a driver's own word counts before others'),
---   W.VigStanding, W.PickBefore (2.9.8: who goes before the price is compared),
+--   W.VigStanding, W.FareNow, W.PickBefore (the cheapest present fare goes first),
 --   NETK.{PLACE_FAR,PLACE_ZONE,PLACE_WINDOW,PLACE_RETURNS,PLACE_SETTLE,PLACE_MOVES,PLACE_NAMES} (2.9.9: a driver stays at one place),
 --   W.EvenNumber, W.TieRank (2.9.6: who comes first at one price), W.OrderPrice (2.9.6: a lowered price settles before it
 --   counts for the order),
@@ -142,10 +142,11 @@ function W.DriversChanged()
 	end)
 end
 
--- (2.9.6) A lowered price settles before it counts for the order. For the ORDER alone a driver stands at the highest price
+-- (2.9.6) The settled price: for the price statistics and the looks (W.Prominence), no order and
+-- no booking. In it a driver stands at the highest price
 -- heard from them in the last NETK.PRICE_SETTLE s: a lower one counts once that has passed, a raise at once. What is shown,
--- asked for, agreed and paid, and every price limit of the rider, is the present price (d.price) as ever. Every sort and every
--- pick by price asks W.OrderPrice; d.orderPrice is on a row only while it stands higher than its price.
+-- asked for, agreed and paid, every price limit of the rider, and every sort and pick by price, is the present price (d.price;
+-- W.FareNow). d.orderPrice is on a row only while it stands higher than its price.
 -- What counts is a driver's own word to this client (a beacon, their own row in their own table: priceHeard), never what
 -- another says of them. Nothing is saved, sent or asked for: a client that has just logged in knows no older price.
 --   another place   the first change of place in PRICE_SETTLE s starts anew there: a driver who has travelled may have
@@ -1280,8 +1281,7 @@ function W.OwnWordFirst(a, b)
 	return tb
 end
 
--- (2.9.8) A number that a comparison of two drivers reads before their price; the smaller goes first: 2 in WUBER HOUR, 4 everybody
--- else. (3.0.0) A VIG mark is a look and changes no order.
+-- (2.9.8) Where a driver stands: 2 in WUBER HOUR, 4 everybody else. Neither changes an order; only 0 counts (W.FareNow: no fare).
 -- (3.0.0) 0: a driver who can take this rider now and gives them the ride on the house (W.GuildRideWith: nothing to pay).
 -- Takes the driver's table, or a screen's view of it. shown: for the list a player looks through (W.DriverList "list"); whom a
 -- booking asks is never worked out with it.
@@ -1292,33 +1292,39 @@ function W.VigStanding(d, shown)
 	return hour and 2 or 4
 end
 
--- Whether a goes before b (both open) before their price is compared: true, false, or nil (no difference: compare on). Their
--- own word first, (3.0.0) a very low fare (W.DriverList.Quiet) after the others, one who let this player down (W.LetDown) after the
--- others, then W.VigStanding: as W.DriverList's "best", so whoever is named or picked by this is whom a booking asks first,
--- but for close fares at one place, which take turns ("offer").
+-- What a driver would cost this rider now, in copper: the present fare as the request quotes it, never the settled one (W.OrderPrice is
+-- kept for the price statistics and the looks). A ride on the house (W.VigStanding 0) is less than a copper: between two of them the one
+-- whose usual fare is lower goes first, and one who just said no or gave no answer stands at the usual fare.
+function W.FareNow(d, shown)
+	local price = W.Num(d.price) or 0
+	return W.VigStanding(d, shown) == 0 and not W.LetDown(d.key) and price / 2 ^ 40 or price
+end
+
+-- Whether a goes before b (both open; never neither, for two drivers): the cheapest fare to the copper, whoever drives. Before it only
+-- their own word, a driver not known yet to be reached, and a very low fare (W.DriverList.Quiet, off in Soulcab) after the others. At
+-- one fare: who let this player down after the others, then the rider's own steady number. No mark, no WUBER HOUR.
 function W.PickBefore(a, b)
 	local own = W.OwnWordFirst(a, b)
 	if own ~= nil then return own end
+	local ua, ub = W.Unchecked(a.key) and true or false, W.Unchecked(b.key) and true or false
+	if ua ~= ub then return ub end
 	local DL = W.DriverList
 	if type(DL) == "table" and DL.Quiet then
 		local qa, qb = DL.Quiet(a), DL.Quiet(b)
 		if qa ~= qb then return qb end
 	end
+	local pa, pb = W.FareNow(a), W.FareNow(b)
+	if pa ~= pb then return pa < pb end
 	local da, db = W.LetDown(a.key), W.LetDown(b.key)
 	if da ~= db then return db end
-	local va, vb = W.VigStanding(a), W.VigStanding(b)
-	if va ~= vb then return va < vb end
-	return nil
+	local ta, tb = W.TieRank(a.key), W.TieRank(b.key)
+	if ta ~= tb then return ta < tb end
+	return tostring(a.key) < tostring(b.key)
 end
 
--- Whether a's fare is the one to name, not b's (both open): W.PickBefore, then the lower price as the order has it
--- (W.OrderPrice; its words show the present price). It names the lowest fare of a place: a booking may ask a driver close to it
--- first (W.DriverList.Sorted "offer"), and its button says that driver's own fare. No b: yes.
+-- Whether a's fare is the one to name, not b's (both open): W.PickBefore. No b: yes.
 function W.LowerFare(a, b)
-	if not b then return true end
-	local first = W.PickBefore(a, b)
-	if first ~= nil then return first end
-	return W.OrderPrice(a) < W.OrderPrice(b)
+	return not b or W.PickBefore(a, b)
 end
 
 -- The rows that count for a price: those heard themselves, or the list as it is when it has none.
@@ -1361,19 +1367,19 @@ function W.TieRank(key)
 	return v
 end
 
--- All known drivers in one order: whose own word was heard, then WUBER HOUR, the price (as W.OrderPrice has it), then W.TieRank
+-- All known drivers in one order: whose own word was heard, then the present price, who let this player down last at one price, then W.TieRank
 -- (the tables themselves: read only); drivers known only from others' tables last. Hidden drivers are never in the list.
 -- (3.0.3, the memory and CPU hotfix) Every screen asks for it at every news of a driver, and little has moved since: so the list is
 -- laid out in the order of the last answer and only what no longer fits is moved. What a comparison reads is looked up once a driver,
 -- in tables kept from call to call; the list itself is a new one each time (the callers keep it).
-local stand, fare, tie, lastOrder = {}, {}, {}, {}
+local stand, fare, tie, missed, lastOrder = {}, {}, {}, {}, {}
 local function sortedBefore(a, b)
 	local sa, sb = stand[a], stand[b]
 	if sa ~= sb then return sa < sb end
 	local pa, pb = fare[a], fare[b]
 	if pa ~= pb then return pa < pb end
-	local wa, wb = a.wuberHour == true, b.wuberHour == true
-	if wa ~= wb then return wa end
+	local da, db = missed[a], missed[b]
+	if da ~= db then return db == true end
 	local ta, tb = tie[a], tie[b]
 	if ta ~= tb then return ta < tb end
 	return tostring(a.key) < tostring(b.key)
@@ -1394,9 +1400,9 @@ local function sortNearly(list, before)
 end
 -- plain: the same drivers in no order, for a caller that sorts them by a rule of its own (Net.DriverList).
 function W.DriversSorted(plain)
-	-- stand: own word before told, then WUBER HOUR. (That and the fare are looked up once, not at every comparison)
+	-- stand: own word before told. (That and the fare are looked up once, not at every comparison)
 	local list = {}
-	for d in pairs(stand) do stand[d], fare[d], tie[d] = nil, nil, nil end
+	for d in pairs(stand) do stand[d], fare[d], tie[d], missed[d] = nil, nil, nil, nil end
 	local anyHidden = maybeHidden() -- nobody hidden (the usual): no key needs looking up
 	local ours = type(W.RulesetSure) == "function" and W.RulesetSure() or nil -- (never a guess)
 	if ours == "" then ours = nil end
@@ -1405,8 +1411,8 @@ function W.DriversSorted(plain)
 		if not (anyHidden and W.IsHidden(key)) and not (ours and drs and drs ~= "" and drs ~= ours) then
 			list[#list + 1] = d
 			if plain then return end
-			stand[d] = (d.told == true and 2 or 0) + (d.wuberHour == true and d.state == "open" and 0 or 1)
-			fare[d], tie[d] = orderPrice(d), W.TieRank(d.key)
+			stand[d] = d.told == true and 1 or 0
+			fare[d], tie[d], missed[d] = W.Num(d.price) or 0, W.TieRank(d.key), W.LetDown(d.key) == true or nil
 		end
 	end
 	local rows = W.drivers

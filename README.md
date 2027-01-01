@@ -19,7 +19,7 @@ Read the [player guide](docs/PLAYER-GUIDE.md).
 
 In game, type `/soulcab` (or `/ride`) to open Soulcab. Useful subcommands: `/soulcab advanced` (Simple/Advanced mode), `/soulcab drive`, `/soulcab price`, `/soulcab ping`, `/soulcab map`, `/soulcab minimap`, `/soulcab status`, `/soulcab tips`, `/soulcab why`, `/soulcab bug` and `/soulcab test`.
 
-Found a bug or have an idea? Open an [issue](https://github.com/gnummers/wuber/issues).
+Found a bug or have an idea? Open an [issue](https://github.com/gnummers/soulcab/issues).
 
 ## Install
 1. Get the latest version from [Soulcab on CurseForge](https://www.curseforge.com/wow/addons/soulcab) (or download the release zip from this repository's Releases when it has one).

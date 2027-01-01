@@ -73,4 +73,4 @@ Soulcab follows your game's language in nine languages besides English. The tran
 
 **Credits:** original addon by Anita Lift and the Wuber contributors. Parts of the translation system and travel data come from Polestar. Full credits are in the source.
 
-Licence: GPL-3.0-only · [Source code and bug reports](https://github.com/gnummers/wuber) · [Website](https://soulcab.online/)
+Licence: GPL-3.0-only · [Source code and bug reports](https://github.com/gnummers/soulcab) · [Website](https://soulcab.online/)

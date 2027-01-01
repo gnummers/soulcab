@@ -139,7 +139,7 @@ test("call: the first three in the rider's own order answer the first try, the o
 	T.clean(w)
 end)
 
-test("call: marks, SOULCAB HOUR, close fares and very low ones stand as in a rider's booking", function()
+test("call: marks, SOULCAB HOUR and every copper of a fare stand as in a rider's booking", function()
 	-- three free drivers stand before me, or not: then the first try gets no offer, or one
 	local function answers(own, others, prepare)
 		local w, d = driver(own)
@@ -161,8 +161,11 @@ test("call: marks, SOULCAB HOUR, close fares and very low ones stand as in a rid
 	local function vig(W) W.IsVig = function(k) return tostring(k):find("driver", 1, true) ~= nil end end
 	eq(answers({ price = 40000 }, { price = 20000 }), 0, "4g against three at 2g")
 	eq(answers({ price = 20000 }, { price = 40000 }), 6, "2g against three at 4g")
-	local close = answers({ price = 30000 }, { price = 20000 })
-	ok(close > 0 and close < 7, "3g against three at 2g is close: my turn now and then (" .. close .. " of 6)")
+	eq(answers({ price = 30000 }, { price = 20000 }), 0, "3g against three at 2g: no close fares any more")
+	eq(answers({ price = 20001 }, { price = 20000 }), 0, "a copper more")
+	eq(answers({ price = 20000 }, { price = 20001 }), 6, "a copper less")
+	local even = answers({ price = 20000 }, { price = 20000 })
+	ok(even > 0 and even < 7, "at one fare: my turn now and then (" .. even .. " of 6)")
 	eq(answers({ price = 10000 }, { price = 60000 }, vig), 6, "three with a proven mark, dearer: a mark is no turn (3.0.0)")
 	eq(answers({ price = 30000 }, { price = 110000 }, vig), 6, "... nor above ten gold")
 	eq(answers({ price = 20000 }, { price = 6000 }), 0, "three under 1g come before me, by their fare (Soulcab 1.0.0)")
