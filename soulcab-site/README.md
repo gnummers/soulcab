@@ -16,6 +16,9 @@ The logo files in `assets/img` are cut from the art drawn by `brand/soulcab/make
 | `soulcab.muthur.us.in` | The site's first address. Permanent redirect (301) to the same page on `soulcab.online` |
 | `wuber.muthur.us.in` | Temporary redirect (302) to `soulcab.online`, until Wuber's author has answered about the name |
 
+Always deploy to `soulcab.online`. It is the only name that serves pages; the others only forward to it. All four names
+are A records for the same server, so if that server's address ever changes, change them all.
+
 In Cloudflare, `@` and `www` are A records set to **DNS only** (grey cloud): the web server has its own Let's Encrypt
 certificate, renewed over plain HTTP. Other names in the zone belong to other parts of Soulcab, such as the shared
 driver list. Use `https://soulcab.online/` in new text and links.
