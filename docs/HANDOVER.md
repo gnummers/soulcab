@@ -32,7 +32,7 @@ Don't reopen these; ask if one gets in the way.
 | Fares | Every fare is shown, free ones too. A driver under 1g is told that Wuber riders won't see it |
 | Chat | Read every addon's ride adverts in the shared channels, and those players type by hand |
 | Checks | They run on our own computers with `tools/local-ci.py`, not on GitHub Actions |
-| Website and domain | soulcab.online, registered at Cloudflare, which also runs its DNS. soulcab.muthur.us.in forwards there for good, and wuber.muthur.us.in until the author has answered about the name. The driver list service will use helper.soulcab.online |
+| Website and domain | soulcab.online, registered at Cloudflare, which also runs its DNS. soulcab.muthur.us.in forwards there for good, and wuber.muthur.us.in until the author has answered about the name. All three are A records for the same server. Always deploy the site to soulcab.online. The driver list service runs at helper.soulcab.online, on Cloudflare |
 | Other authors | Messages to them wait until Soulcab is public on CurseForge. Then Moose reads the drafts again before anything is sent |
 | Copied issues and pull requests | They stay as they are for now. Many of the pull requests have conflicts |
 
@@ -65,7 +65,7 @@ If your sandbox has no network, run fetch, push and `gh` outside it through its 
 | `claude/soulcab` | [83](https://github.com/gnummers/wuber/pull/83) | The addon, 1.0.1 | An early build was play-tested by Moose with good results. The adverts, fares, chat reading and the fixes of 1.0.1 have only run in the simulated game. 1.0.0 is uploaded to CurseForge and waits for a moderator |
 | `claude/local-ci` | [82](https://github.com/gnummers/wuber/pull/82) | The local checks | No open review findings. A full check runs on Moose's PC at `c8723f62`. One small change (`--trust` when GitHub gives no answer) follows after the merge |
 | `claude/soulcab-release` | none | CurseForge page text and 10 screenshots | Merged into `claude/soulcab`, where the texts now follow the fares and adverts |
-| `claude/soulcab-site` | none | [soulcab.online](https://soulcab.online/) | Moving there from soulcab.muthur.us.in, which will forward to it. Details: "Addresses" in `soulcab-site/README.md` on that branch |
+| `claude/soulcab-site` | none | [soulcab.online](https://soulcab.online/) | Live on soulcab.online, and soulcab.muthur.us.in forwards to it. Details: "Addresses" and "Deploying" in `soulcab-site/README.md` on that branch |
 | `claude/local-ci` in `soulcab-helper` | [6](https://github.com/gnummers/soulcab-helper/pull/6) | The Helper's local checks | Merged |
 
 The CurseForge project exists (id 1923603), holds the 10 screenshots and the 1.0.0 file, and goes public once a moderator approves it. Project 1813140 is the original author's; never upload to it.
@@ -136,6 +136,7 @@ An entry says: date and time with time zone, who, branch and last commit, what i
 
 ### Log
 
+- **31 December 2026, 10:20 PM (New York), Claude.** The website is live at soulcab.online, and Moose asked that every deploy goes there. Only this file changed on `claude/soulcab`. No tests were run for it.
 - **31 December 2026, 9:30 PM (New York), Claude.** `claude/soulcab` is 1.0.1 now: the review's fixes, with `docs/release-notes-1.0.1.md`. The release thread builds it for Moose's play-test. Uploading it needs Moose's yes. The CurseForge page text names the new website, soulcab.online; paste it only once that site answers.
 - **31 December 2026, 9:25 PM (New York), Claude.** `claude/soulcab`: a code review found five bugs in the addon, mostly with free rides; all are fixed with tests (`tests/net/free_ride_test.lua`). "Send feedback" is hidden until a Helper sets `WuberHelperData.soulcabFeedback = true`. `claude/local-ci` is merged up to `c8723f62`. The 1.0.0 file on CurseForge was built before this, so these fixes need a 1.0.1. 452 test files that cover the changes pass; the whole suite was not run again.
 - **31 December 2026, evening (New York), Claude.** `claude/soulcab`: the full test run and the screen check are done, `claude/soulcab-release` is merged and the release texts are corrected. Next: the CurseForge thread rebuilds the package. Half done: `claude/local-ci` has two commits that aren't merged here yet. Waiting for Moose: the play-test, and the yes to merge.
