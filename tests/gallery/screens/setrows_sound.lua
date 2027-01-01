@@ -16,7 +16,7 @@ return {
 	frame = function(g) return g.UI.settings.sound end,
 	data = function(g)
 		local d = g.data or {}
-		g.W.db.driverSounds, g.W.db.fx = d.sounds, d.fx
+		g.W.db.driverSounds, g.W.db.fx, g.W.db.soundPack = d.sounds, d.fx, d.pack
 		g.env.C_CVar = setmetatable({ GetCVar = function(name) if name == "nameplateShowFriends" then return d.plates and "1" or "0" end end }, { __index = g.env.C_CVar })
 		if d.december then -- (the hat has its row in that month)
 			local was = g.env.date
@@ -25,7 +25,8 @@ return {
 		if d.pioneer then g.W.PIONEERS = { riders = { [g.W.Ruleset() or "here"] = { g.W.Me() } }, drivers = {} } end
 	end,
 	states = {
-		{ id = "sounds", shows = { "Sounds", "Driver sounds", "Fares only", "Zensunim ping" } },
+		{ id = "sounds", shows = { "Sounds", "Driver sounds", "Fares only" } },
+		{ id = "pack", title = "the sound pack and the rows under it", data = { pack = "fantasy" }, after = to("soundPack"), shows = { "Sound pack", "Game", "Calm", "Varied", "Fantasy", "Driver sounds", "Zensunim ping" } },
 		{ id = "effects", title = "friendly nameplates are off", after = to("fx"), shows = { "Effects", "Calm", "Reduce motion", "Badges over heads", "Turn on friendly nameplates" } },
 		{ id = "effects_on", title = "friendly nameplates are on, light effects, emblems, December", data = { plates = true, fx = "light", sounds = "fares", pioneer = true, december = true }, after = to("fx"),
 			shows = { "Badges over heads", "Crowns, badges and Pioneer emblems over nameplates.", "Christmas hat" } },
@@ -35,6 +36,8 @@ return {
 		{ kind = "clipped", state = "effects", words = { "Driver sounds", "All", "Fares only", "Off" }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "effects,effects_on", words = { "Coin chime and rising notes on every fare." }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "effects,effects_on", words = { "Sounds", "Heard with the game's Sound Effects off.", "Play Soulcab sounds on the Master channel" }, reason = "it crosses an edge of the page, which scrolls" },
-		{ kind = "clipped", state = "sounds", words = { "Badges over heads", "Crowns and badges over nameplates.", "Full", "Reduce motion" }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "sounds", words = { "Badges over heads", "Crowns and badges over nameplates.", "Full", "Reduce motion", "Effects", "Portals, sparkles and celebrations." }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "pack", words = { "Reduce motion", "Badges over heads", "Crowns and badges over nameplates.", "Turn on friendly nameplates" }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "effects,effects_on", words = { "Sound pack", "Game", "Calm", "Varied", "Fantasy" }, reason = "it crosses an edge of the page, which scrolls" },
 	},
 }

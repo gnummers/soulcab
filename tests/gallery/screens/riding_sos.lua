@@ -26,7 +26,7 @@ return {
 	end,
 	states = {
 		{ id = "confirm", title = "Review a fare", data = { icon = "3" },
-			shows = { "Confirm SOS ride", { "Bramble", part = true }, { "Quoted fare 1g 25s", part = true }, { "Click SOS again to confirm.", part = true } } },
+			shows = { "Confirm SOS ride", { "Bramble", part = true }, "%1$s → %2$s\nQuoted fare %3$s", "Click SOS again to confirm.\nThe driver list may be incomplete." } },
 		{ id = "icon1", title = "Floating icon one", data = { icon = "1", button = true }, shows = { "6" } },
 		{ id = "icon2", title = "Floating icon two", data = { icon = "2", button = true }, shows = { "6" } },
 		{ id = "icon3", title = "Floating icon three", data = { icon = "3", button = true }, shows = { "6" } },
