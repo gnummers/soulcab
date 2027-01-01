@@ -1,5 +1,4 @@
--- 2.9.6: whom Wuber asks first. A driver who does not answer or refuses goes behind the others for a while; "best" goes by
--- the price; at one price every rider has their own steady order.
+-- A miss breaks ties for a while. The current copper price wins across different fares.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local R = dofile(T.dir .. "/lib/rings.lua")(T)
@@ -63,18 +62,20 @@ test("fair order: three who never answer: the others open at that price are aske
 	local w, r = rider(1)
 	local function all()
 		for _, n in ipairs(QUIET) do say(w, r, n, { price = 5000 }) end
-		say(w, r, "Open Dd", { price = 7600 }) -- (2.9.8: a copper more than half as much again: not one of those who share)
+		say(w, r, "Open Dd", { price = 5000 })
 		say(w, r, "Dear Ee", { price = 9000 })
 	end
 	all()
 	ok(r.W.Booking.Start(SPOT, 8000), "setup: started")
 	for _ = 1, 7 do w:advance(9) all() end
 	eq(#asked(w):gsub("[^,]", "") + 1, 4, "asked: " .. asked(w))
-	eq(select(2, rideTo(w)), "Open Dd", "the fourth is the one still open under the limit")
-	answer(w, r, "A", "7600", "Open Dd", "Open Dd")
+	local fourth = select(2, rideTo(w))
+	ok(fourth ~= "Dear Ee", "never above the quote")
+	eq(r.W.Booking.State().maxCopper, 8000, "the rider's own limit stays")
+	answer(w, r, "A", "5000", fourth, fourth)
 	w:advance(1)
 	eq(r.W.ride and r.W.ride.state, "accepted", "and the ride goes on with them")
-	eq(r.W.ride.price, 7600, "at their price")
+	eq(r.W.ride.price, 5000, "at their price")
 	T.clean(w)
 end)
 
@@ -102,11 +103,18 @@ test("fair order: with nobody else open the booking ends when it did before, wit
 	T.clean(w)
 end)
 
-test("fair order: who did not answer goes behind the others for 15 minutes, stays listed and can be picked", function()
+local function leads(r, name)
+	local real, k = r.W.TieRank, r.W.Key(name)
+	r.W.TieRank = function(key) return key == k and -1 or real(key) end
+end
+-- For recovery tests, use tied fares and give one driver the better steady number, so the expected order
+-- changes only with missed requests. Price differences are tested below.
+test("fair order: who did not answer loses a tie for 15 minutes, stays listed and can be picked", function()
 	local w, r = rider(4)
-	local function all() say(w, r, QUIET[1], { price = 5000 }) say(w, r, "Open Dd", { price = 9000 }) end
+	leads(r, "Quiet Aa")
+	local function all() say(w, r, QUIET[1], { price = 5000 }) say(w, r, "Open Dd", { price = 5000 }) end
 	all()
-	eq(plan(r), "Quiet Aa,Open Dd", "setup: the cheaper one first")
+	eq(plan(r), "Quiet Aa,Open Dd", "setup: the better number wins the tie")
 	r.W.RequestRide(r.W.Key(QUIET[1]))
 	for _ = 1, 5 do w:advance(9) all() end
 	eq(r.W.ride.state, "timeout", "setup: no answer")
@@ -126,7 +134,8 @@ end)
 test("fair order: one refusal lasts until they say open again a minute later; the second time it is 15 minutes", function()
 	for _, why in ipairs({ "busy", "full", "closed", "price", "hold", "blocked" }) do
 		local w, r = rider(5)
-		local function all() say(w, r, "Full Aa", { price = 5000 }) say(w, r, "Open Dd", { price = 9000 }) end
+		leads(r, "Full Aa")
+		local function all() say(w, r, "Full Aa", { price = 5000 }) say(w, r, "Open Dd", { price = 5000 }) end
 		all()
 		r.W.RequestRide(r.W.Key("Full Aa"))
 		w:advance(1)
@@ -155,7 +164,8 @@ test("fair order: a busy driver many riders ask at once is no worse off for any 
 	T.settle(w)
 	for _, r in ipairs(riders) do
 		say(w, r, "Full Aa", { price = 5000 })
-		say(w, r, "Open Dd", { price = 9000 })
+		say(w, r, "Open Dd", { price = 5000 })
+		leads(r, "Full Aa")
 		r.W.RequestRide(r.W.Key("Full Aa"))
 	end
 	w:advance(1)
@@ -164,7 +174,7 @@ test("fair order: a busy driver many riders ask at once is no worse off for any 
 	for i, r in ipairs(riders) do
 		eq(r.W.ride.state, "declined", "setup: rider " .. i)
 		say(w, r, "Full Aa", { price = 5000 })
-		say(w, r, "Open Dd", { price = 9000 })
+		say(w, r, "Open Dd", { price = 5000 })
 		eq(plan(r), "Full Aa,Open Dd", "rider " .. i .. ": first again")
 	end
 	T.clean(w)
@@ -172,7 +182,8 @@ end)
 
 test("fair order: a late answer is slow, not silent", function()
 	local w, r = rider(7)
-	local function all() say(w, r, QUIET[1], { price = 5000 }) say(w, r, "Open Dd", { price = 9000 }) end
+	leads(r, "Quiet Aa")
+	local function all() say(w, r, QUIET[1], { price = 5000 }) say(w, r, "Open Dd", { price = 5000 }) end
 	all()
 	r.W.RequestRide(r.W.Key(QUIET[1]))
 	w:advance(1)
@@ -200,7 +211,8 @@ test("fair order: the rider's own trouble is nobody's fault", function()
 	T.clean(w)
 	-- the request never left (the game's throttle, an account that cannot send)
 	w, r = rider(9)
-	local function all() say(w, r, QUIET[1], { price = 5000 }) say(w, r, "Open Dd", { price = 9000 }) end
+	leads(r, "Quiet Aa")
+	local function all() say(w, r, QUIET[1], { price = 5000 }) say(w, r, "Open Dd", { price = 5000 }) end
 	all()
 	local CI = r.env.C_ChatInfo
 	local real = CI.SendAddonMessage
@@ -221,9 +233,11 @@ end)
 local function waiting(seed, minutes, o)
 	o = o or {}
 	local w, r = rider(seed)
-	local function all() say(w, r, "Slow Aa", { price = 15000, state = o.state }) say(w, r, "Open Dd", { price = 27000 }) end
-	say(w, r, "Slow Aa", { price = 15000 })
-	say(w, r, "Open Dd", { price = 27000 })
+	leads(r, "Slow Aa")
+	r.W.SeenWaiting = function() return 0 end -- (only the fault is asked about here; the line of riders: tests/v2911/waiting_seen_test.lua)
+	local function all() say(w, r, "Slow Aa", { price = 5000, state = o.state }) say(w, r, "Open Dd", { price = 5000 }) end
+	say(w, r, "Slow Aa", { price = 5000 })
+	say(w, r, "Open Dd", { price = 5000 })
 	r.W.RequestRide(r.W.Key("Slow Aa"))
 	w:advance(1)
 	answer(w, r, "A", "15000", "Slow Aa", "Slow Aa")
@@ -265,8 +279,8 @@ test("fair order: a place in line, or a driver who says busy: back with the next
 		local w, r = waiting(12 + i, 4, o)
 		eq(r.W.CancelRide(), true, "cancelled")
 		w:advance(61)
-		say(w, r, "Slow Aa", { price = 15000 })
-		say(w, r, "Open Dd", { price = 27000 })
+		say(w, r, "Slow Aa", { price = 5000 })
+		say(w, r, "Open Dd", { price = 5000 })
 		eq(plan(r), "Slow Aa,Open Dd", "case " .. i)
 		T.clean(w)
 	end
@@ -274,7 +288,8 @@ end)
 
 test("fair order: a ride they invite for clears it", function()
 	local w, r = rider(15)
-	local function all() say(w, r, QUIET[1], { price = 5000 }) say(w, r, "Open Dd", { price = 9000 }) end
+	leads(r, "Quiet Aa")
+	local function all() say(w, r, QUIET[1], { price = 5000 }) say(w, r, "Open Dd", { price = 5000 }) end
 	all()
 	r.W.RequestRide(r.W.Key(QUIET[1]))
 	for _ = 1, 5 do w:advance(9) all() end
@@ -293,7 +308,7 @@ end)
 -- The order
 ---------------------------------------------------------------------------
 
-test("fair order: best goes by the price; what a driver says in their own favour does not count, who waits does", function()
+test("fair order: neither an advertised count nor a shorter queue beats a lower fare", function()
 	local w, r = rider(16)
 	-- (three times 2.9.6's fares: version 3's lowest is 1g, and a very low one goes after the others: tests/net/quiet_price_test.lua)
 	say(w, r, "Dear Aa", { price = 90000, team = 3, avg = 10, count = 9000 })
@@ -301,18 +316,18 @@ test("fair order: best goes by the price; what a driver says in their own favour
 	local names = {}
 	for i, d in ipairs(r.W.DriverList.OpenFor(SPOT)) do names[i] = d.name end
 	eq(table.concat(names, ","), "Fair Ax,Fair Bx,Fair Cx,Fair Dx,Dear Aa", "the cheapest first")
-	-- (2.9.8) three silver dearer counts as the same fare: the rider's own steady number decides, never a claim
-	say(w, r, "Next Aa", { price = 15300 })
+	-- Even one silver more is a different fare.
+	say(w, r, "Next Aa", { price = 15100 })
 	local before = plan(r)
-	ok(before == "Fair Ax,Next Aa,Fair Bx" or before == "Next Aa,Fair Ax,Fair Bx", "the two share, the dearer one after them: " .. before)
-	say(w, r, "Next Aa", { price = 15300, team = 3, avg = 10, count = 9000 })
+	eq(before, "Fair Ax,Next Aa,Fair Bx", "by the copper")
+	say(w, r, "Next Aa", { price = 15100, team = 3, avg = 10, count = 9000 })
 	eq(plan(r), before, "every claim there is: the same order")
 	T.clean(w)
 	w, r = rider(16)
 	say(w, r, "Fair Ax", { price = 60000, f = { [28] = "2" } })
 	say(w, r, "Fair Bx", { price = 75000 })
 	say(w, r, "Fair Cx", { price = 79000 })
-	eq(plan(r), "Fair Bx,Fair Ax,Fair Cx", "two riders ahead count like 30 % on the price")
+	eq(plan(r), "Fair Ax,Fair Bx,Fair Cx", "waiting riders cannot raise the fare")
 	T.clean(w)
 end)
 
@@ -340,7 +355,7 @@ test("fair order: at one price nothing a driver says of themselves decides, only
 	ok(n >= 3, n .. " different drivers are first for somebody")
 end)
 
-test("fair order: known only from others' tables stays last, before the VIG rule and before who let us down in the lists", function()
+test("fair order: indirect listings stay after bookable drivers", function()
 	local w, r = rider(17)
 	say(w, r, "Own Aa", { price = 9000 })
 	say(w, r, "Told Bb", { price = 5000 })
@@ -368,7 +383,7 @@ end)
 -- The words
 ---------------------------------------------------------------------------
 
-test("fair order: 'from' and 'up to' name what the button would really ask", function()
+test("fair order: the button and tile keep the lowest price after an unanswered request", function()
 	local w, r = rider(25, nil, { screenW = 1365, screenH = 768 })
 	local function all()
 		say(w, r, QUIET[1], { price = 5000 })
@@ -381,12 +396,12 @@ test("fair order: 'from' and 'up to' name what the button would really ask", fun
 	local open = W.LowerFare
 	local d, best = W.drivers, nil
 	for _, o in pairs(d) do if open(o, best) then best = o end end
-	eq(best.name, "Open Ax", "the fare to name is not that of the driver who did not answer")
-	local shown = W.Booking.Plan(SPOT, 100000).drivers
-	-- (2.9.8) the three fares are close: who is first is the rider's own steady number, and the tile says that driver's fare
-	local first, most = shown[1].price, math.max(shown[1].price, shown[2].price, shown[3].price)
-	ok(first >= 7000 and first <= 9000, "the button asks one of the three first: " .. first)
-	eq(most, 9000, "and up to this price")
+	eq(W.LetDown(best.key), true, "the cheapest driver missed the request")
+	eq(best.name, QUIET[1], "a miss cannot promote a more expensive fare")
+	local quote = W.Booking.Plan(SPOT, 100000)
+	local first = quote.drivers[1].price
+	eq(first, 5000, "the lowest quote")
+	eq(quote.drivers[3].price, 8000, "and up to this price")
 	local where = W.Mod("UI.Rider.Home").pickWhereTiles
 	ok(type(where) == "function", "setup: the tiles")
 	for _, pk in ipairs((where(W.UI.Drivers()))) do

@@ -149,7 +149,7 @@ test("ui.bug: /soulcab bug opens it, the box holds the report, it says where to 
 	local f = UI.Bug.frame
 	ok(f and H.visible(f), "the window shows")
 	ok(#r:findText("2. Paste it at \n" .. UI.Bug.PAGE, true, true) > 0, "it says where to paste it")
-	eq(UI.Bug.PAGE, "github.com/gnummers/wuber", "the one place")
+	eq(UI.Bug.PAGE, "github.com/gnummers/soulcab", "the one place")
 	ok(#r:findText("iscord", true, true) == 0, "and no other")
 	ok(has(f.copy:Text(), "Soulcab " .. W.SOULCAB_VERSION), "the copy box holds the report")
 	ok(f.copy.edit:HasFocus(), "the copy box has the focus (Ctrl+C)")

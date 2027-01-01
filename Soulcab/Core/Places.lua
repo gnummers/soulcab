@@ -1597,7 +1597,20 @@ function readHere(before)
 	end
 	local zone = str(call(GetRealZoneText)) or str(call(GetZoneText))
 	-- (3.0.0) in any language of the game; a text no place has ("Caverns of Time") is told by the map, and never by its letters
-	p = zone and (said(zone) or not before and W.PlaceNamed(zone)) or zoneAt(mapID) -- ("Stratholme - Service Entrance", inside)
+	local inInstance = not before and W.Plain(call(IsInInstance))
+	local mapZone
+	if before then
+		mapZone = zoneAt(mapID)
+	elseif mapID == 2482 then
+		if not inInstance then
+			local info = W.Plain(call(C_Map.GetMapInfo, mapID))
+			local same = zone and type(info) == "table" and str(info.name) == zone
+			if same or not zone or W.CleanDest(zone) == "" then mapZone = MAP_PLACE[mapID] end
+		end
+	else
+		mapZone = zoneAt(mapID)
+	end
+	p = zone and (said(zone) or not before and W.PlaceNamed(zone)) or mapZone -- ("Stratholme - Service Entrance", inside)
 	if p and before and not p.since and not (zone and said(zone)) then p = nil end -- (2.9.9 told only its own new zones by the map)
 	if p then return p.name, p end
 	if zone then

@@ -1,5 +1,5 @@
--- Taxi ideas A (2.6.0): the rider list's third sort, "Best" (2.9.6: ready now, then the lowest price with the riders waiting
--- counted in; a crew, a usual time and a count of summons, which nobody can check, decide nothing), its saved choice and
+-- Taxi ideas A (2.6.0): the rider list's third sort, "Best" (2.9.6: ready now, then the lowest fare (#28), then the riders waiting;
+-- a crew, a usual time and a count of summons, which nobody can check, decide nothing), its saved choice and
 -- the Sort chip's round Price, Ready now, Best.
 -- Loaded by tests/run.lua with its helper table T (tests/taxi260/ is found by name).
 local T = ...
@@ -141,7 +141,7 @@ test("taxi A best: the Sort chip goes Price, Ready now, Best and back; Best orde
 	w:advance(1)
 	ok(has(r, "Sort: Best"), "Best third: " .. T.list(r:visibleTexts()):sub(1, 300))
 	eq(r.W.db.ui.driverSort, nil, "best, the default, saves nothing")
-	eq(order(r), "open cheap,busy short,busy long", "Best: open first, then the price with the riders waiting counted in")
+	eq(order(r), "open cheap,busy long,busy short", "Best: open first, then the lowest fare, however many riders wait (#28)")
 
 	r:clickText("Sort: Best")
 	w:advance(1)
@@ -150,10 +150,10 @@ test("taxi A best: the Sort chip goes Price, Ready now, Best and back; Best orde
 	eq(#w.errors, 0, "no Lua errors: " .. table.concat(w.errors, "; "))
 	local w2, r2 = rider({ coach = false, ui = { driverSort = "best" } })
 	beacon(w2, "Busy Long", { state = "busy", queue = 4, price = 5000 })
-	beacon(w2, "Busy Short", { state = "busy", queue = 1, price = 6000 })
+	beacon(w2, "Busy Short", { state = "busy", queue = 1, price = 5000 })
 	showHome(w2, r2)
 	ok(has(r2, "Sort: Best"), "the saved Best shows after a reload")
-	eq(order(r2), "busy short,busy long", "and orders the rows")
+	eq(order(r2), "busy short,busy long", "and orders the rows: at one fare the shorter line first")
 	T.clean(w)
 	T.clean(w2)
 end)
