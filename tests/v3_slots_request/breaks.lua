@@ -29,9 +29,9 @@ return {
 	{ name = "the fee on the Mage's name is not looked at when it is pressed", file = "../v3_slots_eats/order", tests = { "v3 slots eats order: a Mage's fee that rose" }, says = "nothing is ordered",
 		edits = { swap("UI/Eats/Shop.lua", "sh.fees.order.Pick(sh.said[c.key] and sh.said[c.key].Read(c.key))", "sh.fees.order.Pick()") } },
 
-	-- who is asked first (Net/DriverList.lua, Net/Beacons.lua W.VigStanding)
+	-- who is asked first (Net/DriverList.lua, Net/Beacons.lua W.FareNow)
 	{ name = "a proven VIG is first", file = "order", tests = { "slots-request order: a place's button asks a proven VIG" }, says = "the VIG asks 25000",
-		edits = { swap("Net/DriverList.lua", " + W.VigStanding(d, shown) end", " + (W.IsVig(d.key) and 1 or W.VigStanding(d, shown)) end") } },
+		edits = { swap("Net/DriverList.lua", "cost[d], tie[d] = W.FareNow(d, shown),", "cost[d], tie[d] = W.IsVig(key) and 0 or W.FareNow(d, shown),") } },
 	-- a ride on the house before any that costs something (tests/v3_guild_rides/rider_test.lua)
 	{ name = "a ride on the house goes by its driver's fare like the others", file = "../v3_guild_rides/rider", tests = { "v3 guild rides: a ride on the house is asked for before" }, says = "Ana is first",
 		edits = { swap("Net/Beacons.lua", "	if not shown and DL and W.GuildRideWith(d) and DL.FreeOnly(type(d.raw) == \"table\" and d.raw or d) then return 0 end\n", "") } },
@@ -65,14 +65,14 @@ return {
 	{ name = "the list on the screen is in the order Soulcab picks by", file = "../v3_guild_rides/rider", tests = { "v3 guild rides: a ride on the house is asked for before" }, says = "the screen shows that order",
 		edits = { swap("UI/Kit.lua", '		if order == "best" then order = "list" end', "") } },
 	{ name = "the list puts a ride on the house first", file = "../v3_guild_rides/rider", tests = { "v3 guild rides: a ride on the house is asked for before" }, says = "the list on the screen keeps its order",
-		edits = { swap("Net/DriverList.lua", 'lookAt(list, best, order == "list")', "lookAt(list, best)") } },
+		edits = { swap("Net/DriverList.lua", 'kind == "list" or kind == "ready"\n', "false\n") } },
 	{ name = "a booking asks in the order of the list", file = "../v3_guild_rides/rider", tests = { "v3 guild rides: a ride on the house is asked for before" }, says = "Ana is first",
-		edits = { swap("Net/DriverList.lua", 'lookAt(list, best, order == "list")', "lookAt(list, best, best)") } },
-	{ name = "the next driver after a no is the first of the list", file = "../v3_done/data", tests = { "v3 done data: the next one is who can take" }, says = "the one nobody waits for",
+		edits = { swap("Net/DriverList.lua", 'kind == "list" or kind == "ready"\n', "true\n") } },
+	{ name = "the next driver after a no is the first of the list", file = "../v3_done/data", tests = { "v3 done data: the next one is the cheapest" }, says = "the one nobody waits for",
 		edits = { swap("UI/Rider/Done.lua", 'UI.Drivers(nil, "best")', "UI.Drivers()") } },
-	{ name = "a close fare takes no turn", file = "order", tests = { "slots-request order: of two close fares" }, says = "the dearer one's turn",
-		edits = { swap("Net/DriverList.lua", "	if order == \"offer\" then shareCloseFares(list) end\n", "") } },
-	{ name = "a tile names the lowest fare, not the fare of who is asked first", file = "order", tests = { "slots-request order: of two close fares" }, says = "where: the fare of who is asked stood",
+	{ name = "a dearer fare takes a turn", file = "order", tests = { "slots-request order: at one fare the driver" }, says = "has no turn",
+		edits = { swap("Net/DriverList.lua", "	if cost[a] ~= cost[b] then return cost[a] < cost[b] end\n	if after[a]", "	if after[a]") } },
+	{ name = "a tile names the lowest fare, not the fare of who is asked first", file = "../v304/place_first", tests = { "v304 place first: the tile names" }, says = "the fare of who is asked first",
 		edits = { swap(CONFIRM, "	local first, house = N((plan and plan.drivers and plan.drivers[1] or open).price) or 0, houseFirst(plan)\n", "	local first, house = N(open.price) or 0, houseFirst(plan)\n	for _, e in ipairs(plan and plan.drivers or {}) do first = math.min(first, N(e.price) or 0) end\n") } },
 
 	{ name = "Request takes the click that closed what lay over it", file = "uncovered", tests = { "v3 request uncovered: a card over Request" },

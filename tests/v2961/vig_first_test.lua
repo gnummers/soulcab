@@ -147,7 +147,7 @@ for _, home in ipairs({ false, true }) do
 	end)
 end
 
-test("298 vig first: a VIG who does not answer goes back; the next booking asks the others first", function()
+test("298 vig first: a VIG who does not answer goes behind the others at the same fare, and only there", function()
 	local w, r = rider(3)
 	local function all() plain(w, r) vig(w, r, VIG, 10000) end
 	all()
@@ -155,9 +155,9 @@ test("298 vig first: a VIG who does not answer goes back; the next booking asks 
 	r.W.RequestRide(r.W.Key(VIG))
 	for _ = 1, 5 do w:advance(9) all() end
 	eq(r.W.ride.state, "timeout", "setup: no answer")
-	eq(names(r.W.DriverList.OpenFor(SPOT)), "Plain Aa,Plain Bb,Plain Cc," .. VIG, "behind the others in a booking")
-	eq(names(r.W.DriverList.Sorted("ready")), "Plain Aa,Plain Bb,Plain Cc," .. VIG, "in Ready now")
-	eq(names(r.W.UI.Drivers()), "Plain Aa,Plain Bb,Plain Cc," .. VIG, "and in the driver list")
+	eq(names(r.W.DriverList.OpenFor(SPOT)), "Plain Aa," .. VIG .. ",Plain Bb,Plain Cc", "behind the other one at 1g in a booking")
+	eq(names(r.W.DriverList.Sorted("ready")), "Plain Aa," .. VIG .. ",Plain Bb,Plain Cc", "in Ready now")
+	eq(names(r.W.UI.Drivers()), "Plain Aa," .. VIG .. ",Plain Bb,Plain Cc", "and in the driver list")
 	eq(tile(r), 10000, "the tile")
 	eq(named(r), "Plain Aa", "the fare to name")
 	T.clean(w)
@@ -171,18 +171,20 @@ test("298 vig first: two VIGs go by the price between them, and after whoever is
 	eq(names(r.W.DriverList.OpenFor(SPOT)), "Plain Aa,Plain Bb,Plain Cc," .. VIG2 .. "," .. VIG, "the cheaper VIG first")
 	eq(tile(r), 10000, "the tile")
 	vig(w, r, VIG2, 16000, { queue = 1 })
-	eq(names(r.W.DriverList.OpenFor(SPOT)), "Plain Aa,Plain Bb,Plain Cc," .. VIG .. "," .. VIG2, "with a rider waiting the cheaper one costs a little more")
+	eq(names(r.W.DriverList.OpenFor(SPOT)), "Plain Aa,Plain Bb,Plain Cc," .. VIG2 .. "," .. VIG, "a rider waiting makes nobody dearer")
 	eq(tile(r), 10000, "the tile says the fare of the one who is asked")
 	T.clean(w)
 end)
 
-test("298 vig first: a favourite of the rider's own is still asked before anybody, and their fare is the one that is said", function()
+test("298 vig first: a favourite of the rider's own is asked first at the same fare, never before a cheaper driver", function()
 	local w, r = rider(5)
 	plain(w, r)
 	vig(w, r, VIG, 18000)
 	r.W.ToggleFav("Plain Cc")
-	eq(plan(r), "Plain Cc,Plain Aa,Plain Bb", "the favourite, then by the price")
-	eq(tile(r), 14000, "the tile")
+	eq(plan(r), "Plain Aa,Plain Bb,Plain Cc", "by the price")
+	eq(tile(r), 10000, "the tile")
+	say(w, r, "Plain Cc", 10000)
+	eq(plan(r), "Plain Cc,Plain Aa,Plain Bb", "at one fare the favourite first")
 	T.clean(w)
 end)
 
@@ -357,7 +359,8 @@ test("298 vig first: the small card at a flight master and the minimap button ta
 	for _, l in ipairs(lines or {}) do text[#text + 1] = tostring(type(l) == "table" and l[1] or l) end
 	text = table.concat(text, " | ")
 	ok(text:find(W.PlaceLabel(TO) .. " " .. W.Money(10000), 1, true), "the minimap names their fare: " .. text)
-	-- a driver who let this player down is no pick, with the mark or without
+	-- a driver who let this player down is no pick beside another one at the same fare
+	say(w, r, "Plain Bb", 10000, { dest = TO })
 	local down = W.LetDown
 	W.LetDown = function(key) return key == W.Key("Plain Aa") end
 	eq(W.Mod("UI.Bird").Pick().name, "Plain Bb", "one who let this player down is not picked")
