@@ -3671,8 +3671,7 @@ function TOUR.browse()
 	for _, d in ipairs(W.DriversSorted()) do
 		local when, fare = (W.Str(d.note) or ""):match("^Bag tour (%a+)%. PST bagtour ([1-9]%d?%d?)g$")
 		if (when == "now" or when == "next") and not d.told then
-			local group = when == "now" and W.L["Current group"] or W.L["Next group"]
-			W.Print(W.ShowName(d.name, "driver", "full"), group,
+			W.Print(W.ShowName(d.name, "driver", "full"), when == "now" and W.L["Current group"] or W.L["Next group"],
 				W.Lf("%sg for all five stops. Whisper %s to request a place.", fare, "bagtour " .. fare .. "g"))
 		end
 	end
@@ -3684,8 +3683,7 @@ function TOUR.roster(t)
 		W.Print(W.Lf("Stop %d of 5. %s", t.step, stop))
 		if t.step == 3 then W.Print(W.L["Confirm both steps at Stonetalon and pick up Wet Job before leaving."]) end
 		for _, r in ipairs(t.group) do
-			W.Print(W.ShowName(r.name, "rider", "full"), r.fare .. "g",
-				r.paid and W.L["Paid"] or W.L["Unpaid"], r.ready and W.L["Ready"] or W.L["Waiting"])
+			W.Print(W.ShowName(r.name, "rider", "full"), r.fare .. "g", r.paid and W.L["Paid"] or W.L["Unpaid"], r.ready and W.L["Ready"] or W.L["Waiting"])
 		end
 		W.Print(t.step == 3 and "/soulcab tour wet <name>" or "/soulcab tour ready <name>",
 			t.step == 5 and "/soulcab tour finish" or "/soulcab tour next")

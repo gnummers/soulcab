@@ -70,7 +70,7 @@ not the folder.
 | Folder | Modules | Lines |
 |---|---|---|
 | `Soulcab/Core/` | 16 | 9232 |
-| `Soulcab/Locales/` | 9 | 49273 |
+| `Soulcab/Locales/` | 9 | 49408 |
 | `Soulcab/Net/` | 42 | 34325 |
 | `Soulcab/Theme/` | 7 | 13253 |
 | `Soulcab/Theme/Skins/` | 10 | 1145 |
@@ -80,7 +80,7 @@ not the folder.
 | `Soulcab/UI/Rider/` | 17 | 16451 |
 | `Soulcab/UI/Settings/` | 5 | 6950 |
 | `Soulcab/UI/Map/` | 4 | 3127 |
-| `Soulcab/Drive/` | 30 | 33629 |
+| `Soulcab/Drive/` | 30 | 33627 |
 | `Soulcab/UI/Driver/` | 19 | 22038 |
 | `Soulcab/Eats/` | 12 | 5112 |
 | `Soulcab/UI/Eats/` | 7 | 3672 |
@@ -88,7 +88,7 @@ not the folder.
 | `Soulcab/UI/Stow/` | 3 | 1827 |
 | `Soulcab/Features/BagMarks/` | 2 | 78 |
 | `Soulcab/Features/RidingSOS/` | 2 | 399 |
-| total | 222 | 234987 |
+| total | 222 | 235120 |
 
 ### Features
 
@@ -110,7 +110,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/core/registry_test.lua`; standalone: no
 
 #### 2. Locales.deDE
-`Soulcab/Locales/deDE.lua`, 5461 lines. the German (deDE) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/deDE.lua`, 5476 lines. the German (deDE) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.deDE
 - Uses: (none); Later: (none)
@@ -118,7 +118,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 3. Locales.esES
-`Soulcab/Locales/esES.lua`, 5460 lines. the Spanish (Spain) (esES) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/esES.lua`, 5475 lines. the Spanish (Spain) (esES) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.esES
 - Uses: (none); Later: (none)
@@ -126,7 +126,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 4. Locales.esMX
-`Soulcab/Locales/esMX.lua`, 5462 lines. the Spanish (Latin America) (esMX) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/esMX.lua`, 5477 lines. the Spanish (Latin America) (esMX) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.esMX
 - Uses: (none); Later: (none)
@@ -134,7 +134,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 5. Locales.frFR
-`Soulcab/Locales/frFR.lua`, 5460 lines. the French (frFR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/frFR.lua`, 5475 lines. the French (frFR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.frFR
 - Uses: (none); Later: (none)
@@ -142,7 +142,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 6. Locales.koKR
-`Soulcab/Locales/koKR.lua`, 5460 lines. the Korean (koKR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/koKR.lua`, 5475 lines. the Korean (koKR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.koKR
 - Uses: (none); Later: (none)
@@ -150,7 +150,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 7. Locales.ptBR
-`Soulcab/Locales/ptBR.lua`, 5468 lines. the Portuguese (Brazil) (ptBR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/ptBR.lua`, 5483 lines. the Portuguese (Brazil) (ptBR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.ptBR
 - Uses: (none); Later: (none)
@@ -158,7 +158,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 8. Locales.ruRU
-`Soulcab/Locales/ruRU.lua`, 5582 lines. the Russian (ruRU) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/ruRU.lua`, 5597 lines. the Russian (ruRU) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.ruRU
 - Uses: (none); Later: (none)
@@ -166,7 +166,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 9. Locales.zhCN
-`Soulcab/Locales/zhCN.lua`, 5460 lines. the Simplified Chinese (zhCN) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/zhCN.lua`, 5475 lines. the Simplified Chinese (zhCN) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.zhCN
 - Uses: (none); Later: (none)
@@ -174,7 +174,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 10. Locales.zhTW
-`Soulcab/Locales/zhTW.lua`, 5460 lines. the Traditional Chinese (zhTW) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Soulcab/Locales/zhTW.lua`, 5475 lines. the Traditional Chinese (zhTW) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.zhTW
 - Uses: (none); Later: (none)
@@ -1214,7 +1214,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/drive/team_test.lua` (not written yet); standalone: no
 
 #### 140. Drive.Queue
-`Soulcab/Drive/Queue.lua`, 3776 lines. Riders and their states (was Drive_Queue.lua).
+`Soulcab/Drive/Queue.lua`, 3774 lines. Riders and their states (was Drive_Queue.lua).
 
 - API: W.Drive, DR.customers, DR.units, DR.ignored, DR.helpers, DR.session, DR.requestFilters, DR.RANK, DR.Rank, DR.LEAD_TTL, DR.QUEUE_TTL, DR.WAIT_TTL, DR.CAST_TTL, DR.AWAY_AFTER, DR.ResolveKey, DR.Find, DR.CleanName, DR.Create, DR.SetState, DR.Remove, DR.Sorted, DR.Count, DR.Due, DR.NeverRider, DR.WuberLine, DR.Classify, DR.Wanted, DR.ResetRide, DR.Lead, DR.Request, DR.Invite, DR.ClickInvites (r30: whisper invites off, a queued rider's row click invites when the timer would), DR.SetPriority, DR.MarkPaid, DR.NotRider, DR.Market, DR.PublicLine, DR.Busy, DR.LeaderOf, DR.CanInvite, DR.LeadTarget, DR.HandLead, DR.LeadFix, DR.NextWaiting, DR.PumpInvites, DR.owing, DR.OWING_GRACE, DR.recentLeft, DR.LEFT_KEEP (riders who left in the last 120 s: a late PAID still counts), DR.leftEarly, DR.LEFT_EARLY_KEEP (riders who left or declined before the summon: a Block row for 30 minutes), DR.STOP_KEEP, DR.StopWaiting, DR.StopBack, DR.StopSave, DR.StopLoad, DR.StayedNext (3.0.3: the driver pressed Stop: who only waits goes, who has paid stays), DR.DecidesNonPayer, DR.PaidRow, DR.LeftOwing, DR.OwingTick, DR.SyncRoster, DR.LockPrice, DR.AppDeal, DR.OFFER_GAP, DR.offerRefused, DR.Apply, DR.QueueTick, DR.PLACE_SETTLE, DR.BACK_AFTER, DR.MOVED_TTL, DR.moved, DR.ServedPlaces, DR.PlaceOK, DR.WhyNoInvite, DR.PlaceStale, DR.PlaceSweep, DR.Travelling (a request's place; riders for a place the driver left), DR.AskedFor, DR.AskOK (a request naming a place we don't serve is a lead, never invited), DR.WantsElsewhere (3.0.0: the place a rider on the list has named since, where we do not go: no summon is offered for them), DR.DEAL_KEEP, DR.AgreedPrice (accept lower price: a public asker's own price, kept on their record), DR.FareFor (2.9.15: what a player is charged when they ask now, for the whisper back), DR.KeepEarly, DR.EarlyPaid, DR.TakeEarly, DR.GaveBack (3.0.0: gold paid before a summon that never brought them, W.db.drive.paidEarly), DR.SamePlace (2.9.2 A1: same place, or a town and the zone it stands in), DR.missed, DR.MISS_KEEP, DR.MISS_HOLD, DR.InviteHeld (2.9.6: two of Wuber's own invites unanswered: a lead for ten minutes), DR.CREW_ASKS (2.9.8: riders a minute that one crew window hears and this one invites by itself), DR.AskOrder, DR.Later, DR.CREW_INVITES, DR.CREW_TURN (3.0.0: riders who asked you themselves come first; how often one the crew heard is invited; after how many seconds behind them one gets a turn), DR.HeldForPrice, DR.FareHeard (3.0.0: a lead who offered less than the ride costs hears the price before any invite), DR.LedByOther (3.0.0: who leads the group while nobody of us can invite), DR.FriendAway (3.0.0: who came along with a rider and is far away, for the big button to offer), DR.AnswerZero (3.0.0: a whisper "for 0g" from before the game had the guild list), DR.TourOn, DR.TourNote, DR.TourWhisper, DR.TourCommand
 - Uses: Drive.Careful, Drive.AutoReply, Net.DriverList; Later: Drive.Trade (DR.JustTraded, DR.GiftTrade), Drive.Service (DR.SendConfig, DR.Summoners: a Warlock who left a typed place), Drive.Chat (DR.PlacesText), Drive.Book (DR.ServeHold: a held rider's request is a lead, never queued by itself; DR.GiftSettle: a gift that can no longer be taken back; DR.GiftPaid: gold for a ride given away), Drive.Log (DR.CountRide: the lifetime count of a fare paid just after the rider left), Drive.Leads (RaidJoinSound)
