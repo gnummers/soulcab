@@ -36,6 +36,10 @@ end
 test("on demand map: five offline spots, one sender, no automatic request or invented captain spot", function()
 	local w, a, r, d, disconnect = crew()
 	ok(not d.NetBeacon().mapSpots, "off by default")
+	d.char().captain = "Someone Else"
+	d.Command("stations map on")
+	eq(d.char().stationMap, nil, "only the captain can opt in")
+	d.char().captain = ""
 	d.Command("stations map on")
 	local live = d.NetBeacon()
 	ok(live and live.mapSpots, "map opt-in includes the other selected summoners")
@@ -61,12 +65,15 @@ test("on demand map: five offline spots, one sender, no automatic request or inv
 	eq(wm.pinCount, 5)
 	for i = 1, 5 do
 		local pin = wm.pins[i]
+		local offer = pin.wuberShown and pin.wuberShown.offer
 		eq(pin.key, "blue sky")
-		ok(pin.askPlace and pin.askPlace ~= "Orgrimmar")
+		ok(offer and offer.act == "station" and offer.arg.place ~= "Orgrimmar", "station pin has a validated whisper-draft action")
 		r:clickOn(pin)
-		eq(r.chatBox, "/w Blue-Sky " .. pin.askPlace .. "?", "draft names the captain and the clicked spot")
+		eq(r.chatBox, "/w Blue-Sky " .. offer.arg.place .. "?", "a click drafts the captain and the chosen spot")
 	end
 	ok(not W.ride, "no booking without a rider decision")
+	eq(#w:whispersTo("Blue Sky"), 0, "clicks draft a whisper but never send chat automatically")
+	eq(#w.summons, 0, "map pins never summon automatically")
 	d.SetStation(places[2], false)
 	d.DropCrewMember(a.W.Key(locks[3]))
 	w:advance(12)
@@ -150,5 +157,23 @@ test("on demand map: the five zone destinations survive a rider round trip", fun
 	ok(restored.char().stationMap)
 	local pins = restored.MapStations(restored.Summoners())
 	eq(table.concat(pins, ","), table.concat(zones, ","), "saved zones survive reload")
+	T.clean(w)
+end)
+
+
+test("on demand map: an older 2.9.5 rider ignores the optional D field 36", function()
+	local Old = dofile(T.dir .. "/lib/oldwuber.lua")(H)
+	local w, a, _, d, disconnect = crew()
+	local old = T.rider(w, "Old Reader", Old.opts("2.9.5", { spot = "Ratchet" }))
+	d.Command("stations map on")
+	d.NetBeacon()
+	disconnect()
+	local fields = { a.W.Mod("Net.Beacons").beaconArgs(a.W.DriverBeacon()) }
+	local text = a.W.Encode("D", unpack(fields))
+	w:inject("Blue Sky", text, "WHISPER", old)
+	local row = old.W.drivers["blue sky"]
+	ok(row and row.dest, "legacy reader still receives the ordinary driver beacon")
+	eq(row.mapSpots, nil, "legacy reader ignores the extra map field")
+	eq(#w.errors, 0, "legacy reader raises no error on field 36")
 	T.clean(w)
 end)

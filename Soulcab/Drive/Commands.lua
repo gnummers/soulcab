@@ -624,6 +624,7 @@ function C.stations(arg)
 		local ch = DR.char()
 		ch.stationMap = mode == "on" or nil
 		if not ch.stationMap then ch.stationMemory = nil end
+		DR.Changed()
 		say(W.Lf(ch.stationMap and "%s: on." or "%s: off.", W.L["Stations"] .. " · " .. W.L["Map"]))
 		return
 	end
