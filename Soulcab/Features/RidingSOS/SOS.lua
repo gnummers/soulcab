@@ -1,17 +1,17 @@
 -- Module: Features.RidingSOS.SOS
 -- Purpose: selects a ready summon on a manual click and manages the floating button.
 -- API: Mod.Start, Mod.Sync, Mod.Offer, Mod.Fare, Mod.Icon, Mod.SetFare, Mod.SetIcon, Mod.SettingsGroup, Mod.Stop, Mod.Views
--- Test: Wuber/Features/RidingSOS/tests/riding_sos_test.lua
+-- Test: Soulcab/Features/RidingSOS/tests/riding_sos_test.lua
 local _, W = ...
 local Mod = W.Module("Features.RidingSOS.SOS", {})
 local button, buttonIcon, feedback, heading, offerText, note, glow, badge, count, pending
 local CONFIRM_FOR, MIN_CONFIRM_GAP = 8, 0.35
 local dragged = false
-local ICON_PATH = "Interface\\AddOns\\Wuber\\Features\\RidingSOS\\Icon"
+local ICON_PATH = "Interface\\AddOns\\Soulcab\\Features\\RidingSOS\\Icon"
 
 function Mod.Fare()
 	local fare = tonumber(W.db.ridingSOSFare)
-	return fare and fare >= W.MIN_PRICE_HEARD and fare <= 99990000 and fare or 20000
+	return fare and fare >= 5000 and fare <= 99990000 and fare or 20000
 end
 
 function Mod.Icon()
@@ -21,7 +21,7 @@ end
 
 function Mod.SetFare(value)
 	local fare = W.ParseMoney(value)
-	if not fare or fare < W.MIN_PRICE_HEARD or fare > 99990000 then
+	if not fare or fare < 5000 or fare > 99990000 then
 		return false, "Enter a fare from 50s to 9999g."
 	end
 	W.db.ridingSOSFare = fare
@@ -42,7 +42,11 @@ function Mod.Offer()
 			and (tonumber(d.seats) or 0) > 0 and listed and listed >= 0 then
 			local house = W.GuildRideWith(d) == true
 			local price = house and 0 or listed
-			if price <= Mod.Fare() and (not best or price < best.price) then
+			local tie = W.TieRank(d.key)
+			local bestTie = best and W.TieRank(best.key) or nil
+			local before = not best or price < best.price or price == best.price
+				and (tie < bestTie or tie == bestTie and tostring(d.key) < tostring(best.key))
+			if price <= Mod.Fare() and before then
 				local offer = { key = d.key, name = d.name, place = d.dest, price = price, house = house }
 				if W.UI.StillTrue("request", offer, true) then best = offer end
 			end

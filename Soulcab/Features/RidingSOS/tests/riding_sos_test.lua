@@ -8,12 +8,19 @@ local function rider(spot)
 	return w, c, c.W, c.W.Mod("Features.RidingSOS.SOS")
 end
 
-local function driver(W, name, price, dest)
-	local key = W.Key(name)
-	local d = { key = key, name = name, addr = name, state = "open", team = 3, seats = 1, queue = 0,
-		price = price, dest = dest or "Ratchet", destOk = true, heard = W.Now() }
-	W.drivers[key] = d
-	return d
+local function driver(w, W, name, price, dest)
+	local place = dest or "Ratchet"
+	local clickers = { name .. " Clicker One", name .. " Clicker Two" }
+	for _, clicker in ipairs(clickers) do w:addBot(clicker, { spot = place, class = "MAGE" }) end
+	local c = T.driver(w, name, { spot = place })
+	w:group({ name, clickers[1], clickers[2] })
+	for _, clicker in ipairs(clickers) do c.W.Drive.AddPlainHelper(clicker) end
+	T.settle(w)
+	T.goOnline(c, { price = price, spot = place })
+	w:advance(20)
+	local heard = W.HeardDriver(W.Key(name))
+	ok(heard, name .. " is heard after going online")
+	return heard
 end
 
 local function button(c)
@@ -64,8 +71,8 @@ end)
 
 test("Riding SOS: cheapest eligible fare across destinations", function()
 	local w, _, W, sos = rider()
-	local a = driver(W, T.ANITA, 12500)
-	local b = driver(W, "Bramble", 10000, "Crossroads")
+	local a = driver(w, W, T.ANITA, 12500)
+	local b = driver(w, W, "Bramble", 10000, "Crossroads")
 	eq(sos.Offer().key, b.key)
 	for _, case in ipairs({
 		{ "team", 2 }, { "seats", 0 }, { "queue", 1 }, { "ahead", 1 }, { "state", "busy" },
@@ -76,13 +83,28 @@ test("Riding SOS: cheapest eligible fare across destinations", function()
 		eq(sos.Offer().key, a.key, field)
 		b[field] = before
 	end
-	sos.SetFare("1")
-	eq(sos.Offer().key, b.key, "cap is inclusive")
-	sos.SetFare("0.99")
-	eq(sos.Offer(), nil)
-	b.price, b.wuberHour = 5000, true
-	sos.SetFare("50s")
-	eq(sos.Offer().key, b.key, "the 50s cap allows an eligible 50s offer")
+	local capWorld, _, capW, capSOS = rider()
+	local capDriver = driver(capWorld, capW, "Cap Driver", 10000)
+	capSOS.SetFare("1")
+	eq(capSOS.Offer().key, capDriver.key, "cap is inclusive")
+	capSOS.SetFare("0.99")
+	eq(capSOS.Offer(), nil, "an offer above the cap is skipped")
+	capDriver.price = 5000
+	capSOS.SetFare("50s")
+	eq(capSOS.Offer().key, capDriver.key, "the 50s cap allows an eligible 50s offer")
+	T.clean(capWorld)
+	T.clean(w)
+end)
+
+test("Riding SOS: equal fares follow tie rank, not a missed-request status", function()
+	local w, _, W, sos = rider()
+	local a = driver(w, W, T.ANITA, 10000)
+	local b = driver(w, W, "Bramble", 10000, "Crossroads")
+	local expected = W.TieRank(a.key) < W.TieRank(b.key) and a or b
+	local original = W.LetDown
+	W.LetDown = function(key) return key == expected.key end
+	eq(sos.Offer().key, expected.key, "equal fare is determined by this rider's tie rank")
+	W.LetDown = original
 	T.clean(w)
 end)
 
@@ -91,7 +113,7 @@ test("Riding SOS: drag, restricted account, one combat request and no resend", f
 	W.SetFeature("ridingsos", true)
 	sos.SettingsGroup("riding").rows[1].commit(true)
 	local b = button(c)
-	local d = driver(W, T.ANITA, 12500)
+	local d = driver(w, W, T.ANITA, 12500)
 	local sends = 0
 	local send = W.SendTo
 	W.SendTo = function(name, kind, ...)
@@ -143,7 +165,7 @@ test("Riding SOS: shows exact fare and reprompts on price, destination or driver
 	local w, c, W, sos = rider()
 	local b = enable(W, sos, c)
 	eq(sos.Fare(), 20000, "the settings cap is higher than the quoted fare")
-	local d = driver(W, T.ANITA, 12501)
+	local d = driver(w, W, T.ANITA, 12501)
 	local requested
 	W.SendTo = function(name, kind, id, destination, price)
 		if kind == "R" then requested = { name, destination, price } end
@@ -170,7 +192,7 @@ test("Riding SOS: shows exact fare and reprompts on price, destination or driver
 	ok(feedback(c):find("Crossroads", 1, true))
 	eq(requested, nil, "destination change needs a new click")
 	w:advance(0.5)
-	local nextDriver = driver(W, "Bramble", 12000)
+	local nextDriver = driver(w, W, "Bramble", 12000)
 	c:clickOn(b)
 	ok(feedback(c):find("Bramble → Ratchet", 1, true))
 	eq(requested, nil, "cheaper newly heard driver needs a new click")
@@ -185,7 +207,7 @@ end)
 test("Riding SOS: expired, stale and vanished offers cannot be confirmed", function()
 	local w, c, W, sos = rider()
 	local b = enable(W, sos, c)
-	local d = driver(W, T.ANITA, 12500)
+	local d = driver(w, W, T.ANITA, 12500)
 	local sends = 0
 	W.SendTo = function(_, kind)
 		if kind == "R" then sends = sends + 1 end
@@ -201,7 +223,7 @@ test("Riding SOS: expired, stale and vanished offers cannot be confirmed", funct
 	c:clickOn(b)
 	ok(feedback(c):find("No eligible summon heard", 1, true))
 	eq(sends, 0)
-	d = driver(W, T.ANITA, 12500)
+	d = driver(w, W, T.ANITA, 12500)
 	c:clickOn(b)
 	w:advance(0.5)
 	d.state = "paused"
@@ -214,8 +236,8 @@ end)
 
 test("Riding SOS: Orgrimmar at 1g beats Kargath at 2g when eligible", function()
 	local w, _, W, sos = rider("Ratchet")
-	local org = driver(W, "Bramble", 10000, "Orgrimmar")
-	local kargath = driver(W, T.ANITA, 20000, "Kargath")
+	local org = driver(w, W, "Bramble", 10000, "Orgrimmar")
+	local kargath = driver(w, W, T.ANITA, 20000, "Undercity")
 	org.orderPrice = 30000
 	eq(sos.Offer().key, org.key, "rank by the current fare despite the higher order price")
 	eq(sos.Offer().price, 10000)
@@ -231,7 +253,7 @@ end)
 test("Riding SOS: an abandoned preview clears and the next click starts fresh", function()
 	local w, c, W, sos = rider()
 	local b = enable(W, sos, c)
-	driver(W, T.ANITA, 20000, "Kargath")
+	driver(w, W, T.ANITA, 20000, "Undercity")
 	local sends, quoted = 0
 	W.SendTo = function(_, kind, _, _, fare)
 		if kind == "R" then sends, quoted = sends + 1, fare end
@@ -241,7 +263,7 @@ test("Riding SOS: an abandoned preview clears and the next click starts fresh", 
 	eq(sends, 0)
 	w:advance(8.2)
 	eq(feedback(c), "")
-	driver(W, "Bramble", 12500, "Crossroads")
+	driver(w, W, "Bramble", 12500, "Crossroads")
 	c:clickOn(b)
 	ok(feedback(c):find("Confirm SOS ride", 1, true), "after expiry the click starts a fresh preview")
 	ok(feedback(c):find("Quoted fare 1g 25s", 1, true))

@@ -1,7 +1,7 @@
 -- Module: Features.RidingSOS.Feature
 -- Purpose: declares the unfinished Riding SOS feature.
 -- API: (none)
--- Test: Wuber/Features/RidingSOS/tests/riding_sos_test.lua
+-- Test: Soulcab/Features/RidingSOS/tests/riding_sos_test.lua
 local _, W = ...
 local Mod = W.Module("Features.RidingSOS.Feature", {})
 
