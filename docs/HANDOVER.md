@@ -44,7 +44,7 @@ git switch claude/soulcab && git pull --ff-only
 git log -8 --format='%h %ci %an %s'
 gh pr view 83 -R gnummers/wuber --comments
 gh pr view 82 -R gnummers/wuber --comments
-gh pr view 6 -R gnummers/wuber-helper --comments
+gh pr view 6 -R gnummers/soulcab-helper --comments
 ```
 
 1. If `claude/soulcab` got a commit in the last hour, Claude may still be at work. Ask Moose before you write to it.
@@ -66,7 +66,7 @@ If your sandbox has no network, run fetch, push and `gh` outside it through its 
 | `claude/local-ci` | [82](https://github.com/gnummers/wuber/pull/82) | The local checks | No open review findings. A full check runs on Moose's PC at `c8723f62`. One small change (`--trust` when GitHub gives no answer) follows after the merge |
 | `claude/soulcab-release` | none | CurseForge page text and 10 screenshots | Merged into `claude/soulcab`, where the texts now follow the fares and adverts |
 | `claude/soulcab-site` | none | [soulcab.online](https://soulcab.online/) | Moving there from soulcab.muthur.us.in, which will forward to it. Details: "Addresses" in `soulcab-site/README.md` on that branch |
-| `claude/local-ci` in `wuber-helper` | [6](https://github.com/gnummers/wuber-helper/pull/6) | The Helper's local checks | Merged |
+| `claude/local-ci` in `soulcab-helper` | [6](https://github.com/gnummers/soulcab-helper/pull/6) | The Helper's local checks | Merged |
 
 The CurseForge project exists (id 1923603), holds the 10 screenshots and the 1.0.0 file, and goes public once a moderator approves it. Project 1813140 is the original author's; never upload to it.
 
@@ -84,7 +84,7 @@ The release branch is merged, the release texts are corrected, and the text of p
 
 ### Step 3. Get the pull requests merged
 
-Ask Moose, with the check results: 82 first, then 83. Pull request 6 in `wuber-helper` stands alone. Uploads run the scripts of `main` as it is on GitHub, so Soulcab can't be released before 83 is merged.
+Ask Moose, with the check results: 82 first, then 83. Pull request 6 in `soulcab-helper` stands alone. Uploads run the scripts of `main` as it is on GitHub, so Soulcab can't be released before 83 is merged.
 
 ### Step 4. Release 1.0.0
 
@@ -123,7 +123,7 @@ python3 tools/local-ci.py check                         # everything; hours, see
 ## 7. What you can't do from a Linux machine
 
 - Play-test: the real game runs on Moose's PC, and the simulated one doesn't prove everything (`tests/README.md`).
-- The Helper's checks: `ci.ps1` in `wuber-helper` needs Windows.
+- The Helper's checks: `ci.ps1` in `soulcab-helper` needs Windows.
 - The CurseForge website and anything else behind Moose's sign-ins.
 
 Prepare these as far as you can, and leave Moose a short list.
