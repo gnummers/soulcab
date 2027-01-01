@@ -36,7 +36,7 @@ function Lib.newWorld()
 	if chat then chat:ClearAllPoints() chat:SetPoint("BOTTOMLEFT", c.env.UIParent, "BOTTOMLEFT", 32, 95) chat:SetSize(430, 120) end
 	w:advance(15)
 	local W, L = c.W, c.ns.WuberLab
-	c.env.WuberHelperData = {} -- (the Wuber Helper runs: Help has its row "Got an idea?")
+	c.env.WuberHelperData = { soulcabFeedback = true } -- (the Wuber Helper runs: Help has its row "Got an idea?")
 	W.Mod("UI.Window").buildWindow()
 	local _ = W.UI.state.screens.confirm, W.UI.state.screens.finding, W.UI.state.screens.found, W.UI.state.screens.done, W.UI.state.screens.sorry
 	W.db.rides[#W.db.rides + 1] = { dest = "Ratchet", driver = "Real Driver", price = 5000, at = 1700000000, stars = 4 }

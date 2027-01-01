@@ -78,7 +78,7 @@ not the folder.
 | `Soulcab/FX/Living/` | 2 | 5600 |
 | `Soulcab/UI/` | 25 | 20436 |
 | `Soulcab/UI/Rider/` | 17 | 16417 |
-| `Soulcab/UI/Settings/` | 5 | 6916 |
+| `Soulcab/UI/Settings/` | 5 | 6918 |
 | `Soulcab/UI/Map/` | 4 | 3127 |
 | `Soulcab/Drive/` | 30 | 33400 |
 | `Soulcab/UI/Driver/` | 19 | 22037 |
@@ -87,7 +87,7 @@ not the folder.
 | `Soulcab/Stow/` | 6 | 1005 |
 | `Soulcab/UI/Stow/` | 3 | 1827 |
 | `Soulcab/Features/BagMarks/` | 2 | 78 |
-| total | 218 | 233561 |
+| total | 218 | 233563 |
 
 ### Features
 
@@ -1076,7 +1076,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/ui/settings/pages_test.lua`; standalone: no
 
 #### 123. UI.Settings.Panel
-`Soulcab/UI/Settings/Panel.lua`, 1412 lines. The shell of Settings and of Help: the pages that slide over the window, their heads and scrolls, which section shows, how they open and close; and the Help page itself ("How Wuber finds drivers"). game's Options > AddOns list (Settings.RegisterCanvasLayoutCategory, else InterfaceOptions_AddCategory, else nothing). The button opens Wuber's own settings beside the game's window; it never closes or hooks the game's window, and in combat it only says so. Mod.optionsFrame() returns the page (nil when the client has no such list).
+`Soulcab/UI/Settings/Panel.lua`, 1414 lines. The shell of Settings and of Help: the pages that slide over the window, their heads and scrolls, which section shows, how they open and close; and the Help page itself ("How Wuber finds drivers"). game's Options > AddOns list (Settings.RegisterCanvasLayoutCategory, else InterfaceOptions_AddCategory, else nothing). The button opens Wuber's own settings beside the game's window; it never closes or hooks the game's window, and in combat it only says so. Mod.optionsFrame() returns the page (nil when the client has no such list).
 
 - API: UI.LayoutSettings, UI.UpdateSettings, UI.BuildSettings, UI.OpenSettings, UI.CloseSettings, UI.SettingsShown, UI.HelpShown, UI.OpenHelp, UI.CloseHelp, UI.ScrollHelp, UI.HasOpenMap, UI.HELP_TITLE, UI.HELP, UI.HELP_FOOTER (the text of the Help page)
 - Uses: UI.Settings.Rows, UI.Settings.Find, UI.Settings.Pages, UI.Kit; Later: UI.Fold (Register, IsUnfolded: the unfolded layout), UI.Bug (UI.Bug.Open: the row "Bug report"), UI.Settings.ThemePicker (the page Look and size; loads before, named here because a file list from before 2.9.0 has no such file until the game restarts: Settings then opens without that page)
