@@ -728,7 +728,7 @@ v3 engine: UI.RiderPlaces, its tiles are only names: the told driver is asked th
 v3 engine: UI.RiderPlaces, its tiles call the place something else: the told driver is asked the old way and an error says why
 v3 engine: UI.RiderPlaces, the picked place is a table: the told driver is asked the old way and an error says why
 v3 engine: UI.RiderPlaces, there is no such call: the told driver is asked the old way and an error says why
-v3 engine: W.DriversSorted has the order it had, with VIG drivers and without, and never asks who is one
+v3 engine: W.DriversSorted has the lowest fare first, with VIG and WUBER HOUR drivers and without, and never asks who is VIG
 v3 engine: a place group of the screens' own rows (UI.Drivers) names the driver a booking asks first
 v3 engine: a told driver is left alone when every tile has a driver and somebody is open
 v3 engine: an empty list of tiles is an answer like any other: only the count of open drivers decides, and nothing is reported
