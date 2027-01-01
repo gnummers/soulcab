@@ -23,11 +23,11 @@ In Cloudflare, `@` and `www` are A records set to **DNS only** (grey cloud): the
 certificate, renewed over plain HTTP. Other names in the zone belong to other parts of Soulcab, such as the shared
 driver list. Use `https://soulcab.online/` in new text and links.
 
-## When Soulcab is released
+## After the release
 
-Set `released` to `true` in `site.json`: the guides and FAQ then say `/soulcab` instead of `/wuber` (`/ride` works in
-both; the changelog keeps its history). The download, home and guides pages and `templates/install.html` are written by
-hand and need their "not out yet" text, their `/wuber` mentions and the CurseForge link changed at the same time.
+Soulcab is on CurseForge since 1 January 2027. `released` in `site.json` is `true`: the guides and FAQ say `/soulcab` instead
+of `/wuber` (the changelog keeps its history), and `curseforge` is Soulcab's own page. The site names no Soulcab version, so a
+new addon version needs no website change.
 
 ## The New Year look
 

@@ -28,7 +28,10 @@ KEEP = re.compile(r"^(guides/.+|faq/)$")          # pages taken from Wuber's web
 ASSETS = ["site.css", "site.js", "js-boot.js", "fonts"]   # and the files they need
 NEW_YEAR = ["new-year.css", "new-year.js", "img/soulcab-hat.webp", "img/soulcab-og-new-year.png"]   # only with "new_year" in site.json
 NOTE = ('<div class="callout"><p>This %s was written for Wuber %s, the addon Soulcab is based on. '
-        'Names and commands may change in Soulcab.</p></div>')
+        '%s</p></div>')
+LATER = "Names and commands may change in Soulcab."
+NOW = ("Most of it applies to Soulcab too, but Soulcab also shows fares under 1g, and it has no founders, VIG status or "
+       "starter list. Its commands are <code>/soulcab</code> and <code>/ride</code>.")
 COMMAND = re.compile(r"(?<![\w.}/-])/wuber(?![\w/-]|\.\w)")   # the chat command, not a web address
 # nothing from Wuber's logo or artwork, and nothing that talks to the author's service, may reach the built site
 BANNED = re.compile(r"helper\.wuber\.io|assets/img/(?!soulcab)|youtube-nocookie\.com/embed/[A-Za-z0-9_-]{11}")
@@ -40,11 +43,11 @@ def adapt(meta, cfg):
     body = re.sub(r"<img[^>]*>", "", body)
     body = re.sub(r'\{\{root\}\}((?:helper|bug|privacy)/)', UPSTREAM + r"\1", body)
     if cfg["released"] and meta["path"] != "changelog/":   # before that, readers are sent to Wuber, where only /wuber works
-        body = COMMAND.sub("/soulcab", body)
+        body = COMMAND.sub("/soulcab", body).replace(">get Wuber on CurseForge<", ">get Soulcab on CurseForge<")
         for key in ("title", "description", "h1"):
             if key in meta:
                 meta[key] = COMMAND.sub("/soulcab", meta[key])
-    note = NOTE % ("changelog" if meta["path"] == "changelog/" else "page", cfg["version"])
+    note = NOTE % ("changelog" if meta["path"] == "changelog/" else "page", cfg["version"], NOW if cfg["released"] else LATER)
     body, n = re.subn(r"(</header>\s*<div class=\"wrap[^\"]*\">)", lambda m: m.group(1) + "\n" + note, body, count=1)
     if not n:
         sys.exit("build-soulcab-site: no place for the note in " + meta["path"])

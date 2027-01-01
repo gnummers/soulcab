@@ -1,5 +1,5 @@
 {
-  "released": false,
+  "released": true,
   "new_year": true,
   "driver_list": "https://helper.soulcab.online",
   "helper_version": "1.2.0",
@@ -8,8 +8,8 @@
   "helper_picture_height": 697,
   "wuber_version": "4.2.0",
   "base_url": "https://soulcab.online/",
-  "curseforge": "https://www.curseforge.com/wow/addons/wuber",
-  "curseforge_title": "Wuber - Summoning Portals, Food & Water Delivery",
+  "curseforge": "https://www.curseforge.com/wow/addons/soulcab",
+  "curseforge_title": "Soulcab",
   "potato_mode": "https://www.curseforge.com/wow/addons/potato-mode",
   "wago": "https://addons.wago.io/addons/wuber",
   "wowup": "https://wowup.io/addons/search?q=wuber",
@@ -22,7 +22,7 @@
   "live": "https://www.youtube.com/@WuberAddon/live",
   "theme_color": "#883FDA",
   "og_image": "assets/img/soulcab-og.png",
-  "description": "Soulcab is a community continuation of Wuber, the World of Warcraft: Forever addon that books a Warlock summon like a ride. In development.",
+  "description": "Soulcab is a community continuation of Wuber, the World of Warcraft: Forever addon that books a Warlock summon like a ride.",
   "downloads_fallback": 0,
   "addons": []
 }
