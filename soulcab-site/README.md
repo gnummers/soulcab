@@ -29,7 +29,7 @@ hand and need their "not out yet" text, their `/wuber` mentions and the CurseFor
 ## When the Helper is released
 
 `/helper/` is written but left out while `helper_version` in `site.json` is empty. The app's update notice opens that
-address. Once the GitHub release in gnummers/wuber-helper is public:
+address. Once the GitHub release in gnummers/soulcab-helper is public:
 
 1. Set `helper_version` (such as `1.2.0`). The download links expect the tag `v<version>` with `SoulcabHelper-<version>.zip`
    and its `.sha256`.
@@ -42,7 +42,7 @@ Compare the page with `app/DOWNLOAD.md` in that repository whenever what the app
 
 ## The shared driver list
 
-`driver_list` in `site.json` is the address of the list service (code: `service/` in gnummers/wuber-helper). With it set,
+`driver_list` in `site.json` is the address of the list service (code: `service/` in gnummers/soulcab-helper). With it set,
 the site has the page for taking a name off the list, its footer link and `/assets/helper/settings.json`, which the
 Helper app will read. Keep that path. Empty it to leave all three out.
 

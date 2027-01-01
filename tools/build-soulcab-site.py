@@ -76,7 +76,7 @@ def main(argv):
     needs = {"remove-my-name/": "driver_list", "helper/": "helper_version"}   # pages that wait for a value in site.json
     own = [m for m in bs.load_pages() if cfg.get(needs.get(m["path"], "base_url"))]
     if cfg["helper_version"]:
-        release = "https://github.com/gnummers/wuber-helper/releases/%s/v" + cfg["helper_version"]
+        release = "https://github.com/gnummers/soulcab-helper/releases/%s/v" + cfg["helper_version"]
         cfg["helper_release"] = release % "tag"
         cfg["helper_zip"] = release % "download" + "/SoulcabHelper-%s.zip" % cfg["helper_version"]
         for m in own:
