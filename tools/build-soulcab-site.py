@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Soulcab website (https://soulcab.muthur.us.in/) into a folder of static files.
+"""Builds the Soulcab website (https://soulcab.online/) into a folder of static files.
 
   python tools/build-soulcab-site.py [--out _soulcab] [--check]
 

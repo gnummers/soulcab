@@ -1,11 +1,24 @@
 # The Soulcab website
 
-https://soulcab.muthur.us.in/, built from this folder plus the guides in `site/` (Wuber's website, left unchanged).
+https://soulcab.online/, built from this folder plus the guides in `site/` (Wuber's website, left unchanged).
 
     python tools/build-soulcab-site.py --check     # builds into _soulcab/ and checks links and left-out artwork
 
 `tools/build-soulcab-site.py` says what is taken from Wuber's site and what is left out, and why.
 The logo files in `assets/img` are cut from the art drawn by `brand/soulcab/make_soulcab_art.py` (branch `claude/soulcab-release`).
+
+## Addresses
+
+| Address | What it does |
+| --- | --- |
+| `soulcab.online` | The site. The domain is registered at Cloudflare, which also runs its DNS |
+| `www.soulcab.online` | Permanent redirect (301) to `soulcab.online` |
+| `soulcab.muthur.us.in` | The site's first address. Permanent redirect (301) to the same page on `soulcab.online` |
+| `wuber.muthur.us.in` | Temporary redirect (302) to `soulcab.online`, until Wuber's author has answered about the name |
+
+In Cloudflare, `@` and `www` are A records set to **DNS only** (grey cloud): the web server has its own Let's Encrypt
+certificate, renewed over plain HTTP. Other names in the zone belong to other parts of Soulcab, such as the shared
+driver list. Use `https://soulcab.online/` in new text and links.
 
 ## When Soulcab is released
 
@@ -26,6 +39,7 @@ The site is static files on the EC2 box that also serves muthur.us.in. SSH acces
 3. Point the link at it: `sudo ln -sfn /var/www/soulcab/releases/<short sha> /var/www/soulcab/current`.
    No nginx reload is needed. To go back, point the link at the previous release.
 
-First run only: install `deploy/bootstrap.nginx.conf` as the site, request one certificate for both names with
-`certbot certonly --webroot -w /var/www/html`, then replace it with `deploy/soulcab.muthur.us.in.nginx.conf`.
+`deploy/soulcab.online.nginx.conf` serves the site and `deploy/soulcab.muthur.us.in.nginx.conf` holds the redirects from
+the old addresses; each has its own certificate. First run on a new server only: install `deploy/bootstrap.nginx.conf`,
+request the certificate with `certbot certonly --webroot -w /var/www/html`, then put the real file in its place.
 Run `sudo nginx -t` before every reload; other sites share this nginx.
