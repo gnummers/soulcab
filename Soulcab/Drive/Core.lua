@@ -1086,7 +1086,7 @@ function DR.FinishedInGroup()
 	if DR.opts().kickAfter == false or not (W.InGroup() and DR.IsLeader()) then return out end
 	local t = GetTime()
 	for _, c in pairs(DR.customers or {}) do
-		local finished = c.state == "done" or c.state == "paid" or (c.state == "arrived" and c.gifted and not c.walked)
+		local finished = c.state == "done" or c.state == "paid" or (c.state == "arrived" and not c.walked and DR.NoFare(c))
 		if finished and not c.giftHeld and not DR.JustRefused(c) and DR.units[c.key] ~= nil and not DR.IsCrewKey(c.key) and not c.crewRide
 			and (c.kicks or 0) < 3 and t - (c.kickedAt or -100) >= 8 then
 			out[#out + 1] = c

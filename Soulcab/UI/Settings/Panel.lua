@@ -597,8 +597,10 @@ function Mod.Data(arg)
 		{ id = "coach", act = "replay", title = W.L["How Soulcab works"], sub = W.L["Five short tips: find a driver, pay, sell summons."], label = W.L["Replay"],
 			buttonTip = W.L["Shows the tips beside the window, one after the other."] },
 	}
-	-- (3.0.0) only where the Wuber Helper runs: nothing else ever sends the words
-	if type(rawget(_G, "WuberHelperData")) == "table" then
+	-- (3.0.0) only where a Helper runs that says it delivers them (Soulcab 1.0.1): nothing else ever sends the words, and the original
+	-- Wuber Helper knows only its own author's server
+	local helper = rawget(_G, "WuberHelperData")
+	if type(helper) == "table" and helper.soulcabFeedback == true then
 		out.rows[2] = { id = "feedback", act = "feedback", title = W.L["Got an idea?"], sub = W.L["Tell us what would make Soulcab better."], label = W.L["Send feedback"],
 			buttonTip = W.L["Send an idea or feedback from inside the game. The Wuber Helper delivers it."] }
 	end

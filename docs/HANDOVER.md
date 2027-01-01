@@ -77,7 +77,7 @@ Done. All 3,086 test files ran on commit `615a59ed`: 3,066 passed and 20 failed,
 
 ### Step 2. Bring the branches together
 
-Merge `claude/local-ci` into `claude/soulcab` once its last review is settled (`2ac344d2` and `a4cac061` are missing there). A trial merge had one conflict, in `docs/RELEASING.md`: keep the new text, but leave out that this addon still needs its own CurseForge id, because Soulcab has one. Look over `tools/upload-hosts.py` too; both sides changed it.
+Done: `claude/local-ci` is merged into `claude/soulcab` up to `c8723f62`. Merge later commits of it the same way.
 
 The release branch is merged, the release texts are corrected, and the text of pull request 83 is up to date.
 
@@ -117,7 +117,7 @@ python3 tools/local-ci.py check                         # everything; hours, see
 
 - `AGENTS.md` says not to run the whole check unless the maintainer asks. Moose has asked for it on `claude/local-ci`, and `claude/soulcab` has had its own (step 1). Rerun only what your change touches.
 - The whole suite takes 8 to 12 hours of processor time, divided by `--jobs`. Run it in something that outlives your session, with the output in a file.
-- `check` tests committed work only. Once `2ac344d2` is merged in, it also stops at commits by anyone but Moose or Claude. **That includes yours.** Read what the branch changes, then add `--trust`.
+- `check` tests committed work only. It also stops at commits by anyone but Moose or Claude. **That includes yours.** Read what the branch changes, then add `--trust`.
 
 ## 7. What you can't do from a Linux machine
 
@@ -135,5 +135,7 @@ An entry says: date and time with time zone, who, branch and last commit, what i
 
 ### Log
 
+- **31 December 2026, 9:30 PM (New York), Claude.** `claude/soulcab` is 1.0.1 now: the review's fixes, with `docs/release-notes-1.0.1.md`. The release thread builds it for Moose's play-test. Uploading it needs Moose's yes. The CurseForge page text names the new website, soulcab.online; paste it only once that site answers.
+- **31 December 2026, 9:25 PM (New York), Claude.** `claude/soulcab`: a code review found five bugs in the addon, mostly with free rides; all are fixed with tests (`tests/net/free_ride_test.lua`). "Send feedback" is hidden until a Helper sets `WuberHelperData.soulcabFeedback = true`. `claude/local-ci` is merged up to `c8723f62`. The 1.0.0 file on CurseForge was built before this, so these fixes need a 1.0.1. 452 test files that cover the changes pass; the whole suite was not run again.
 - **31 December 2026, evening (New York), Claude.** `claude/soulcab`: the full test run and the screen check are done, `claude/soulcab-release` is merged and the release texts are corrected. Next: the CurseForge thread rebuilds the package. Half done: `claude/local-ci` has two commits that aren't merged here yet. Waiting for Moose: the play-test, and the yes to merge.
 - **31 December 2026, Claude.** `claude/soulcab` at `61af3b1e`. Everything is pushed. State as in sections 4 and 5.
