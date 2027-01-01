@@ -25,7 +25,7 @@ From PowerShell the commands are the same. `--jobs N` sets how many processes ru
 
 ## Somebody else's code
 
-`check` runs the scripts and tests of the commit it checks **as you**. GitHub's runners were thrown away after each run; your PC is not. That code could read every file you can read, `.wuber-ci.env` and your `gh` login too. So `check` refuses a pull request from another repository until you have read its changes and add `--trust`. It does the same for a branch with commits of anybody but you or Claude. That goes by the author names in the commits, which anybody can write: it reminds you, it does not protect you. Read what the branch changes, above all in `tools/` and `tests/`. The tokens are not handed to the checks, but that alone does not keep them safe.
+`check` runs the scripts and tests of the commit it checks **as you**. GitHub's runners were thrown away after each run; your PC is not. That code could read every file you can read, `.wuber-ci.env` and your `gh` login too. So `check` refuses a pull request from another repository until you have read its changes and add `--trust`. It does the same for a branch with commits of anybody but you or Claude. That goes by the author names in the commits, which anybody can write: it reminds you, it does not protect you. When `gh` gives no answer, a commit that is on no branch of your own repository needs `--trust` too. Read what the branch changes, above all in `tools/` and `tests/`. The tokens are not handed to the checks, but that alone does not keep them safe.
 
 ## How `check` works
 

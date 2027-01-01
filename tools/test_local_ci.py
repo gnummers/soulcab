@@ -324,6 +324,21 @@ class Tree(unittest.TestCase):
         self.mail = "me"
         self.assertIn("commits of t", self.checked(self.FACTS, self.work)[0])
 
+    def test_without_gh_a_commit_from_nowhere_needs_trust(self):
+        self.origin()
+        self.g("config", "user.email", "t")
+        self.g("checkout", "-q", "work")
+        self.put("n.txt", "n\n")
+        new = self.g("rev-parse", "HEAD")
+        with mock.patch.object(C, "gh", lambda *a, **k: None):
+            C.refuse_strangers(self.base, self.work, False)  # on a branch of origin
+            C.refuse_strangers(new, new, False)              # adds nothing to the base
+            C.refuse_strangers(self.base, new, True)
+            with self.assertRaisesRegex(C.Stop, "gh gives no answer"):
+                C.refuse_strangers(self.base, new, False)
+        with mock.patch.object(C, "gh", lambda *a, **k: "me\n"):
+            C.refuse_strangers(self.base, new, False)
+
     def test_your_own_and_claudes_commits_need_none(self):
         login = lambda *a, **k: "Me\n"
         for mail, own in (("7+me" + chr(64) + "users.noreply.github.com", True), ("noreply" + chr(64) + "anthropic.com", True),
@@ -440,6 +455,12 @@ class Facts(unittest.TestCase):
                 mock.patch.object(C.time, "sleep"):
             C.set_status("abc", "success", "x")
         self.assertEqual(gh.call_count, 3)
+
+    def test_a_renamed_repository_is_still_your_own(self):
+        ours, theirs = self.pr(repo="me/newname"), self.pr(repo="stranger/wuber")
+        for pr in (ours, theirs):
+            pr["base"]["repo"] = {"full_name": "me/newname"}
+        self.assertEqual([self.facts([pr])["fork"] for pr in (ours, theirs)], [False, True])
 
     def test_not_a_closed_one_or_one_that_only_contains_it(self):
         self.assertIsNone(self.facts([self.pr(state="closed"), self.pr(sha="def")]))

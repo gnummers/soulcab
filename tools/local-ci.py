@@ -625,6 +625,11 @@ def refuse_strangers(base_sha, sha, trust):
     if others:
         raise Stop("%s holds commits of %s. This code would run as you and could read your files, tokens and gh login. Read the changes "
                    "first, then add --trust" % (sha[:9], ", ".join(others[:5]) + (" and others" if len(others) > 5 else "")))
+    if not trust and git("rev-list", "-1", "%s..%s" % (base_sha, sha)) and gh("api", "user", "-q", ".login", check=False) is None and \
+            not git("for-each-ref", "--contains", sha, "--format=%(refname)", "refs/remotes/" + REMOTE):
+        # (a name in a commit can be anything, so it does not count alone)
+        raise Stop("gh gives no answer, and %s is on no branch of %s that is known here, so nobody can say whether it came from another "
+                   "repository. Sign in with gh auth login, or push it first, or add --trust when it is your own or you have read it" % (sha[:9], REMOTE))
 
 
 def pull_request_facts(branch, sha, base=None):
@@ -647,7 +652,9 @@ def pull_request_facts(branch, sha, base=None):
             theirs = (pr["head"].get("repo") or {}).get("full_name") or "a deleted repository"
             fact = {"title": pr["title"], "body": pr.get("body") or "", "labels": [l["name"] for l in pr["labels"]],
                     "actor": pr["user"]["login"], "base": pr["base"]["ref"], "head": pr["head"]["ref"], "number": pr["number"],
-                    "repo": theirs, "fork": theirs.lower() != repo.lower(), "other": False}
+                    "repo": theirs, "other": False,
+                    # (GitHub's own name for both sides: origin may still have the name from before a rename)
+                    "fork": theirs.lower() != ((pr["base"].get("repo") or {}).get("full_name") or repo).lower()}
             if fact["fork"]:
                 theirs_too = theirs_too or fact
             # (the first list also names pull requests that only contain the commit)
