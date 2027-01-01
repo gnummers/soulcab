@@ -32,8 +32,8 @@ test("Eats history: a separate History view shows the delivered record and earni
 		"history does not take space from the live Eats page before it is opened")
 	E.trade(w, m, b)
 	w:advance(1)
-	if mp.historyButton then mp.historyButton:Click() end
-	if bp.historyButton then bp.historyButton:Click() end
+	if mp.historyButton then m:clickOn(mp.historyButton) end
+	if bp.historyButton then b:clickOn(bp.historyButton) end
 	ok(mp.historyHolder and mp.historyHolder:IsShown() and bp.historyHolder and bp.historyHolder:IsShown(),
 		"the separate History view opens for both players")
 	local mage, buyer = pageText(mp), pageText(bp)
@@ -48,7 +48,7 @@ test("Eats history: a separate History view shows the delivered record and earni
 	ok(mh and bh, "the separate History view has a panel for each player")
 	ok(E.text(mh.tip):find("Soulcab can't see tips", 1, true), "Mage fee note explains the limit")
 	ok(E.text(bh.tip):find("Soulcab can't see tips", 1, true), "buyer fee note explains the limit")
-	mp.page.back:Click()
+	m:clickOn(mp.page.back)
 	ok(not mp.historyHolder:IsShown() and mp.historyButton:IsShown(), "Back leaves History without changing the Eats page")
 	eq(#w.errors, 0, "no Eats UI errors")
 	T.clean(w)
