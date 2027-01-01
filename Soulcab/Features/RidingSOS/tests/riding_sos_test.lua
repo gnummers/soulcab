@@ -108,6 +108,20 @@ test("Riding SOS: equal fares follow tie rank, not a missed-request status", fun
 	T.clean(w)
 end)
 
+test("Riding SOS: asks the shared offer list for driver order", function()
+	local w, _, W, sos = rider()
+	driver(w, W, T.ANITA, 10000)
+	local original, requested = W.DriverList.Sorted, nil
+	W.DriverList.Sorted = function(order, filter)
+		requested = order
+		return original(order, filter)
+	end
+	ok(sos.Offer())
+		eq(requested, "price", "SOS takes the order selected by the shared fare list")
+	W.DriverList.Sorted = original
+	T.clean(w)
+end)
+
 test("Riding SOS: drag, restricted account, one combat request and no resend", function()
 	local w, c, W, sos = rider()
 	W.SetFeature("ridingsos", true)
@@ -160,6 +174,30 @@ local function enable(W, sos, c)
 	sos.SettingsGroup("riding").rows[1].commit(true)
 	return button(c)
 end
+
+test("Riding SOS: settings, validation and offer text use localized words", function()
+	local w, c, W, sos = rider()
+	local words = {
+		["SOS"] = "SOS local",
+		["Enable SOS"] = "Activer SOS local",
+		["Click to see a summon offer, then click again to confirm."] = "Aide SOS locale",
+		["Enter a fare from 50s to 9999g."] = "Tarifa SOS local",
+		["%1$s → %2$s\nQuoted fare %3$s"] = "Offre locale : %1$s → %2$s, prix %3$s",
+	}
+	for key, value in pairs(words) do W.L[key] = value end
+	local group = sos.SettingsGroup("riding")
+	eq(group.title, words["SOS"])
+	eq(group.rows[1].title, words["Enable SOS"])
+	eq(group.rows[1].tip, words["Click to see a summon offer, then click again to confirm."])
+	local valid, reason = sos.SetFare("49s")
+	eq(valid, false)
+	eq(reason, words["Enter a fare from 50s to 9999g."])
+	local b = enable(W, sos, c)
+	driver(w, W, "Bramble", 12500)
+	c:clickOn(b)
+	ok(feedback(c):find("Offre locale : Bramble → Ratchet, prix 1g 25s", 1, true))
+	T.clean(w)
+end)
 
 test("Riding SOS: shows exact fare and reprompts on price, destination or driver change", function()
 	local w, c, W, sos = rider()
