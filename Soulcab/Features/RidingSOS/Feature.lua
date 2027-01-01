@@ -1,5 +1,5 @@
 -- Module: Features.RidingSOS.Feature
--- Purpose: declares the unfinished Riding SOS feature.
+-- Purpose: declares the Riding SOS feature.
 -- API: (none)
 -- Test: Soulcab/Features/RidingSOS/tests/riding_sos_test.lua
 local _, W = ...
@@ -9,11 +9,12 @@ W.Feature({
 	id = "ridingsos",
 	folder = "RidingSOS",
 	about = "A floating button to review and confirm the cheapest ready summon heard within a fare limit.",
-	unfinished = true,
+	on = true, -- (its button is off until the player switches it on in Settings, Riding)
 	files = { "SOS" },
 	saved = { "ridingSOSEnabled", "ridingSOSIcon", "ridingSOSFare", "ridingSOSPosition" },
 	words = {
 		deDE = {
+			["SOS"] = "SOS",
 			["Enter a fare from 50s to 9999g."] = "Gib einen Fahrpreis von 50s bis 9999g ein.",
 			["%1$s → %2$s\nQuoted fare %3$s"] = "%1$s → %2$s\nAngebotener Fahrpreis %3$s",
 			["Click SOS again to confirm.\nThe driver list may be incomplete."] = "Klicke erneut auf SOS, um zu bestätigen.\nDie Fahrerliste ist möglicherweise unvollständig.",
@@ -28,6 +29,7 @@ W.Feature({
 			["SOS icon"] = "SOS-Symbol", ["Maximum SOS fare"] = "Maximaler SOS-Fahrpreis", ["Enter 50s or more, for example 1g 25s."] = "Gib mindestens 50s ein, zum Beispiel 1g 25s.",
 		},
 		esES = {
+			["SOS"] = "SOS",
 			["Enter a fare from 50s to 9999g."] = "Introduce una tarifa de 50s a 9999g.",
 			["%1$s → %2$s\nQuoted fare %3$s"] = "%1$s → %2$s\nTarifa ofrecida %3$s",
 			["Click SOS again to confirm.\nThe driver list may be incomplete."] = "Pulsa SOS otra vez para confirmar.\nPuede que la lista de conductores esté incompleta.",
@@ -42,6 +44,7 @@ W.Feature({
 			["SOS icon"] = "Icono SOS", ["Maximum SOS fare"] = "Tarifa máxima SOS", ["Enter 50s or more, for example 1g 25s."] = "Introduce 50s o más, por ejemplo 1g 25s.",
 		},
 		esMX = {
+			["SOS"] = "SOS",
 			["Enter a fare from 50s to 9999g."] = "Ingresa una tarifa de 50s a 9999g.",
 			["%1$s → %2$s\nQuoted fare %3$s"] = "%1$s → %2$s\nTarifa ofrecida %3$s",
 			["Click SOS again to confirm.\nThe driver list may be incomplete."] = "Vuelve a presionar SOS para confirmar.\nLa lista de conductores podría estar incompleta.",
@@ -56,6 +59,7 @@ W.Feature({
 			["SOS icon"] = "Ícono SOS", ["Maximum SOS fare"] = "Tarifa máxima SOS", ["Enter 50s or more, for example 1g 25s."] = "Ingresa 50s o más, por ejemplo 1g 25s.",
 		},
 		frFR = {
+			["SOS"] = "SOS",
 			["Enter a fare from 50s to 9999g."] = "Saisissez un tarif de 50s à 9999g.",
 			["%1$s → %2$s\nQuoted fare %3$s"] = "%1$s → %2$s\nTarif proposé %3$s",
 			["Click SOS again to confirm.\nThe driver list may be incomplete."] = "Cliquez à nouveau sur SOS pour confirmer.\nLa liste des chauffeurs peut être incomplète.",
@@ -70,6 +74,7 @@ W.Feature({
 			["SOS icon"] = "Icône SOS", ["Maximum SOS fare"] = "Tarif maximum SOS", ["Enter 50s or more, for example 1g 25s."] = "Saisissez 50s ou plus, par exemple 1g 25s.",
 		},
 		ptBR = {
+			["SOS"] = "SOS",
 			["Enter a fare from 50s to 9999g."] = "Informe uma tarifa de 50s a 9999g.",
 			["%1$s → %2$s\nQuoted fare %3$s"] = "%1$s → %2$s\nTarifa oferecida %3$s",
 			["Click SOS again to confirm.\nThe driver list may be incomplete."] = "Clique em SOS novamente para confirmar.\nA lista de motoristas pode estar incompleta.",
@@ -84,6 +89,7 @@ W.Feature({
 			["SOS icon"] = "Ícone SOS", ["Maximum SOS fare"] = "Tarifa máxima SOS", ["Enter 50s or more, for example 1g 25s."] = "Informe 50s ou mais, por exemplo 1g 25s.",
 		},
 		ruRU = {
+			["SOS"] = "SOS",
 			["Enter a fare from 50s to 9999g."] = "Введите цену от 50s до 9999g.",
 			["%1$s → %2$s\nQuoted fare %3$s"] = "%1$s → %2$s\nПредложенная цена %3$s",
 			["Click SOS again to confirm.\nThe driver list may be incomplete."] = "Нажмите SOS ещё раз для подтверждения.\nСписок водителей может быть неполным.",
@@ -98,6 +104,7 @@ W.Feature({
 			["SOS icon"] = "Значок SOS", ["Maximum SOS fare"] = "Максимальная цена SOS", ["Enter 50s or more, for example 1g 25s."] = "Введите не менее 50s, например 1g 25s.",
 		},
 		koKR = {
+			["SOS"] = "SOS",
 			["Enter a fare from 50s to 9999g."] = "요금을 50s에서 9999g 사이로 입력하세요.",
 			["%1$s → %2$s\nQuoted fare %3$s"] = "%1$s → %2$s\n제시 요금 %3$s",
 			["Click SOS again to confirm.\nThe driver list may be incomplete."] = "확인하려면 SOS를 다시 클릭하세요.\n운전사 목록이 완전하지 않을 수 있습니다.",
@@ -112,6 +119,7 @@ W.Feature({
 			["SOS icon"] = "SOS 아이콘", ["Maximum SOS fare"] = "최대 SOS 요금", ["Enter 50s or more, for example 1g 25s."] = "50s 이상 입력하세요. 예: 1g 25s.",
 		},
 		zhCN = {
+			["SOS"] = "SOS",
 			["Enter a fare from 50s to 9999g."] = "请输入 50s 到 9999g 的车费。",
 			["%1$s → %2$s\nQuoted fare %3$s"] = "%1$s → %2$s\n报价 %3$s",
 			["Click SOS again to confirm.\nThe driver list may be incomplete."] = "再次点击 SOS 以确认。\n司机列表可能不完整。",
@@ -126,6 +134,7 @@ W.Feature({
 			["SOS icon"] = "SOS 图标", ["Maximum SOS fare"] = "SOS 最高车费", ["Enter 50s or more, for example 1g 25s."] = "请输入至少 50s，例如 1g 25s。",
 		},
 		zhTW = {
+			["SOS"] = "SOS",
 			["Enter a fare from 50s to 9999g."] = "請輸入 50s 到 9999g 的車資。",
 			["%1$s → %2$s\nQuoted fare %3$s"] = "%1$s → %2$s\n報價 %3$s",
 			["Click SOS again to confirm.\nThe driver list may be incomplete."] = "再次點擊 SOS 以確認。\n司機清單可能不完整。",

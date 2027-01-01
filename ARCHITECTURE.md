@@ -69,15 +69,15 @@ not the folder.
 
 | Folder | Modules | Lines |
 |---|---|---|
-| `Soulcab/Core/` | 16 | 9193 |
+| `Soulcab/Core/` | 16 | 9206 |
 | `Soulcab/Locales/` | 9 | 49010 |
-| `Soulcab/Net/` | 42 | 34330 |
-| `Soulcab/Theme/` | 7 | 13238 |
+| `Soulcab/Net/` | 42 | 34260 |
+| `Soulcab/Theme/` | 7 | 13253 |
 | `Soulcab/Theme/Skins/` | 10 | 1145 |
 | `Soulcab/FX/` | 4 | 7437 |
 | `Soulcab/FX/Living/` | 2 | 5600 |
-| `Soulcab/UI/` | 25 | 20436 |
-| `Soulcab/UI/Rider/` | 17 | 16417 |
+| `Soulcab/UI/` | 25 | 20426 |
+| `Soulcab/UI/Rider/` | 17 | 16415 |
 | `Soulcab/UI/Settings/` | 5 | 6918 |
 | `Soulcab/UI/Map/` | 4 | 3127 |
 | `Soulcab/Drive/` | 30 | 33400 |
@@ -87,7 +87,7 @@ not the folder.
 | `Soulcab/Stow/` | 6 | 1005 |
 | `Soulcab/UI/Stow/` | 3 | 1827 |
 | `Soulcab/Features/BagMarks/` | 2 | 78 |
-| total | 218 | 233563 |
+| total | 218 | 233509 |
 
 ### Features
 
@@ -252,7 +252,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/p242/i_words_test.lua,` (not written yet); standalone: no
 
 #### 20. Core.Places
-`Soulcab/Core/Places.lua`, 2268 lines. the place table (W.PLACES), place names and search, positions, anti-spam for driver text, world positions and travel time saved.
+`Soulcab/Core/Places.lua`, 2281 lines. the place table (W.PLACES), place names and search, positions, anti-spam for driver text, world positions and travel time saved.
 
 - API: W.PLACES, W.CleanDest, W.NormPlace, W.ExactPlace, W.FindPlace, W.SearchPlaces, W.PlaceAt, W.MyPosition, W.DestHere, W.SamePlace, W.ZoneHere, W.SPAM_WORDS, W.SpamReason, W.SentenceSpam, W.CleanService, W.PlainName, W.ServiceWire, W.SameLook, W.HasLook, W.PlaceLabel, W.PlaceFromWords, W.PlaceForMe, W.InZone, W.GoesTo, W.AtEntrance, W.EditDistance, W.TyposAllowed, W.ValidDest, W.WorldPos, W.PlaceWorld, W.CROSSINGS, W.SUMMON_SECS, W.TravelSaved, W.TimeValue, W.PLACES_WIRE_MAX, W.PlaceSide, W.PlaceUsable, W.PlaceWire, W.PlaceWireText, W.PlaceMatch, W.PlaceFromWire, W.PlaceFromBeacon, W.TownNear, W.FlightMasterPlace, W.OwnWay, W.DoorAt, W.HereIs, W.YardsApart, W.YardsTo, W.FarFrom, W.PlaceNamed, W.PlaceOfMap, W.PlaceBefore, W.ZoneSaid, W.INSTANCE_PLACE, W.NICKS, W.PlaceWords (3.0.0: a text's words, lower case, the letters of every language kept); Mod.nickList (Drive.Places)
 - Uses: Core.Words; Later: (none)
@@ -356,17 +356,17 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/net/transport_test.lua` (not written yet); standalone: no
 
 #### 33. Net.Beacons
-`Soulcab/Net/Beacons.lua`, 2782 lines. D/X/Q both ways: drivers heard by riders (heardBeacon, W.DriversSorted, W.Prominence, W.Ping) and the driver side (provider/engine, W.SendBeacon, the whisper push to riders, Q answers, W.SetDriving).
+`Soulcab/Net/Beacons.lua`, 2788 lines. D/X/Q both ways: drivers heard by riders (heardBeacon, W.DriversSorted, W.Prominence, W.Ping) and the driver side (provider/engine, W.SendBeacon, the whisper push to riders, Q answers, W.SetDriving).
 
-- API: W.hiddenDrivers, W.ExpireDrivers, W.HiddenByMe, W.IsHidden, W.HeardDriver, W.DriversChanged, W.DriversSorted, W.OwnWordFirst, W.LowerFare, W.OwnWordRows, W.RowStanding (2.9.6: a driver's own word counts before others'), W.VigStanding, W.PickBefore (2.9.8: who goes before the price is compared), NETK.{PLACE_FAR,PLACE_ZONE,PLACE_WINDOW,PLACE_RETURNS,PLACE_SETTLE,PLACE_MOVES,PLACE_NAMES} (2.9.9: a driver stays at one place), W.EvenNumber, W.TieRank (2.9.6: who comes first at one price), W.OrderPrice (2.9.6: a lowered price settles before it counts for the order), W.Prominence, CX.ping, W.Ping, W.provider, W.engine, W.DriverImpl, W.SetEngine, W.SetLocalDriver, W.Provider, W.DriverBeacon, W.BeaconFor, W.PriceOk, W.RealmHere, W.CleanRealm, CX.isolated, CX.beacon, CX.found, W.SendBeacon, W.RiderBooked, W.SetDriving, W.ChannelTestD (Net.Channels' test of a name: her unchanged D there), W.RealmClaimTag, W.HeardRealmClaim, W.RealmClaims, W.ResetRealmClaims (2.9.0: realm type learned from other players, D field 32, Q field 9), W.GlowTier, W.GlowOf (2.9.0 GLOW UP: a driver's tier as heard), W.Unchecked, NETK.{REACH_AGAIN,REACH_SETTLE,REACH_SILENT,REACH_SAVED}, Mod.bounced, Mod.reached, Mod.restoreReach (2.9.14: whom my whispers get to), Mod.list, Mod.waiting, Mod.waitsFor, Mod.takenBack, W.AskingDrivers, NETK.{REACH_GATE,REACH_HOLD,REACH_MOSTLY,REACH_TOLD,REACH_OPEN,REACH_QUEUE} (2.9.15: the one way onto the list), Mod.toldFirst, NETK.REACH_FIRST (2.9.21), Mod.checking (3.0.0), Mod.tooLow (3.0.1), Mod.answeredClosed, Mod.sayClosed (3.0.3: "closed" as the answer to a request, heard and said), Mod.turnSigns (3.0.3), NETK.PAUSE_GAP, W.InMyGuild, W.GuildRideWith (2.8.2: "Guild rides on the house", D field 31), NETK.{PRICE_SETTLE,PRICE_SLIP,PRICE_KEEP,RIDER_KEEP,PUSH_MAX,REPLY_QUIET,REPLY_CAP,STAGGER_MAX,BOOKED_FOR,DRIVER_TTL_WHISPER,PRICE_GRACE_WHISPER}
+- API: W.hiddenDrivers, W.ExpireDrivers, W.HiddenByMe, W.IsHidden, W.HeardDriver, W.DriversChanged, W.DriversSorted, W.OwnWordFirst, W.LowerFare, W.OwnWordRows, W.RowStanding (2.9.6: a driver's own word counts before others'), W.VigStanding, W.FareNow, W.PickBefore (the cheapest present fare goes first), NETK.{PLACE_FAR,PLACE_ZONE,PLACE_WINDOW,PLACE_RETURNS,PLACE_SETTLE,PLACE_MOVES,PLACE_NAMES} (2.9.9: a driver stays at one place), W.EvenNumber, W.TieRank (2.9.6: who comes first at one price), W.OrderPrice (2.9.6: a lowered price settles before it counts for the order), W.Prominence, CX.ping, W.Ping, W.provider, W.engine, W.DriverImpl, W.SetEngine, W.SetLocalDriver, W.Provider, W.DriverBeacon, W.BeaconFor, W.PriceOk, W.RealmHere, W.CleanRealm, CX.isolated, CX.beacon, CX.found, W.SendBeacon, W.RiderBooked, W.SetDriving, W.ChannelTestD (Net.Channels' test of a name: her unchanged D there), W.RealmClaimTag, W.HeardRealmClaim, W.RealmClaims, W.ResetRealmClaims (2.9.0: realm type learned from other players, D field 32, Q field 9), W.GlowTier, W.GlowOf (2.9.0 GLOW UP: a driver's tier as heard), W.Unchecked, NETK.{REACH_AGAIN,REACH_SETTLE,REACH_SILENT,REACH_SAVED}, Mod.bounced, Mod.reached, Mod.restoreReach (2.9.14: whom my whispers get to), Mod.list, Mod.waiting, Mod.waitsFor, Mod.takenBack, W.AskingDrivers, NETK.{REACH_GATE,REACH_HOLD,REACH_MOSTLY,REACH_TOLD,REACH_OPEN,REACH_QUEUE} (2.9.15: the one way onto the list), Mod.toldFirst, NETK.REACH_FIRST (2.9.21), Mod.checking (3.0.0), Mod.tooLow (3.0.1), Mod.answeredClosed, Mod.sayClosed (3.0.3: "closed" as the answer to a request, heard and said), Mod.turnSigns (3.0.3), NETK.PAUSE_GAP, W.InMyGuild, W.GuildRideWith (2.8.2: "Guild rides on the house", D field 31), NETK.{PRICE_SETTLE,PRICE_SLIP,PRICE_KEEP,RIDER_KEEP,PUSH_MAX,REPLY_QUIET,REPLY_CAP,STAGGER_MAX,BOOKED_FOR,DRIVER_TTL_WHISPER,PRICE_GRACE_WHISPER}
 - Uses: Net.Base, Net.Community, Net.Transport; Later: Net.Counts (W.CountBelieved: D field 22), Net.Vig (fit: a D that takes a row), Net.DriverList (W.DriverList.Quiet), FX.Emblem (W.EmblemHeard: beacon D field 20, W.EmblemFlag: our D field 20 and Q field 2), Net.Channels (dirty, room, dirtySent: a dropped D goes once when one would pass)
 - Events: listens On PLAYER_GUILD_UPDATE, On GUILD_ROSTER_UPDATE (W.GuildRideWith's kept answers), Listen SETTINGS ("ruleset": the realm type was picked); fires ADVERT, DRIVERS, ENGINE, SETTINGS; sets Net.Base.onJoined
 - Test: `tests/net/beacons_test.lua,` (not written yet); standalone: no
 
 #### 34. Net.DriverList
-`Soulcab/Net/DriverList.lua`, 1230 lines. the data side of the rider's driver list: the driver's note (D field 23, opt-in), the rider's sorted and filtered roster (price, ready now, best, offer, free only), the open drivers' prices for the driver's price sheet (PriceRange, 2.6.0) and the per-place counts of drivers seen in the last 48 hours (from this PC's own seenDrivers; nothing is sent or asked for).
+`Soulcab/Net/DriverList.lua`, 1159 lines. the data side of the rider's driver list: the driver's note (D field 23, opt-in), the rider's sorted and filtered roster (price, ready now, best, offer, free only), the open drivers' prices for the driver's price sheet (PriceRange, 2.6.0) and the per-place counts of drivers seen in the last 48 hours (from this PC's own seenDrivers; nothing is sent or asked for).
 
-- API: W.DriverList, W.DriverList.NOTE_MAX, W.DriverList.CleanNote, W.DriverList.Note, W.DriverList.NoteWire, W.DriverList.Full, W.DriverList.Heard, W.DriverList.Sorted, W.DriverList.FreeOnly, W.DriverList.OpenFor, W.DriverList.RecentPlaces, W.DriverList.SeenToday, W.DriverList.PriceRange, W.DriverList.PlaceSummary, W.DriverList.AtFlightMaster (2.7.0), W.DriverList.PlaceGroups, W.DriverList.MANY_THRESHOLD, W.DriverList.Quiet, W.DriverList.QuietLast, W.DriverList.Needs, W.DriverList.Lacks, W.DriverList.WithinPurse, W.DriverList.CloseTo (3.0.0), W.DriverList.GROUP, W.DriverList.OneGroup (3.0.4: the drivers of one group take one turn)
+- API: W.DriverList, W.DriverList.NOTE_MAX, W.DriverList.CleanNote, W.DriverList.Note, W.DriverList.NoteWire, W.DriverList.Full, W.DriverList.Heard, W.DriverList.Sorted, W.DriverList.FreeOnly, W.DriverList.OpenFor, W.DriverList.RecentPlaces, W.DriverList.SeenToday, W.DriverList.PriceRange, W.DriverList.PlaceSummary, W.DriverList.AtFlightMaster (2.7.0), W.DriverList.PlaceGroups, W.DriverList.MANY_THRESHOLD, W.DriverList.Quiet, W.DriverList.QuietLast, W.DriverList.Needs, W.DriverList.Lacks, W.DriverList.WithinPurse (3.0.0), W.DriverList.GROUP, W.DriverList.OneGroup (3.0.4: the drivers of one group take one turn)
 - Uses: Net.Base, Net.Beacons; Later: Net.Rides (W.LetDown, W.SeenWaiting, W.GroupKeys), UI.Rider.ListBar (Build B), Settings (Build C), Net.BusyZones (HourByPlace), Net.Bounty (Demand)
 - Events: listens On GROUP_ROSTER_UPDATE (3.0.4), DRIVERS, BUSYZONES, BOUNTY, SETTINGS, WUBER_HOUR_CHANGED; fires (none)
 - Test: `tests/driverlist/a_roster_test.lua,` (not written yet); standalone: no
@@ -380,7 +380,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/net/requests_test.lua` (not written yet); standalone: no ride has the usual fare), and (offers in the app) field 8 = the rider's own offer in copper, kept as ride.offer; nothing sends it yet.
 
 #### 36. Net.Rides
-`Soulcab/Net/Rides.lua`, 3118 lines. Rider side of a ride: W.RequestRide/CancelRide/Rate/EndRide, stage tracking, arrival, auto-accept of invites and summons, the fare and trade-window payment, restoring a ride after /reload.
+`Soulcab/Net/Rides.lua`, 3124 lines. Rider side of a ride: W.RequestRide/CancelRide/Rate/EndRide, stage tracking, arrival, auto-accept of invites and summons, the fare and trade-window payment, restoring a ride after /reload.
 
 - API: W.RideActive, W.AlreadyAt, W.RequestRide, W.CancelRide, W.EndRide, W.Rate, W.ClearRide, W.RequestWhisper, W.RequestMacro, W.CancelWhisper, W.CancelMacro, W.CheckArrival, CX.autoEnd, CX.driverHeard, W.CheckRide, W.GroupKeys, W.AutoLeave, W.tradeOpen, W.FareSteps, W.PayFare, W.RideTrader, W.TradePartnerOK, W.OutsideRideGroup, W.SummonerMapOK, W.FareLeft, W.THANK_GAP, W.THANK_PER_HOUR, W.BALLER_TIP_WINDOW, W.ValidateThankText, W.ThankDriver, W.Booking, W.Booking.ON, W.Booking.Plan, W.Booking.Start, W.Booking.Cancel, W.Booking.State, W.LetDown (2.9.6), W.SeenWaiting (2.9.11), W.RidePlace (3.0.0), W.GlowForecast, W.GlowDriverRow, W.GlowForecastFor (2.9.0 GLOW UP)
 - Uses: Net.Base, Net.Community, Net.Transport; Later: Net.Bounty (W.Bounty.Mine/Cancel), Drive.Queue (DR.Classify), Net.Beacons (W.GlowTier), FX.Moments (FX.OnGlow, at run time)
@@ -388,7 +388,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/net/rides_test.lua` (not written yet); standalone: no
 
 #### 37. Net.Favourites
-`Soulcab/Net/Favourites.lua`, 462 lines. Favourites, watched destinations, hidden drivers, "your usual", and the FAV_ONLINE / WATCH_HIT toasts (sets Net.Beacons.noteOnline).
+`Soulcab/Net/Favourites.lua`, 456 lines. Favourites, watched destinations, hidden drivers, "your usual", and the FAV_ONLINE / WATCH_HIT toasts (sets Net.Beacons.noteOnline).
 
 - API: W.WatchKey, W.WATCH_ANY, W.WatchFits, W.AnyBellRings, W.IsFav, W.ToggleFav, W.IsWatched, W.AnyWatch, W.ToggleWatch, W.WatchEnded, W.HideDriver, W.ShowAllDrivers, W.Usual, NETK.{TOAST_GAP, FAV_GAP, WATCH_QUIET, WATCH_TTL}
 - Uses: Net.Base; Later: Net.DriverList (W.DriverList.Quiet, run time)
@@ -628,7 +628,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/net/explore_test.lua`; standalone: no
 
 #### 67. Net.Call
-`Soulcab/Net/Call.lua`, 336 lines. the driver's half of the call (3.0.0): a question that names the place a rider wants. Only drivers who can take the rider there answer, by whisper, with their ordinary D; each works out alone whose turn it is, so that not all answer at once. No released Wuber calls yet: a rider asks as before (Net.ChannelSlots), and without a call this module sends nothing.
+`Soulcab/Net/Call.lua`, 331 lines. the driver's half of the call (3.0.0): a question that names the place a rider wants. Only drivers who can take the rider there answer, by whisper, with their ordinary D; each works out alone whose turn it is, so that not all answer at once. No released Wuber calls yet: a rider asks as before (Net.ChannelSlots), and without a call this module sends nothing.
 
 - API: (none)
 - Uses: Net.Base, Net.Transport, Net.Beacons, Net.DriverList, Net.Discovery; Later: Net.Vig (asked; without it no proof goes along), Net.Channels, Net.ChannelSlots (few, openThere, coldId, quick)
@@ -636,9 +636,9 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/net/call_test.lua`; standalone: no
 
 #### 68. Theme.Tokens
-`Soulcab/Theme/Tokens.lua`, 4029 lines. media paths, fonts, sizes, palette (T.C, T.Hex, T.RGB), T.Try, text and fonts (T.SetFont, T.Text, T.Fit, T.MeasureText), textures, nine-slices, pill fills, T.Card, themes, the look table and readable glass.
+`Soulcab/Theme/Tokens.lua`, 4044 lines. media paths, fonts, sizes, palette (T.C, T.Hex, T.RGB), T.Try, text and fonts (T.SetFont, T.Text, T.Fit, T.MeasureText), textures, nine-slices, pill fills, T.Card, themes, the look table and readable glass.
 
-- API: W.Theme, T.MEDIA, T.FONTS, T.FONT, T.SIZE, T.WEIGHT, T.SCALE, T.Snap, T.READABLE, T.DrawnSize, T.Hex, T.C, T.C.open, T.C.green, T.RGB, T.RAMP, T.RampRGB, T.Code, T.THEMES, T.THEME_ORDER, T.DEFAULT_THEME, T.ThemeId, T.ThemeInfo, T.ApplyTheme, T.SetTheme, T.OnTheme, T.RegisterBackdrop, T.SetBackdropHidden, T.Try, T.allText, T.RefreshTextUnder, T.RefreshOne, T.RefreshText, T.RefreshTextSoon, T.RefreshPending, T.RefreshWaiting, T.Resized, T.scaleHost, T.REFRESH_CHUNK (script time: a refresh sets the hidden strings again a few each frame), T.RefreshShown, T.layoutHold, T.HoldLayout, T.LayoutsHeld (speed: the refreshes lay each list card out once), T.textEpoch, T.FONT_WAIT, T.WatchFont, T.SetFont, T.LEADING, T.Spacing, T.WorldText, T.OwnFont, T.MeasureText, T.TextWidth, T.LookAgain, T.FIT, T.fitFails, T.GameWidth, T.FitWidth, T.Box, T.Reserve, T.ReservePending, T.FitReport, T.Fit, T.Lines, T.Text, T.ATLAS, T.SetIcon, T.Tex, T.Icon, T.Circle, Slice:SetColor, Slice:SetShown, Slice:SetAlpha, T.NineSlice, T.Rounded, Pill3:SetColor, Pill3:SetHeight, Pill3:SetShown, T.PillFill, T.Card, T.CORNER, T.SHARE_SHORT, T.SHARE_TALL, T.ScreenSize, T.Roomy, T.ScreenShare ((2.6.5) the share of a small game window a big piece may take), T.GLASS_MAX, T.GLASS_DEFAULT, T.glassK, T.IsLiving, T.GlassSetting, T.GlassPercent, T.Glass, T.RefreshGlass, T.SetGlass ((2.9.1) Glass: see-through card fills under a living skin), T.Look, T.LOOKS, T.LOOK_ORDER, T.DEFAULT_LOOK, T.IsKind ((3.0.0) the look table: how the parts are drawn, by name), T.SetLook, T.LookId, T.LookInfo, T.LookRange, T.SetLookValue, T.SaveLook, T.DropLook (the look a character wears, and the player's own), T.Contrast, T.GlassWindow (words that read on glass), T.Surface, Shape:SetColor, Shape:Fit, Surface:Paint, Surface:SetKind, Surface:SetShown (a card kind drawn on any frame), T.ART, T.PICTURES, T.HasArt, T.SheetAt, T.PixelScale (the new pictures), T.Edge, T.Wash (a thin line or a fill of the look's corner on any frame), Shape:Fade, T.Hairline, T.Glyph (cut to the pixel)
+- API: W.Theme, T.MEDIA, T.FONTS, T.FONT, T.SIZE, T.WEIGHT, T.SCALE, T.Snap, T.READABLE, T.DrawnSize, T.Hex, T.C, T.C.open, T.C.green, T.RGB, T.RAMP, T.RampRGB, T.Code, T.THEMES, T.THEME_ORDER, T.DEFAULT_THEME, T.ThemeId, T.ThemeInfo, T.ApplyTheme, T.SetTheme, T.OnTheme, T.RegisterBackdrop, T.SetBackdropHidden, T.Try, T.allText, T.RefreshTextUnder, T.RefreshOne, T.RefreshText, T.RefreshTextSoon, T.RefreshPending, T.RefreshWaiting, T.Resized, T.scaleHost, T.REFRESH_CHUNK (script time: a refresh sets the hidden strings again a few each frame), T.RefreshShown, T.layoutHold, T.HoldLayout, T.LayoutsHeld (speed: the refreshes lay each list card out once), T.textEpoch, T.FONT_WAIT, T.WatchFont, T.SetFont, T.LEADING, T.Spacing, T.WorldText, T.OwnFont, T.MeasureText, T.TextWidth, T.LookAgain, T.FIT, T.fitFails, T.GameWidth, T.FitWidth, T.Box, T.Reserve, T.ReservePending, T.FitReport, T.Fit, T.Lines, T.Text, T.ATLAS, T.NEW_YEAR_ART, T.IsNewYear, T.Art, T.SetIcon, T.Tex, T.Icon, T.Circle, Slice:SetColor, Slice:SetShown, Slice:SetAlpha, T.NineSlice, T.Rounded, Pill3:SetColor, Pill3:SetHeight, Pill3:SetShown, T.PillFill, T.Card, T.CORNER, T.SHARE_SHORT, T.SHARE_TALL, T.ScreenSize, T.Roomy, T.ScreenShare ((2.6.5) the share of a small game window a big piece may take), T.GLASS_MAX, T.GLASS_DEFAULT, T.glassK, T.IsLiving, T.GlassSetting, T.GlassPercent, T.Glass, T.RefreshGlass, T.SetGlass ((2.9.1) Glass: see-through card fills under a living skin), T.Look, T.LOOKS, T.LOOK_ORDER, T.DEFAULT_LOOK, T.IsKind ((3.0.0) the look table: how the parts are drawn, by name), T.SetLook, T.LookId, T.LookInfo, T.LookRange, T.SetLookValue, T.SaveLook, T.DropLook (the look a character wears, and the player's own), T.Contrast, T.GlassWindow (words that read on glass), T.Surface, Shape:SetColor, Shape:Fit, Surface:Paint, Surface:SetKind, Surface:SetShown (a card kind drawn on any frame), T.ART, T.PICTURES, T.HasArt, T.SheetAt, T.PixelScale (the new pictures), T.Edge, T.Wash (a thin line or a fill of the look's corner on any frame), Shape:Fade, T.Hairline, T.Glyph (cut to the pixel)
 - Uses: (none); Later: (none)
 - Events: listens login, On PLAYER_ENTERING_WORLD, On PLAYER_REGEN_ENABLED, On UI_SCALE_CHANGED, On DISPLAY_SIZE_CHANGED; fires FONT_READY, TEXT_SCALE
 - Test: `tests/theme/tokens_test.lua`; standalone: no
@@ -804,7 +804,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/fx/living_fx_test.lua`; standalone: no
 
 #### 89. UI.Kit
-`Soulcab/UI/Kit.lua`, 2188 lines. Rider app shared kit: window constants, the ui state table (UI.state), small helpers, driver and ride views (UI.Drivers, UI.Driver, UI.Ride, UI.Prominence), flight-cost lines, UI.HabitLine, group/network checks.
+`Soulcab/UI/Kit.lua`, 2182 lines. Rider app shared kit: window constants, the ui state table (UI.state), small helpers, driver and ride views (UI.Drivers, UI.Driver, UI.Ride, UI.Prominence), flight-cost lines, UI.HabitLine, group/network checks.
 
 - API: W.UI, UI.DEFAULT_SCALE, UI.PHONE, UI.LIST_PAD, UI.state, UI.Duration, UI.SummonWait, UI.Ordinal, UI.Prominence, UI.Drivers, UI.Driver, UI.Ride, UI.HabitLine, UI.MayOpen, UI.PlaceCardTop, UI.LiftCardOverToasts, UI.CardCoveredByBig, UI.Gate, UI.Act, UI.Block, UI.BlockArg, UI.BlockPart, UI.BlockParts, UI.HomeView, UI.RiderPlaces, UI.Float, UI.ItemAt, UI.CutAfter (a list of data filled again by id), UI.Still (no click on a row that has just moved), UI.NeedsRestart (the files every page stands on are not loaded), UI.ListenWords (3.0.0: the Ride page's line where Wuber can only listen) MayOpen(what): the one "may I open now?" answer for everything that opens by itself. what: "bird", "inflight", "tip", "coach" or "milestone". Returns true, or false and the first common rule that says no: "combat", "cinematic" (a cinematic or movie plays), "login" (the first 2 s after login), "other" (with the name of the self-opening thing already up that it waits for). Read-only. Each thing keeps its own extra rules.
 - Uses: (none); Later: UI.Bird (Card: is the Skip the bird card up, for UI.MayOpen), UI.Toasts (UI.ToastFrames, UI.ChatBox, UI.HudBoxes, UI.ClearOfHud), UI.Rider.Home (UI.RaidHere), Theme.Stack (T.Column, for UI.Float), UI.Secure (UI.Cover, UI.SlotButtons), UI.Driver.Mini (UI.DriveSlot), UI.Rider.ListBar (Order: the rider's sort) and Net.DriverList (W.DriverList.Sorted), for UI.Drivers
@@ -852,7 +852,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/r25_e_searoute.lua`; standalone: yes
 
 #### 95. UI.Rider.WorldMap
-`Soulcab/UI/Rider/WorldMap.lua`, 1908 lines. the whole-world map in an unfolded side pane: Kalimdor and the Eastern Kingdoms side by side, each cropped to its land and pushed together (game art probed at run time, else the stylised fallback), dashed flight routes, boats, driver pins, bounty coins and the rider's dot; the continent you are on gets the focus; the pane's Here/World control.
+`Soulcab/UI/Rider/WorldMap.lua`, 1906 lines. the whole-world map in an unfolded side pane: Kalimdor and the Eastern Kingdoms side by side, each cropped to its land and pushed together (game art probed at run time, else the stylised fallback), dashed flight routes, boats, driver pins, bounty coins and the rider's dot; the continent you are on gets the focus; the pane's Here/World control.
 
 - API: WorldMap.Build, WorldMap.Show, WorldMap.Refresh, WorldMap.Wanted, WorldMap.Control, WorldMap.Probe, WorldMap.Project, WorldMap.Box, WorldMap.CutEdge, WorldMap.Data, WorldMap.Acts
 - Uses: UI.Kit; Later: UI.Fold, UI.Rider.Cards (what a pin said, and the page that opens), UI.Rider.SeaRoute (the arrow and words of a crossing on your route)
@@ -1100,7 +1100,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/ui/stream_mark_test.lua`; standalone: yes
 
 #### 126. UI.Bird
-`Soulcab/UI/Bird.lua`, 496 lines. "Skip the bird": when the flight map opens and an open driver's summon beats flying, a small card beside the map (never over it), once per open, with Open Wuber.
+`Soulcab/UI/Bird.lua`, 492 lines. "Skip the bird": when the flight map opens and an open driver's summon beats flying, a small card beside the map (never over it), once per open, with Open Wuber.
 
 - API: Mod.Data, Mod.Acts, Mod.Kept, Mod.Message, Mod.Pick, Mod.Card, Mod.Layout, Mod.Place, Mod.Show, Mod.Open, Mod.Hide, Mod.Why; set by UI.InFlight, which holds that row's code (the names stay here): Mod.RealmAskWhy, Mod.RealmAskCard, Mod.RealmAskPick (2.8.2) Why(): nil, or the line /soulcab why prints for a hidden card ("Skip the bird: ..."); read-only. (3.0.0) The cards "Skip the boat" at a dock and "Next stop" are gone: nothing but the flight map brings a card of this file.
 - Uses: UI.Kit; Later: Theme.Stack (T.Column, T.Changed), FX.Effects (FX.Portal), UI.Secure (UI.Picked), UI.Rider.Cards (Shown, Acts.open)

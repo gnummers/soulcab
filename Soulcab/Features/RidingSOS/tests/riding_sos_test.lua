@@ -37,8 +37,8 @@ end
 test("Riding SOS: off by default, controls persist and reject invalid fare", function()
 	local w, c, W, sos = rider()
 	eq(sos.SettingsGroup("map"), nil)
-	eq(#W.FeatureSettingsGroups("riding"), 0)
-	eq(button(c), nil)
+	eq(#W.FeatureSettingsGroups("riding"), 1, "Settings shows the switch to everybody")
+	eq(button(c):IsShown(), false, "the button is off until the player asks for it")
 	W.SetFeature("ridingsos", true)
 	local group = W.FeatureSettingsGroups("riding")[1]
 	eq(group.title, "SOS")

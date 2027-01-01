@@ -57,7 +57,7 @@ W.VERSION = "4.2.0"
 -- (Soulcab) W.VERSION is the Wuber version this addon speaks as: it goes over the network, and every version gate (ours, and those of
 -- players who still run Wuber) reads it. It stays 4.2.0, the last Wuber there is: a higher one would tell Wuber players that a newer
 -- Wuber is out. Soulcab's own version is the line below: shown to the player, never sent. ## Version in Soulcab.toc says the same.
-W.SOULCAB_VERSION = "1.0.1"
+W.SOULCAB_VERSION = "1.1.0"
 -- A TEST install (the build the maintainer looks at in the game before it is published) is marked by one toc line,
 -- "## X-Wuber-Test-Build: 1", that tools/test-build.py writes into the installed Soulcab.toc only; the published zip
 -- never has it (tools/make_release_zip.py refuses one that does). W.VERSION stays the plain number, because Leylines

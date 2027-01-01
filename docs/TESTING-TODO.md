@@ -1,6 +1,6 @@
 # Testing still to do
 
-Every test that is still open for Soulcab and the Soulcab Helper, in one list. Written 31 December 2026 (New York), for Soulcab 1.0.1 and Helper 1.2.0.
+Every test that is still open for Soulcab and the Soulcab Helper, in one list. Written 31 December 2026 (New York), for Soulcab 1.0.1 and Helper 1.2.0. Soulcab 1.1.0 is prepared since 1 January 2027: section 1 counts for it too, so play-test that version, together with P1, P4 and the New Year pictures.
 
 - **How to use it:** tick a box when the test passed, and write the date, the version and who did it behind it. If it failed, leave the box empty, open an issue and link it here.
 - **Ids** (G1, H2, ...) never change, so that issues and pull requests can name them.
@@ -83,6 +83,7 @@ The full ones take hours and run only when the maintainer asks ([LOCAL-CI.md](LO
 - [x] **A2. The whole suite on the 1.0.1 code** ([83](https://github.com/gnummers/soulcab/pull/83)). Passed as part of A4.
 - [x] **A3. The screen check in all ten languages on 1.0.1.** Passed as part of A4.
 - [x] **A4. `tools/local-ci.py check` on `claude/soulcab`.** All 87 jobs passed on `da0d8120` merged into `main`, 1 January 2027, in 5 hours 44 minutes.
+- [ ] **A9. Full check of `release/1.1.0`** on its last commit. *Pass:* all jobs.
 - [ ] **A5. The rest of `tools/local-ci.py`:** `nightly`, `record-map`, `--status`, and the real `release` and `site --publish` have never run. The last two publish something, so they need the maintainer's yes.
 - [ ] **A6. Strangers' code when `gh` gives no answer.** After 82 is merged, a small change makes `check` ask for `--trust` then. Test it with `gh` signed out.
 - [ ] **A7. Seven Python tool tests fail, on `main` too:** `test_contract_check`, `test_gallery`, `test_make_media_click`, `test_make_media_gold_marks`, `test_make_media_soulshard`, `test_pr_checks_modes`, `test_version_two_digit`. No check runs them. Fix them, or retire them with the maintainer's yes.
