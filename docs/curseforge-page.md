@@ -1,6 +1,6 @@
 # CurseForge page text
 
-The text of Soulcab's CurseForge page. The HTML to paste into the CurseForge editor (Source view) is `release/curseforge-page.html`, made from this file by `python3 brand/soulcab/make_page_html.py`. The changelog box text is in `docs/release-notes-1.0.0.md`.
+The text of Soulcab's CurseForge page. The HTML to paste into the CurseForge editor (Source view) is `release/curseforge-page.html`, made from this file by `python3 brand/soulcab/make_page_html.py`. The changelog box text is in `docs/release-notes-1.0.1.md`.
 
 Rules for this page: every claim matches the current release and the code; the original author is credited and linked near the top; what the fork changes is listed; outside links stand at the bottom; no picture shows a player's name.
 
@@ -35,7 +35,7 @@ Soulcab is a community fork of [Wuber](https://www.curseforge.com/wow/addons/wub
 
 - **Equal treatment:** founder priority, VIG marks and the starter driver list are gone.
 - **Every fare is shown,** free rides too. Drivers may ask any fare.
-- **Adverts in chat:** Soulcab also lists the ride adverts of other addons, and those players type themselves. You whisper those sellers yourself; they can't be booked in Soulcab.
+- **Adverts in chat:** Soulcab also lists the ride adverts of other addons, and those players type themselves. You can book the ones on Wuber's network in Soulcab, and whisper the others yourself.
 - **Clicker button:** move a friend who came to click your portal from your rider list to your crew with one click, and undo it if you picked the wrong player.
 - **Clearer gifts:** a rider who whispered you is told that a gifted ride costs nothing, and the row on your screen turns gold.
 - **Clearer destination:** the place you picked is the largest line on the summon button.
@@ -92,5 +92,5 @@ Soulcab follows your game's language in nine languages besides English. The tran
 
 **Credits:** original addon by Anita Lift and the Wuber contributors. Parts of the translation system and travel data come from Polestar. Full credits are in the source.
 
-Licence: GPL-3.0-only · [Source code and bug reports](https://github.com/gnummers/wuber) · [Website](https://soulcab.muthur.us.in/)
+Licence: GPL-3.0-only · [Source code and bug reports](https://github.com/gnummers/wuber) · [Website](https://soulcab.online/)
 <!-- DESCRIPTION-END -->

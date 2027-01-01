@@ -10,7 +10,9 @@
 # parent), so a pull request that brings a new map is not judged by it.
 cd "$(dirname "$0")/../.." || exit 3
 LUA="${WUBER_LUA:-lua5.1}"
-PY=$(command -v python3 || command -v python)
+# one that runs: on Windows python3 is often only a pointer to the Store
+PY=""
+for p in "${PYTHON:-}" python3 python; do [ -n "$p" ] && "$p" -c "" >/dev/null 2>&1 && { PY=$p; break; }; done
 out=tests/out/affected-pick
 if [ -z "${GITHUB_EVENT_PATH:-}" ] || [ ! -f "$GITHUB_EVENT_PATH" ] || [ -z "$PY" ]; then echo as-before; exit 0; fi
 facts=$("$PY" -B - "$GITHUB_EVENT_PATH" <<'PYEOF' | tr -d '\r'

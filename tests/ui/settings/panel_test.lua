@@ -287,7 +287,7 @@ end)
 test("ui.settings.panel: E3b-06 - wide Help has no contents list, reads like folded Help (whole pane wide), Got an idea leads to Send feedback", function()
 	local w = T.newWorld()
 	local c = T.rider(w)
-	c.env.WuberHelperData = {} -- (the row is there only where the Wuber Helper runs: it delivers the words)
+	c.env.WuberHelperData = { soulcabFeedback = true } -- (the row is there only where the Wuber Helper runs: it delivers the words)
 	T.settle(w)
 	local UI = c.W.UI
 	-- measure folded Help first
@@ -335,7 +335,9 @@ test("ui.settings.panel: Help offers no idea to send where nothing would send it
 	T.settle(w)
 	local rows = c.W.Mod("UI.Settings.Panel").Data("help").rows
 	eq(#rows, 1, "the guide alone") eq(rows[1].id, "coach")
-	c.env.WuberHelperData = {}
+	c.env.WuberHelperData = { v = 1 } -- (the original Helper, which sends to its own author)
+	eq(#c.W.Mod("UI.Settings.Panel").Data("help").rows, 1, "nor with the original Helper")
+	c.env.WuberHelperData = { soulcabFeedback = true }
 	rows = c.W.Mod("UI.Settings.Panel").Data("help").rows
 	eq(#rows, 2) eq(rows[2].id, "feedback")
 	T.clean(w)

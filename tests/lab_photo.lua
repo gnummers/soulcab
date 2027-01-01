@@ -207,7 +207,7 @@ test("lab photo: the tour shoots every screen, folded and unfolded (720 wide), n
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" }) -- someone listening on the network
 	local c = photoClient(w, "Anita Lift", "WARLOCK")
-	c.env.WuberHelperData = {} -- (the Wuber Helper runs: Help has its row "Got an idea?")
+	c.env.WuberHelperData = { soulcabFeedback = true } -- (the Wuber Helper runs: Help has its row "Got an idea?")
 	local L, W = labOf(c), c.W
 	local shots = cameraOn(c)
 	c:slash("/lab")
@@ -864,7 +864,7 @@ test("lab photo: B9 - empty Earnings is empty, the tips shot has sparse hours, a
 	local shots = cameraOn(c)
 	c.W.UI.Toggle(true)
 	w:advance(2)
-	c.env.WuberHelperData = {} -- (the Wuber Helper runs: Help has its row "Got an idea?")
+	c.env.WuberHelperData = { soulcabFeedback = true } -- (the Wuber Helper runs: Help has its row "Got an idea?")
 	-- (2.4) no settings_bug here: its Settings row is gone (REMOVED_ROWS); the card on the home page and Help stay
 	local ids = { "earnings", "earnings_empty", "earnings_tips", "settings_invite", "settings_invite_warning",
 		"help_bug", "bug_window", "customers", "customers_queued", "settings" }

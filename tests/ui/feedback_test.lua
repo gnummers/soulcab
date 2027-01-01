@@ -17,7 +17,7 @@ test("ui.feedback: Help has Got an idea? row in Simple and Advanced modes; click
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w)
-	r.env.WuberHelperData = {} -- (3.0.0: the row is there only where the Wuber Helper runs)
+	r.env.WuberHelperData = { soulcabFeedback = true } -- (3.0.0: the row is there only where the Wuber Helper runs)
 	local W, UI = r.W, r.W.UI
 	-- Simple mode: Help row is visible
 	W.db.advanced = false
@@ -71,7 +71,7 @@ test("ui.feedback: typing and pressing Send saves {id, at, ver, text}, shows sta
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w)
-	r.env.WuberHelperData = {} -- (3.0.0: the row is there only where the Wuber Helper runs)
+	r.env.WuberHelperData = { soulcabFeedback = true } -- (3.0.0: the row is there only where the Wuber Helper runs)
 	local W, UI = r.W, r.W.UI
 	local before = sent(w)
 	UI.OpenHelp("settings")

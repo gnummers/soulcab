@@ -21,6 +21,9 @@ test("other addons: the place and the fare of their adverts are read", function(
 		["[Some Rides] WTS summons to Undercity 2g"] = "Undercity 20000",
 		["WTS Summon to Undercity - 1g (OpenSummons)"] = "Undercity 10000",
 		["[WTS] summons to Undercity 2g"] = "Undercity 20000",
+		["WTS summons 1g (Ratchet)"] = "Ratchet 10000",
+		["WTS lock summons 50s (Undercity)"] = "Undercity 5000",
+		["WTS summon to Ratchet 1g (Undercity too)"] = "nil nil",
 		["WTS summons to Undercity 2g"] = "Undercity 20000",
 	}) do
 		local place, price = read(text)

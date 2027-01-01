@@ -156,7 +156,8 @@ end
 -- ahead or waiting do: each makes them 15 % dearer (at most 2 ahead, 4 waiting).
 local function steps(d)
 	local ahead, queue = waiting(d)
-	return W.OrderPrice(d) * (100 + 15 * math.min(2, ahead) + 15 * math.min(4, queue))
+	local price, line = W.OrderPrice(d), 15 * math.min(2, ahead) + 15 * math.min(4, queue)
+	return price > 0 and price * (100 + line) or line -- (a free ride: less than a copper, and the shorter line first)
 end
 
 -- (3.0.4) driver key -> the key this row takes its turn with (turnOf: itself, or the first of its group): worked out once for a

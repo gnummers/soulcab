@@ -32,6 +32,8 @@ NUMBERS
                                              branches too.
   6  share of screen commits that edit fit files   commits (not merges, on --ref) with a screen line or more that also change a fit file.
 LIMITS
+  It reads runs of the GitHub workflow "checks", which is gone: the checks run with tools/local-ci.py now. So it only measures days
+  from before that.
   A pull request opened early as a draft counts from its opening. GitHub names at most 100 files a pull request in one answer; the rest
   is asked for. Runs belong to a pull request by its branch and the time between its opening and its end (GitHub empties the direct link).
 """
