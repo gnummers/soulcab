@@ -29,6 +29,11 @@ hand and need their "not out yet" text, their `/wuber` mentions and the CurseFor
 The Helper page is left out for now. When Soulcab has its own Helper releases and the page comes back, drop its
 `gh attestation verify` step (GitHub only records that for builds on its own runners) and keep the SHA-256 step.
 
+## When the shared driver list is live
+
+Set `driver_list` to `https://helper.soulcab.online` in `site.json`. That adds the page for taking a name off the list,
+its footer link and `/assets/helper/settings.json`, which the Helper app reads. Keep that path once it is published.
+
 ## Deploying
 
 The site is static files on the EC2 box that also serves muthur.us.in. SSH access is described in

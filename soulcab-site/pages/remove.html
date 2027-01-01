@@ -1,0 +1,37 @@
+<!--meta {"path":"remove-my-name/","title":"Take your name off Soulcab's driver list","description":"Take a character off the shared Soulcab driver list, and what that list shows, stores and deletes.","crumb":"Take my name off","crumbs":[],"schema":[]}-->
+<header class="page-head"><div class="wrap narrow">{{crumbs}}<p class="eyebrow">Shared driver list</p><h1>Take my name off</h1><p class="lede">Enter the character and realm type. You don't need an account or any proof.</p></div></header>
+<div class="wrap narrow prose">
+<div class="tool">
+<form id="takeoff-form" novalidate>
+<div class="tool-grid">
+<label>Character name<input type="text" name="name" maxlength="40" autocomplete="off" required placeholder="Mia Farwalker"></label>
+<label>Realm type<select name="realm">
+<option value="EU-PvE">EU PvE</option>
+<option value="EU-PvP">EU PvP</option>
+<option value="EU-RP">EU RP</option>
+<option value="EU-RPPvP">EU RP-PvP</option>
+<option value="EU-HC">EU Hardcore</option>
+<option value="US-PvE">US PvE</option>
+<option value="US-PvP">US PvP</option>
+<option value="US-RP">US RP</option>
+<option value="US-RPPvP">US RP-PvP</option>
+<option value="US-HC">US Hardcore</option>
+</select></label>
+</div>
+<p style="margin-top:16px"><button class="btn btn-gold" type="submit" disabled>Take me off</button></p>
+<p id="takeoff-result" role="status" aria-live="polite"></p>
+<p class="muted">This covers both factions on that realm type. You can try 5 times an hour.</p>
+<noscript><p class="muted">This form needs scripts turned on in your browser.</p></noscript>
+</form>
+</div>
+<p>This only changes Soulcab's list. Wuber keeps its own list, with <a href="https://wuber.io/privacy/helper/#takeoff" rel="noopener">its own removal form</a>.</p>
+<h2 id="shown">What the list shows</h2>
+<p>Anyone can read the list. For each character it shows the name, realm type, faction, role, when it was last seen open and a number for the place.</p>
+<h2 id="kept">What is kept, and for how long</h2>
+<ul>
+<li>A name that no Helper has confirmed for 30 days is deleted.</li>
+<li>The Helper's install number is stored only in scrambled form.</li>
+<li>Your network address is stored only in scrambled form, to stop floods, and is deleted after the day ends.</li>
+</ul>
+</div>
+<script src="{{root}}assets/takeoff.js" defer></script>

@@ -73,7 +73,7 @@ def main(argv):
     pages.append(adapt(bs.changelog_page(cfg), cfg))
     wuber_assets = os.path.join(bs.SITE, "assets")
     bs.SITE = OWN
-    pages += bs.load_pages()
+    pages += [m for m in bs.load_pages() if cfg["driver_list"] or m["path"] != "remove-my-name/"]
 
     if os.path.isdir(out):
         shutil.rmtree(out)
@@ -82,7 +82,13 @@ def main(argv):
         src, dst = os.path.join(wuber_assets, name), os.path.join(out, "assets", name)
         (shutil.copytree if os.path.isdir(src) else shutil.copyfile)(src, dst)
 
-    tpl = bs.read(os.path.join(OWN, "templates", "base.html"))
+    tpl = bs.only_if(bs.read(os.path.join(OWN, "templates", "base.html")), cfg)
+    tpl = tpl.replace("{{driver_list_csp}}", " " + cfg["driver_list"] if cfg["driver_list"] else "")
+    if cfg["driver_list"]:   # the removal form, and the file the Helper app reads to find the list
+        js = bs.read(os.path.join(wuber_assets, "helper", "takeoff.js"))
+        bs.write(os.path.join(out, "assets", "takeoff.js"), js.replace("https://helper.wuber.io", cfg["driver_list"]))
+        bs.write(os.path.join(out, "assets", "helper", "settings.json"), json.dumps(
+            {"v": 1, "service": cfg["driver_list"], "lists": cfg["driver_list"] + "/v1/list/"}, separators=(",", ":")) + "\n")
     urls = []
     for meta in pages:
         meta.setdefault("og_image_alt", "Soulcab: a purple soul shard in a taxi-check ring beside a lit cab sign")

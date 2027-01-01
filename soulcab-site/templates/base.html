@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src {{frame_src}}; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'{{driver_list_csp}}; frame-src {{frame_src}}; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
 <meta name="robots" content="{{robots}}">
@@ -75,7 +75,8 @@
       <a class="ext" href="{{github}}/issues" rel="noopener">Report a problem</a>
       <a href="{{root}}credits/">Credits and licence</a>
       <a href="{{root}}privacy/">Privacy</a>
-      <a href="{{root}}changelog/">Wuber changelog</a>
+<!--if driver_list-->      <a href="{{root}}remove-my-name/">Take my name off the list</a>
+<!--/if-->      <a href="{{root}}changelog/">Wuber changelog</a>
       <a class="ext" href="https://wuber.io/" rel="noopener">The original Wuber site</a>
     </nav>
   </div>
