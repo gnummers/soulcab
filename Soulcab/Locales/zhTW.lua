@@ -4104,6 +4104,19 @@ L["Soulcab Eats: %d Mage delivering. Click to order."] = "Soulcab Eats：%d 位�
 L["Soulcab Eats: %d Mages delivering. Click to order."] = "Soulcab Eats：%d 位法師正在外送。點擊下單。"
 
 -- (2.8.0) Wuber Eats, simpler: the gold Order buttons on the card and Change Mage on the order screen (UI.Eats.Card, UI.Eats.Shop)
+L["Earned in 7 days"] = "7 天收入"
+L["Spent in 7 days"] = "7 天支出"
+L["The fee of every order you delivered. Soulcab can't see tips."] = "你送達的每筆訂單的費用。Soulcab 看不到小費。"
+L["The fee of every order you got. Soulcab can't see tips."] = "你收到的每筆訂單的費用。Soulcab 看不到小費。"
+L["Your deliveries"] = "你的外送"
+L["Your orders"] = "你的訂單"
+L["No deliveries yet. Your first one shows up here."] = "還沒有外送紀錄。第一次外送會顯示在這裡。"
+L["No orders yet. Your first one shows up here."] = "還沒有訂單。第一筆訂單會顯示在這裡。"
+L["%d delivery"] = "%d 次外送"
+L["%d deliveries"] = "%d 次外送"
+L["%d order"] = "%d 筆訂單"
+L["%d orders"] = "%d 筆訂單"
+
 L["Order water"] = "訂水"
 L["Order food"] = "訂餐"
 L["Change Mage"] = "更換法師"

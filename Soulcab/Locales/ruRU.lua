@@ -4195,6 +4195,21 @@ L["Soulcab Eats: %d Mage delivering. Click to order."] = "Soulcab Eats: %d ма�
 L["Soulcab Eats: %d Mages delivering. Click to order."] = "Soulcab Eats: %d магов доставляют. Нажмите, чтобы заказать."
 
 -- (2.8.0) Wuber Eats, simpler: the gold Order buttons on the card and Change Mage on the order screen (UI.Eats.Card, UI.Eats.Shop)
+L["Earned in 7 days"] = "Заработано за 7 дней"
+L["Spent in 7 days"] = "Потрачено за 7 дней"
+L["The fee of every order you delivered. Soulcab can't see tips."] = "Плата за каждый доставленный вами заказ. Чаевые Soulcab не видит."
+L["The fee of every order you got. Soulcab can't see tips."] = "Плата за каждый полученный вами заказ. Чаевые Soulcab не видит."
+L["Your deliveries"] = "Ваши доставки"
+L["Your orders"] = "Ваши заказы"
+L["No deliveries yet. Your first one shows up here."] = "Доставок пока нет. Первая появится здесь."
+L["No orders yet. Your first one shows up here."] = "Заказов пока нет. Первый появится здесь."
+L["%d delivery"] = "%d доставка"
+L["%d deliveries"] = "%d доставок"
+L["plural few: %d deliveries"] = "%d доставки"
+L["%d order"] = "%d заказ"
+L["%d orders"] = "%d заказов"
+L["plural few: %d orders"] = "%d заказа"
+
 L["Order water"] = "Заказать воду"
 L["Order food"] = "Заказать еду"
 L["Change Mage"] = "Сменить мага"

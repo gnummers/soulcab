@@ -4104,6 +4104,19 @@ L["Soulcab Eats: %d Mage delivering. Click to order."] = "Soulcab Eats : %d mage
 L["Soulcab Eats: %d Mages delivering. Click to order."] = "Soulcab Eats : %d mages livrent. Cliquez pour commander."
 
 -- (2.8.0) Wuber Eats, simpler: the gold Order buttons on the card and Change Mage on the order screen (UI.Eats.Card, UI.Eats.Shop)
+L["Earned in 7 days"] = "Gagné en 7 jours"
+L["Spent in 7 days"] = "Dépensé en 7 jours"
+L["The fee of every order you delivered. Soulcab can't see tips."] = "Le tarif de chaque commande livrée. Soulcab ne voit pas les pourboires."
+L["The fee of every order you got. Soulcab can't see tips."] = "Le tarif de chaque commande reçue. Soulcab ne voit pas les pourboires."
+L["Your deliveries"] = "Vos livraisons"
+L["Your orders"] = "Vos commandes"
+L["No deliveries yet. Your first one shows up here."] = "Aucune livraison pour l'instant. La première apparaîtra ici."
+L["No orders yet. Your first one shows up here."] = "Aucune commande pour l'instant. La première apparaîtra ici."
+L["%d delivery"] = "%d livraison"
+L["%d deliveries"] = "%d livraisons"
+L["%d order"] = "%d commande"
+L["%d orders"] = "%d commandes"
+
 L["Order water"] = "Commander de l'eau"
 L["Order food"] = "Commander à manger"
 L["Change Mage"] = "Changer de mage"

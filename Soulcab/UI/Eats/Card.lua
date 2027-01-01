@@ -2,14 +2,14 @@
 -- Purpose: (3.0.0) The Eats tab, and the one row of Wuber Eats on Ride home. The tab is one page (UI.Page): ordering (UI.Eats.Shop), or a
 --   Mage's console (UI.Eats.Console), with their buttons pinned at its foot. During a ride or a booking nothing new is ordered there. On Ride
 --   home a row says how an order stands, or that this Mage delivers, and opens the tab; else nothing of Eats is there (the ride's own pages
---   have the live line too: the block "eatslive", UI.Eats.Handover). A card in a frame of its own (Eats.HomeCard) has a first look as well:
+--   have the live line too: the block "eatslive", UI.Eats.Handover); the saved order book appears below the working content (UI.Eats.History). A card in a frame of its own (Eats.HomeCard) has a first look as well:
 --   the courier, how many Mages deliver, Order water / Order food, or a Mage's Start delivering.
 -- API: Mod.Data, Mod.Acts, Mod.Mark, Mod.Picture, Mod.Courier, Mod.Brand, Mod.Open, Mod.Page, Eats.HomeCard, Eats.RefreshCard, Eats.OpenMage, Eats.CARD_WORDS, Eats.OpenOrder, Eats.Mark,
 --   Eats.Brand, Eats.Picture, Eats.HomeUp, Eats.StillAsking; the tab "Eats"; the block "eats" of the page "home"
 -- Internals: WORDS, cards, wantMage, wantOrder, refused, furnish, build, paint, pickMage, applyOrder, asked, draw, redraw, tabBody,
 --   pageOf, drawPage, STEPS, STAGE, standIn, openFor, ASK, opening, used, endLook, calm, look, askByItself
 -- Uses: Eats.Core, Eats.Switch, Eats.Probe
--- Later: UI.Eats.Shop (Eats.ShopDraw), UI.Eats.Console (Eats.Console), Eats.Order, Eats.Mage,
+-- Later: UI.Eats.Shop (Eats.ShopDraw), UI.Eats.Console (Eats.Console), UI.Eats.History (History.Draw), Eats.Order, Eats.Mage,
 --   Eats.Items, UI.Kit: looked up when used
 -- Events: listens Listen EATS, Listen SETTINGS, Listen RIDE; fires (none)
 -- Standalone: no
@@ -423,6 +423,9 @@ local function furnishPage(card)
 		card[k]:SetSize(card.inner, 1)
 		card[k]:Hide()
 	end
+	card.historyHolder = c:Add(CreateFrame("Frame", nil, c.body), { gap = "gap.usual" })
+	card.historyHolder:SetSize(card.inner, 1)
+	card.historyHolder:Hide()
 	-- the courier, in the room that is left over the buttons: as big as it lets him be, and gone where there is too little
 	local room = c:Add(CreateFrame("Frame", nil, c.body), { fill = true, gap = 0 })
 	room:SetSize(1, 1)
@@ -531,6 +534,13 @@ local function drawPage(card)
 		card.mageOpen = true -- (it stays when the Mage stops delivering)
 		local con = Eats.Console(card.conHolder, card.inner, card.column)
 		footOf(card, con)
+	end
+	local history = W.modules["UI.Eats.History"] and W.Mod("UI.Eats.History") or nil
+	if type(history) == "table" and type(history.Draw) == "function" then
+		local ok, height = Eats.Safe("history", history.Draw, card.historyHolder, card.inner)
+		if ok then card.historyHolder:SetHeight(tonumber(height) or 1) end
+	else
+		card.historyHolder:Hide()
 	end
 	paintPage(card, d)
 end
