@@ -96,14 +96,15 @@ test("Riding SOS: cheapest eligible fare across destinations", function()
 	T.clean(w)
 end)
 
-test("Riding SOS: equal fares follow tie rank, not a missed-request status", function()
+test("Riding SOS: equal fares use the shared missed-request order, then tie rank", function()
 	local w, _, W, sos = rider()
 	local a = driver(w, W, T.ANITA, 10000)
 	local b = driver(w, W, "Bramble", 10000, "Crossroads")
+	local missed = driver(w, W, "Cedar", 10000, "Crossroads")
 	local expected = W.TieRank(a.key) < W.TieRank(b.key) and a or b
 	local original = W.LetDown
-	W.LetDown = function(key) return key == expected.key end
-	eq(sos.Offer().key, expected.key, "equal fare is determined by this rider's tie rank")
+	W.LetDown = function(key) return key == missed.key end
+	eq(sos.Offer().key, expected.key, "the missed driver follows the unmissed pair; tie rank orders that pair")
 	W.LetDown = original
 	T.clean(w)
 end)
