@@ -32,11 +32,10 @@ end
 local function plain(W)
 	local list = {}
 	for _, d in pairs(W.drivers) do list[#list + 1] = d end
-	local function stand(d) return (d.told == true and 2 or 0) + (d.wuberHour == true and d.state == "open" and 0 or 1) end
+	local function stand(d) return d.told == true and 1 or 0 end -- (#28: WUBER HOUR moves nobody, the lowest present fare goes first)
 	table.sort(list, function(a, b)
 		if stand(a) ~= stand(b) then return stand(a) < stand(b) end
-		if W.OrderPrice(a) ~= W.OrderPrice(b) then return W.OrderPrice(a) < W.OrderPrice(b) end
-		if (a.wuberHour == true) ~= (b.wuberHour == true) then return a.wuberHour == true end
+		if a.price ~= b.price then return a.price < b.price end
 		if W.TieRank(a.key) ~= W.TieRank(b.key) then return W.TieRank(a.key) < W.TieRank(b.key) end
 		return a.key < b.key
 	end)
