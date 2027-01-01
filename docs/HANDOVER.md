@@ -2,7 +2,7 @@
 
 For the coding agent (Codex, or any other) that takes over when Claude stops, for example at a usage limit. It stands on its own: Claude's chats and shared files can't be read from outside, so what you need is here or on GitHub. "Moose" is the maintainer.
 
-**State written 31 December 2026**, with `claude/soulcab` at `61af3b1e`. It gets old quickly. The branches and pull requests are the truth; section 3 says how to refresh it.
+**State written 31 December 2026, 11 PM (New York)**, with `claude/soulcab` at `8293dd1b`. It gets old quickly. The branches and pull requests are the truth; section 3 says how to refresh it.
 
 ## 1. Rules that come first
 
@@ -34,7 +34,7 @@ Don't reopen these; ask if one gets in the way.
 | Checks | They run on our own computers with `tools/local-ci.py`, not on GitHub Actions |
 | Website and domain | soulcab.online, registered at Cloudflare, which also runs its DNS. soulcab.muthur.us.in forwards there for good, and wuber.muthur.us.in until the author has answered about the name. All three are A records for the same server. Always deploy the site to soulcab.online. The driver list service runs at helper.soulcab.online, on Cloudflare |
 | Other authors | Messages to them wait until Soulcab is public on CurseForge. Then Moose reads the drafts again before anything is sent |
-| Copied issues and pull requests | They stay as they are for now. Many of the pull requests have conflicts |
+| Copied issues and pull requests | The copies stay exact. Work on them goes in new `codex/...` branches and draft pull requests into `claude/soulcab`, with the contributors as authors of their commits |
 
 ## 3. Before your first commit
 
@@ -44,7 +44,7 @@ git switch claude/soulcab && git pull --ff-only
 git log -8 --format='%h %ci %an %s'
 gh pr view 83 -R gnummers/wuber --comments
 gh pr view 82 -R gnummers/wuber --comments
-gh pr view 6 -R gnummers/soulcab-helper --comments
+gh pr list -R gnummers/wuber --base claude/soulcab
 ```
 
 1. If `claude/soulcab` got a commit in the last hour, Claude may still be at work. Ask Moose before you write to it.
@@ -62,13 +62,14 @@ If your sandbox has no network, run fetch, push and `gh` outside it through its 
 
 | Branch | Pull request | What it is | State |
 | --- | --- | --- | --- |
-| `claude/soulcab` | [83](https://github.com/gnummers/wuber/pull/83) | The addon, 1.0.1 | An early build was play-tested by Moose with good results. The adverts, fares, chat reading and the fixes of 1.0.1 have only run in the simulated game. 1.0.0 is uploaded to CurseForge and waits for a moderator |
-| `claude/local-ci` | [82](https://github.com/gnummers/wuber/pull/82) | The local checks | No open review findings. A full check runs on Moose's PC at `c8723f62`. One small change (`--trust` when GitHub gives no answer) follows after the merge |
+| `claude/soulcab` | [83](https://github.com/gnummers/wuber/pull/83) | The addon, 1.0.1 | An early build was play-tested by Moose with good results. The adverts, fares, chat reading and the fixes of 1.0.1 have only run in the simulated game. 1.0.0 and 1.0.1 are uploaded to CurseForge and wait for a moderator |
+| `claude/local-ci` | [82](https://github.com/gnummers/wuber/pull/82) | The local checks | No open review findings. A full check runs on Moose's Linux server at `c8723f62`. One small change (`--trust` when GitHub gives no answer) follows after the merge |
 | `claude/soulcab-release` | none | CurseForge page text and 10 screenshots | Merged into `claude/soulcab`, where the texts now follow the fares and adverts |
 | `claude/soulcab-site` | none | [soulcab.online](https://soulcab.online/) | Live on soulcab.online, and soulcab.muthur.us.in forwards to it. Details: "Addresses" and "Deploying" in `soulcab-site/README.md` on that branch |
-| `claude/local-ci` in `soulcab-helper` | [6](https://github.com/gnummers/soulcab-helper/pull/6) | The Helper's local checks | Merged |
+| `codex/...` | [84](https://github.com/gnummers/wuber/pull/84), [85](https://github.com/gnummers/wuber/pull/85), [86](https://github.com/gnummers/wuber/pull/86) | Community pull requests 24, 4 and 10, carried over by Codex | Drafts into `claude/soulcab`, waiting for Moose. 28 is being worked on |
+| `main` in `soulcab-helper` | none open of ours | The Helper and the list service | Helper 1.2.0 is public, on [its page](https://soulcab.online/helper/), and uses the service at helper.soulcab.online. Nobody has tried it with a real character yet |
 
-The CurseForge project exists (id 1923603), holds the 10 screenshots and the 1.0.0 file, and goes public once a moderator approves it. Project 1813140 is the original author's; never upload to it.
+The CurseForge project exists (id 1923603), holds the 10 screenshots and the files 1.0.0 and 1.0.1, and goes public once a moderator approves it. Project 1813140 is the original author's; never upload to it.
 
 ## 5. What to do next, in order
 
@@ -84,12 +85,12 @@ The release branch is merged, the release texts are corrected, and the text of p
 
 ### Step 3. Get the pull requests merged
 
-Ask Moose, with the check results: 82 first, then 83. Pull request 6 in `soulcab-helper` stands alone. Uploads run the scripts of `main` as it is on GitHub, so Soulcab can't be released before 83 is merged.
+Ask Moose, with the check results: 82 first, then 83. After both, this repository is renamed to `soulcab`, and its links change. Uploads run the scripts of `main` as it is on GitHub, so Soulcab can't be released before 83 is merged.
 
-### Step 4. Release 1.0.0
+### Step 4. Release 1.0.1
 
-1. Build the package as `docs/RELEASING.md` says and give it to Moose for a short play-test of what is new: adverts, fares under 1g, "Heard in chat", and a ride each way with someone on Wuber 4.2.0. For the first start Wuber stays switched on, or Soulcab can't copy its data.
-2. After Moose's yes, upload it to CurseForge project 1923603. The page text and "submit for review" are done on the CurseForge website, by Moose or with Moose's browser.
+1. Done: 1.0.1 is built, and at Moose's request it was uploaded before the play-test. The play-test is still open: [TESTING-TODO.md](TESTING-TODO.md), section 1. A problem found there goes into a 1.0.2.
+2. Waiting: a CurseForge moderator has to approve the project. The files then go public by themselves.
 3. When the page is public: follow "When Soulcab is released" and "Deploying" in `soulcab-site/README.md` (branch `claude/soulcab-site`). Deploying needs Moose's yes and server access that isn't described here.
 4. Tell Moose that the messages to the other authors can be looked at again. The drafts aren't in this repository; ask for them.
 
@@ -97,10 +98,9 @@ Ask Moose, with the check results: 82 first, then 83. Pull request 6 in `soulcab
 
 - Join Wyft's channels too. Warmo has a GPL-3.0 example; credit it. Leave field 36 of the driver message alone.
 - Read chat adverts for Mage portals, and adverts in other languages.
-- Bugs that hurt rides, by their upstream numbers (the copies in [our issues](https://github.com/gnummers/wuber/issues) link to them): 1325 closed drivers still get requests, 1328 a crash loses the summon count and earnings, 1317 errors in battlegrounds, 1318 no Soul Shards doesn't pause the service, 1290 repeated payment requests, 1310 whole-zone rides never arrive, 1320 booking without enough gold.
-- Community pull requests worth a review, by upstream number: 1353, 1352, 1350, 1331, 1342, 1369. Keep their authors on the commits.
+- Bugs that hurt rides, by our issue numbers: 64, 67, 60, 61, 49, 56 and 63. `docs/TESTING-TODO.md`, P5, says what each is.
+- Community pull requests, by our numbers, after 24, 4, 10 and 28: 26, 30, 27, 25, then 22 and 23 to assess only.
 - Interface 16002 for game patch 1.60.2.
-- The Helper on our own domain and Cloudflare account, with its own release.
 - Needs Moose first: Mage portals, a shared block list, Rogue lockpicking, central statistics.
 
 ## 6. Commands
@@ -136,6 +136,7 @@ An entry says: date and time with time zone, who, branch and last commit, what i
 
 ### Log
 
+- **31 December 2026, 11 PM (New York), Claude.** Docs only: `docs/TESTING-TODO.md` is new and holds every open test. `AGENTS.md` speaks of Soulcab now and has a part for Codex, and sections 2, 4 and 5 here are brought up to date. No full check was run for it. Waiting for Moose: the play-test, the first real character in the Helper, and the yes to merge.
 - **31 December 2026, 10:20 PM (New York), Claude.** The website is live at soulcab.online, and Moose asked that every deploy goes there. Only this file changed on `claude/soulcab`. No tests were run for it.
 - **31 December 2026, 9:30 PM (New York), Claude.** `claude/soulcab` is 1.0.1 now: the review's fixes, with `docs/release-notes-1.0.1.md`. The release thread builds it for Moose's play-test. Uploading it needs Moose's yes. The CurseForge page text names the new website, soulcab.online; paste it only once that site answers.
 - **31 December 2026, 9:25 PM (New York), Claude.** `claude/soulcab`: a code review found five bugs in the addon, mostly with free rides; all are fixed with tests (`tests/net/free_ride_test.lua`). "Send feedback" is hidden until a Helper sets `WuberHelperData.soulcabFeedback = true`. `claude/local-ci` is merged up to `c8723f62`. The 1.0.0 file on CurseForge was built before this, so these fixes need a 1.0.1. 452 test files that cover the changes pass; the whole suite was not run again.
