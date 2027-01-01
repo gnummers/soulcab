@@ -32,8 +32,14 @@ test("Eats history: a separate History view shows the delivered record and earni
 		"history does not take space from the live Eats page before it is opened")
 	E.trade(w, m, b)
 	w:advance(1)
-	if mp.historyButton then m:clickOn(mp.historyButton) end
-	if bp.historyButton then b:clickOn(bp.historyButton) end
+	ok(mp.historyButton:IsShown(), "the Mage console keeps History available after delivery")
+	ok(not bp.historyButton:IsShown(), "History stays out of the way while the buyer order sheet remains open")
+	ok(bp.page.back:IsShown(), "the completed buyer order sheet can be left")
+	b:clickOn(bp.page.back)
+	w:advance(1)
+	ok(bp.historyButton:IsShown(), "History returns after leaving the buyer order sheet")
+	m:clickOn(mp.historyButton)
+	b:clickOn(bp.historyButton)
 	ok(mp.historyHolder and mp.historyHolder:IsShown() and bp.historyHolder and bp.historyHolder:IsShown(),
 		"the separate History view opens for both players")
 	local mage, buyer = pageText(mp), pageText(bp)
