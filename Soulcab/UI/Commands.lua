@@ -857,7 +857,7 @@ local MOD_PARTS = { { "Core.StandAside", "take" }, { "UI.Bird", "Show" }, { "UI.
 -- such a file has no file number, one with a file the game knows has (seen in game 27 Dec 2026, docs/RELOAD-PROOF.md; SetTexture answers
 -- true for both). NEWEST_PICTURE: the picture that came last, one name is enough. A release with a new picture names it here. Only a clear
 -- nil counts, and only from a game that has a number for a picture every Wuber brings: a player with all files is never asked to restart.
-local NEWEST_PICTURE, OLD_PICTURE = "eats_sign", "icon"
+local NEWEST_PICTURE, OLD_PICTURE = "newyear\\crest", "icon"
 local function fileNumber(name)
 	testTexture:SetTexture("Interface\\AddOns\\Soulcab\\Media\\" .. name)
 	local id = testTexture:GetTextureFileID()

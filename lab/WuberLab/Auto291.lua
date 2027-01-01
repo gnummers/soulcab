@@ -644,7 +644,7 @@ end
 
 do
 	add({ id = "a291_hour_ride_list", side = "rider",
-		title = "SOULCAB HOUR on the Ride tab (16:21): a sample SOULCAB HOUR driver at the top of the list with the SOULCAB HOUR chip",
+		title = "SOULCAB HOUR on the Ride tab (16:21): a sample SOULCAB HOUR driver in the list by its fare, with the SOULCAB HOUR chip",
 		need = gate("SOULCAB HOUR riders' rows (W.WuberHourWindow) and the tour's home", function(W) return fn(W, "WuberHourWindow") and haveTour("home") end),
 		run = function(W, view)
 			snapshotStart(W)
@@ -661,13 +661,13 @@ do
 			local mine = rowTop(W, W.drivers[SAMPLE_KEY])
 			local higher = {}
 			for k, d in pairs(W.drivers) do
-				if k ~= SAMPLE_KEY and type(d) == "table" then
+				if k ~= SAMPLE_KEY and type(d) == "table" and (num(d.price) or 0) > WH_PRICE then -- (the lowest fare goes first: the hour moves nobody)
 					local t = rowTop(W, d)
 					if t and mine and t > mine + 1 then higher[#higher + 1] = tostring(d.service or d.name) end
 				end
 			end
-			v("hour list top", mine ~= nil and #higher == 0, mine and (#higher == 0 and "the sample SOULCAB HOUR driver is the first row"
-				or ("above it: " .. table.concat(higher, ", "))) or "the sample driver's row is not on screen")
+			v("hour list top", mine ~= nil and #higher == 0, mine and (#higher == 0 and "no dearer driver is above the sample SOULCAB HOUR driver"
+				or ("dearer and above it: " .. table.concat(higher, ", "))) or "the sample driver's row is not on screen")
 			local chip = findText(winOf(W), wlabel(W, "SOULCAB HOUR"))
 			v("hour list chip", chip ~= nil, chip and ("chip \"" .. tostring(call(chip.GetText, chip)) .. "\" on screen") or "no SOULCAB HOUR chip on the list")
 			local blank = blankButtons(winOf(W))

@@ -15,7 +15,7 @@ Fixes for free rides and for adverts heard in chat.
 - **More sellers in "Heard in chat".** Adverts that end with the place in brackets, such as "WTS summons 1g (Ratchet)", are listed now.
 
 ### Changed
-- The "Send feedback" button in Help is hidden for now, because the Wuber Helper would send your words to the author of Wuber. Please report problems on [our GitHub page](https://github.com/gnummers/wuber/issues).
+- The "Send feedback" button in Help is hidden for now, because the Wuber Helper would send your words to the author of Wuber. Please report problems on [our GitHub page](https://github.com/gnummers/soulcab/issues).
 
 ### Installing
 - Close the game completely and start it again after installing. `/reload` is not enough.

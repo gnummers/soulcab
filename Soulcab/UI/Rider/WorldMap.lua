@@ -651,8 +651,7 @@ local function driversOf(out)
 				order[#order + 1] = g
 			end
 			g[#g + 1] = d
-			-- who speaks for the place: an open driver before a busy one before a paused one, then who is asked first (2.9.8: W.PickBefore),
-			-- then the most prominent
+			-- who speaks for the place: an open driver before a busy one before a paused one, then who is asked first (W.PickBefore)
 			local v = type(UI.Prominence) == "function" and N((call(UI.Prominence, d, list))) or 0
 			local low = type(quiet) == "function" and call(quiet, d) == true
 			if d.state == "open" then v = v + (low and 500 or 1000) end
@@ -660,7 +659,6 @@ local function driversOf(out)
 			if g.best then
 				local rd, rb = STATE_RANK[d.state] or 3, STATE_RANK[g.best.state] or 3
 				if rd ~= rb then first = rd < rb else first = W.PickBefore(d, g.best) end
-				if first == nil then first = v > g.voice end
 			end
 			if first then g.best, g.voice, g.quiet = d, v, low end
 			if v > g.weight then g.weight = v end
@@ -669,7 +667,7 @@ local function driversOf(out)
 	-- the three strongest places get a price tag, whoever speaks for them (the drawing leaves one out where it would cover something)
 	table.sort(order, function(a, b)
 		if a.weight ~= b.weight then return a.weight > b.weight end
-		local pa, pb = W.OrderPrice(a.best), W.OrderPrice(b.best) -- (2.9.6: a lowered price settles first)
+		local pa, pb = W.FareNow(a.best), W.FareNow(b.best)
 		if pa ~= pb then return pa < pb end
 		return a.id < b.id
 	end)

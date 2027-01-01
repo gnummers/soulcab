@@ -201,6 +201,16 @@ test("v304 place first: the map names the fare that the place's page will", func
 	T.clean(w)
 end)
 
+test("v304 place first: the tile names the fare of who is asked first, not a cheaper one at the entrance", function()
+	local w, r = world()
+	hear(w, r, IN, UC, false, 3 * G)
+	hear(w, r, DOOR, UC, true, 1 * G)
+	local said
+	for _, pk in ipairs((r.W.Mod("UI.Rider.Home").pickWhereTiles(r.W.UI.Drivers()))) do if pk.place == "Undercity" then said = pk.minPrice end end
+	eq(said, 3 * G, "the fare of who is asked first")
+	T.clean(w)
+end)
+
 -- these drivers give this rider a guild ride on the house
 local function house(r, ...)
 	local yes = {}
@@ -244,7 +254,7 @@ test("v304 place first: \"up to\" leaves out the fare of a guild ride that this 
 	hear(w, r, IN, UC, false, 3 * G)
 	hear(w, r, DOOR, UC, true, 5 * G)
 	eq(foot(pick(w, r, "Undercity")), "to Undercity \194\183 up to 5g", "control: both fares count")
-	r.W.IsFav = function(key) return key == r.W.Key(IN) end -- (a favourite goes before a guild ride)
+	r.W.drivers[r.W.Key(DOOR)].queue = 1 -- (with a rider waiting a guild ride stands by its usual fare, so after the one in the place)
 	house(r, DOOR)
 	eq(foot(pick(w, r, "Undercity")), "to Undercity \194\183 3g", "the most this rider pays")
 	eq(names(r.W.Booking.Plan("Undercity", 3 * G, 10 * G).drivers), IN .. ", " .. DOOR, "the guild ride is still asked next")

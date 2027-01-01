@@ -6,7 +6,7 @@
 --   T.REFRESH_CHUNK (script time: a refresh sets the hidden strings again a few each frame), T.RefreshShown, T.layoutHold, T.HoldLayout,
 --   T.LayoutsHeld (speed: the refreshes lay each list card out once), T.textEpoch, T.FONT_WAIT, T.WatchFont,
 --   T.SetFont, T.LEADING, T.Spacing, T.WorldText, T.OwnFont, T.MeasureText, T.TextWidth, T.LookAgain,
---   T.FIT, T.fitFails, T.GameWidth, T.FitWidth, T.Box, T.Reserve, T.ReservePending, T.FitReport, T.Fit, T.Lines, T.Text, T.ATLAS, T.SetIcon, T.Tex, T.Icon, T.Circle, Slice:SetColor, Slice:SetShown, Slice:SetAlpha,
+--   T.FIT, T.fitFails, T.GameWidth, T.FitWidth, T.Box, T.Reserve, T.ReservePending, T.FitReport, T.Fit, T.Lines, T.Text, T.ATLAS, T.NEW_YEAR_ART, T.IsNewYear, T.Art, T.SetIcon, T.Tex, T.Icon, T.Circle, Slice:SetColor, Slice:SetShown, Slice:SetAlpha,
 --   T.NineSlice, T.Rounded, Pill3:SetColor, Pill3:SetHeight, Pill3:SetShown, T.PillFill, T.Card, T.CORNER,
 --   T.SHARE_SHORT, T.SHARE_TALL, T.ScreenSize, T.Roomy, T.ScreenShare ((2.6.5) the share of a small game window a big piece may take),
 --   T.GLASS_MAX, T.GLASS_DEFAULT, T.glassK, T.IsLiving, T.GlassSetting, T.GlassPercent, T.Glass, T.RefreshGlass, T.SetGlass ((2.9.1) Glass: see-through card fills under a living skin),
@@ -1511,6 +1511,21 @@ T.ATLAS = {
 	wheel = { 70 / 512, 134 / 512, 410 / 512, 474 / 512 },
 }
 
+-- New Year 2027: the pictures with the party hat and the fireworks (Media/newyear, drawn by brand/soulcab/make_soulcab_art.py) stand in
+-- for the everyday ones from 31 Dec 2026 to 31 Jan 2027 by the game's own clock, then the everyday ones come back by themselves. A
+-- picture is chosen when it is drawn first, so a window that is already there changes at the next login or /reload.
+T.NEW_YEAR_ART = { crest = true, badge = true, header = true, eats_sign = true }
+function T.IsNewYear()
+	local read, now = pcall(GetServerTime)
+	now = read and W.Num(now) or nil
+	local ok, d = pcall(date, "*t", now)
+	if not ok or type(d) ~= "table" then return false end
+	return d.year == 2026 and d.month == 12 and d.day == 31 or d.year == 2027 and d.month == 1
+end
+function T.Art(name)
+	return T.NEW_YEAR_ART[name] and T.IsNewYear() and "newyear\\" .. name or name
+end
+
 function T.SetIcon(tex, name, flipX)
 	local c = T.ATLAS[name]
 	local ok
@@ -1522,7 +1537,7 @@ function T.SetIcon(tex, name, flipX)
 			tex:SetTexCoord(c[1], c[2], c[3], c[4])
 		end
 	else
-		ok = tex:SetTexture(T.MEDIA .. name)
+		ok = tex:SetTexture(T.MEDIA .. T.Art(name))
 		if flipX then
 			tex:SetTexCoord(1, 0, 0, 1)
 		else

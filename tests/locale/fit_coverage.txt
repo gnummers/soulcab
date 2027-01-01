@@ -1159,7 +1159,7 @@ drawn	Somewhere
 drawn	Somewhere else
 drawn	Sort and Open now buttons
 drawn	Soulcab %s · /soulcab opens this app
-drawn	Soulcab %s · summons on demand · github.com/gnummers/wuber /soulcab opens this app.
+drawn	Soulcab %s · summons on demand · github.com/gnummers/soulcab /soulcab opens this app.
 drawn	Soulcab Eats: on/off
 drawn	Soulcab accepted %s's invite for you.
 drawn	Soulcab answers riders and thanks your driver for you. Settings can turn both off.
