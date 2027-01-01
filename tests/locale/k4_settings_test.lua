@@ -59,7 +59,7 @@ local function snap(r, w)
 	local row = st.controls["drive.locked"].row
 	o.lockH, o.lockTitleW, o.lockLines = row:GetHeight(), row.title:GetWidth(), row.title.paraLines
 	o.lockCut = row.title:IsTruncated() or row.sub:IsTruncated()
-	r.env.WuberHelperData = {} -- (the Wuber Helper runs: Help has its row "Got an idea?")
+	r.env.WuberHelperData = { soulcabFeedback = true } -- (the Wuber Helper runs: Help has its row "Got an idea?")
 	r.W.UI.OpenHelp("settings")
 	w:advance(1)
 	local P = r.W.Mod("UI.Settings.Panel")

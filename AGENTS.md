@@ -1,27 +1,37 @@
-# AGENTS.md: working on Wuber
+# AGENTS.md: working on Soulcab
 
 For any coding tool or person working on this project. Read it first, then:
 - before you touch code: `CODE-RULES.md`;
 - before you build, fix, test, review or push: `.agents/skills/wow-addon-workflow/SKILL.md`;
 - your role and its limits: `ROLES.md`;
-- taking over from another agent, or handing back: `docs/HANDOVER.md` (what is done, what is next, what the maintainer decided).
+- taking over from another agent, or handing back: `docs/HANDOVER.md` (what is done, what is next, what the maintainer decided);
+- what still has to be tested, by hand or by machine: `docs/TESTING-TODO.md`.
 
 ## What the project is
-Wuber is a World of Warcraft addon for WoW Forever (Interface 16001, Lua 5.1) that treats a Warlock summon like a ride: a rider sees which Warlocks are online, requests one with a click, and the driver summons and is paid in the trade window. There is no server; clients talk over a chat channel, whispers and addon messages.
+Soulcab is a World of Warcraft addon for WoW Forever (Interface 16001, Lua 5.1) that treats a Warlock summon like a ride: a rider sees which Warlocks are online, requests one with a click, and the driver summons and is paid in the trade window. There is no server; clients talk over a chat channel, whispers and addon messages.
+
+It is a community fork of Wuber 4.2.0 (GPL-3.0; the original author and contributors stay credited) and shares one pool of players with it. Code, tests and older texts still say "Wuber": read that as this addon, unless the text is about the original one. Don't rename it in passing, because other addons and Wuber's players rely on those names.
+
+| Part | Where |
+|---|---|
+| The addon | this repository. Until pull request 83 is merged, Soulcab is on `claude/soulcab`, and `main` is still Wuber |
+| The Windows Helper and its list service | [gnummers/soulcab-helper](https://github.com/gnummers/soulcab-helper), with its own `AGENTS.md` |
+| The website | the branch `claude/soulcab-site`, folder `soulcab-site/`; its README says how to build and deploy. It is deployed to **soulcab.online** only; the older addresses forward there |
 
 ## How work is organised
 - **Issues are the work list.** Work only on an issue you were given.
-- **One issue per branch and per pull request** (release branches: see "Releases"). Branch names: `claude/<n>`, `author/<topic>` (n = the issue number).
+- **One issue per branch and per pull request** (release branches: see "Releases"). Branch names: `claude/<n>`, `codex/<topic>`, `author/<topic>` (n = the issue number).
 - **Work in your own git worktree**, not in the main checkout.
 - Several contributors and tools may work here at the same time, each on their own branch. GitHub (issues and pull requests) is the only shared place; nobody waits for, starts, drives or reads another contributor's tool.
 - A finding from a reviewer or another tool becomes a bug only after a failing test proves it.
-- A pull request says what changed, the test that fails before and passes after, and anything not proven.
+- A pull request says what changed, the test that fails before and passes after, and anything not proven. What only the real game can prove also gets a line in `docs/TESTING-TODO.md`; only whoever saw it in the game ticks it.
+- **Copied pull requests and issues** (from upstream Wuber) stay exact: never push to their branches (`upstream-pr/*`). Carry the commits over with `git cherry-pick -x`, so that the contributor stays the author, and put your own fixes in separate commits.
 - **Dependent work.** Build nothing on a draft pull request until that draft's own measurement is written in it. The session that opens a pull request keeps it until the hosted checks are green and its review is OK, fixing its own red checks and review points (at most two rounds). A new fix session is only for a builder that has ended, or for a round the maintainer adds.
 - Which findings start a fix round, and how many rounds: the workflow skill, section 4.
 
 ## Hard rules (never break these)
 `CODE-RULES.md` adds the rules for writing code. These hold for every session:
-- **No personal data anywhere:** no names, secrets, keys, e-mail addresses, drive or home-folder paths, account ids, recordings or screenshots with names. Comments say "the author", never a name.
+- **No personal data anywhere:** no names, secrets, keys, server addresses, e-mail addresses, drive or home-folder paths, account ids, recordings or screenshots with names. Comments say "the author", never a name.
 - **Never change words players see** without the maintainer's approval (label `needs-author`). Never shorten player-facing text to make it fit: make the frame fit, or leave the change open and ask.
 - **Secure and hardware-click rules:** chat, cast, `/target` and trade-accept happen only from a secure macro on a real click (`UI.Secure`, `Drive.Button`). No `SendChatMessage` from addon code. Secure frames are created at PLAYER_LOGIN only and are never shown, hidden, moved or changed in combat.
 - **Addon messages** are at most 250 bytes (the game's limit is 255) and go through the existing outboxes, because the game allows each prefix only 10 messages plus 1 a second.
@@ -66,7 +76,7 @@ Use Lua 5.1, not LuaJIT (it changes table order and random numbers, so tests dif
 - **Shell rule:** never write long nested-quote PowerShell inside a bash command. Put it in a `.ps1` or `.py` file and run that.
 
 ## Testing gate
-There are no GitHub Actions: the heavy work is `python tools/local-ci.py check`, run on the maintainer's PC (`docs/LOCAL-CI.md`). "The hosted checks" anywhere in these files means that run. This holds for every contributor and tool.
+There are no GitHub Actions: the heavy work is `python tools/local-ci.py check`, run on the maintainer's own computers (`docs/LOCAL-CI.md`). "The hosted checks" anywhere in these files means that run. This holds for every contributor and tool.
 - **Before a pull request** run `bash tools/pr-checks.sh .` in your worktree (`--private <patterns file>` adds the private scrub list). It picks the gate itself and says which on its first line. Never pass `--mode`.
 - **LIGHT gate**, for every ordinary pull request, a change under `Soulcab/` too: check.lua, only the tests the changed files reach, and the scrub check with both lists. It must PASS. Aim: under 2 minutes.
 - **SMALL change** (docs, release text, `lab/`, a new test file in an existing `tests/` folder, tools that are not gate or CI machinery; `tools/pr-scope.lua` decides): the scrub check only, plus the click ratchet when it adds a test. This file, `CLAUDE.md`, `GEMINI.md` and `CONTRIBUTING.md` are not small.
@@ -99,6 +109,15 @@ Players read every Discord post or edit (bot, webhook, release feed, pinned and 
 - **No pushes to main, no force pushes, no tags and no releases.** Those are the maintainer's.
 - Merging into main happens through a pull request, after the checks pass and the maintainer approves.
 - A clash only in `tests/fixtures/test-times.txt`, `tests/locale/fit_known.lua` or `tests/locale/fit_coverage.txt`: run `python tools/premerge.py <PR>` (`tools/merge-drivers/README.md`). Never edit them by hand to settle a clash, and never raise the coverage count.
+
+## If you are Codex
+Everything above applies. Only what differs:
+- Codex reads this file by itself only when it is started inside this repository. Started anywhere else, such as in a home folder, it does not: open the `AGENTS.md` of the worktree you work in and read it in full first.
+- Never add an `AGENTS.override.md` to this repository: Codex would read it **instead of** this file, and the hard rules would be gone.
+- Branch `codex/<topic>`, in a clone or worktree of your own, and a draft pull request into `claude/soulcab` (into `main` once pull request 83 is merged).
+- Commit under your own name, set for that clone only, never as the maintainer.
+- Without network in the sandbox, run `git fetch`, `git push` and `gh` outside it through the normal approval, one narrow command at a time.
+- `git cherry-pick` and `git commit` can drop a title that starts with `#`. Run `git config core.commentChar ";"` in the clone first, and compare the title afterwards.
 
 ## If you are asked to review a pull request
 Change no file, push nothing, and post the review with `gh pr review <n> --comment --body "..."`.

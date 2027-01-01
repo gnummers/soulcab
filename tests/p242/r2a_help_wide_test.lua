@@ -13,7 +13,7 @@ local function setup(wide)
 	T.settle(w)
 	w:advance(5)
 	c.W.db.coach = true
-	c.env.WuberHelperData = {} -- (the Wuber Helper runs: Help has its row "Got an idea?")
+	c.env.WuberHelperData = { soulcabFeedback = true } -- (the Wuber Helper runs: Help has its row "Got an idea?")
 	local UI = c.W.UI
 	UI.Toggle(true)
 	w:advance(3)
