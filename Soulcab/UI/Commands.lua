@@ -773,6 +773,9 @@ local function run(msg)
 	rest = rest or ""
 	if cmd == "" then
 		toggleWindow()
+	elseif cmd == "tour" then
+		local tours = W.Mod("Drive.Tours")
+		if tours.Command then tours.Command(rest) end
 	elseif cmd == "drive" then
 		driveCommand(rest)
 	elseif cmd == "price" then
@@ -849,7 +852,7 @@ local DRIVE_PARTS = {
 }
 -- Rider-side parts that load late: a table of that name under W.UI (UI.Bug, UI.Fold, UI.Share, UI.Bird, UI.Tips).
 local UI_PARTS = { "Bug", "Fold", "Share" }
-local MOD_PARTS = { { "Core.StandAside", "take" }, { "UI.Bird", "Show" }, { "UI.Tips", "ShowNow" }, { "UI.Rider.ScrollHop", "HomeSlot" }, { "Net.ChannelSlots", "tick" }, { "Net.ChannelScale", "hold" }, { "UI.StreamMark", "Show" }, { "UI.Driver.Reach", "DrawReach" }, { "Net.Vig", "fit" }, { "Net.ChannelSpread", "tick" }, { "UI.Driver.FindClickers", "Offer" }, { "UI.Driver.ICanClick", "Offer" } } -- modules without a UI.* table: a function on the module
+local MOD_PARTS = { { "Drive.Tours", "Command" }, { "Core.StandAside", "take" }, { "UI.Bird", "Show" }, { "UI.Tips", "ShowNow" }, { "UI.Rider.ScrollHop", "HomeSlot" }, { "Net.ChannelSlots", "tick" }, { "Net.ChannelScale", "hold" }, { "UI.StreamMark", "Show" }, { "UI.Driver.Reach", "DrawReach" }, { "Net.Vig", "fit" }, { "Net.ChannelSpread", "tick" }, { "UI.Driver.FindClickers", "Offer" }, { "UI.Driver.ICanClick", "Offer" } } -- modules without a UI.* table: a function on the module
 -- (3.0.0) An update that brings only new pictures: after a /reload the game does not know them, and says so: a texture that was given
 -- such a file has no file number, one with a file the game knows has (seen in game 27 Dec 2026, docs/RELOAD-PROOF.md; SetTexture answers
 -- true for both). NEWEST_PICTURE: the picture that came last, one name is enough. A release with a new picture names it here. Only a clear

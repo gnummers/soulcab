@@ -90,7 +90,8 @@ end
 
 -- The value of D field 23 for this beacon, or nil.
 function DL.NoteWire()
-	return DL.Note()
+	local tours = W.Mod("Drive.Tours")
+	return (tours.Note and tours.Note()) or DL.Note()
 end
 
 -- Whether our note was left out of the last beacon because the D would pass 250 bytes ("beacon full").
