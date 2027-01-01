@@ -38,6 +38,10 @@ test("Core.Places: Hyjal ruRU resolves to a canonical destination without coordi
 	eq((W.DestHere()), "Unknown", "an unrecognised map is not guessed to be Hyjal")
 	hyjal(env, nil, "Mount Hyjal")
 	eq((W.DestHere()), "Mount Hyjal", "English name fallback still works")
+	-- Other maps keep their prior fallback, even when the instance API says the player is inside.
+	hyjal(env, 1413, "Unlisted Dungeon Name")
+	env.IsInInstance = function() return true, "party" end
+	eq((W.DestHere()), "The Barrens", "another known zone keeps its map fallback inside an instance")
 	T.clean(w)
 end)
 

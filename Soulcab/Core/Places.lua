@@ -1601,11 +1601,13 @@ function readHere(before)
 	local mapZone
 	if before then
 		mapZone = zoneAt(mapID)
-	elseif not inInstance and mapID and MAP_PLACE[mapID] and MAP_PLACE[mapID].name == "Mount Hyjal" then
-		local info = W.Plain(call(C_Map.GetMapInfo, mapID))
-		local same = zone and type(info) == "table" and str(info.name) == zone
-		if same or not zone or W.CleanDest(zone) == "" then mapZone = MAP_PLACE[mapID] end
-	elseif not inInstance then
+	elseif mapID == 2482 then
+		if not inInstance then
+			local info = W.Plain(call(C_Map.GetMapInfo, mapID))
+			local same = zone and type(info) == "table" and str(info.name) == zone
+			if same or not zone or W.CleanDest(zone) == "" then mapZone = MAP_PLACE[mapID] end
+		end
+	else
 		mapZone = zoneAt(mapID)
 	end
 	p = zone and (said(zone) or not before and W.PlaceNamed(zone)) or mapZone -- ("Stratholme - Service Entrance", inside)
