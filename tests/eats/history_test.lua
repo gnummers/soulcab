@@ -56,6 +56,10 @@ test("Eats history: a separate History view shows the delivered record and earni
 	ok(E.text(bh.tip):find("Soulcab can't see tips", 1, true), "buyer fee note explains the limit")
 	m:clickOn(mp.page.back)
 	ok(not mp.historyHolder:IsShown() and mp.historyButton:IsShown(), "Back leaves History without changing the Eats page")
+	m.W.modules["UI.Eats.History"] = nil -- as after an update and a /reload: the new file is not there before the next start of the game
+	m.W.Mod("Eats.Core").RefreshCard()
+	w:advance(1)
+	ok(not mp.historyButton:IsShown(), "no button that opens an empty page")
 	eq(#w.errors, 0, "no Eats UI errors")
 	T.clean(w)
 end)

@@ -572,7 +572,7 @@ local function drawPage(card)
 		if offer.state == "waiting" or offer.state == "accepted" then activeOrder = true break end
 	end
 	local orderSheet = d.view == "order" and card.shop and card.shop.data and card.shop.data.view ~= "list"
-	card.historyButton:SetShown(not activeOrder and d.view ~= "wait" and not orderSheet)
+	card.historyButton:SetShown(W.modules["UI.Eats.History"] ~= nil and not activeOrder and d.view ~= "wait" and not orderSheet) -- (a new file: not there before the next start of the game)
 	paintPage(card, d)
 end
 
