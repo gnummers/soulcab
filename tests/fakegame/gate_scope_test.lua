@@ -137,8 +137,8 @@ test("gate scope: the hosted suite, the hosted quick check and every whole run k
 	local qc = slurp(ROOT .. "/tools/quick-check.sh") or ""
 	ok(qc:find('[ "${GITHUB_ACTIONS:-}" = true ] && gates=all', 1, true), "quick-check.sh: all gates on a hosted runner")
 	ok(qc:find('if [ "$gates" != all ] && [ -f tools/gates.lua ]', 1, true), "quick-check.sh: leaves gates out only when scoped")
-	local y = slurp(ROOT .. "/.github/workflows/ci.yml") or ""
-	ok(y ~= "" and not y:find("QC_GATES=scoped", 1, true) and not y:find("--skip-prefix", 1, true), "ci.yml does not scope the gates")
+	local y = slurp(ROOT .. "/tools/local-ci.py") or ""
+	ok(y:find('"--all-gates"', 1, true) and not y:find("QC_GATES=scoped", 1, true) and not y:find("--skip-prefix", 1, true), "local-ci.py does not scope the gates")
 end)
 
 test("gate scope: tools/gates.lua --skip and quick-select --skip-prefix leave out only the untouched gates' tests", function()

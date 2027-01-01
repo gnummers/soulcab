@@ -3,18 +3,23 @@ and a fake zip builder. They check the ORDER (the version bump is the commit tha
 one plain line, and that --ship merges, checks the merged tree against the tested one, tags the merged main commit and builds from it.
     python tools/test_release_sh.py
 """
+import importlib.util
 import json
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-BASH = shutil.which("bash")
+_spec = importlib.util.spec_from_file_location("local_ci", os.path.join(HERE, "local-ci.py"))
+_ci = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_ci)
+BASH = _ci.bash_path()  # Git Bash on Windows, never WSL's, which comes first on many PCs' PATH
 VER = "2.5.3"
 REAL_KEY, TEST_KEY = "c" * 255 + "1", "d" * 255 + "1"  # (stand-ins for the public numbers in Core/Proof.lua)
 
@@ -153,9 +158,10 @@ class Release(unittest.TestCase):
         put(os.path.join(t, "fakegh.sh"), '#!/bin/bash\nexec "%s" "%s" "$@"\n' % (py, os.path.join(t, "fakegh.py").replace("\\", "/")))
         self.out = os.path.join(t, "out")
         self.gate_sha = os.path.join(t, "gate-sha.txt").replace("\\", "/")
+        os.chmod(os.path.join(t, "fakegh.sh"), 0o755)  # (Git Bash runs it anyway; Linux asks for the bit)
         self.state = os.path.join(t, "gh.json")
         self.env = dict(os.environ, RELEASE_GH=os.path.join(t, "fakegh.sh").replace("\\", "/"), RELEASE_ZIP='"%s" "%s"' % (py, os.path.join(t, "fakezip.py").replace("\\", "/")),
-                        RELEASE_PIONEERS="echo pioneer-list: fake; exit 3", RELEASE_POLL="1", RELEASE_START_WAIT="2", FAKEGH_STATE=self.state, FAKEGH_ORIGIN=self.origin, PYTHON=py,
+                        RELEASE_PIONEERS="echo pioneer-list: fake; exit 3", RELEASE_CI="true", RELEASE_POLL="1", RELEASE_START_WAIT="2", FAKEGH_STATE=self.state, FAKEGH_ORIGIN=self.origin, PYTHON=py,
                         RELEASE_GATE='git rev-parse HEAD > "%s"; echo "pr-checks: PASS (full gate)"; echo "pr-checks: mode=full check=ok suite=9/0 => PASS"' % self.gate_sha)
         self.holds = os.path.join(t, "reviews")
         os.makedirs(self.holds)
@@ -164,6 +170,10 @@ class Release(unittest.TestCase):
             self.env.pop(k, None)
 
     def tearDown(self):
+        for folder, _, files in os.walk(self.tmp):  # (git's objects are read-only, and Windows does not delete those)
+            for f in files:
+                if not os.path.islink(os.path.join(folder, f)):
+                    os.chmod(os.path.join(folder, f), 0o600)
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def run_release(self, *extra, **env):
@@ -201,6 +211,37 @@ class Release(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("hosted checks failed", self.stop_lines(out)[0])
         self.assertFalse(os.path.exists(os.path.join(self.out, "TESTED.txt")))
+
+    def test_a_red_local_ci_stops_and_builds_nothing(self):
+        code, out = self.run_release(RELEASE_CI="echo shard 7 failed; exit 1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("hosted checks failed", self.stop_lines(out)[0])
+        self.assertIn("shard 7 failed", read(os.path.join(self.out, "local-ci.txt")))
+        self.assertFalse(os.path.exists(os.path.join(self.out, "TESTED.txt")))
+
+    def test_a_red_wide_gate_also_ends_the_local_ci(self):
+        ended = os.path.join(self.tmp, "ended").replace("\\", "/")
+        stop = os.path.join(self.out, "local-ci.stop").replace("\\", "/")
+        code, out = self.run_release("--local-wide", RELEASE_GATE="sleep 1; echo red; exit 1",
+                                     RELEASE_CI='for i in $(seq 60); do [ -f "%s" ] && { echo > "%s"; exit 130; }; sleep 0.5; done' % (stop, ended))
+        self.assertEqual(code, 1, out)
+        self.assertIn("local wide gate failed", self.stop_lines(out)[0])
+        for _ in range(40):
+            if os.path.exists(ended):
+                break
+            time.sleep(0.25)
+        self.assertTrue(os.path.exists(ended), "it went on in the background")
+
+    def test_a_local_ci_that_could_not_report_is_no_red_and_the_wide_gate_finishes(self):
+        down = "echo GitHub is down; exit 2"
+        code, out = self.run_release("--local-wide", RELEASE_CI=down, RELEASE_GATE='sleep 3; echo "pr-checks: mode=full suite=9/0 => PASS"')
+        self.assertEqual(code, 1, out)
+        self.assertIn("GitHub is down", self.stop_lines(out)[0])
+        self.assertIn("suite=9/0 => PASS", self.stop_lines(out)[0])
+
+    def test_the_local_ci_is_asked_about_the_same_remote(self):
+        line = next(l for l in read(os.path.join(self.wt, "tools", "release.sh")).splitlines() if "tools/local-ci.py check --event" in l)
+        self.assertIn('--remote \\"$remote\\" --base main', line)
 
     def test_the_test_key_never_goes_out(self):
         proof = os.path.join(self.wt, "Wuber/Core/Proof.lua")

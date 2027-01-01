@@ -42,6 +42,7 @@ Wuber is a World of Warcraft addon for WoW Forever (Interface 16001, Lua 5.1) th
 | Tests and fake game | `tests/`, `tests/run.lua`, `tests/harness.lua`; the fake game: `tests/README.md` (when to run what: only "Testing gate" below) |
 | Every limit on what Wuber sends to other players (checked by a test) | `docs/POLITE-SENDING.md` |
 | Every helper script and its options | `tools/README.md` |
+| The CI: checks, nightly run, website, publishing | `tools/local-ci.py`, `docs/LOCAL-CI.md` |
 | In-game test addon (Wuber never mentions it) | `lab/` |
 | Release steps | `docs/RELEASING.md` |
 | Lines no test protects (mutation run) | `tools/audit/README.md` |
@@ -63,12 +64,12 @@ Use Lua 5.1, not LuaJIT (it changes table order and random numbers, so tests dif
 - **Shell rule:** never write long nested-quote PowerShell inside a bash command. Put it in a `.ps1` or `.py` file and run that.
 
 ## Testing gate
-The heavy work runs on GitHub, not on your PC. This holds for every contributor and tool.
+There are no GitHub Actions: the heavy work is `python tools/local-ci.py check`, run on the maintainer's PC (`docs/LOCAL-CI.md`). "The hosted checks" anywhere in these files means that run. This holds for every contributor and tool.
 - **Before a pull request** run `bash tools/pr-checks.sh .` in your worktree (`--private <patterns file>` adds the private scrub list). It picks the gate itself and says which on its first line. Never pass `--mode`.
 - **LIGHT gate**, for every ordinary pull request, a change under `Wuber/` too: check.lua, only the tests the changed files reach, and the scrub check with both lists. It must PASS. Aim: under 2 minutes.
 - **SMALL change** (docs, release text, `lab/`, a new test file in an existing `tests/` folder, tools that are not gate or CI machinery; `tools/pr-scope.lua` decides): the scrub check only, plus the click ratchet when it adds a test. This file, `CLAUDE.md`, `GEMINI.md` and `CONTRIBUTING.md` are not small.
 - **One local gate at a time** on one PC.
-- **Never run the full suite (`--suite`, `--wide`, `tools/suite-par.sh`), the whole layout check or the languages pass locally unless the maintainer asks.**
+- **Never run the full suite (`--suite`, `--wide`, `tools/suite-par.sh`), the whole layout check, the languages pass or a whole `tools/local-ci.py check` unless the maintainer asks.**
 - **The hosted checks are the proof** and are required to merge (`all-checks`): the full suite, the layout check at three screen sizes and the nine languages, as far as the change needs them. When one fails, fix it and run only the failing test or screen locally. A red main is fixed first, before anything else is merged.
 - **A long branch** collects pull requests before main (`tools/long-branches.txt`, now `claude/300-base`). A branch made from it is compared with it and its pull request goes into it; the tools find that out themselves. The hosted checks then run the test files the change can touch and always the safety tests (`tools/affected/README.md`).
 - **Never take a line out of `tests/safety-tests.txt`** or lower its number to make a check pass: `tools/safety-list-check.py` fails for it, here and hosted, unless the maintainer put the label `fewer-safety-tests` on the pull request.

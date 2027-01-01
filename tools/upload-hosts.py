@@ -24,8 +24,10 @@ version of the same game is used, with a WARNING line.
                upload would send. Sends nothing.
 --release-json writes release.json, the file WowUp reads from a GitHub release to match the zip to the game flavour (no upload).
 Exit 0: every chosen site uploaded or was skipped. Exit 1: the zip failed a check, or a site refused or failed. Exit 2: bad usage.
+Exit 3: a site was sent the zip but gave no answer, so it may have it: look there before you send it again.
 """
 import argparse
+import http.client
 import json
 import os
 import re
@@ -58,6 +60,10 @@ _ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
 
 class Refused(Exception):
     """The zip or the input failed a check: nothing is sent anywhere."""
+
+
+class Lost(Exception):
+    """The zip was sent, but no answer came."""
 
 
 def say(msg):
@@ -241,7 +247,12 @@ def upload(site, url, headers, fields, file_field, zip_path, dry_run, ok_codes):
         say("%s: DRY RUN, would POST %s with %s and %s=%s" % (site, url, shown, file_field, os.path.basename(zip_path)))
         return True
     ctype, body = multipart(fields, file_field, zip_path)
-    status, data = request("POST", url, dict(headers, **{"Content-Type": ctype}), body, timeout=300)
+    try:
+        status, data = request("POST", url, dict(headers, **{"Content-Type": ctype}), body, timeout=300)
+    except (OSError, http.client.HTTPException) as e:
+        raise Lost(str(e))
+    if status in (502, 504):  # the server in front gave up waiting for the one that takes the upload
+        raise Lost("HTTP %s" % status)
     if status in ok_codes:
         say("%s: uploaded (HTTP %s)" % (site, status))
         return True
@@ -370,15 +381,18 @@ def main(argv=None, env=None):
         say("REFUSED, nothing sent: the changelog %s is empty" % a.changelog)
         return 1
     env["_zip"] = a.zip
-    ok = True
+    ok, lost = True, False
     for h in hosts:
         try:
             ok = run_host(h, toc, a.version, changelog, a.beta, a.dry_run, env) and ok
         except Refused as e:
             say("%s: REFUSED, %s" % (NAMES[h], e))
             ok = False
+        except Lost as e:
+            say("%s: NO ANSWER (%s). Look on the site whether the file is there before you send it again" % (NAMES[h], e))
+            ok, lost = False, True
     say("done: %s" % ("every chosen site uploaded or skipped" if ok else "a site FAILED (see above)"))
-    return 0 if ok else 1
+    return 3 if lost else 0 if ok else 1
 
 
 if __name__ == "__main__":

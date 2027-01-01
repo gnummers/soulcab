@@ -15,22 +15,17 @@ These run every time:
 - the safety tests (`tests/safety-tests.txt`): summons, payments, messages between players. `tests/affected/safety_list_test.lua` fails when one is missing, "pending", or has fewer tests than the list says. `tests/run.lua` fails a listed test that checks nothing or prints SKIP, and `tools/safety-list-check.py` fails a pull request that takes a line away or lowers a number;
 - test files that start another program, or had a failing test when the map was made.
 
-## In the hosted checks
+## In tools/local-ci.py
 
-`tools/ci-shard.sh` asks `pick.sh`, which reads the pull request from the run's event file (so it works on both runner pools), takes the map of the **base** (a pull request cannot bring its own), and shares the picked tests over the same 72 shards. A shard that cannot fetch the base fails; it never guesses. All shards must choose the same tests: `agree.sh` compares them in `all-checks`.
+`tools/ci-shard.sh` asks `pick.sh`, which reads the pull request from the event file `tools/local-ci.py` writes, takes the map of the **base** (a pull request cannot bring its own), and shares the picked tests over the same 72 shards. A shard that cannot fetch the base fails; it never guesses. All shards must choose the same tests: `agree.sh` compares them at the end.
 
-The whole suite runs on the long branch every night (`.github/workflows/nightly-long-branch.yml`), and by hand:
+`python tools/local-ci.py nightly` runs the whole suite on the long branch (`docs/LOCAL-CI.md`). One commit by hand:
 
-    gh workflow run ci.yml --ref claude/300-base                      # the newest commit
-    gh workflow run ci.yml --ref claude/300-base -f sha=<commit>      # one commit
+    python tools/local-ci.py check --event push --commit <commit>
 
 ## A new map
 
-The nightly run makes one (artifact `affected-map` of its run). Put it into a pull request when the choice has grown wide, and after every change to the test machinery: until then everything runs, because the map no longer fits.
-
-    gh run download <run> -n affected-map -D tests/fixtures
-
-By hand with `-f record=true`, or here with `bash tools/affected/build-map.sh` (about four hours of one core, three processes).
+The nightly run makes one (`tests/out/local-ci/affected-map.txt`), and so does `python tools/local-ci.py record-map`. Put it into a pull request as `tests/fixtures/affected-map.txt` when the choice has grown wide, and after every change to the test machinery: until then everything runs, because the map no longer fits. It takes about four hours of one core.
 
 ## How much it saves
 

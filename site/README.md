@@ -1,7 +1,7 @@
 # The Wuber website
 
-The source of https://wuber.io/, published by `.github/workflows/pages.yml` with GitHub Pages
-(Settings, Pages, Source: GitHub Actions). Nothing here goes into the addon: the release zip takes only `Wuber/`
+The source of https://wuber.io/, published by `python tools/local-ci.py site --publish` with GitHub Pages
+(Settings, Pages, Source: Deploy from a branch, `gh-pages`). Nothing here goes into the addon: the release zip takes only `Wuber/`
 (`tools/make_release_zip.py` refuses any other path).
 
 ## Build it

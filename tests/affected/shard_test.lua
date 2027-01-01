@@ -38,7 +38,8 @@ for i, a in ipairs(arg) do
 end
 local i = 0
 -- about 17 test files start the Lua that arg[-1] names: it must be the interpreter, whatever the shard was told
-if arg[-1] ~= (os.getenv("WUBER_LUA") or "lua5.1") then print("PASS  test of ... arg[-1] is no Lua: " .. tostring(arg[-1])) end
+-- (Git Bash hands a Windows program its own path with backslashes)
+if arg[-1]:gsub("\\", "/") ~= (os.getenv("WUBER_LUA") or "lua5.1"):gsub("\\", "/") then print("PASS  test of ... arg[-1] is no Lua: " .. tostring(arg[-1])) end
 if os.getenv("WUBER_PLAN_TIMES") then print("PASS  test of ... a test sees the plan's times") end
 for _, p in ipairs(parts) do
 	local f = io.open("tests/" .. p .. ".lua")
@@ -59,9 +60,9 @@ unset GITHUB_BASE_REF GITHUB_EVENT_PATH HEAVY HEAD_REF GITHUB_ACTIONS
 box="$here/tests/out/@ID@"; mkdir -p "$box/repo"; cd "$box/repo" || exit 1
 g() { git -c user.name=x -c user.email=none -c core.autocrlf=false -c commit.gpgsign=false "$@"; }
 g init -q . && g checkout -q -b claude/300-base
-mkdir -p tools/affected tools/ci-overflow tests/t tests/safe tests/fixtures tests/out Wuber .github/workflows .github/actions/merge-check
+mkdir -p tools/affected tools/ci-overflow tests/t tests/safe tests/fixtures tests/out Wuber .github
 cp "$here"/tools/affected/*.* tools/affected/; cp "$here"/tools/{ci-shard,branch-base}.sh "$here"/tools/long-branches.txt tools/
-cp "$here"/tools/ci-overflow/{common.py,split.yml} tools/ci-overflow/
+cp "$here"/tools/ci-overflow/common.py tools/ci-overflow/
 printf 'tests/out/\n__pycache__/\n' > .gitignore
 cp "$here/tests/out/@ID@.lua" tests/run.lua
 echo 'return 1' > tests/harness.lua; : > tests/fixtures/test-times.txt; echo 'safe/* 1' > tests/safety-tests.txt

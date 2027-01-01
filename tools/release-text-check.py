@@ -135,7 +135,8 @@ def pre_push(stdin, rules, allow, lists):
         local_ref, local_sha, remote_ref, remote_sha = parts[:4]
         if local_sha == zero or not remote_ref.startswith("refs/heads/"):
             continue  # a deletion, or a tag (tags are the maintainer's, not judged here)
-        hits += check_branch(remote_ref[len("refs/heads/"):], rules, allow, lists)
+        if remote_ref != "refs/heads/gh-pages":  # (the website's own branch, pushed by tools/local-ci.py site --publish)
+            hits += check_branch(remote_ref[len("refs/heads/"):], rules, allow, lists)
         rng = local_sha if remote_sha == zero else "%s..%s" % (remote_sha, local_sha)
         if remote_sha == zero:
             rc, out = git("rev-list", local_sha, "--not", "--remotes")

@@ -6,12 +6,13 @@
 #   some <file> <times> the test files are in <file>, one a line; <times>: the test times to split them by, or - for none
 # Exit 3: it could not find out (the first parent could not be fetched). The shard must then fail, not guess: the shards of a run
 # share the tests out between them, and one that chose otherwise than the rest could leave a test to nobody.
-# The pull request is read from the run's own event file (GITHUB_EVENT_PATH): in this repository the pull_request event, in the
-# overflow repository the inputs of its run (tools/ci-overflow/split.yml). The map is the BASE's (the merge commit's first
+# The pull request is read from the event file tools/local-ci.py writes (GITHUB_EVENT_PATH, in the form of GitHub's own). The map is the BASE's (the merge commit's first
 # parent), so a pull request that brings a new map is not judged by it.
 cd "$(dirname "$0")/../.." || exit 3
 LUA="${WUBER_LUA:-lua5.1}"
-PY=$(command -v python3 || command -v python)
+# one that runs: on Windows python3 is often only a pointer to the Store
+PY=""
+for p in "${PYTHON:-}" python3 python; do [ -n "$p" ] && "$p" -c "" >/dev/null 2>&1 && { PY=$p; break; }; done
 out=tests/out/affected-pick
 if [ -z "${GITHUB_EVENT_PATH:-}" ] || [ ! -f "$GITHUB_EVENT_PATH" ] || [ -z "$PY" ]; then echo as-before; exit 0; fi
 facts=$("$PY" -B - "$GITHUB_EVENT_PATH" <<'PYEOF' | tr -d '\r'
@@ -62,7 +63,7 @@ if ! git rev-parse -q --verify "HEAD^1^{commit}" >/dev/null; then
 fi
 git rev-parse -q --verify "HEAD^2^{commit}" >/dev/null || answer "all the tested commit is no merge commit"
 # what decides which tests run, and how, is no test's dependency: a change to it is proven by the whole suite
-own=$(git diff --name-only HEAD^1 HEAD -- tools/affected tools/ci-shard.sh tools/ci-overflow tools/long-branches.txt tools/branch-base.sh \
+own=$(git diff --name-only HEAD^1 HEAD -- tools/affected tools/ci-shard.sh tools/ci-overflow tools/local-ci.py tools/long-branches.txt tools/branch-base.sh \
   tests/safety-tests.txt .github | head -n 1) || answer "affected: the change could not be read" 3
 [ -z "$own" ] || answer "all the choice of tests or the workflows changed: $own"
 git show "HEAD^1:tests/fixtures/affected-map.txt" > "$out/map.txt" 2>/dev/null || answer "all the base has no map"
