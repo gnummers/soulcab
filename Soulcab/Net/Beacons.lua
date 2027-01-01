@@ -627,7 +627,7 @@ end
 
 -- What a D says of where its driver is and how they stand. One reader for others' rows and for our own words as they came back
 -- (2.9.9 Mod.OwnEcho), so that a driver never reads themselves otherwise than the others do.
--- D field 36. Each of up to eight places uses its two-digit catalogue
+-- D field 37 (Warmo's gift has 36: docs/OTHER-ADDONS.md). Each of up to eight places uses its two-digit catalogue
 -- index plus a short name check. Only ever draw a local catalogue entry.
 -- The first byte distinguishes an on-call primary from a live one.
 local mapCodes, mapNames
@@ -1251,7 +1251,7 @@ function heardBeacon(addr, name, key, f, proto, via, viaComm)
 	if Mod.noteHeard then W.Safe("note", Mod.noteHeard, d, f) else d.note = nil end
 	-- 2.6.2: field 24 "1" = this driver is open with their crew on call (absent, an older driver: off)
 	d.onCall = f[24] == "1" or nil
-	readSpots(d, f[36])
+	readSpots(d, f[37])
 	-- 2.6.3: field 25 "1" claims the VIG mark; 2.9.6: field 34 "1" says the driver holds the proof (Net.Vig)
 	if since then d.heard, d.via, d.viaComm = since.heard, since.via, since.viaComm end
 	-- 2.9.0: field 30 = GLOW UP, one character ("1".."9" bars, "X" SUPERNOVA, "0" switched off); absent (an older driver,
@@ -1976,7 +1976,7 @@ local function beaconArgs(b, to, on)
 	end
 	-- Keep existing channel sharing in field 35. Reserve room for the
 	-- transport sequence number before adding the optional map extension.
-	local extra = b.spotWire and (1 + #b.spotWire) or 0
+	local extra = b.spotWire and (2 + #b.spotWire) or 0 -- (field 36 goes empty)
 	if on and Mod.scalePass then
 		-- (what the 250 bytes leave, less the order number the outbox writes into field 26)
 		local size = 1 + 1 + #tostring(W.PROTO) + 10 + (35 - last)
@@ -1991,8 +1991,8 @@ local function beaconArgs(b, to, on)
 		local size = 2 + #tostring(W.PROTO) + 10 + (35 - last) + extra
 		for i = 1, last do size = size + 1 + #tostring(t[i] == nil and "" or t[i]) end
 		if size <= 250 then
-			for i = last + 1, 35 do t[i] = "" end
-			t[36], last = b.spotWire, 36
+			for i = last + 1, 36 do t[i] = "" end
+			t[37], last = b.spotWire, 37
 		end
 	end
 	return unpack(t, 1, last)

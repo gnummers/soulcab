@@ -43,7 +43,7 @@ Six rules keep the pool together. Each one is already followed by at least one a
 | --- | --- | --- |
 | Messages | Keep the prefix `WUBER` and protocol 1. Never change what an existing message or field means. | Followed by the 13 Wuber-based addons whose code was compared. Wlyft renamed the messages, so its players are cut off. |
 | Channels | Speak on Wuber's channels, and repeat drivers on Wyft's (`WyftRideH` and so on). | Wyft and Warmo do both. Soulcab uses only Wuber's so far. |
-| New fields | Fields 1 to 35 of a driver's message are taken by Wuber, and 36 by Warmo's gift. Claim a new number in a shared list before using it. | No list exists, so two addons could pick the same number. |
+| New fields | Fields 1 to 35 of a driver's message are taken by Wuber, 36 by Warmo's gift, and 37 by Soulcab's crew stations (1.1.0). Claim a new number in a shared list before using it. | No list exists, so two addons could pick the same number. |
 | Own extras | Messages only one addon understands stay off the shared channels. | Hailstone does this. |
 | Fares | Show every fare a driver sets, including free. Let riders filter. | Wyft allows free rides and Hailstone starts at 1 copper. Soulcab shows every fare. Wuber hides fares under 1g and ignores those under 50s. |
 | Chat adverts | Start with the addon's own tag, and include `[Wuber]` in the line if its drivers can be booked over the shared network. | Wuber adds its Book link to any line containing `[Wuber]`. Soulcab's adverts do both. WarDash's have no tag. |

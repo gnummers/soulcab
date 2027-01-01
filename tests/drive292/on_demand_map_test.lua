@@ -121,11 +121,12 @@ test("on demand map: packets stay bounded and legacy or malformed updates clear 
 	d.NetBeacon()
 	disconnect()
 	local fields = { W.Mod("Net.Beacons").beaconArgs(W.DriverBeacon()) }
-	local wire = fields[36]
+	local wire = fields[37]
 	ok(wire and #wire == 26)
+	eq(fields[36], "", "field 36 stays free for Warmo's gift")
 	local function receive(data)
-		fields[36] = data
-		local text = W.Encode("D", unpack(fields, 1, data and 36 or 34))
+		fields[37] = data
+		local text = W.Encode("D", unpack(fields, 1, data and 37 or 34))
 		ok(#text <= 250)
 		w:inject("Blue Sky", text, "WHISPER", r)
 		return r.W.drivers["blue sky"].mapSpots
@@ -136,6 +137,11 @@ test("on demand map: packets stay bounded and legacy or malformed updates clear 
 	eq(receive("q00bad"), nil, "unknown place")
 	eq(#receive(wire), 5)
 	eq(receive(nil), nil, "older client")
+	fields[36] = wire
+	w:inject("Blue Sky", W.Encode("D", unpack(fields, 1, 36)), "WHISPER", r)
+	eq(r.W.drivers["blue sky"].mapSpots, nil, "what another addon writes in field 36 is no station")
+	eq(#receive(wire), 5, "nor does it disturb ours")
+	eq(#w.errors, 0, "no error")
 	T.clean(w)
 end)
 
@@ -161,7 +167,7 @@ test("on demand map: the five zone destinations survive a rider round trip", fun
 end)
 
 
-test("on demand map: an older 2.9.5 rider ignores the optional D field 36", function()
+test("on demand map: an older 2.9.5 rider ignores the optional D field 37", function()
 	local Old = dofile(T.dir .. "/lib/oldwuber.lua")(H)
 	local w, a, _, d, disconnect = crew()
 	local old = T.rider(w, "Old Reader", Old.opts("2.9.5", { spot = "Ratchet" }))
@@ -174,6 +180,6 @@ test("on demand map: an older 2.9.5 rider ignores the optional D field 36", func
 	local row = old.W.drivers["blue sky"]
 	ok(row and row.dest, "legacy reader still receives the ordinary driver beacon")
 	eq(row.mapSpots, nil, "legacy reader ignores the extra map field")
-	eq(#w.errors, 0, "legacy reader raises no error on field 36")
+	eq(#w.errors, 0, "legacy reader raises no error on field 37")
 	T.clean(w)
 end)
