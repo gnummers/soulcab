@@ -230,6 +230,13 @@ class Release(unittest.TestCase):
             time.sleep(0.25)
         self.assertTrue(os.path.exists(ended), "it went on in the background")
 
+    def test_a_local_ci_that_could_not_report_is_no_red_and_the_wide_gate_finishes(self):
+        down = "echo GitHub is down; exit 2"
+        code, out = self.run_release("--local-wide", RELEASE_CI=down, RELEASE_GATE='sleep 3; echo "pr-checks: mode=full suite=9/0 => PASS"')
+        self.assertEqual(code, 1, out)
+        self.assertIn("GitHub is down", self.stop_lines(out)[0])
+        self.assertIn("suite=9/0 => PASS", self.stop_lines(out)[0])
+
     def test_the_local_ci_is_asked_about_the_same_remote(self):
         line = next(l for l in read(os.path.join(self.wt, "tools", "release.sh")).splitlines() if "tools/local-ci.py check --event" in l)
         self.assertIn('--remote \\"$remote\\" --base main', line)
