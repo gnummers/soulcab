@@ -26,7 +26,7 @@ for _, way in ipairs({ "after", "stuck", "drawn" }) do
 	end
 	for _, name in ipairs({ "place", "home" }) do
 		local screen = SCREENS[name]
-		A.attack(("dearer-%s-%s"):format(screen.id, way), "a dearer favourite opened 50 ms before the click on " .. screen.name .. "; " .. how, function()
+		A.attack(("dearer-%s-%s"):format(screen.id, way), "a dearer driver, first in line, opened 50 ms before the click on " .. screen.name .. "; " .. how, function()
 			C.dearerOpened(screen, way)
 		end)
 	end
