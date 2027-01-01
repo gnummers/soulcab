@@ -1601,7 +1601,7 @@ function readHere(before)
 	local mapZone
 	if before then
 		mapZone = zoneAt(mapID)
-	elseif not inInstance and mapID and MAP_PLACE[mapID] then
+	elseif not inInstance and mapID and MAP_PLACE[mapID] and MAP_PLACE[mapID].name == "Mount Hyjal" then
 		local info = W.Plain(call(C_Map.GetMapInfo, mapID))
 		local same = zone and type(info) == "table" and str(info.name) == zone
 		if same or not zone or W.CleanDest(zone) == "" then mapZone = MAP_PLACE[mapID] end
