@@ -149,6 +149,7 @@ Driver engine: service state, customer queue, raid summons, trade payment detect
 - `Soulcab/Drive/Mail.lua` (`Drive.Mail`): after-the-ride mail instructions and inbox header scan (`DR.MailLine`, `DR.MailScan`, `DR.MailNote`).
 - `Soulcab/Drive/Trust.lua` (`Drive.Trust`): the driver's joined view of the player's notes on a rider (empty module so far; a later step fills it).
 - `Soulcab/Drive/ScrollHop.lua` (`Drive.ScrollHop`): Scroll of Liminal Passage (item 213548, spell 434752) anti-abuse protection for Warlock summon drivers, on by default (`DR.OnPartySpellcast`, `DR.OnArrivalWithoutSummon`, `DR.Unblock`, `DR.ScrollHopTick`).
+- `Soulcab/Drive/Tours.lua` (`Drive.Tours`): opt-in Sleeping Bag tour note, private quote request queue, and captain-run route roster; no automatic reply, invite, summon, or payment. A new file, so players need a full game restart.
 - `Soulcab/Drive/Commands.lua` (`Drive.Commands`): `/wuber drive` subcommands (`DR.COMMANDS`, `DR.Command`).
 
 ## `Soulcab/UI/`
