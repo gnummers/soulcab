@@ -198,6 +198,10 @@ test("d3 a: every character that isn't plain ASCII in Soulcab's code is in all t
 			if loc == "ruRU" or loc == "koKR" or loc == "zhCN" or loc == "zhTW" then rel = nil end
 		end
 		local src = rel and slurp(ROOT .. "Soulcab/" .. rel:gsub("\\", "/"))
+		-- (a feature holds its words in its own declaration, docs/FEATURES.md: the blocks of the same four languages are drawn in the client's font too)
+		if src and rel:gsub("\\", "/"):match("^Features/%w+/Feature%.lua$") then
+			for _, loc in ipairs({ "ruRU", "koKR", "zhCN", "zhTW" }) do src = src:gsub("\n\t\t" .. loc .. " = {\r?\n.-\n\t\t},", "\n") end
+		end
 		if src then
 			files = files + 1
 			for code in src:gmatch("[^\r\n]+") do
