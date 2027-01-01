@@ -1,6 +1,10 @@
 {
   "released": false,
   "driver_list": "https://helper.soulcab.online",
+  "helper_version": "",
+  "helper_picture": false,
+  "helper_picture_width": 960,
+  "helper_picture_height": 0,
   "wuber_version": "4.2.0",
   "base_url": "https://soulcab.online/",
   "curseforge": "https://www.curseforge.com/wow/addons/wuber",

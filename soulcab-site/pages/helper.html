@@ -1,0 +1,43 @@
+<!--meta {"path":"helper/","title":"Soulcab Helper for Windows","description":"A small open-source Windows app that keeps Soulcab's shared driver list fresh. How to install it, check the download, and what it sends.","crumb":"Soulcab Helper","crumbs":[],"schema":[]}-->
+<header class="page-head"><div class="wrap narrow">{{crumbs}}<p class="eyebrow">Windows app</p><h1>Soulcab Helper</h1><p class="lede">A small open-source app that keeps the shared driver list fresh, so drivers are there when you log in.</p>
+<p><a class="btn btn-gold" href="{{helper_zip}}" rel="noopener">Download version {{helper_version}}</a></p></div></header>
+<div class="wrap narrow prose">
+<p>It sits in your system tray and works with Soulcab, with Wuber, or with both. It never touches the running game, and you need no account.</p>
+<!--if helper_picture--><p><img src="{{root}}assets/img/soulcab-helper.webp" width="{{helper_picture_width}}" height="{{helper_picture_height}}" alt="The Soulcab Helper window with made-up sample characters" loading="lazy" decoding="async" style="max-width:100%;height:auto"></p>
+<!--/if--><h2 id="install">How to install</h2>
+<ol>
+<li>Download <a href="{{helper_zip}}" rel="noopener">SoulcabHelper-{{helper_version}}.zip</a> and <a href="#check">check it</a>.</li>
+<li>Unzip it anywhere and run <code>SoulcabHelper.exe</code>.</li>
+<li>Windows shows a warning, because the app isn't code-signed. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li>The Helper finds your game folder. Tick your characters, pick your realm type and side if asked, and press <strong>Join the Soulcab list</strong>.</li>
+<li>If the game was open, restart it once.</li>
+</ol>
+<h2 id="check">Check the download</h2>
+<p>In PowerShell, in the folder with the zip, run:</p>
+<pre><code>Get-FileHash SoulcabHelper-{{helper_version}}.zip -Algorithm SHA256</code></pre>
+<p>The result should match the <a href="{{helper_zip}}.sha256" rel="noopener">.sha256 file</a> on the <a href="{{helper_release}}" rel="noopener">release page</a>. Capital and small letters don't matter. If it doesn't match, don't run the app.</p>
+<h2 id="sends">What it sends</h2>
+<ul>
+<li><strong>Characters you tick:</strong> name, realm type, faction and role.</li>
+<li><strong>Characters you don't tick:</strong> name, realm type and faction, only so the list can take them off.</li>
+<li><strong>Drivers your addon heard who are already on the list:</strong> name, realm type, faction, place and when they were heard open.</li>
+<li><strong>A random install number</strong>, made once on your PC.</li>
+<li><strong>Which Wuber chat channels worked</strong> for your realm type and faction. Channel names only.</li>
+<li><strong>Which realm type each game server is:</strong> the server number and realm type, never the character's name.</li>
+</ul>
+<p>It never sends your account folder name, file paths, gold, rides, notes, blocks, favourites, chat or anything from another addon.</p>
+<h2 id="public">What others can see</h2>
+<p>Anyone can read the list: character name, role, place and when last heard open, for each realm type and faction. The working channel names and the table of game servers are public too.</p>
+<p>The service keeps install numbers and network addresses only in scrambled form. Network addresses are deleted after the day ends.</p>
+<h2 id="both">If you also have the Wuber Helper</h2>
+<p>Soulcab's list and Wuber's list are separate and share no names, so choose again which characters to list. Names on Wuber's list stay there until you take them off <a href="https://wuber.io/privacy/helper/" rel="noopener">with Wuber</a>, or until no Helper has confirmed them for 30 days.</p>
+<p>You can keep both installed, but only one runs at a time. Quit the Wuber Helper and turn off its <strong>Start with Windows</strong>, then open this one.</p>
+<h2 id="leave">How to take your names off</h2>
+<ul>
+<li>Untick the character in the Helper, or press <strong>Take all my names off</strong>.</li>
+<li>In the game, turn off <strong>List me</strong> in Wuber or <strong>Let others pass on my name</strong> in Soulcab. Either one is enough.</li>
+<li>Use <a href="{{root}}remove-my-name/">Take my name off</a> on this site.</li>
+<li>Stop using the Helper. Names it hasn't confirmed for 30 days are deleted.</li>
+</ul>
+<p>The Soulcab Helper is made from the <a href="https://github.com/WuberAddon/wuber-helper" rel="noopener">Wuber Helper</a> by the Wuber authors, under the same GPL-3.0 licence. <a href="https://github.com/gnummers/wuber-helper" rel="noopener">Source code</a>.</p>
+</div>

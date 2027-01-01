@@ -73,7 +73,16 @@ def main(argv):
     pages.append(adapt(bs.changelog_page(cfg), cfg))
     wuber_assets = os.path.join(bs.SITE, "assets")
     bs.SITE = OWN
-    pages += [m for m in bs.load_pages() if cfg["driver_list"] or m["path"] != "remove-my-name/"]
+    needs = {"remove-my-name/": "driver_list", "helper/": "helper_version"}   # pages that wait for a value in site.json
+    own = [m for m in bs.load_pages() if cfg.get(needs.get(m["path"], "base_url"))]
+    if cfg["helper_version"]:
+        release = "https://github.com/gnummers/wuber-helper/releases/%s/v" + cfg["helper_version"]
+        cfg["helper_release"] = release % "tag"
+        cfg["helper_zip"] = release % "download" + "/SoulcabHelper-%s.zip" % cfg["helper_version"]
+        for m in own:
+            if m["path"] == "helper/":
+                m["body"] = re.sub(r"\{\{(helper_\w+)\}\}", lambda k: str(cfg.get(k.group(1), "")), m["body"])
+    pages += own
 
     if os.path.isdir(out):
         shutil.rmtree(out)
