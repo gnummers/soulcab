@@ -35,7 +35,7 @@ Soulcab is a community fork of [Wuber](https://www.curseforge.com/wow/addons/wub
 
 - **Equal treatment:** founder priority, VIG marks and the starter driver list are gone.
 - **Every fare is shown,** free rides too. Drivers may ask any fare.
-- **Adverts in chat:** Soulcab also lists the ride adverts of other addons, and those players type themselves. You whisper those sellers yourself; they can't be booked in Soulcab.
+- **Adverts in chat:** Soulcab also lists the ride adverts of other addons, and those players type themselves. You can book the ones on Wuber's network in Soulcab, and whisper the others yourself.
 - **Clicker button:** move a friend who came to click your portal from your rider list to your crew with one click, and undo it if you picked the wrong player.
 - **Clearer gifts:** a rider who whispered you is told that a gifted ride costs nothing, and the row on your screen turns gold.
 - **Clearer destination:** the place you picked is the largest line on the summon button.
