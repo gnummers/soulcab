@@ -1523,7 +1523,7 @@ function DR.CheckWuberHourNudge()
 	end
 	whNudgeDay, whNudgePending = day, false
 	local priceStr = W.Money and W.Money(DR.EffectivePrice()) or "67s"
-	DR.Alert(W.Lf("It's gone 4:20pm, it's SOULCAB HOUR! Click Advertise to share your %s summons.", priceStr), "advert", "hour")
+	DR.Alert(W.Lf("It's gone 4:20pm, it's SOULCAB HOUR! Click Advertise to share your %s summons.", priceStr), "advert", "hour", "wuber_hour")
 	return true
 end
 

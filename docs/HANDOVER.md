@@ -136,6 +136,7 @@ An entry says: date and time with time zone, who, branch and last commit, what i
 
 ### Log
 
+- **1 January 2027, 10:42 AM (New York), builder.** `codex/pr-25-sound-packs`: PR #94 adapts the three packs from copied PR #25 by kosmall, adds the Game default, keeps the current mute and sound controls authoritative, and adds focused sound, locale and fit tests. Source generators and licence notes were read; no generator was run. `lua5.1 tools/check.lua`, the 30 focused tests and the light PR gate passed; public scrub found 0 hits. Full suite, native-speaker review and real-game playback remain unproven. A full game restart is required for the new sound files.
 - **31 December 2026, 11 PM (New York), Claude.** Docs only: `docs/TESTING-TODO.md` is new and holds every open test. `AGENTS.md` speaks of Soulcab now and has a part for Codex, and sections 2, 4 and 5 here are brought up to date. No full check was run for it. Waiting for Moose: the play-test, the first real character in the Helper, and the yes to merge.
 - **31 December 2026, 10:20 PM (New York), Claude.** The website is live at soulcab.online, and Moose asked that every deploy goes there. Only this file changed on `claude/soulcab`. No tests were run for it.
 - **31 December 2026, 9:30 PM (New York), Claude.** `claude/soulcab` is 1.0.1 now: the review's fixes, with `docs/release-notes-1.0.1.md`. The release thread builds it for Moose's play-test. Uploading it needs Moose's yes. The CurseForge page text names the new website, soulcab.online; paste it only once that site answers.

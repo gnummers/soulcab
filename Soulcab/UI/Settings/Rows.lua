@@ -276,6 +276,7 @@ local VALUE = {
 		return type(v) == "string" and v or W.L["Thank you, {driver}! o/"]
 	end,
 	driverSounds = function() local v = db().driverSounds return (v == "fares" or v == "off") and v or "all" end,
+	soundPack = function() local v = db().soundPack return W.SOUND_PACKS[v] and v or "game" end,
 	fx = function() return Mod.fxLevel() end,
 	plates = function() return db().plates ~= false and db().emblems ~= false end,
 }
@@ -492,12 +493,16 @@ function PAGES.sound()
 			{ hidden = not december() }),
 	}
 	for _, r in ipairs(Mod.FeatureItems("sound")) do effects[#effects + 1] = r end
+	local row = { id = "soundPack", kind = "soundPack", title = W.L["Sound pack"], value = Mod.Value("soundPack"),
+		tip = W.L["Game: the game's own sounds. Calm: short, soft notes. Varied: a different sound for each moment. Fantasy: lutes, horns and magic. The rising notes on fares play with Game only."],
+	}
 	return {
 		{ id = "sounds", rows = {
 			switch("sound", W.L["Sounds"], W.L["Pings, chimes and the summon alert."],
 				W.L["Plays a sound when a driver accepts, when the summon is up, and on milestones."]), -- the row's tip
 			switch("clickSound", W.L["Button sounds"], W.L["The pop when you click something in Soulcab."], W.L["Off: buttons are silent. Every other sound still plays."]), -- the row's tip
 			switch("soundMaster", W.L["Play Soulcab sounds on the Master channel"], W.L["Heard with the game's Sound Effects off."], W.L["Soulcab's sounds then follow the game's Master volume."]), -- the row's tip
+			row,
 			{ id = "driverSounds", kind = "choice", title = W.L["Driver sounds"], sub = W.L["Coin chime and rising notes on every fare."], value = Mod.Value("driverSounds"),
 				tip = W.L["All: fare chimes, rising run notes and request alerts. Fares only: coin chime and rising notes on fares. Off: silent."], -- the row's tip
 				choices = {
@@ -1250,6 +1255,19 @@ local function makeGroup(page, id)
 	return box
 end
 
+local function soundPackPart(r, item, page)
+	local seg = T.Segmented(r, {
+		{ value = "game", label = W.L["Game"], tip = W.L["The game's own sounds."] },
+		{ value = "calm", label = W.L["Calm"], tip = W.L["Short, soft notes."] },
+		{ value = "varied", label = W.L["Varied"], tip = W.L["A different sound for each moment."] },
+		{ value = "fantasy", label = W.L["Fantasy"], tip = W.L["Lutes, horns and magic."] },
+	}, item.value, function(v) page:Do(item.id, "value", v) end, INNER - 32, 30,
+		{ byLabel = true, stackIfTight = true })
+	st.controls[item.id] = seg
+	function seg.Sync(self, it) if self.value ~= it.value then self:SetValue(it.value) end end
+	return seg
+end
+
 -- A page has another height now: Settings is laid out in the next frame, once for all the pages that grew meanwhile (st.layDue, taken back by
 -- UI.LayoutSettings itself). While nobody sees Settings it waits until it is seen (UI.Settings.Panel makeHead).
 function Mod.AskLayout()
@@ -1489,7 +1507,7 @@ end
 function Mod.buildSoundPage(makePage)
 	st.sound = makePage("sound", false)
 	st.secY.sound = { st.sound, 0 }
-	Mod.Page(st.sound, Mod, "sound")
+	Mod.Page(st.sound, Mod, "sound", { soundPack = soundPackPart })
 end
 
 -- Check my game and its results card in a frame of their own, so the check is the last row of the page in both modes, directly

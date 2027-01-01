@@ -4815,6 +4815,16 @@ L["thank you thanks thx alert alerts sound banner glow bell quiet mute"] = "obri
 L["Clicker"] = "Clicador"
 L["They came to click the portal: off your rider list, nothing to pay, and in your crew. Wrong player? Click Undo, or Remove on the Crew page."] = "Veio clicar no portal: sai da sua lista de passageiros, não paga nada e entra na sua equipe. Jogador errado? Clique em Desfazer, ou em Remover na página Equipe."
 L["Takes them out of your crew and puts them back on your list."] = "Tira da sua equipe e coloca de volta na sua lista."
+L["Sound pack"] = "Pacote sonoro"
+L["Game: the game's own sounds. Calm: short, soft notes. Varied: a different sound for each moment. Fantasy: lutes, horns and magic. The rising notes on fares play with Game only."] = "Jogo: os sons do próprio jogo. Calmo: notas curtas e suaves. Variado: um som diferente para cada momento. Fantasia: alaúdes, trompas e magia. As notas ascendentes das corridas só tocam com Jogo."
+L["Game"] = "Jogo"
+L["The game's own sounds."] = "Os sons do próprio jogo."
+L["Short, soft notes."] = "Notas curtas e suaves."
+L["Varied"] = "Variado"
+L["A different sound for each moment."] = "Um som diferente para cada momento."
+L["Fantasy"] = "Fantasia"
+L["Lutes, horns and magic."] = "Alaúdes, trompas e magia."
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Stop taking riders. If riders are still with you, Wuber asks first. You vanish from the map."] = "Parar de receber passageiros. Se ainda houver passageiros com você, o Wuber pergunta antes. Você some do mapa."
 -- L["%dm"] = "%d min"
@@ -5436,4 +5446,5 @@ L["Takes them out of your crew and puts them back on your list."] = "Tira da sua
 -- L["Click when you give this rider a ride as a gift: it stamps today's date, so you never gift the same person twice."] = "Clique quando der uma corrida de presente a este passageiro: marca a data de hoje, para você nunca presentear a mesma pessoa duas vezes."
 -- L["A customer's note, rides and Gifted stamp show here."] = "A nota, as corridas e a marca de Presenteado de um cliente aparecem aqui."
 -- L["Click: the note and the Gifted stamp."] = "Clique: a nota e a marca de Presenteado."
+
 end

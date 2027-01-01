@@ -4908,6 +4908,16 @@ L["thank you thanks thx alert alerts sound banner glow bell quiet mute"] = "сп
 L["Clicker"] = "Кликер"
 L["They came to click the portal: off your rider list, nothing to pay, and in your crew. Wrong player? Click Undo, or Remove on the Crew page."] = "Пришёл кликать портал: уходит из списка пассажиров, ничего не платит и попадает в вашу команду. Не тот игрок? Нажмите «Отменить» или «Удалить» на странице «Команда»."
 L["Takes them out of your crew and puts them back on your list."] = "Убирает игрока из вашей команды и возвращает в ваш список."
+L["Sound pack"] = "Набор звуков"
+L["Game: the game's own sounds. Calm: short, soft notes. Varied: a different sound for each moment. Fantasy: lutes, horns and magic. The rising notes on fares play with Game only."] = "Игра: звуки самой игры. Спокойный: короткие мягкие ноты. Разный: свой звук для каждого события. Фэнтези: лютни, рога и магия. Восходящие ноты при оплате звучат только с набором «Игра»."
+L["Game"] = "Игра"
+L["The game's own sounds."] = "Звуки самой игры."
+L["Short, soft notes."] = "Короткие мягкие ноты."
+L["Varied"] = "Разный"
+L["A different sound for each moment."] = "Свой звук для каждого события."
+L["Fantasy"] = "Фэнтези"
+L["Lutes, horns and magic."] = "Лютни, рога и магия."
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Stop taking riders. If riders are still with you, Wuber asks first. You vanish from the map."] = "Перестать брать пассажиров. Если пассажиры ещё с вами, Wuber сначала спросит. Вы исчезнете с карты."
 -- L["%dm"] = "%d мин"
@@ -5548,4 +5558,5 @@ L["Takes them out of your crew and puts them back on your list."] = "Убира�
 -- L["Click when you give this rider a ride as a gift: it stamps today's date, so you never gift the same person twice."] = "Нажмите, когда дарите этому пассажиру поездку: ставится сегодняшняя дата, чтобы вы не дарили одному и тому же дважды."
 -- L["A customer's note, rides and Gifted stamp show here."] = "Здесь видны заметка, поездки и отметка подарка клиента."
 -- L["Click: the note and the Gifted stamp."] = "Нажмите: заметка и отметка подарка."
+
 end
