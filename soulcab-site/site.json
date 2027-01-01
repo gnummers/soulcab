@@ -1,5 +1,6 @@
 {
   "released": false,
+  "new_year": true,
   "driver_list": "https://helper.soulcab.online",
   "helper_version": "1.2.0",
   "helper_picture": true,

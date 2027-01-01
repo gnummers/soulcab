@@ -31,14 +31,17 @@
 <link rel="preload" href="{{root}}assets/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{root}}assets/site.css">
 <script src="{{root}}assets/js-boot.js"></script>
-{{jsonld}}
+<!--if new_year--><link rel="stylesheet" href="{{root}}assets/new-year.css">
+<script src="{{root}}assets/new-year.js"></script>
+<!--/if-->{{jsonld}}
 </head>
 <body class="{{body_class}}">
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top">
+<!--if new_year--><p class="ny-hello">Happy New Year 2027 from Soulcab!</p>
+<!--/if--><header class="top">
   <div class="wrap top-row">
     <a class="brand" href="{{root}}" aria-label="Soulcab home">
-      <img src="{{root}}assets/img/soulcab-96.webp" width="40" height="40" alt="">
+      <span class="brand-mark"><img src="{{root}}assets/img/soulcab-96.webp" width="40" height="40" alt=""></span>
       <span>Soulcab</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">Menu</button>
