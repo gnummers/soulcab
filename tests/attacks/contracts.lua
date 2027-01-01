@@ -315,13 +315,19 @@ return function(T, A)
 		T.clean(w)
 	end
 
-	-- "Up to 1g 2s", a favourite at 1g 1s first in line. She raises her price before the page is drawn again: she is neither asked nor
+	-- A driver nobody knows yet to be reached stands after the others, whatever they ask: so a dearer driver is first in line (#28: before,
+	-- the favourite was; now the lowest fare goes first and no favourite has an advantage).
+	local function afterTheOthers(S, late)
+		local real = S.r.W.Unchecked
+		S.r.W.Unchecked = function(key) return key == late or real(key) end -- stub: true for a driver whose whisper has not got there yet
+	end
+
+	-- "Up to 1g 2s", a driver at 1g 1s first in line. She raises her price before the page is drawn again: she is neither asked nor
 	-- whispered, the other driver is, at the price shown.
 	function C.favouriteRaised(screen, way)
 		local S = C.scene({ second = { price = 10200 } })
 		local w, r = S.w, S.r
-		r.W.ToggleFav(S.akey)
-		ok(r.W.IsFav(S.akey), "control: she is a favourite")
+		afterTheOthers(S, S.bkey)
 		local button = C.open(S, screen)
 		eq(r.W.Booking.Plan(C.PLACE, 100000).drivers[1].key, S.akey, "control: and first in line")
 		if way == "stuck" then C.fightStuck(S) elseif way == "drawn" then C.fight(S) end
@@ -334,7 +340,7 @@ return function(T, A)
 		r:clickOn(button)
 		w:advance(0.3)
 		local sent = C.sent(S)
-		for _, x in ipairs(sent.whispers) do A.promise(not same(S, x.to, T.ANITA), "no whisper to a favourite who raised her price") end
+		for _, x in ipairs(sent.whispers) do A.promise(not same(S, x.to, T.ANITA), "no whisper to a driver who raised her price") end
 		C.oneRequest(S, sent, way, { to = T.BOB, place = C.PLACE, price = 10200, words = words }, "one click")
 		T.clean(w)
 	end
@@ -370,12 +376,12 @@ return function(T, A)
 		T.clean(w)
 	end
 
-	-- "Up to 1g 1s". A favourite at 8g opens, who would be first in line; the page is drawn again ("up to 8g") and the click comes 50 ms
+	-- "Up to 1g 1s". A driver at 8g opens, who is first in line (afterTheOthers); the page is drawn again ("up to 8g") and the click comes 50 ms
 	-- later. The one at 1g 1s is asked and whispered, and after her no nobody dearer is.
 	function C.dearerOpened(screen, way)
 		local S = C.scene({ second = { price = C.HIKED, state = "busy" } })
 		local w, r = S.w, S.r
-		r.W.ToggleFav(S.bkey)
+		afterTheOthers(S, S.akey)
 		local button = C.open(S, screen)
 		ok(C.says(r, screen.words(S), C.SHOWN), "control: the button said 1g 1s")
 		if way == "stuck" then C.fightStuck(S) elseif way == "drawn" then C.fight(S) end
@@ -384,7 +390,7 @@ return function(T, A)
 			local b = r.W.drivers[S.bkey]
 			return b and b.state == "open"
 		end)
-		eq(r.W.Booking.Plan(C.PLACE, 100000).drivers[1].key, S.bkey, "control: the favourite is first in line now")
+		eq(r.W.Booking.Plan(C.PLACE, 100000).drivers[1].key, S.bkey, "control: the dearer one is first in line now")
 		r.W.UI.RefreshNow()
 		ok(C.says(r, screen.words(S), C.HIKED), "control: the button says up to 8g")
 		w:advance(0.05)

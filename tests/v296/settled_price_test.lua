@@ -1,6 +1,7 @@
--- 2.9.6: a lowered price settles before it counts for the order (Net/Beacons.lua W.OrderPrice).
---   the rule      for ten minutes a driver keeps the place of the highest price heard from them; a raise counts at once; time
---                 alone moves them when it is over, with one redraw; what is shown, asked and limited is the present price
+-- 2.9.6: a lowered price settles before it counts for the price statistics and the looks (Net/Beacons.lua W.OrderPrice). Whom a rider
+-- is offered and every list go by the present price at once (the cheapest fare first: nkaminsk's change, and the maintainer's decision).
+--   the rule      for ten minutes W.OrderPrice has the highest price heard from a driver; a raise counts at once; time
+--                 alone ends it, with one redraw; what is shown, asked, ordered by and limited is the present price
 --   every road    up and down, a little lower each time, another place, closing and opening, another realm type, the driver's
 --                 own table, the community's channel, the WUBER HOUR mark: a lower price settles for ten minutes all the same
 --   own word      nobody else's word gets into a driver's record, and no price of one ride does
@@ -40,7 +41,6 @@ local function rider(seed, name, opts)
 	-- (the fares here are 2.9.6's, from 50s on. Version 3 puts a fare under W.MIN_PRICE after the others, tests/net/quiet_price_test.lua:
 	-- with the lowest fare back at 50s only the rule under test orders them. The same at version 3's own fares: the last test)
 	r.W.MIN_PRICE = 5000
-	r.W.DriverList.CLOSE_FARE = 0 -- (2.9.8: here every copper counts; who shares close fares: tests/v2961/close_fares_test.lua)
 	T.settle(w)
 	return w, r
 end
@@ -51,8 +51,20 @@ local function names(list)
 	for i, d in ipairs(list) do out[i] = d.name end
 	return table.concat(out, ",")
 end
--- a driver's place, the same in every order of the rider's Wuber, or the orders where it is not
+-- a driver's place by the settled prices (W.OrderPrice): what the price statistics and the looks go by, and no order of drivers
 local function place(r, name)
+	local W, list = r.W, {}
+	for _, d in pairs(W.drivers) do if not d.told then list[#list + 1] = d end end
+	table.sort(list, function(a, b)
+		local pa, pb = W.OrderPrice(a), W.OrderPrice(b)
+		if pa ~= pb then return pa < pb end
+		return W.TieRank(a.key) < W.TieRank(b.key)
+	end)
+	for i, d in ipairs(list) do if d.name == name then return i end end
+	return 0
+end
+-- a driver's place by the present price, the same in every order of the rider's Wuber, or the orders where it is not
+local function stands(r, name)
 	local W = r.W
 	local plan = {}
 	for i, e in ipairs(W.Booking.Plan(SPOT, 1000000).drivers) do plan[i] = e.driver end
@@ -92,19 +104,20 @@ end
 -- The rule
 ---------------------------------------------------------------------------
 
-test("296 settled: a lowered price is shown and asked at once and counts for the order ten minutes later, in every list", function()
+test("296 settled: a lowered price is shown, asked and first in every list at once; the settled one has it ten minutes later", function()
 	local s = scene(1)
 	local W = s.r.W
 	eq(s.place(), 3, "setup: the dearest is last")
 	s.say(5000)
-	eq(s.place(), 3, "lowered: still last")
+	eq(s.place(), 3, "lowered: the settled price still last")
+	eq(stands(s.r, MOVER), 1, "first in every list at once")
 	eq(W.UI.Driver(W.Key(MOVER)).price, 5000, "the row shows the present price")
-	eq(W.OrderPrice(row(s.r, MOVER)), 12000, "the order has the one before")
+	eq(W.OrderPrice(row(s.r, MOVER)), 12000, "the settled one is the one before")
 	eq(W.OrderPrice(W.UI.Driver(W.Key(MOVER))), 12000, "from a screen's view of the row too")
 	ok(W.Prominence(row(s.r, MOVER)) < W.Prominence(row(s.r, FAIR[2])), "their pin and card glow as before")
-	eq(W.LowerFare(row(s.r, MOVER), row(s.r, FAIR[1])), false, "the fare to name is the steady one's")
+	eq(W.LowerFare(row(s.r, MOVER), row(s.r, FAIR[1])), true, "the fare to name is theirs")
 	local n, from = W.Map.DriversTo({ name = SPOT })
-	eq(n .. " " .. from, "3 8000", "the map counts all three and names that fare too")
+	eq(n .. " " .. from, "3 5000", "the map counts all three and names that fare too")
 	s.play(540, 60, function() return 5000 end)
 	eq(s.place(), 3, "nine minutes later: still")
 	s.play(120, 60, function() return 5000 end)
@@ -125,8 +138,10 @@ test("296 settled: a raise counts at once", function()
 	eq(s.place(), 1, "setup: the cheapest is first")
 	s.say(8500)
 	eq(s.place(), 2, "raised: between the two")
+	eq(stands(s.r, MOVER), 2, "in every list too")
 	s.say(20000)
 	eq(s.place(), 3, "and again: last")
+	eq(stands(s.r, MOVER), 3, "in every list too")
 	T.clean(s.w)
 end)
 
@@ -166,41 +181,42 @@ test("296 settled: a price limit goes by the present price", function()
 	local s = scene(4)
 	s.say(5000)
 	eq(names(s.r.W.DriverList.OpenFor(SPOT, 6000)), MOVER, "under the limit now: offered")
-	eq(names(s.r.W.DriverList.OpenFor(SPOT, 8500)), FAIR[1] .. "," .. MOVER, "behind the steady one")
+	eq(names(s.r.W.DriverList.OpenFor(SPOT, 8500)), MOVER .. "," .. FAIR[1], "before the dearer one")
 	s.say(12000)
 	eq(names(s.r.W.DriverList.OpenFor(SPOT, 8500)), FAIR[1], "over it again: not offered")
 	T.clean(s.w)
 end)
 
-test("296 settled: at the same price in the order nothing but the usual rules decides, a VIG mark neither; the lower present price is no help", function()
-	local firsts = 0
+test("296 settled: a silver less is first in every list at once, and a VIG mark changes nothing", function()
 	for seed = 1, 6 do
 		local w, r = rider(seed, "Rider " .. string.char(64 + seed) .. "x")
 		local all = { MOVER, "Fair Ax", "Fair Bx", "Fair Cx", "Fair Dx" }
 		for _, n in ipairs(all) do say(w, r, n, 9000) end
 		w:advance(120)
 		local before = names(r.W.DriversSorted())
-		say(w, r, MOVER, 8900)
-		for _, list in ipairs({ r.W.DriversSorted(), r.W.UI.Drivers(), r.W.DriverList.Sorted("best"), r.W.DriverList.Sorted("ready") }) do
-			eq(names(list), before, "rider " .. seed .. ": the same order as before")
+		for _, list in ipairs({ r.W.UI.Drivers(), r.W.DriverList.Sorted("best"), r.W.DriverList.Sorted("ready") }) do
+			eq(names(list), before, "rider " .. seed .. ": one order at one price")
 		end
-		if r.W.DriversSorted()[1].name == MOVER then firsts = firsts + 1 end
 		V.mark(r.W, "Fair Cx")
-		eq(names(r.W.DriverList.Sorted("best")), before, "a VIG mark changes nothing at one price in the order")
+		eq(names(r.W.DriverList.Sorted("best")), before, "a VIG mark changes nothing at one price")
+		say(w, r, MOVER, 8900)
+		before = MOVER .. "," .. (("," .. before .. ","):gsub("," .. MOVER .. ",", ",")):sub(2, -2)
+		for _, list in ipairs({ r.W.DriversSorted(), r.W.UI.Drivers(), r.W.DriverList.Sorted("best"), r.W.DriverList.Sorted("ready") }) do
+			eq(names(list), before, "rider " .. seed .. ": the cheaper one first, the others as before")
+		end
 		T.clean(w)
 	end
-	ok(firsts < 6, "the lowered one is not first for everybody")
 end)
 
-test("296 settled: the small cards and the news of favourites take the steady one of two", function()
+test("296 settled: the small cards and the news of favourites take the cheaper one of two", function()
 	local s = scene(7)
 	local w, r = s.w, s.r
 	local W = r.W
-	-- the card at a flight master's map, with both pins alike (Prominence has the settled price in it already)
+	-- the card at a flight master's map, with both pins alike
 	s.say(5000)
 	local alike, cant = W.UI.Prominence, W.FlightUnreachable
 	W.UI.Prominence, W.FlightUnreachable = function() return 0.5 end, function() return true end
-	eq(W.Mod("UI.Bird").Pick().name, FAIR[1], "the card names the steady one")
+	eq(W.Mod("UI.Bird").Pick().name, MOVER, "the card names the cheaper one")
 	W.UI.Prominence, W.FlightUnreachable = alike, cant
 	-- two favourites who open at the same moment
 	local got
@@ -218,7 +234,7 @@ test("296 settled: the small cards and the news of favourites take the steady on
 	fighting = false
 	r:fire("PLAYER_REGEN_ENABLED")
 	w:advance(1)
-	eq(got, FAIR[1] .. " of 2", "the news names the steady one")
+	eq(got, MOVER .. " of 2", "the news names the cheaper one")
 	T.clean(w)
 end)
 
@@ -586,7 +602,7 @@ test("296 settled hour: everybody who drops to the hour's price counts with it a
 	say(w, r, FAIR[1], 8000)
 	eq(r.W.OrderPrice(row(r, MOVER)), 6700, "from 1g 20s to the hour's price at once")
 	eq(r.W.OrderPrice(row(r, FAIR[2])), 6700, "the other one too")
-	eq(r.W.DriversSorted()[3].name, FAIR[1], "both before the one without the hour")
+	eq(r.W.DriversSorted()[3].name, FAIR[1], "both before the dearer one")
 	-- the hour goes by
 	for m = 21, 59 do setClock(r, 16, m) w:advance(60) hour(MOVER) hour(FAIR[2]) say(w, r, FAIR[1], 8000) end
 	for m = 0, 19 do setClock(r, 17, m) w:advance(60) hour(MOVER) hour(FAIR[2]) say(w, r, FAIR[1], 8000) end
@@ -612,10 +628,9 @@ test("296 settled hour: a price below the hour's settles in the hour as well; th
 	others()
 	hour(MOVER, 6700)
 	w:advance(10)
-	local before = names(r.W.DriversSorted())
 	hour(MOVER, 6600)
 	eq(r.W.OrderPrice(row(r, MOVER)), 6700, "a silver under the hour's price: as the others")
-	eq(names(r.W.DriversSorted()), before, "the order of before")
+	eq(r.W.DriversSorted()[1].name, MOVER, "and a silver cheaper: first")
 	for i = 1, 30 do
 		w:advance(5)
 		others()
@@ -778,13 +793,12 @@ local function evening(settle, pattern, minutes)
 	for i = 1, 20 do
 		local r = Swarm.addClient(w, "Rider " .. string.char(64 + i) .. "x", { light = true })
 		r.W.Mod("Net.Base").NETK.PRICE_SETTLE = settle
-		r.W.DriverList.CLOSE_FARE = 0 -- (as above: every copper counts here)
 		Swarm.setWindow(r, true)
 		riders[i] = r
 		w:advance(1)
 	end
 	w:advance(90)
-	local o = { looks = 0, first = 0, empty = 0, lows = 0, early = 0 } -- (early: first in the first minute, when some riders have only just heard of them)
+	local o = { looks = 0, first = 0, dear = 0, empty = 0, lows = 0 } -- (dear: first at the higher price)
 	for t = 5, minutes * 60, 5 do
 		local p = pattern(t)
 		if p ~= mover.W.Char().price then
@@ -797,7 +811,7 @@ local function evening(settle, pattern, minutes)
 			o.looks = o.looks + 1
 			if not e then o.empty = o.empty + 1 elseif e.name == MOVER then
 				o.first = o.first + 1
-				if t <= 60 then o.early = o.early + 1 end
+				if e.price >= 20000 then o.dear = o.dear + 1 end
 			end
 			local d = row(r, MOVER)
 			if d and d.price < 20000 then o.lows = o.lows + 1 end
@@ -807,26 +821,18 @@ local function evening(settle, pattern, minutes)
 	return o
 end
 
-test("296 settled measured: a price that jumps under the others every few seconds is no longer asked first by twenty riders", function()
+test("296 settled measured: a price that jumps under the others every few seconds is asked first only while it is the lowest", function()
 	local function jumps(t) return math.floor(t / 10) % 2 == 0 and 40000 or 19800 end -- (ten seconds at 4g, ten just under the lowest)
-	local before, after = evening(0, jumps, 20), evening(600, jumps, 20)
-	-- one who goes under the others once and stays there
-	local function once(t) return t < 120 and 40000 or 19800 end
-	local lone = evening(600, once, 20)
+	local o = evening(600, jumps, 5)
 	if os.getenv("WUBER_SETTLE_SAY") then
-		for name, o in pairs({ ["jumping, before"] = before, ["jumping, after"] = after, ["lowered once at 2 min, after"] = lone }) do
-			print(("%s: first in %.1f %% of %d looks (nobody listed: %d; in the first minute: %d of the %d; seen at the lower price: %.1f %%)"):format(name, o.share, o.looks, o.empty, o.early, o.first, o.lows / o.looks * 100))
-		end
+		print(("jumping: first in %.1f %% of %d looks (at the higher price: %d; nobody listed: %d; seen at the lower price: %.1f %%)"):format(o.share, o.looks, o.dear, o.empty, o.lows / o.looks * 100))
 	end
-	ok(before.share > 25, "without the rule: first in " .. before.share .. " % of the looks")
-	-- (a rider who has just logged in and hears the lower price first knows no other: that lasts until they have heard the higher one)
-	eq(after.first - after.early, 0, "with it: never first once the riders have heard both prices")
-	ok(after.share < 2, "and in all in " .. after.share .. " % of the looks")
-	ok(after.lows > after.looks / 4, "though the riders saw the lower price: " .. after.lows .. " of " .. after.looks)
-	ok(lone.share > 25 and lone.share < 55, "who lowers once and stays is first after ten minutes: " .. lone.share .. " %")
+	eq(o.dear, 0, "never first at the higher price: the rider is asked for the lowest fare there is")
+	eq(o.first, o.lows, "and first whenever the lower one counts")
+	ok(o.lows > o.looks / 4, "setup: the riders saw the lower price: " .. o.lows .. " of " .. o.looks)
 end)
 
-test("296 settled: at version 3's fares, a very low one among them: the lowered price waits its ten minutes too", function()
+test("296 settled: at version 3's fares, a very low one among them: the lowered price counts at once, and the very low one stays last", function()
 	local w, r = rider(61)
 	r.W.QUIET_UNDER = 10000
 	local W, price = r.W, 24000
@@ -838,11 +844,9 @@ test("296 settled: at version 3's fares, a very low one among them: the lowered 
 	eq(best(), FAIR[1] .. "," .. FAIR[2] .. "," .. MOVER .. ",Low Ll", "setup: by the price, the very low fare after them")
 	price = 12000
 	all()
-	eq(best(), FAIR[1] .. "," .. FAIR[2] .. "," .. MOVER .. ",Low Ll", "lowered: the same order")
+	eq(best(), MOVER .. "," .. FAIR[1] .. "," .. FAIR[2] .. ",Low Ll", "lowered: first at once; the very low fare stays last")
 	eq(W.UI.Driver(W.Key(MOVER)).price, 12000, "shown at the present price")
-	play(9)
-	eq(best(), FAIR[1] .. "," .. FAIR[2] .. "," .. MOVER .. ",Low Ll", "nine minutes later: still")
-	play(2)
-	eq(best(), MOVER .. "," .. FAIR[1] .. "," .. FAIR[2] .. ",Low Ll", "eleven minutes later: first; the very low fare stays last")
+	play(11)
+	eq(best(), MOVER .. "," .. FAIR[1] .. "," .. FAIR[2] .. ",Low Ll", "eleven minutes later: the same")
 	T.clean(w)
 end)

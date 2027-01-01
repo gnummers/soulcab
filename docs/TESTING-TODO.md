@@ -37,6 +37,9 @@ Close the game completely and start it again after installing; `/reload` is not 
   *Pass:* each side sees the other and can book. Write down what didn't work, for the proposal to the other authors.
 - [ ] **G11. "Send feedback" is hidden** in Help, also with the Helper installed.
 
+- [ ] **G12. The New Year 2027 pictures,** in a build that has `Soulcab/Media/newyear/` and before 1 February 2027. Restart the game, open the window, look at the opening picture, the Eats tab and the map page inside a dungeon.
+  Good: party hats and fireworks, nothing cut off or blank. From 1 February the everyday pictures are back.
+
 Older parts that are also still unproven in the real game are marked "not yet proven in the real game" in [PLAYER-GUIDE.md](PLAYER-GUIDE.md) (its section 11 sums them up). What a `/reload` in the middle of an update does: "What only the real game can show" in [RELOAD-PROOF.md](RELOAD-PROOF.md).
 
 ## 2. Soulcab Helper 1.2.0

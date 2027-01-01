@@ -2,7 +2,7 @@
 -- riders' lists. The rider's side holds the same: open drivers at one place whom this rider saw in one group, each saying "open"
 -- there, take ONE turn among equal and close fares (W.DriverList "offer", whom a booking asks first), not one each. Nobody is
 -- hidden, no list changes, and the cheapest outright is first as ever.
---   the share   one driver beside a group of four at a close fare: 1 turn in 5 before, 1 in 2 after a ride with the group
+--   the share   one driver beside a group of four at the same fare: 1 turn in 5 before, 1 in 2 after a ride with the group
 --   seen        only in the rider's own group, only on the drivers' own "open" there; kept for a week
 --   kept        drivers on their own keep their place: what rows say of their seats puts nobody together, the lists are as before
 -- What a rider gets is looked at from outside: W.DriverList.OpenFor and the booking (W.Booking).
@@ -109,19 +109,19 @@ end
 -- The share
 ---------------------------------------------------------------------------
 
-test("one group: beside a group of four at a close fare, a driver on their own has every second rider, not every fifth", function()
+test("one group: beside a group of four at the same fare, a driver on their own has every second rider, not every fifth", function()
 	local w, r = world()
 	hear(w, r, "Solo Ex", { price = 2 * G })
 	-- before any ride with them: four rows, four turns, whatever the rows say of their seats
 	for _, seats in ipairs({ 33, 32, 31 }) do
-		for _, n in ipairs(FOUR) do hear(w, r, n, { price = 2.2 * G, seats = seats }) end
+		for _, n in ipairs(FOUR) do hear(w, r, n, { price = 2 * G, seats = seats }) end
 		w:advance(5)
 	end
 	eq(#offered(r), 5, "all five are offered")
 	local before = firsts(r, "Solo Ex")
 	ok(before >= RIDERS * 0.12 and before <= RIDERS * 0.28, "every row its own turn: about a fifth, got " .. before .. " of " .. RIDERS)
 	-- after one ride in their group
-	rideWithFour(w, r, 2.2 * G)
+	rideWithFour(w, r, 2 * G)
 	hear(w, r, "Solo Ex", { price = 2 * G })
 	w:advance(1)
 	eq(#offered(r), 5, "all five are still offered")
@@ -136,9 +136,9 @@ end)
 
 test("one group: the group stays whole and together in the offer; two drivers on their own and the group have a third each", function()
 	local w, r = world()
-	rideWithFour(w, r, 2.2 * G)
+	rideWithFour(w, r, 2 * G)
 	hear(w, r, "Solo Ex", { price = 2 * G })
-	hear(w, r, "Solo Fx", { price = 2.5 * G })
+	hear(w, r, "Solo Fx", { price = 2 * G })
 	w:advance(1)
 	local one, other, group, lead = 0, 0, 0, {}
 	for i = 1, RIDERS do
@@ -163,7 +163,7 @@ end)
 test("one group: the cheapest outright is first as ever, a group or a driver on their own", function()
 	local w, r = world()
 	rideWithFour(w, r, 1.5 * G)
-	hear(w, r, "Solo Ex", { price = 3 * G }) -- (3g is not close to 1g50s)
+	hear(w, r, "Solo Ex", { price = 3 * G })
 	w:advance(1)
 	for _, on in ipairs({ true, false }) do
 		eq(with(r, on, function() return firsts(r, "Solo Ex") end), 0, "the group asks far less: first for every rider")
@@ -171,8 +171,8 @@ test("one group: the cheapest outright is first as ever, a group or a driver on 
 	end
 	T.clean(w)
 	w, r = world()
-	rideWithFour(w, r, 2.2 * G)
-	hear(w, r, "Solo Ex", { price = 1 * G }) -- (2g20s is not close to 1g)
+	rideWithFour(w, r, 2 * G)
+	hear(w, r, "Solo Ex", { price = 1 * G })
 	w:advance(1)
 	ok(r.W.DriverList.OneGroup("Crew Ax", "Crew Bx"), "setup: one turn")
 	for _, on in ipairs({ true, false }) do

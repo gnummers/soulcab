@@ -28,7 +28,7 @@
 -- The answer is a D by whisper, the same as to every question, so a caller has nothing new to read.
 --
 -- WHO ANSWERS. The drivers hear each other on the channel. Each puts the free drivers of that place whom they heard themselves in the
--- order in which a rider's booking takes them (Net.DriverList "offer": marks and WUBER HOUR, a very low fare last, close fares as one,
+-- order in which a rider's booking takes them (Net.DriverList "offer": the cheapest present fare, a very low one last,
 -- then the rider's own steady number) and answers the n-th try when they are among the first K.TOP[n]. Who has riders waiting answers
 -- from the second try on. A rider's favourites, and who let them down, only the rider knows: they whisper the call to a favourite, who
 -- answers whatever their place in the order, and sort the offers. A guild ride on the house is always offered: nobody else knows of it.
@@ -106,33 +106,28 @@ local function mayRead(key, t)
 	return true
 end
 
--- What a rider's booking compares before the price (W.VigStanding and the quiet fares of Net.DriverList), as another driver can know it:
--- the smaller goes first. The rider's own price limit is not known here: the one everybody starts with.
-local function standing(price, hour)
-	if hour then return 2 end
+-- What a rider's booking compares before the price (the quiet fares of Net.DriverList), as another driver can know it: the smaller goes
+-- first. No WUBER HOUR and no mark counts.
+local function standing(price)
 	return price < W.QUIET_UNDER and 20 or 4
 end
 
 -- The free drivers of this place whom I heard myself and who can answer a call, best first for this rider; me: my own row, or nil.
--- Close fares count as the lowest of their standing. One who is offered to nobody here, or is of another realm type, takes no place in it.
+-- The cheapest fare goes first, to the copper, as in a booking. One who is offered to nobody here, or is of another realm type, takes no place in it.
 local function order(rider, place, me)
-	local DL, list, low, ours = W.DriverList, {}, {}, W.RulesetSure()
+	local DL, list, ours = W.DriverList, {}, W.RulesetSure()
 	for k, d in pairs(W.drivers) do
 		if d.dest and not d.told and k ~= rider and k ~= W.myKey and not W.IsHidden(k)
 			and not (ours and (d.ruleset or "") ~= "" and d.ruleset ~= ours) and DL.FreeOnly(d) and W.VerAtLeast(d.ver, K.SINCE) and W.GoesTo(d.dest, place) then
-			local price = W.OrderPrice(d)
-			list[#list + 1] = { key = k, d = d, price = price, lead = standing(price, d.wuberHour == true) }
+			local price = W.Num(d.price) or 0
+			list[#list + 1] = { key = k, d = d, price = price, lead = standing(price) }
 		end
 	end
 	list[#list + 1] = me
-	for _, e in ipairs(list) do if not low[e.lead] or e.price < low[e.lead] then low[e.lead] = e.price end end
-	for _, e in ipairs(list) do
-		e.cost = DL.CloseTo(low[e.lead], e.price) and low[e.lead] or e.price
-		e.tie = W.EvenNumber(rider .. "|" .. e.key)
-	end
+	for _, e in ipairs(list) do e.tie = W.EvenNumber(rider .. "|" .. e.key) end
 	table.sort(list, function(a, b)
 		if a.lead ~= b.lead then return a.lead < b.lead end
-		if a.cost ~= b.cost then return a.cost < b.cost end
+		if a.price ~= b.price then return a.price < b.price end
 		if a.tie ~= b.tie then return a.tie < b.tie end
 		return a.key < b.key
 	end)
@@ -141,7 +136,7 @@ end
 
 -- Which place in that order is mine (1: first). Who is not free comes after everybody who is.
 local function turnOf(rider, place, b, free)
-	local me = free and { key = W.myKey, price = b.price, lead = standing(b.price, b.wuberHour == true) } or nil
+	local me = free and { key = W.myKey, price = b.price, lead = standing(b.price) } or nil
 	local list = order(rider, place, me)
 	for i, e in ipairs(list) do if e == me then return i end end
 	return #list + 1
