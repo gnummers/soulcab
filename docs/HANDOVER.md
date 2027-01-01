@@ -2,7 +2,7 @@
 
 For the coding agent (Codex, or any other) that takes over when Claude stops, for example at a usage limit. It stands on its own: Claude's chats and shared files can't be read from outside, so what you need is here or on GitHub. "Moose" is the maintainer.
 
-**State written 1 January 2027, 6:30 AM (New York)**, with `main` at `4ecc181a`. It gets old quickly. The branches and pull requests are the truth; section 3 says how to refresh it.
+**State written 1 January 2027, 12:30 PM (New York)**, with `main` at `bfad3b34`. It gets old quickly. The branches and pull requests are the truth; section 3 says how to refresh it.
 
 ## 1. Rules that come first
 
@@ -61,11 +61,11 @@ If your sandbox has no network, run fetch, push and `gh` outside it through its 
 | Branch | Pull request | What it is | State |
 | --- | --- | --- | --- |
 | `main` | [82](https://github.com/gnummers/soulcab/pull/82), [83](https://github.com/gnummers/soulcab/pull/83) and [89](https://github.com/gnummers/soulcab/pull/89), merged | The addon, 1.0.1, and the local checks | 82 and 83 each passed the full check before the merge. An early build was play-tested by Moose with good results. The adverts, fares, chat reading and the fixes of 1.0.1 have only run in the simulated game. 1.0.0 and 1.0.1 are uploaded to CurseForge and wait for a moderator |
-| `claude/soulcab-links` | open | The links to this repository's new name | For the version after 1.0.1. GitHub forwards the old links |
+| `claude/soulcab-links` | [95](https://github.com/gnummers/soulcab/pull/95) | The links to this repository's new name | For the version after 1.0.1. GitHub forwards the old links |
 | `claude/soulcab-release` | none | CurseForge page text and 10 screenshots | In `main`, where the texts now follow the fares and adverts |
 | `claude/soulcab-site` | none | [soulcab.online](https://soulcab.online/) | Live on soulcab.online, and soulcab.muthur.us.in forwards to it. Details: "Addresses" and "Deploying" in `soulcab-site/README.md` on that branch |
-| community pull requests | [84](https://github.com/gnummers/soulcab/pull/84) (Mount Hyjal) and [88](https://github.com/gnummers/soulcab/pull/88) (lowest fare first) | Carried over from 24 and 28 | Into `main`. Moose said yes to merging both if all checks pass; the full check is next |
-| `codex/...` | [85](https://github.com/gnummers/soulcab/pull/85), [86](https://github.com/gnummers/soulcab/pull/86) | Community pull requests 4 and 10, carried over by Codex | Drafts, waiting for Moose |
+| `main` | [84](https://github.com/gnummers/soulcab/pull/84) (Mount Hyjal), [88](https://github.com/gnummers/soulcab/pull/88) (lowest fare first) and [90](https://github.com/gnummers/soulcab/pull/90) (New Year pictures), merged | For the version after 1.0.1 | Checked together before the merge: every job of the full check passed, some on `12a1b869` and the corrected ones on `8872c62a`. The New Year pictures show until 31 January 2027, so only a release before then brings them to players |
+| `codex/...` | [85](https://github.com/gnummers/soulcab/pull/85), [86](https://github.com/gnummers/soulcab/pull/86), [92](https://github.com/gnummers/soulcab/pull/92), [93](https://github.com/gnummers/soulcab/pull/93), [94](https://github.com/gnummers/soulcab/pull/94) | Work by Codex, from community pull requests and wishes | Drafts into `main`, waiting for Moose |
 | `main` in `soulcab-helper` | none open of ours | The Helper and the list service | Helper 1.2.0 is public, on [its page](https://soulcab.online/helper/), and uses the service at helper.soulcab.online. Nobody has tried it with a real character yet |
 
 The CurseForge project exists (id 1923603), holds the 10 screenshots and the files 1.0.0 and 1.0.1, and goes public once a moderator approves it. Project 1813140 is the original author's; never upload to it.
@@ -125,7 +125,7 @@ An entry says: date and time with time zone, who, branch and last commit, what i
 
 ### Log
 
-- **1 January 2027, 6:30 AM (New York), Claude.** Pull requests 82, 83 and 89 are merged and the repository has its new name. `claude/soulcab-links` changes the links in the addon, its languages, the docs, the release texts and the tests. Next: one full check of 84, 88 and 90 (New Year pictures) together, on `claude/check-84-88`. Waiting for Moose: the play-test of 1.0.1, the first real character in the Helper, and the yes to merge the links.
+- **1 January 2027, 12:30 PM (New York), Claude.** Pull requests 82, 83, 84, 88, 89 and 90 are merged and the repository has its new name. Pull request 95 changes the links in the addon, its languages, the docs, the release texts and the tests. The lowest fare goes first now, and a favourite has no advantage; the older tests follow that rule. Waiting for Moose: the play-test of 1.0.1, the first real character in the Helper, and when the next version comes out.
 - **31 December 2026, 11 PM (New York), Claude.** Docs only: `docs/TESTING-TODO.md` is new and holds every open test. `AGENTS.md` speaks of Soulcab now and has a part for Codex, and sections 2, 4 and 5 here are brought up to date. No full check was run for it. Waiting for Moose: the play-test, the first real character in the Helper, and the yes to merge.
 - **31 December 2026, 10:20 PM (New York), Claude.** The website is live at soulcab.online, and Moose asked that every deploy goes there. Only this file changed on `claude/soulcab`. No tests were run for it.
 - **31 December 2026, 9:30 PM (New York), Claude.** `claude/soulcab` is 1.0.1 now: the review's fixes, with `docs/release-notes-1.0.1.md`. The release thread builds it for Moose's play-test. Uploading it needs Moose's yes. The CurseForge page text names the new website, soulcab.online; paste it only once that site answers.
