@@ -349,7 +349,7 @@ function Mod.Open() return UI.Act(Mod, "book", Mod.Kept.card.key) end
 
 -- The driver worth suggesting: open, not you, flying there is known from here and the summon
 -- beats flying by at least a minute (the flight less a summon's wait, summonSecs, is MIN_BACK or more, so the
--- card's time back is never "under a minute"); W.PickBefore, the most prominent, then the cheapest. Returns d, info or nil.
+-- card's time back is never "under a minute"); the cheapest (W.LowerFare). Returns d, info or nil.
 function Mod.Pick()
 	local best, bestInfo
 	for _, d in ipairs(UI.Drivers()) do
@@ -370,11 +370,7 @@ function Mod.Pick()
 					info = { cost = cost, secs = secs, back = secs - wait, about = S(src) ~= "own" and S(src) ~= "shared", glow = N(glow) or 0 }
 				end
 			end
-			if info then
-				local first = best and W.PickBefore(d, best)
-				if first == nil then first = not best or info.glow > bestInfo.glow or (info.glow == bestInfo.glow and W.OrderPrice(d) < W.OrderPrice(best)) end
-				if first then best, bestInfo = d, info end
-			end
+			if info and W.LowerFare(d, best) then best, bestInfo = d, info end
 		end
 	end
 	return best, bestInfo

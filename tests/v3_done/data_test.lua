@@ -186,7 +186,7 @@ test("v3 done data: a very low fare is offered as the next one only when there i
 	T.clean(w)
 end)
 
-test("v3 done data: the next one is who can take the rider now, however the list on Home is sorted", function()
+test("v3 done data: the next one is the cheapest, riders waiting or not, however the list on Home is sorted", function()
 	local w, r, W, Mod = rider()
 	ride(r, "declined", { reason = "busy" })
 	driver(r, "Eve Stone", "Undercity", 15000)
@@ -197,9 +197,14 @@ test("v3 done data: the next one is who can take the rider now, however the list
 	local List = W.Mod("UI.Rider.ListBar")
 	for _, order in ipairs({ "best", "ready", "price" }) do
 		List.SetOrder(order)
-		eq(W.UI.Drivers()[1].key, "eve stone", order .. ": control: the VIG is first in the list")
-		W.drivers[bea].price = 16000 -- (with a rider waiting, 1g 50s counts as 1g 72s)
-		eq(Mod.Data(SORRY).next.key, bea, order .. ": the one nobody waits for")
+		eq(W.UI.Drivers()[1].key, "eve stone", order .. ": control: the cheapest is first in the list")
+		W.drivers[bea].price = 16000
+		eq(Mod.Data(SORRY).next.key, "eve stone", order .. ": 10 silver less, with a rider waiting")
+		W.drivers[bea].price = 15000
+		eq(Mod.Data(SORRY).next.key, bea, order .. ": at one fare the one nobody waits for")
+		W.drivers[bea].price = 14000
+		eq(Mod.Data(SORRY).next.key, bea, order .. ": and the cheaper one")
+		W.drivers[bea].price = 16000
 	end
 	W.drivers["eve stone"].queue = 0
 	eq(Mod.Data(SORRY).next.key, "eve stone", "nobody waits any more")

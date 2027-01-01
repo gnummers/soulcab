@@ -43,11 +43,11 @@ test("booking: contract and switch on by default (03b); single ride untouched", 
 	T.clean(w)
 end)
 
-test("booking: Plan picks up to 3 open drivers, favs first then best, sends nothing, excludes over-price/hidden/heard/group/busy/paused", function()
+test("booking: Plan picks up to 3 open drivers, the lowest fare first, a favourite too, sends nothing, excludes over-price/hidden/heard/group/busy/paused", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
 	makeDriver(w, ANA, "Ratchet", 19800)
-	makeDriver(w, BEA, "Ratchet", 19000) -- (2.9.8: more than half as much again as BOB, or they would share the riders)
+	makeDriver(w, BEA, "Ratchet", 19000)
 	makeDriver(w, CAL, "Ratchet", 18800)
 	makeDriver(w, BOB, "Ratchet", 12000)
 	makeDriver(w, "Dee-Realm", "Ratchet", 25000) -- above maxCopper
@@ -56,7 +56,7 @@ test("booking: Plan picks up to 3 open drivers, favs first then best, sends noth
 	makeDriver(w, "Gus-Realm", "Ratchet", 11000) -- paused
 	T.settle(w)
 
-	-- Set fav on ANA (1g 98s, most expensive among <=2g, so favs-first puts ANA #1)
+	-- ANA (1g 98s, the dearest within 2g) is a favourite: that gives no advantage (#28), so she is not among the three
 	r.W.ToggleFav(r.W.Key(ANA))
 	-- Hide Eve
 	r.W.HideDriver(r.W.Key("Eve-Realm"))
@@ -74,13 +74,13 @@ test("booking: Plan picks up to 3 open drivers, favs first then best, sends noth
 	eq(#w.addonLog, sentBefore, "Plan sends no addon messages")
 	eq(plan.count, 4, "4 open drivers under 2g")
 	eq(#plan.drivers, 3, "capped at 3 drivers")
-	-- Order: ANA (fav), then best among BOB (1g 20s), CAL (1g 88s), BEA (1g 90s) -> BOB, CAL
-	eq(plan.drivers[1].key, r.W.Key(ANA), "favourite first")
-	eq(plan.drivers[2].key, r.W.Key(BOB), "cheapest/best second")
-	eq(plan.drivers[3].key, r.W.Key(CAL), "third best")
-	eq(plan.drivers[1].price, 19800, "driver 1 own price")
-	eq(plan.drivers[2].price, 12000, "driver 2 own price")
-	eq(plan.drivers[3].price, 18800, "driver 3 own price")
+	-- Order: BOB (1g 20s), CAL (1g 88s), BEA (1g 90s); ANA (1g 98s, the favourite) is the fourth
+	eq(plan.drivers[1].key, r.W.Key(BOB), "the lowest fare first")
+	eq(plan.drivers[2].key, r.W.Key(CAL), "the next second")
+	eq(plan.drivers[3].key, r.W.Key(BEA), "then the third, not the favourite")
+	eq(plan.drivers[1].price, 12000, "driver 1 own price")
+	eq(plan.drivers[2].price, 18800, "driver 2 own price")
+	eq(plan.drivers[3].price, 19000, "driver 3 own price")
 
 	-- Also exclude drivers when rider is in another group
 	r.env.IsInGroup = function() return true end

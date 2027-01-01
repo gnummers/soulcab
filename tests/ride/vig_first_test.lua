@@ -99,6 +99,23 @@ test("vig_first: All list goes by the price across places, VIG or not", function
 	T.clean(w)
 end)
 
+test("vig_first: a VIG mark cannot break an equal-fare tie", function()
+	local w, r = rider()
+	local W = r.W
+	beacon(w, "Twin One", { price = 5000 })
+	beacon(w, "Twin Two", { price = 5000 })
+	local list = W.DriversSorted()
+	eq(#list, 2, "two equal fares")
+	local expected = names(list)
+	local second = list[2].name
+	V.mark(W, second)
+	ok(W.IsVig(second), "the second driver now has the mark")
+	eq(names(W.DriversSorted()), expected, "price tie unchanged")
+	eq(names(W.DriverList.OpenFor("Ratchet")), expected, "booking tie unchanged")
+	eq(names(W.UI.Drivers()), expected, "card tie unchanged")
+	T.clean(w)
+end)
+
 test("vig_first: driver whose VIG flag is unheard is not listed first", function()
 	local w, r = rider()
 	local W = r.W

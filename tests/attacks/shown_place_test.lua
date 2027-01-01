@@ -16,7 +16,7 @@ for _, name in ipairs({ "place", "home" }) do
 		end
 	end
 	for _, way in ipairs({ "after", "stuck", "drawn" }) do
-		A.attack(("favourite-%s-%s"):format(screen.id, way), "a favourite, first in line on " .. screen.name .. ", raised her price; " .. C.WAY_NAME[way], function()
+		A.attack(("favourite-%s-%s"):format(screen.id, way), "a driver, first in line on " .. screen.name .. ", raised her price; " .. C.WAY_NAME[way], function()
 			C.favouriteRaised(screen, way)
 		end)
 		A.attack(("unread-%s-%s"):format(screen.id, way), "the price went up 50 ms before the click on " .. screen.name .. "; " .. C.WAY_NAME[way], function()
