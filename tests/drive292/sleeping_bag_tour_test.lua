@@ -23,6 +23,7 @@ test("sleeping bag tour: opt-in note and rider request stay manual", function()
 	w:botWhisper("Red Moon", a, "bagtour 5g")
 	local t = W.Char().bagTour
 	eq(#t.queue, 1)
+	eq(#w:whispersTo("Red Moon"), 0, "a tour request gets no automatic reply")
 	eq(W.Drive.Find("Red Moon"), nil, "a tour request must not create a regular ride")
 	eq(W.Drive.units[W.Key("Red Moon")], nil, "the request must not invite anyone")
 	a:slash("/soulcab tour close")

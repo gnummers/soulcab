@@ -25,9 +25,9 @@
 --   DR.HeldForPrice, DR.FareHeard (3.0.0: a lead who offered less than the ride costs hears the price before any invite),
 --   DR.LedByOther (3.0.0: who leads the group while nobody of us can invite),
 --   DR.FriendAway (3.0.0: who came along with a rider and is far away, for the big button to offer),
---   DR.AnswerZero (3.0.0: a whisper "for 0g" from before the game had the guild list)
+--   DR.AnswerZero (3.0.0: a whisper "for 0g" from before the game had the guild list), DR.TourOn, DR.TourNote, DR.TourWhisper, DR.TourCommand
 -- Internals: (none)
--- Uses: Drive.Careful, Drive.AutoReply, Net.DriverList (driver note)
+-- Uses: Drive.Careful, Drive.AutoReply, Net.DriverList
 -- Later: Drive.Trade (DR.JustTraded, DR.GiftTrade), Drive.Service
 --   (DR.SendConfig, DR.Summoners: a Warlock who left a typed place), Drive.Chat (DR.PlacesText),
 --   Drive.Book (DR.ServeHold: a held rider's request is a lead, never queued by itself; DR.GiftSettle: a gift that can no longer be taken back; DR.GiftPaid: gold for a ride given away),
