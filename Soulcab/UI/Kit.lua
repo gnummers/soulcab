@@ -253,6 +253,7 @@ local function driverView(d)
 		key = key, name = name, short = W.ShowName(name, "driver"), who = W.ShowName(name, "driver", "as"), dest = S(d.dest) or "Unknown",
 		price = math.max(0, N(d.price) or 0), service = service, searched = searched, state = state,
 		team = team, seats = N(d.seats), heard = N(d.heard), mapID = N(d.mapID), x = x, y = y,
+		mapSpots = type(d.mapSpots) == "table" and d.mapSpots or nil, mapOnly = W.Plain(d.mapOnly) == true or nil,
 		ahead = N(d.ahead), -- (3.0.0) riders before you with an open driver, 1 or 2 (D field 28)
 		badge = badge, queue = queue, creator = creator, vig = vig, raw = d,
 		rank = rank and math.floor(rank) or nil,

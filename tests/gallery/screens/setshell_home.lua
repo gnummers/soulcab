@@ -55,6 +55,7 @@ return {
 			"Badges over heads",
 			"Crowns and badges over nameplates.",
 			"Reduce motion",
+			"Portals, sparkles and celebrations.",
 			"Theme",
 			"Streaming: login cover marker",
 			"A tiny mark the Soulcab Streamer Kit looks for.",

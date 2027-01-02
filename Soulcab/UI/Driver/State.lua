@@ -512,7 +512,7 @@ function D.SetOnline(on, waitCrew)
 		c.drive = on
 		if type(W.SetDriving) == "function" then call(W.SetDriving, on) else W.Fire("SETTINGS", "drive") end
 	end
-	if not (W.db and (W.db.driverSounds == "fares" or W.db.driverSounds == "off")) then W.Sound(on and "open" or "close") end
+	if not (W.db and (W.db.driverSounds == "fares" or W.db.driverSounds == "off")) then W.Sound(on and "open" or "close", nil, on and "went_online" or "went_offline") end
 	-- (3.0.0: Advanced mode only: a new driver types no adverts of their own)
 	if on and not RaidMode() and D.Role() == "driver" and IsOpen() and not c.advertTipShown and (not W.Advanced or W.Advanced()) then
 		c.advertTipShown = true

@@ -4,7 +4,7 @@
 -- API: W.SelfTest, W.SlashCommand, W.MissingParts, W.RestartWords, SLASH_WUBER1, SLASH_WUBER2, BINDING_HEADER_WUBER, BINDING_NAME_WUBER_TOGGLE
 -- Internals: (none)
 -- Uses: (none: Core via W)
--- Later: Core.Perf (W.Perf.Command: /soulcab perf), FX.Emblem (W.Emblem.Command: /soulcab emblem), UI.Bug (UI.Bug.Open: /soulcab bug, improve, netreport), Drive.Careful (DR.ClearUnsure: /soulcab improve clear), UI.Tips (ShowAgain: /soulcab tips),
+-- Later: Drive.Queue (tour commands), Core.Perf (W.Perf.Command: /soulcab perf), FX.Emblem (W.Emblem.Command: /soulcab emblem), UI.Bug (UI.Bug.Open: /soulcab bug, improve, netreport), Drive.Careful (DR.ClearUnsure: /soulcab improve clear), UI.Tips (ShowAgain: /soulcab tips),
 --   /soulcab why: UI.Bird (Why), UI.FlightPins (Why), UI.Driver.Customers (WhyInvite), UI.Rider.Home (WhyUsual, WhyBounty), Net.Update (Why)
 -- Events: listens login; fires SETTINGS
 -- Standalone: no
@@ -773,6 +773,9 @@ local function run(msg)
 	rest = rest or ""
 	if cmd == "" then
 		toggleWindow()
+	elseif cmd == "tour" then
+		local dr = W.Drive
+		if type(dr) == "table" and type(dr.TourCommand) == "function" then dr.TourCommand(rest) end
 	elseif cmd == "drive" then
 		driveCommand(rest)
 	elseif cmd == "price" then
@@ -883,6 +886,7 @@ function W.MissingParts()
 	if type(W.FindLog) ~= "table" then out[#out + 1] = "Net_FindLog" end
 	if not W.modules["Core.Log"] then out[#out + 1] = "Core_Log" end
 	if not W.modules["UI.BugText"] then out[#out + 1] = "UI_BugText" end
+	for _, n in ipairs({ "Eats.Book", "UI.Eats.History" }) do if not W.modules[n] then out[#out + 1] = (n:gsub("%.", "_")) end end -- (Soulcab 1.1.0)
 	if type(W.ForYou) ~= "function" then out[#out + 1] = "Net_ForYou" end
 	if type(W.HelperChannelHint) ~= "function" then out[#out + 1] = "Net_HelperChannels" end
 	if type(W.Heading) ~= "table" then out[#out + 1] = "Net_Heading" end

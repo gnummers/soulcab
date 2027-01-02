@@ -57,7 +57,7 @@ W.VERSION = "4.2.0"
 -- (Soulcab) W.VERSION is the Wuber version this addon speaks as: it goes over the network, and every version gate (ours, and those of
 -- players who still run Wuber) reads it. It stays 4.2.0, the last Wuber there is: a higher one would tell Wuber players that a newer
 -- Wuber is out. Soulcab's own version is the line below: shown to the player, never sent. ## Version in Soulcab.toc says the same.
-W.SOULCAB_VERSION = "1.0.1"
+W.SOULCAB_VERSION = "1.1.0"
 -- A TEST install (the build the maintainer looks at in the game before it is published) is marked by one toc line,
 -- "## X-Wuber-Test-Build: 1", that tools/test-build.py writes into the installed Soulcab.toc only; the published zip
 -- never has it (tools/make_release_zip.py refuses one that does). W.VERSION stays the plain number, because Leylines
@@ -721,6 +721,7 @@ W.DEFAULTS = {
 	scale = nil,            -- nil: fits the screen (W.AutoScale)
 	sound = true,
 	soundMaster = false,    -- true: Wuber's sounds play on the Master channel
+	soundPack = "game",    -- "game" keeps the game's own sounds; otherwise an optional Soulcab pack
 	leadSound = true,       -- the sound for a new chat request
 	clickSound = true,      -- the soft pop of every button (3.0.1)
 	driverSounds = "all",   -- driver sounds: "all", "fares" (fares only), or "off"

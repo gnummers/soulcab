@@ -2,6 +2,7 @@
 local function data(g)
 	local W, d = g.W, g.data or {}
 	W.SetAdvanced(d.adv == true)
+	if d.sos then W.SetFeature("ridingsos", true) end
 	for _, name in ipairs(d.hidden or {}) do W.HideDriver(name) end
 	W.db.onlyWhenOpened = d.quiet
 	if d.off then
@@ -28,13 +29,16 @@ return {
 	frame = function(g) return g.UI.settings.riding end,
 	data = data,
 	states = {
+		{ id = "sos", title = "Riding SOS controls", data = { sos = true }, after = to("sosEnabled"),
+			shows = { "Enable SOS", "SOS icon", "Maximum SOS fare" } },
 		{ id = "first", title = "a new player", shows = { "No pop-ups", "Flight offers" } },
 		{ id = "changed", title = "quiet, most of it off", data = { quiet = true, off = true }, shows = { "No pop-ups", "Flight offers" } },
 		{ id = "suggestions", title = "Advanced: what may come up", data = { adv = true }, after = to("flightOffers"), shows = { "Flight offers", "Suggestions" } },
 		{ id = "drivers", title = "Advanced: drivers, two of them hidden", data = { adv = true, hidden = { "Bob", "Ann" } }, after = to("showDriverNotes"),
 			shows = { "Drivers", "Blocked drivers", "Unblock all" } },
 		{ id = "heard", title = "Advanced: sellers in chat, and Eats for a buyer", data = { adv = true }, after = to("heardSellers"), shows = { "Heard in chat", "Show sellers heard in chat" } },
-		{ id = "simple_end", title = "the rest of the page, a driver hidden", data = { hidden = { "Bob", "Ann" } }, after = to("stowOff"), shows = { "Blocked drivers", "Extras", "Stowaways" } },
+		{ id = "simple_blocked", title = "a driver hidden", data = { hidden = { "Bob", "Ann" } }, after = to("hidden"), shows = { "Blocked drivers", "Unblock all" } },
+		{ id = "simple_end", title = "the rest of the page, a driver hidden", data = { hidden = { "Bob", "Ann" } }, after = to("stowOff"), shows = { "Extras", "Stowaways" } },
 		{ id = "extras", title = "Advanced: the rest", data = { adv = true }, after = to("stowOff"), shows = { "Extras", "Stowaways", "Show my GLOW UP" } },
 		{ id = "extras_off", title = "the rest, Stowaways off", data = { off = true }, after = to("stowOff"), shows = { "Extras", "Stowaways" } },
 	},

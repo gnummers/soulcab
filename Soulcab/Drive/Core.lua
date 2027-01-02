@@ -500,8 +500,10 @@ function DR.Changed()
 end
 
 -- data (optional, 2.3.0): what the alert is about, for the toast's click
-function DR.Alert(text, kind, data)
-	if data ~= nil then
+function DR.Alert(text, kind, data, moment)
+	if moment then
+		W.Fire("DRIVE_ALERT", text, kind or "info", data, nil, moment)
+	elseif data ~= nil then
 		W.Fire("DRIVE_ALERT", text, kind or "info", data)
 	else
 		W.Fire("DRIVE_ALERT", text, kind or "info")
@@ -765,6 +767,7 @@ function DR.DropCrewMember(k)
 	for i, m in ipairs(c.crew) do
 		if W.Key(m.name) == k then
 			table.remove(c.crew, i)
+			if type(c.stationMemory) == "table" then c.stationMemory[k] = nil end
 			DR.peers[k] = nil
 			if DR.openedBy == k then DR.openedBy = nil end
 			if DR.ClearStay then DR.ClearStay(k) end

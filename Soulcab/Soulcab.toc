@@ -3,7 +3,7 @@
 ## Notes: Call a summon like a ride: see which Warlocks are online, where they are and their price, and request one with a click. Warlocks can drive too.
 ## Author: Moose, based on Wuber by Anita Lift
 ## X-License: GPL-3.0-only
-## Version: 1.0.1
+## Version: 1.1.0
 ## X-Curse-Project-ID: 1923603
 ## IconTexture: Interface\AddOns\Soulcab\Media\icon
 ## SavedVariables: SoulcabDB
@@ -209,10 +209,12 @@ Eats\Net.lua
 Eats\Mage.lua
 Eats\Order.lua
 Eats\Handover.lua
+Eats\Book.lua
 Eats\Track.lua
 Eats\Titles.lua
 Eats\Advert.lua
 UI\Eats\Card.lua
+UI\Eats\History.lua
 UI\Eats\Console.lua
 UI\Eats\Shop.lua
 UI\Eats\Handover.lua
@@ -230,4 +232,6 @@ UI\Stow\List.lua
 # BEGIN FEATURES (written by lua5.1 tools/features.lua --write, never by hand)
 Features\BagMarks\Feature.lua
 Features\BagMarks\Marks.lua
+Features\RidingSOS\Feature.lua
+Features\RidingSOS\SOS.lua
 # END FEATURES

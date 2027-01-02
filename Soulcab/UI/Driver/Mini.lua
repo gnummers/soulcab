@@ -1829,7 +1829,8 @@ end
 -- Toasts and alerts
 ---------------------------------------------------------------------------
 
-W.Listen("DRIVE_ALERT", function(text, kind, data)
+local ALERT_MOMENT = { portal = "portal_call", shards = "shards_low", nonpayer = "no_payment", raincheck = "summon_failed", away = "paused", advert = "advert_time" }
+W.Listen("DRIVE_ALERT", function(text, kind, data, _, moment)
 	text = S(text)
 	if not text then return end
 	kind = S(kind) or "info"
@@ -1838,7 +1839,7 @@ W.Listen("DRIVE_ALERT", function(text, kind, data)
 	end)
 	if type(t) == "table" then t.tip = W.L["Click to open your driver console."] end
 	if not (W.db and (W.db.driverSounds == "fares" or W.db.driverSounds == "off")) then
-		if data == "hour" then UI.HourBell() else W.Sound("alert", UI.ToastIsNews(kind)) end
+		if data == "hour" then UI.HourBell() else W.Sound("alert", UI.ToastIsNews(kind), moment or ALERT_MOMENT[kind]) end
 	end
 	if kind == "portal" and type(UIErrorsFrame) == "table" and type(UIErrorsFrame.AddMessage) == "function" then
 		pcall(UIErrorsFrame.AddMessage, UIErrorsFrame, text, 1, 0.36, 0.48)
@@ -2003,7 +2004,7 @@ local function requestToast(c)
 		text = W.Lf("%s asked for a summon", who)
 	end
 	if not (W.db and (W.db.driverSounds == "fares" or W.db.driverSounds == "off")) then
-		W.Sound("request")
+		W.Sound("request", nil, "ride_request")
 		if DR.AskHeard then DR.AskHeard(c) end -- (3.0.0: their whisper makes no second sound)
 		if type(FlashClientIcon) == "function" then pcall(FlashClientIcon) end
 	end

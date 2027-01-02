@@ -1,6 +1,6 @@
 # Testing still to do
 
-Every test that is still open for Soulcab and the Soulcab Helper, in one list. Written 31 December 2026 (New York), for Soulcab 1.0.1 and Helper 1.2.0.
+Every test that is still open for Soulcab and the Soulcab Helper, in one list. Written 31 December 2026 (New York), for Soulcab 1.0.1 and Helper 1.2.0. Soulcab 1.1.0 is prepared since 1 January 2027: section 1 counts for it too, so play-test that version, together with P1, P4 and the New Year pictures.
 
 - **How to use it:** tick a box when the test passed, and write the date, the version and who did it behind it. If it failed, leave the box empty, open an issue and link it here.
 - **Ids** (G1, H2, ...) never change, so that issues and pull requests can name them.
@@ -83,6 +83,7 @@ The full ones take hours and run only when the maintainer asks ([LOCAL-CI.md](LO
 - [x] **A2. The whole suite on the 1.0.1 code** ([83](https://github.com/gnummers/soulcab/pull/83)). Passed as part of A4.
 - [x] **A3. The screen check in all ten languages on 1.0.1.** Passed as part of A4.
 - [x] **A4. `tools/local-ci.py check` on `claude/soulcab`.** All 87 jobs passed on `da0d8120` merged into `main`, 1 January 2027, in 5 hours 44 minutes.
+- [ ] **A9. Full check of `release/1.1.0`** on its last commit. *Pass:* all jobs.
 - [ ] **A5. The rest of `tools/local-ci.py`:** `nightly`, `record-map`, `--status`, and the real `release` and `site --publish` have never run. The last two publish something, so they need the maintainer's yes.
 - [ ] **A6. Strangers' code when `gh` gives no answer.** After 82 is merged, a small change makes `check` ask for `--trust` then. Test it with `gh` signed out.
 - [ ] **A7. Seven Python tool tests fail, on `main` too:** `test_contract_check`, `test_gallery`, `test_make_media_click`, `test_make_media_gold_marks`, `test_make_media_soulshard`, `test_pr_checks_modes`, `test_version_two_digit`. No check runs them. Fix them, or retire them with the maintainer's yes.
@@ -97,6 +98,13 @@ These go into `main`. P2 and P3 are drafts. What is missing is the game itself a
 - [ ] **P3. [86](https://github.com/gnummers/soulcab/pull/86), "No player named":** whisper a player who is offline. Only the line that Soulcab caused is hidden; your own and another addon's stay. *(Game)*
 - [ ] **P4. [28](https://github.com/gnummers/soulcab/pull/28), lowest fare first:** merged as [88](https://github.com/gnummers/soulcab/pull/88), and its checks pass. In the game: two drivers at one place with different fares: the cheaper one is asked first. *(Game)*
 - [ ] **P5. The bugs players reported to Wuber,** each to be shown with a failing test in Soulcab first: [64](https://github.com/gnummers/soulcab/issues/64) closed drivers still get requests, [67](https://github.com/gnummers/soulcab/issues/67) a crash loses the summon count and earnings, [60](https://github.com/gnummers/soulcab/issues/60) Lua errors in battlegrounds, [61](https://github.com/gnummers/soulcab/issues/61) no Soul Shards doesn't pause the service, [49](https://github.com/gnummers/soulcab/issues/49) repeated payment requests, [56](https://github.com/gnummers/soulcab/issues/56) whole-zone rides never arrive, [63](https://github.com/gnummers/soulcab/issues/63) booking without enough gold. *(Computer)*
+- [ ] **P6. [93](https://github.com/gnummers/soulcab/pull/93), Eats history and earnings:** after installing, fully exit and restart both clients (the History module is new). Complete one Eats delivery with two players, rate it, then inspect each History view. *(Game)*
+  *Pass:* each side shows the correct time, other player's name, item counts, fee and rating; today, seven-day and all-time totals are correct; no location or order ID is shown or stored.
+
+- [ ] **P7. [30](https://github.com/gnummers/soulcab/pull/30), Riding SOS:** after a full game restart, switch SOS on in Settings, Riding, and choose each icon and a fare limit. On a second account, check that one click shows the driver, destination and exact fare; if that offer changes before the second click, a fresh review is shown; a later confirm sends one request and does not automatically accept an invite or resend. Drag the button outside combat and check that switching it off hides it. *(Game)*
+- [ ] **P8. Sound packs.** Fully exit and restart the game after installing. Confirm Game is selected by default; try Calm, Varied and Fantasy for a driver request, a summon and an arrival. Turn Sounds off and confirm the packs are silent; turn Sound Effects off and confirm the Master setting controls playback. *(Game)*
+- [ ] **P9. Crew stations on the world map:** after installing the update and `/reload`, as captain turn `/soulcab stations map on` on with selected summoners at different places. Confirm the map shows the reported places; clicking a station only opens a whisper draft and sends nothing until Enter, and no summon starts automatically. Turn it off and confirm the saved places clear. *(Game)*
+- [ ] **P10. Sleeping Bag tours in the real game.** Install the update and `/reload`. As captain, open a tour and check that the existing driver note advertises it; from a second client, view the route and send the quoted private request. Confirm the captain sees the saved queue, then use the ordinary invite, summon and trade controls manually. Confirm that no message, invite, summon or payment happens by itself, and that closing the listing restores the saved driver note. *(Game)*
 
 ## 6. Later
 

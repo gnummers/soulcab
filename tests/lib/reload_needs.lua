@@ -35,6 +35,7 @@ local CANCLICK = "the button I can click is not there, until the restart; the re
 Needs.KNOWN = {
 	["UI/Driver/Crew.lua"] = { ["UI.Driver.FindClickers"] = CLICKERS },
 	["UI/Driver/Wizard.lua"] = { ["UI.Driver.FindClickers"] = CLICKERS, ["UI.Driver.ICanClick"] = CANCLICK },
+	["UI/Eats/Card.lua"] = { ["UI.Eats.History"] = "the Eats tab has no History button until the restart" },
 	["Core/Base.lua"] = { PIONEER_LIST = "no Pioneer Driver has a badge, as in 2.9 with its empty list, until the restart" },
 	["Net/Base.lua"] = { ["Net.Vig"] = GOLD .. " (a proof that arrives is dropped, as an older Soulcab drops it)", ["Net.ChannelSpread"] = SPREAD },
 	["Net/Channels.lua"] = { ["Net.ChannelSpread"] = SPREAD },

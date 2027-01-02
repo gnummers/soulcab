@@ -2,14 +2,14 @@
 -- Purpose: (3.0.0) The Eats tab, and the one row of Wuber Eats on Ride home. The tab is one page (UI.Page): ordering (UI.Eats.Shop), or a
 --   Mage's console (UI.Eats.Console), with their buttons pinned at its foot. During a ride or a booking nothing new is ordered there. On Ride
 --   home a row says how an order stands, or that this Mage delivers, and opens the tab; else nothing of Eats is there (the ride's own pages
---   have the live line too: the block "eatslive", UI.Eats.Handover). A card in a frame of its own (Eats.HomeCard) has a first look as well:
+--   have the live line too: the block "eatslive", UI.Eats.Handover); the saved order book appears below the working content (UI.Eats.History). A card in a frame of its own (Eats.HomeCard) has a first look as well:
 --   the courier, how many Mages deliver, Order water / Order food, or a Mage's Start delivering.
 -- API: Mod.Data, Mod.Acts, Mod.Mark, Mod.Picture, Mod.Courier, Mod.Brand, Mod.Open, Mod.Page, Eats.HomeCard, Eats.RefreshCard, Eats.OpenMage, Eats.CARD_WORDS, Eats.OpenOrder, Eats.Mark,
 --   Eats.Brand, Eats.Picture, Eats.HomeUp, Eats.StillAsking; the tab "Eats"; the block "eats" of the page "home"
 -- Internals: WORDS, cards, wantMage, wantOrder, refused, furnish, build, paint, pickMage, applyOrder, asked, draw, redraw, tabBody,
 --   pageOf, drawPage, STEPS, STAGE, standIn, openFor, ASK, opening, used, endLook, calm, look, askByItself
 -- Uses: Eats.Core, Eats.Switch, Eats.Probe
--- Later: UI.Eats.Shop (Eats.ShopDraw), UI.Eats.Console (Eats.Console), Eats.Order, Eats.Mage,
+-- Later: UI.Eats.Shop (Eats.ShopDraw), UI.Eats.Console (Eats.Console), UI.Eats.History (History.Draw), Eats.Order, Eats.Mage,
 --   Eats.Items, UI.Kit: looked up when used
 -- Events: listens Listen EATS, Listen SETTINGS, Listen RIDE; fires (none)
 -- Standalone: no
@@ -25,7 +25,7 @@ local Mod = W.Module("UI.Eats.Card", { "Eats.Core", "Eats.Switch", "Eats.Probe" 
 if not Eats.ENABLED then return end
 local T, UI = W.Theme, W.UI
 
-local PIC = 48 -- the gnome on the first look: as tall as the words beside it, so that more drivers show under the card
+local PIC, HISTORY_W = 48, 324 -- 360-wide page less its two 18 px insets; the gnome and the History control's room
 
 local WORDS = W.LWords(function() return {
 	broken = W.L["Soulcab Eats is unavailable on this client (it hit an error)"], -- (the console's: a T.Para line)
@@ -206,6 +206,13 @@ Mod.Acts = {
 		local card = cards[arg.card]
 		if not card then return false, "gone" end
 		return openFor(card)
+	end,
+	-- the book of the orders there were. It sends nothing, so it opens in a fight too
+	history = function(arg)
+		local card = cards[arg.card]
+		if not card then return false, "gone" end
+		card.historyView = true
+		Eats.RefreshCard()
 	end,
 	-- back to the first look; an order that ended is put away
 	back = act("card-back", function() return "back" end, function(card)
@@ -418,11 +425,20 @@ local function furnishPage(card)
 	card.trouble = c:Add(T.Text(c.body, "sub", "warn", "LEFT", "medium"))
 	card.troubleTip = T.TipArea(c.body, function() return card.trouble:GetText() end, function() return card.troubleWords end, card.trouble)
 	card.wait = c:Add(T.Text(c.body, "body", "quiet", "CENTER", "medium"))
+	card.historyButton = T.Pill(c.body, W.L["History"], "dark", HISTORY_W, 34)
+	c:Add(card.historyButton)
+	T.Tip(card.historyButton, W.L["History"])
+	card.historyButton:SetScript("OnClick", function()
+		UI.Act(Mod, "history", { card = card.nth })
+	end)
 	for _, k in ipairs({ "shopHolder", "conHolder" }) do
 		card[k] = c:Add(CreateFrame("Frame", nil, c.body))
 		card[k]:SetSize(card.inner, 1)
 		card[k]:Hide()
 	end
+	card.historyHolder = c:Add(CreateFrame("Frame", nil, c.body))
+	card.historyHolder:SetSize(card.inner, 1)
+	card.historyHolder:Hide()
 	-- the courier, in the room that is left over the buttons: as big as it lets him be, and gone where there is too little
 	local room = c:Add(CreateFrame("Frame", nil, c.body), { fill = true, gap = 0 })
 	room:SetSize(1, 1)
@@ -524,6 +540,29 @@ local function drawPage(card)
 	local d = Mod.Data(asked(card), card.data)
 	card.data = d
 	card.refused = nil
+	if card.historyView then
+		card.trouble:SetShown(false)
+		card.troubleTip:SetShown(false)
+		card.wait:SetShown(false)
+		card.shopHolder:Hide()
+		card.conHolder:Hide()
+		card.historyButton:Hide()
+		card.room:Hide()
+		for _, other in pairs({ card.shop, card.conHolder.wuberEatsConsole }) do
+			if other and type(other.low) == "table" then for _, low in ipairs(other.low) do low:Hide() end end
+		end
+		local history = W.modules["UI.Eats.History"] and W.Mod("UI.Eats.History") or nil
+		if type(history) == "table" and type(history.Draw) == "function" then
+			card.historyHolder:Show()
+			local ok, height = Eats.Safe("history", history.Draw, card.historyHolder, card.inner)
+			if ok then card.historyHolder:SetHeight(tonumber(height) or 1) end
+		end
+		page:Way(true)
+		card.column:Layout()
+		return
+	end
+	card.historyHolder:Hide()
+	card.room:Show()
 	if d.view == "order" then
 		Eats.ShopDraw(card, card.shopHolder, card.inner, d.ride)
 		footOf(card, card.shop)
@@ -532,6 +571,14 @@ local function drawPage(card)
 		local con = Eats.Console(card.conHolder, card.inner, card.column)
 		footOf(card, con)
 	end
+	local activeOrder = false
+	local mine = Eats.MyOrder()
+	if mine and (mine.state == "waiting" or mine.state == "accepted") then activeOrder = true end
+	for _, offer in ipairs(Eats.Offers()) do
+		if offer.state == "waiting" or offer.state == "accepted" then activeOrder = true break end
+	end
+	local orderSheet = d.view == "order" and card.shop and card.shop.data and card.shop.data.view ~= "list"
+	card.historyButton:SetShown(W.modules["UI.Eats.History"] ~= nil and not activeOrder and d.view ~= "wait" and not orderSheet) -- (a new file: not there before the next start of the game)
 	paintPage(card, d)
 end
 
@@ -632,7 +679,12 @@ Mod.Page = pageOf
 
 local function buildTab(body)
 	local page = UI.Page(body, { title = "Soulcab Eats", foot = true, root = true, onBack = function(self)
-		self.frame.shop.goBack()
+		if self.frame.historyView then
+			self.frame.historyView = false
+			Eats.RefreshCard()
+			return true
+		end
+		if self.frame.shop then self.frame.shop.goBack() end
 		Eats.RefreshCard()
 		return true
 	end })

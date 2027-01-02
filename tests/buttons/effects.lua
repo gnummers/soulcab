@@ -753,8 +753,11 @@ G.settings3 = {
 	{ id = "All <Button> @Rows.lua", action = "click", on = "settings_sound", expect = "same", why = "Driver sounds defaults to All on settings_sound, so clicking All keeps the active choice (probed in google_b2_settings_probe_test.lua)" },
 	{ id = "Fares only <Button> @Rows.lua", action = "click", on = "settings_sound", expect = "same", why = "switching Driver sounds segmented control recolours the active pill without changing visibleTexts (probed in google_b2_settings_probe_test.lua)" },
 	{ id = "Off <Button> @Rows.lua", action = "click", on = "settings_sound", expect = "same", why = "switching Driver sounds or Effects segmented control recolours the active pill without changing visibleTexts (probed in b7_settings_effect_test.lua)" },
-	{ id = "Full <Button> @Rows.lua", action = "click", on = "settings_sound", expect = "same", why = "Effects defaults to Full on settings_sound, so clicking Full keeps the active choice (probed in b7_settings_effect_test.lua)" },
-	{ id = "Calm <Button> @Rows.lua", action = "click", on = "settings_sound", expect = "same", why = "switching Effects segmented control recolours the active pill without changing visibleTexts (probed in google_b2_settings_probe_test.lua)" },
+	-- (Soulcab 1.1.0) Effects stands below the edge of settings_sound since the Sound pack row; its Full, Calm and Off are clicked in b7_settings_effect_test.lua
+	{ id = "Calm <Button> @Rows.lua", action = "click", on = "settings_sound", expect = "same", why = "switching the Sound pack segmented control recolours the active pill without changing visibleTexts (probed in google_b2_settings_probe_test.lua)" },
+	{ id = "Game <Button> @Rows.lua", action = "click", on = "settings_sound", expect = "same", why = "switching the Sound pack segmented control recolours the active pill without changing visibleTexts (probed in google_b2_settings_probe_test.lua)" },
+	{ id = "Varied <Button> @Rows.lua", action = "click", on = "settings_sound", expect = "same", why = "switching the Sound pack segmented control recolours the active pill without changing visibleTexts (probed in google_b2_settings_probe_test.lua)" },
+	{ id = "Fantasy <Button> @Rows.lua", action = "click", on = "settings_sound", expect = "same", why = "switching the Sound pack segmented control recolours the active pill without changing visibleTexts (probed in google_b2_settings_probe_test.lua)" },
 	-- (2.9.0) Settings, This window: the Size row (Small / Medium / Large / Fit my screen)
 	{ id = "Small <Button> @Rows.lua", skip = "sets the saved window size, and every later screen of the walk would be drawn at it; clicked and put back in tests/buttons/google_b2_settings_probe_test.lua (sizeChoice)" },
 	{ id = "Medium <Button> @Rows.lua", skip = "sets the saved window size, and every later screen of the walk would be drawn at it; clicked and put back in tests/buttons/google_b2_settings_probe_test.lua (sizeChoice); the particle intensity's Medium has the same id: tests/probes2/b20_settings_probes_test.lua clicks it" },
@@ -958,6 +961,9 @@ E.settings = {
 	{ key = "glowOthers", label = "Show GLOW UP on other players", sec = "riding", adv = true, probe = "b2" },
 
 	-- Riding (Advanced)
+	{ key = "sosEnabled", label = "Enable SOS", sec = "riding", adv = false, probe = "b2" },
+	{ key = "sosIcon", label = "SOS icon", sec = "riding", adv = false, probe = "b2" },
+	{ key = "sosFare", label = "Maximum SOS fare", sec = "riding", adv = false, probe = "b2" },
 	{ key = "groupShare", label = "Share drivers with my guild and group", sec = "riding", adv = true, probe = "b2" },
 	{ key = "autoAccept", label = "Auto-accept my driver's invite", sec = "riding", adv = true, probe = "b2" },
 	{ key = "autoLeave", label = "Leave the driver's group after I pay", sec = "riding", adv = true, probe = "b2" },
@@ -1067,6 +1073,7 @@ E.settings = {
 	{ key = "sound", label = "Sounds", sec = "sound", adv = false, probe = "b2" },
 	{ key = "clickSound", label = "Button sounds", sec = "sound", adv = false, probe = "b2" },
 	{ key = "soundMaster", label = "Play Soulcab sounds on the Master channel", sec = "sound", adv = false, probe = "b2" },
+	{ key = "soundPack", label = "Sound pack", sec = "sound", adv = false, probe = "b2" },
 	{ key = "driverSounds", label = "Driver sounds", sec = "sound", adv = false, probe = "b2" },
 	{ key = "leadSound", label = "Zensunim ping", sec = "sound", adv = false, probe = "b2" },
 	{ key = "fx", label = "Effects", sec = "sound", adv = false, probe = "b2" },

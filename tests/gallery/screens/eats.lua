@@ -32,6 +32,17 @@ local function data(g)
 	local E, d = g.W.Eats, g.data or {}
 	local W, says = g.W, d.says or {}
 	W.SetAdvanced(d.simple ~= true)
+	if d.history then
+		local now, role = g.env.time(), d.history
+		W.db.eatsBook = { log = { mage = {}, buyer = {} }, days = {}, all = {} }
+		if not d.historyEmpty then
+			local day = W.DayInfo(now)
+			local who = role == "mage" and "Bea Jones" or "Miarosalind"
+			W.db.eatsBook.log[role][1] = { at = now, who = who, rows = WARES, fee = 1500, stars = 5 }
+			W.db.eatsBook.days[day] = { [role] = { n = 1, fee = 1500 } }
+			W.db.eatsBook.all[role] = { n = 1, fee = 1500 }
+		end
+	end
 	if d.long then W.Mod("Eats.Order").zoneName = function() return FOOTHILLS[g.env.GetLocale()] or "Hillsbrad Foothills" end end
 	local heard = {}
 	for i, n in ipairs(d.mages or {}) do heard[i] = MAGES[n] end
@@ -57,6 +68,11 @@ end
 
 -- the page of Wuber Eats, the tab's own
 local function card(g) return g.W.Mod("UI.Eats.Card").Page().frame end
+local function frame(g)
+	local page = card(g)
+	if (g.state or ""):find("^history_") then return g.W.Mod("UI.Eats.History").Panel(page.historyHolder) or page end
+	return page
+end
 local function sheet(g) -- the first Mage's order screen
 	g.click(card(g).shop.rows[1])
 	g.wait(1)
@@ -82,6 +98,19 @@ local function emptied(g)
 	g.W.Eats.RefreshCard()
 	g.wait(1)
 end
+local function history(g)
+	local W = g.W
+	g.UI.SelectTab("Eats")
+	W.Eats.RefreshCard()
+	g.wait(1)
+	local eats = card(g)
+	if eats.historyButton and eats.historyButton:IsShown() then g.click(eats.historyButton) end
+	g.wait(1)
+	local holder = eats.historyHolder
+	local panel = W.Mod("UI.Eats.History").Panel(holder)
+	g.c:scrollIntoView(panel)
+	g.wait(1)
+end
 
 local PIN = { state = "shown", map = ORGRIMMAR, x = 0.62, y = 0.42, alpha = 1 }
 local ESTIMATE = function(W) return W.Lf("About %d yards. About %d min (a guess).", 240, 2) end
@@ -97,11 +126,11 @@ return {
 	side = "rider",
 	name = "Pip Rider",
 	class = "PRIEST",
-	files = { "UI/Eats/Card.lua", "UI/Eats/Tracker.lua" },
+	files = { "Eats/Book.lua", "UI/Eats/Card.lua", "UI/Eats/History.lua", "UI/Eats/Tracker.lua" },
 	parent = "window",
 	views = { "folded" }, -- (as every tab but Ride's list: the window is 360 wide here)
 	open = function(g) g.UI.SelectTab("Eats") end,
-	frame = card,
+	frame = frame,
 	data = data,
 	states = {
 		{ id = "one", title = "one Mage delivering", data = { mages = { 1 } }, shows = { { "Miarosalind", part = true } } },
@@ -152,6 +181,21 @@ return {
 			pin = { state = "zone" }, says = { FindLines = find } }, shows = { "%s is near %s in %s" } },
 		{ id = "buyer_none", title = "the buyer's position is not shared", after = toMap("status"), data = { mage = true, delivering = true, offer = offer("accepted", { acceptedAt = -60 }), pin = { state = "none" } },
 			shows = { "Position not shared by the game here" } },
+		{ id = "history_orders", title = "an order in the Eats history", data = { history = "buyer" }, after = history,
+			shows = { "Your orders", { "Spent in 7 days", part = true }, { "Today", part = true }, { "All time", part = true }, { "%d order", part = true }, "Miarosalind" } },
+		{ id = "history_deliveries", title = "a delivery in the Eats history", data = { mage = true, delivering = true, history = "mage" },
+			after = history,
+			shows = { "Your deliveries", { "Earned in 7 days", part = true }, { "Today", part = true }, { "All time", part = true }, { "Rating", part = true }, { "%d delivery", part = true }, { "Bea", part = true } } },
+		{ id = "history_empty_order", title = "no Eats orders yet", data = { history = "buyer", historyEmpty = true }, after = history,
+			shows = { "No orders yet. Your first one shows up here." } },
+		{ id = "history_empty_delivery", title = "no Eats deliveries yet", data = { mage = true, history = "mage", historyEmpty = true },
+			after = history,
+			shows = { "No deliveries yet. Your first one shows up here." } },
+		{ id = "history_tip_order", title = "the order fee note", data = { history = "buyer" }, after = history,
+			shows = { { "The fee of every order you got. Soulcab can't see tips.", anywhere = true } } },
+		{ id = "history_tip_delivery", title = "the delivery fee note", data = { mage = true, delivering = true, history = "mage" },
+			after = history,
+			shows = { { "The fee of every order you delivered. Soulcab can't see tips.", anywhere = true } } },
 	},
 	allow = {
 		{ kind = "clipped", state = "buyer", locale = "zhCN,koKR,zhTW", words = { "More" }, reason = "Chinese and Korean: the last button at the lower edge of the page, which scrolls" },
