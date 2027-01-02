@@ -62,14 +62,14 @@ If your sandbox has no network, run fetch, push and `gh` outside it through its 
 | --- | --- | --- | --- |
 | `main` | [82](https://github.com/gnummers/soulcab/pull/82), [83](https://github.com/gnummers/soulcab/pull/83) and [89](https://github.com/gnummers/soulcab/pull/89), merged | The addon, 1.0.1, and the local checks | 82 and 83 each passed the full check before the merge. An early build was play-tested by Moose with good results. The adverts, fares, chat reading and the fixes of 1.0.1 have only run in the simulated game. 1.0.0 and 1.0.1 are uploaded to CurseForge and wait for a moderator |
 | `claude/soulcab-links` | [95](https://github.com/gnummers/soulcab/pull/95) | The links to this repository's new name | For the version after 1.0.1. GitHub forwards the old links |
-| `release/1.1.0` | merged | Version 1.1.0: 84, 88, 90, 95 and the five features of 92, 93, 94, 96 and 97 | In `main` since pull request 98 (`37666d2b7`). Released on GitHub as [v1.1.0](https://github.com/gnummers/soulcab/releases/tag/v1.1.0) on 2 January 2027. Moose said yes to CurseForge too; that upload goes through Moose's browser |
+| `release/1.1.0` | merged | Version 1.1.0: 84, 88, 90, 95 and the five features of 92, 93, 94, 96 and 97 | In `main` since pull request 98 (`37666d2b7`). Released on GitHub as [v1.1.0](https://github.com/gnummers/soulcab/releases/tag/v1.1.0) on 2 January 2027. Uploaded to CurseForge the same night, where it waits for a moderator |
 | `claude/soulcab-release` | none | CurseForge page text and 10 screenshots | In `main`, where the texts now follow the fares and adverts |
 | `claude/soulcab-site` | none | [soulcab.online](https://soulcab.online/) | Live on soulcab.online, and soulcab.muthur.us.in forwards to it. Details: "Addresses" and "Deploying" in `soulcab-site/README.md` on that branch |
 | `main` | [84](https://github.com/gnummers/soulcab/pull/84) (Mount Hyjal), [88](https://github.com/gnummers/soulcab/pull/88) (lowest fare first) and [90](https://github.com/gnummers/soulcab/pull/90) (New Year pictures), merged | For the version after 1.0.1 | Checked together before the merge: every job of the full check passed, some on `12a1b869` and the corrected ones on `8872c62a`. The New Year pictures show until 31 January 2027, so only a release before then brings them to players |
 | `codex/...` | [85](https://github.com/gnummers/soulcab/pull/85), [86](https://github.com/gnummers/soulcab/pull/86) | Community pull requests 4 and 10, carried over by Codex | Drafts into `main`, waiting for Moose |
 | `main` in `soulcab-helper` | none open of ours | The Helper and the list service | Helper 1.2.0 is public, on [its page](https://soulcab.online/helper/), and uses the service at helper.soulcab.online. Nobody has tried it with a real character yet |
 
-The CurseForge project exists (id 1923603), holds the 10 screenshots and the files 1.0.0 and 1.0.1, and goes public once a moderator approves it. Project 1813140 is the original author's; never upload to it.
+The CurseForge project exists (id 1923603), holds the 10 screenshots and the files 1.0.0, 1.0.1 and 1.1.0, and goes public once a moderator approves it. Project 1813140 is the original author's; never upload to it.
 
 ## 5. What to do next, in order
 
