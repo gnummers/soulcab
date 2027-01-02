@@ -125,7 +125,7 @@ Driver engine: service state, customer queue, raid summons, trade payment detect
 - `Soulcab/Drive/Careful.lua` (`Drive.Careful`): strict auto-invite gate (`DR.Careful`) and "oops, wrong invite" learning (`DR.CanOops`, `DR.Oops`, `DR.OopsLog`).
 - `Soulcab/Drive/AutoReply.lua` (`Drive.AutoReply`): auto-reply whispers for clear public summon requests (`DR.TryReply`, `DR.CanReply`, `DR.ReplyText`), whose turn it is and who stands in during a ride (`DR.ReplyTurn`).
 - `Soulcab/Drive/Team.lua` (`Drive.Team`): crew coordination over `WUBERT` (`DR.OfferCrew`, `DR.AnswerOffer`, `DR.LeaveCrew`, `DR.SyncNow`, `DR.KeepOwnConfig`/`RestoreOwnConfig`).
-- `Soulcab/Drive/Queue.lua` (`Drive.Queue`): rider queue and state machine (`DR.customers`, `DR.Create`, `DR.SetState`, `DR.Sorted`, `DR.Lead`, `DR.Request`, `DR.Invite`, `DR.MarkPaid`).
+- `Soulcab/Drive/Queue.lua` (`Drive.Queue`): rider queue and state machine (`DR.customers`, `DR.Create`, `DR.SetState`, `DR.Sorted`, `DR.Lead`, `DR.Request`, `DR.Invite`, `DR.MarkPaid`). The Sleeping Bag tour commands of `/soulcab tour` too (`DR.TourCommand`): an opt-in note, a private queue and a route the captain runs; nothing is answered, invited, summoned or paid by itself.
 - `Soulcab/Drive/Leads.lua` (`Drive.Leads`): lead whisper-back notes, reason codes, and relayed public-request reply (`DR.REPLY_CODES`, `DR.ReplyNote`, `DR.ReplyStatus`, `DR.ReplyTip`, `DR.RelayReply`).
 - `Soulcab/Drive/Chat.lua` (`Drive.Chat`): outgoing driver message templates, placeholders, and paced chat queue (`DR.TEMPLATES`, `DR.Template`, `DR.PumpChat`).
 - `Soulcab/Drive/Trade.lua` (`Drive.Trade`): trade-window payment detection (`DR.TradeUpdate`, `DR.TradeDone`, `DR.PumpTrade`).
@@ -149,7 +149,6 @@ Driver engine: service state, customer queue, raid summons, trade payment detect
 - `Soulcab/Drive/Mail.lua` (`Drive.Mail`): after-the-ride mail instructions and inbox header scan (`DR.MailLine`, `DR.MailScan`, `DR.MailNote`).
 - `Soulcab/Drive/Trust.lua` (`Drive.Trust`): the driver's joined view of the player's notes on a rider (empty module so far; a later step fills it).
 - `Soulcab/Drive/ScrollHop.lua` (`Drive.ScrollHop`): Scroll of Liminal Passage (item 213548, spell 434752) anti-abuse protection for Warlock summon drivers, on by default (`DR.OnPartySpellcast`, `DR.OnArrivalWithoutSummon`, `DR.Unblock`, `DR.ScrollHopTick`).
-- `Soulcab/Drive/Tours.lua` (`Drive.Tours`): opt-in Sleeping Bag tour note, private quote request queue, and captain-run route roster; no automatic reply, invite, summon, or payment. A new file, so players need a full game restart.
 - `Soulcab/Drive/Commands.lua` (`Drive.Commands`): `/wuber drive` subcommands (`DR.COMMANDS`, `DR.Command`).
 
 ## `Soulcab/UI/`
@@ -263,6 +262,7 @@ Wuber Eats (2.6.0, Mages deliver conjured food and water): the fail-safe core wi
 - `Soulcab/Eats/Mage.lua` (`Eats.Mage`): the Mage's side and the beacon both ways: signing up, Delivering on/off (off after every login), the fee, and on the buyer's side the Mages heard (`Eats.Couriers`). A Mage is never a driver.
 - `Soulcab/Eats/Order.lua` (`Eats.Order`): one order on both sides as a state machine: order, accept, decline, cancel, no answer, the limits, and the Mage's choices when the buyer can't be reached.
 - `Soulcab/Eats/Handover.lua` (`Eats.Handover`): the hand-over of an accepted order by trade: the ordered stacks go from the Mage's bags into the open trade with exactly that buyer (`Eats.FillTrade` does it at a click), the rows of the open trade ticked off, what proves a delivery, the buyer's "I got it", and the warning when the trade is with somebody else. Wuber never touches the money box and never presses Trade.
+- `Soulcab/Eats/Book.lua` (`Eats.Book`): the book of delivered orders on this account, for the buyer and for the Mage: who, what, the fee and the stars, at most 100 deliveries, and the sums of a day and of all time (`Eats.BookSum`, `Eats.BookLog`). Nothing is sent. Adapted from Wuber PR #1352 by v1ptyoz.
 - `Soulcab/Eats/Track.lua` (`Eats.Track`): the positions of an accepted order, both ways, to the order's other party only; the Mage's pin, the estimate line and the jokes. Never saved.
 - `Soulcab/Eats/Titles.lua` (`Eats.Titles`): the Mage's lowly delivery titles, from verified deliveries only; a promotion is said once, in a line at the top of the window (`UI.Moments`).
 - `Soulcab/Eats/Advert.lua` (`Eats.Advert`): the Mage's chat advert: only on the Mage's own click on the secure advert overlay; one 15-minute wait shared with the driver advert.
@@ -286,6 +286,7 @@ Stowaways (2.7.0, creatures to pick up at places): the timetable, the being-ther
 The Wuber Eats screens, in the window's Eats tab. Covered by `tests/eats/card_states_test.lua`.
 
 - `Soulcab/UI/Eats/Card.lua` (`UI.Eats.Card`): The Eats tab: one page with what there is for this player (the list of Mages, the order screen, an order on its way, the Mage's console, or that Eats waits during a ride), the row on Ride home for an order on its way or a Mage who delivers, and when the tab asks the channel for Mages.
+- `Soulcab/UI/Eats/History.lua` (`UI.Eats.History`): the page behind the History button of the Eats tab: what was spent or earned in 7 days, today and in all, and the last deliveries (`Mod.Draw`). It draws the book of `Eats.Book`.
 - `Soulcab/UI/Eats/Console.lua` (`UI.Eats.Console`): the Mage's console: Delivering on/off, the orders to answer, the bags and the fee (`Eats.Console`, `Mod.Data`, `Mod.Acts`).
 - `Soulcab/UI/Eats/Shop.lua` (`UI.Eats.Shop`): the buyer's screens: the list of Mages, the order sheet and the order's status (`Eats.ShopDraw`).
 - `Soulcab/UI/Eats/Handover.lua` (`UI.Eats.Handover`): the hand-over on both sides: whose portrait to right-click, the ticks for the rows in the open trade, what the buyer types, "I got it", and the line that says how a live order stands.

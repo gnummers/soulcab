@@ -207,6 +207,13 @@ Mod.Acts = {
 		if not card then return false, "gone" end
 		return openFor(card)
 	end,
+	-- the book of the orders there were. It sends nothing, so it opens in a fight too
+	history = function(arg)
+		local card = cards[arg.card]
+		if not card then return false, "gone" end
+		card.historyView = true
+		Eats.RefreshCard()
+	end,
 	-- back to the first look; an order that ended is put away
 	back = act("card-back", function() return "back" end, function(card)
 		card.isOpen = card.shop ~= nil and card.shop.goBack() == true
@@ -422,8 +429,7 @@ local function furnishPage(card)
 	c:Add(card.historyButton)
 	T.Tip(card.historyButton, W.L["History"])
 	card.historyButton:SetScript("OnClick", function()
-		card.historyView = true
-		Eats.RefreshCard()
+		UI.Act(Mod, "history", { card = card.nth })
 	end)
 	for _, k in ipairs({ "shopHolder", "conHolder" }) do
 		card[k] = c:Add(CreateFrame("Frame", nil, c.body))

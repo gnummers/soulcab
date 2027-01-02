@@ -83,12 +83,12 @@ not the folder.
 | `Soulcab/Drive/` | 30 | 33627 |
 | `Soulcab/UI/Driver/` | 19 | 22038 |
 | `Soulcab/Eats/` | 12 | 5112 |
-| `Soulcab/UI/Eats/` | 7 | 3673 |
+| `Soulcab/UI/Eats/` | 7 | 3679 |
 | `Soulcab/Stow/` | 6 | 1005 |
 | `Soulcab/UI/Stow/` | 3 | 1827 |
 | `Soulcab/Features/BagMarks/` | 2 | 78 |
 | `Soulcab/Features/RidingSOS/` | 2 | 405 |
-| total | 222 | 235128 |
+| total | 222 | 235134 |
 
 ### Features
 
@@ -1718,7 +1718,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/eats/advert_test.lua`; standalone: no
 
 #### 203. UI.Eats.Card
-`Soulcab/UI/Eats/Card.lua`, 943 lines. (3.0.0) The Eats tab, and the one row of Wuber Eats on Ride home. The tab is one page (UI.Page): ordering (UI.Eats.Shop), or a Mage's console (UI.Eats.Console), with their buttons pinned at its foot. During a ride or a booking nothing new is ordered there. On Ride home a row says how an order stands, or that this Mage delivers, and opens the tab; else nothing of Eats is there (the ride's own pages have the live line too: the block "eatslive", UI.Eats.Handover); the saved order book appears below the working content (UI.Eats.History). A card in a frame of its own (Eats.HomeCard) has a first look as well: the courier, how many Mages deliver, Order water / Order food, or a Mage's Start delivering.
+`Soulcab/UI/Eats/Card.lua`, 949 lines. (3.0.0) The Eats tab, and the one row of Wuber Eats on Ride home. The tab is one page (UI.Page): ordering (UI.Eats.Shop), or a Mage's console (UI.Eats.Console), with their buttons pinned at its foot. During a ride or a booking nothing new is ordered there. On Ride home a row says how an order stands, or that this Mage delivers, and opens the tab; else nothing of Eats is there (the ride's own pages have the live line too: the block "eatslive", UI.Eats.Handover); the saved order book appears below the working content (UI.Eats.History). A card in a frame of its own (Eats.HomeCard) has a first look as well: the courier, how many Mages deliver, Order water / Order food, or a Mage's Start delivering.
 
 - API: Mod.Data, Mod.Acts, Mod.Mark, Mod.Picture, Mod.Courier, Mod.Brand, Mod.Open, Mod.Page, Eats.HomeCard, Eats.RefreshCard, Eats.OpenMage, Eats.CARD_WORDS, Eats.OpenOrder, Eats.Mark, Eats.Brand, Eats.Picture, Eats.HomeUp, Eats.StillAsking; the tab "Eats"; the block "eats" of the page "home"
 - Uses: Eats.Core, Eats.Switch, Eats.Probe; Later: UI.Eats.Shop (Eats.ShopDraw), UI.Eats.Console (Eats.Console), UI.Eats.History (History.Draw), Eats.Order, Eats.Mage, Eats.Items, UI.Kit: looked up when used
