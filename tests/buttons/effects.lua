@@ -958,6 +958,9 @@ E.settings = {
 	{ key = "glowOthers", label = "Show GLOW UP on other players", sec = "riding", adv = true, probe = "b2" },
 
 	-- Riding (Advanced)
+	{ key = "sosEnabled", label = "Enable SOS", sec = "riding", adv = false, probe = "b2" },
+	{ key = "sosIcon", label = "SOS icon", sec = "riding", adv = false, probe = "b2" },
+	{ key = "sosFare", label = "Maximum SOS fare", sec = "riding", adv = false, probe = "b2" },
 	{ key = "groupShare", label = "Share drivers with my guild and group", sec = "riding", adv = true, probe = "b2" },
 	{ key = "autoAccept", label = "Auto-accept my driver's invite", sec = "riding", adv = true, probe = "b2" },
 	{ key = "autoLeave", label = "Leave the driver's group after I pay", sec = "riding", adv = true, probe = "b2" },
@@ -1067,6 +1070,7 @@ E.settings = {
 	{ key = "sound", label = "Sounds", sec = "sound", adv = false, probe = "b2" },
 	{ key = "clickSound", label = "Button sounds", sec = "sound", adv = false, probe = "b2" },
 	{ key = "soundMaster", label = "Play Soulcab sounds on the Master channel", sec = "sound", adv = false, probe = "b2" },
+	{ key = "soundPack", label = "Sound pack", sec = "sound", adv = false, probe = "b2" },
 	{ key = "driverSounds", label = "Driver sounds", sec = "sound", adv = false, probe = "b2" },
 	{ key = "leadSound", label = "Zensunim ping", sec = "sound", adv = false, probe = "b2" },
 	{ key = "fx", label = "Effects", sec = "sound", adv = false, probe = "b2" },

@@ -10,6 +10,7 @@
 -- From: adapted from Wuber PR #1352 by v1ptyoz
 --
 local _, W = ... if W.OFF then return end
+if not W.modules["Eats.Book"] then return end -- (an update that is only half there: no book to draw, so no History button until the restart)
 local Eats = W.Mod("Eats.Core")
 local Mod = W.Module("UI.Eats.History", { "UI.Kit", "Eats.Core", "Eats.Book" })
 if not Eats.ENABLED then return end

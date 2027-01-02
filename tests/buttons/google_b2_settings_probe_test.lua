@@ -266,6 +266,8 @@ local PROBES = {
 		get = function(W) return W.db.clickSound ~= false end },
 	{ key = "soundMaster", sec = "sound", adv = false, kind = "toggle",
 		get = function(W) return W.db.soundMaster == true end },
+	{ key = "soundPack", sec = "sound", adv = false, kind = "segmented", alt = "calm",
+		get = function(W) return W.db.soundPack or "game" end },
 	{ key = "driverSounds", sec = "sound", adv = false, kind = "segmented", alt = "fares",
 		get = function(W) return W.db.driverSounds or "all" end },
 	{ key = "leadSound", sec = "sound", adv = false, kind = "toggle",
@@ -279,6 +281,13 @@ local PROBES = {
 	{ key = "xmasHat", sec = "sound", adv = false, kind = "toggle",
 		everyLoad = function(W) W.XmasPreview = function() return true end end, -- (its row is there in December)
 		get = function(W) return W.db.xmasHat ~= false end },
+	-- (Soulcab 1.1.0) Riding SOS, off by default
+	{ key = "sosEnabled", sec = "riding", adv = false, kind = "toggle",
+		get = function(W) return W.db.ridingSOSEnabled == true end },
+	{ key = "sosIcon", sec = "riding", adv = false, kind = "segmented", alt = "3",
+		get = function(W) return W.db.ridingSOSIcon or "1" end },
+	{ key = "sosFare", sec = "riding", adv = false, kind = "field", alt = "1g 25s",
+		get = function(W) return W.MoneyShown(W.Mod("Features.RidingSOS.SOS").Fare()) end },
 	{ key = "ballerShades", sec = "riding", adv = true, kind = "toggle",
 		get = function(W) return W.db.ballerShades ~= false end },
 	{ key = "ballerOthers", sec = "riding", adv = true, kind = "toggle", onlyChanged = true,

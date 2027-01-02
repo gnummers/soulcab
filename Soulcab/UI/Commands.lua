@@ -886,6 +886,7 @@ function W.MissingParts()
 	if type(W.FindLog) ~= "table" then out[#out + 1] = "Net_FindLog" end
 	if not W.modules["Core.Log"] then out[#out + 1] = "Core_Log" end
 	if not W.modules["UI.BugText"] then out[#out + 1] = "UI_BugText" end
+	for _, n in ipairs({ "Eats.Book", "UI.Eats.History" }) do if not W.modules[n] then out[#out + 1] = (n:gsub("%.", "_")) end end -- (Soulcab 1.1.0)
 	if type(W.ForYou) ~= "function" then out[#out + 1] = "Net_ForYou" end
 	if type(W.HelperChannelHint) ~= "function" then out[#out + 1] = "Net_HelperChannels" end
 	if type(W.Heading) ~= "table" then out[#out + 1] = "Net_Heading" end

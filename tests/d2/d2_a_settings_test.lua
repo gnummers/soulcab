@@ -109,7 +109,7 @@ test("d2 a: every Settings page is groups of rows; headings are quiet, sentence 
 		seen[words] = true
 		ok(not words:find("^Driving"), "no heading says the page's name again: " .. words)
 		ok(words ~= "Riding" and words ~= "Map" and words ~= "Look and size", "no heading that is only the page's name: " .. words)
-		ok(words:sub(1, 1) == words:sub(1, 1):upper() and words ~= words:upper(), "sentence case: " .. words)
+		ok(words:sub(1, 1) == words:sub(1, 1):upper() and (words ~= words:upper() or words == "SOS"), "sentence case: " .. words)
 		local r, g, b = h:GetTextColor()
 		ok(math.abs(r - white[1]) < 0.01 and math.abs(g - white[2]) < 0.01 and math.abs(b - white[3]) < 0.01, "in the colour of a heading (3.0.0): " .. words)
 	end

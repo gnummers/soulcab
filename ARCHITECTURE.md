@@ -76,19 +76,19 @@ not the folder.
 | `Soulcab/Theme/Skins/` | 10 | 1145 |
 | `Soulcab/FX/` | 4 | 7440 |
 | `Soulcab/FX/Living/` | 2 | 5600 |
-| `Soulcab/UI/` | 25 | 20431 |
+| `Soulcab/UI/` | 25 | 20432 |
 | `Soulcab/UI/Rider/` | 17 | 16451 |
 | `Soulcab/UI/Settings/` | 5 | 6950 |
 | `Soulcab/UI/Map/` | 4 | 3127 |
 | `Soulcab/Drive/` | 30 | 33627 |
 | `Soulcab/UI/Driver/` | 19 | 22038 |
 | `Soulcab/Eats/` | 12 | 5112 |
-| `Soulcab/UI/Eats/` | 7 | 3672 |
+| `Soulcab/UI/Eats/` | 7 | 3673 |
 | `Soulcab/Stow/` | 6 | 1005 |
 | `Soulcab/UI/Stow/` | 3 | 1827 |
 | `Soulcab/Features/BagMarks/` | 2 | 78 |
-| `Soulcab/Features/RidingSOS/` | 2 | 399 |
-| total | 222 | 235120 |
+| `Soulcab/Features/RidingSOS/` | 2 | 405 |
+| total | 222 | 235128 |
 
 ### Features
 
@@ -1614,7 +1614,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/ui/bug_test.lua`; standalone: no
 
 #### 190. UI.Commands
-`Soulcab/UI/Commands.lua`, 1015 lines. /soulcab and /ride (was Commands.lua): open or close the app; older words still work; W.SelfTest for Settings' "Check my game".
+`Soulcab/UI/Commands.lua`, 1016 lines. /soulcab and /ride (was Commands.lua): open or close the app; older words still work; W.SelfTest for Settings' "Check my game".
 
 - API: W.SelfTest, W.SlashCommand, W.MissingParts, W.RestartWords, SLASH_WUBER1, SLASH_WUBER2, BINDING_HEADER_WUBER, BINDING_NAME_WUBER_TOGGLE
 - Uses: (none); Later: Drive.Queue (tour commands), Core.Perf (W.Perf.Command: /soulcab perf), FX.Emblem (W.Emblem.Command: /soulcab emblem), UI.Bug (UI.Bug.Open: /soulcab bug, improve, netreport), Drive.Careful (DR.ClearUnsure: /soulcab improve clear), UI.Tips (ShowAgain: /soulcab tips), /soulcab why: UI.Bird (Why), UI.FlightPins (Why), UI.Driver.Customers (WhyInvite), UI.Rider.Home (WhyUsual, WhyBounty), Net.Update (Why)
@@ -1726,7 +1726,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/v3_eats/data_test.lua`; standalone: no
 
 #### 204. UI.Eats.History
-`Soulcab/UI/Eats/History.lua`, 218 lines. draws the saved Eats delivery book below the live Eats card, on its existing page.
+`Soulcab/UI/Eats/History.lua`, 219 lines. draws the saved Eats delivery book below the live Eats card, on its existing page.
 
 - API: Mod.Draw, Mod.Panel (tests)
 - Uses: UI.Kit, Eats.Core, Eats.Book; Later: (none)
@@ -1870,7 +1870,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `Soulcab/Features/RidingSOS/tests/riding_sos_test.lua`
 
 #### 222. Features.RidingSOS.SOS
-`Soulcab/Features/RidingSOS/SOS.lua`, 247 lines. selects a ready summon on a manual click and manages the floating button.
+`Soulcab/Features/RidingSOS/SOS.lua`, 253 lines. selects a ready summon on a manual click and manages the floating button.
 
 - API: Mod.Start, Mod.Sync, Mod.Offer, Mod.Fare, Mod.Icon, Mod.SetFare, Mod.SetIcon, Mod.SettingsGroup, Mod.Stop, Mod.Views
 - Uses: (none); Later: (none)

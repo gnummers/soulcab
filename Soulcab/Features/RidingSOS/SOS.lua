@@ -146,19 +146,8 @@ local function ask()
 	end
 end
 
-function Mod.Sync()
-	if not button then return end
-	buttonIcon:SetTexture(ICON_PATH .. Mod.Icon())
-	local enabled = W.FeatureOn("ridingsos") and W.db.ridingSOSEnabled == true
-	button:SetShown(enabled)
-	if not enabled then
-		pending, message, displayId = nil, nil, nil
-		hidePreview()
-	end
-end
-
-function Mod.Start()
-	if button then return Mod.Sync() end
+-- Made the first time the player switches SOS on: while it is off, a login holds none of it.
+local function build()
 	button = CreateFrame("Button", nil, UIParent)
 	button:SetSize(40, 40)
 	button:SetMovable(true)
@@ -216,6 +205,23 @@ function Mod.Start()
 		end
 	end)
 	button:SetScript("OnClick", function() if not dragged then ask() end end)
+end
+
+function Mod.Sync()
+	local enabled = W.FeatureOn("ridingsos") and W.db.ridingSOSEnabled == true
+	if not button then
+		if not enabled then return end
+		build()
+	end
+	buttonIcon:SetTexture(ICON_PATH .. Mod.Icon())
+	button:SetShown(enabled)
+	if not enabled then
+		pending, message, displayId = nil, nil, nil
+		hidePreview()
+	end
+end
+
+function Mod.Start()
 	Mod.Sync()
 end
 
